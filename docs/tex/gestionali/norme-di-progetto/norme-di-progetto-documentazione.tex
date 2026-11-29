@@ -103,9 +103,10 @@
         \multicolumn{1}{c|}{\textbf{Descrizione}} & 
         \multicolumn{1}{c|}{\textbf{Verificatore}} \\
         \hline
-        - & - & - & Descrizione mancante & - \\
+        - & - & - & Aggiornamento delle norme sul monitoraggio delle ore e del cruscotto & - \\
         \hline
         3.0.0 & 2026-11-19 & Federico Temporin & Aggiornamento delle norme di tracciabilità dei documenti rispetto alla relativa automazione & Tommaso Zorzetto \\ % change-log-pr: 98
+        \hline
         2.0.0 & 2026-11-15 & Federico Temporin & Definizione del processo di pubblicazione automatica dei contenuti sul sito & Daniele Nuzzaci \\
         \hline
         1.0.0 & 2026-11-08 & Federico Temporin & Specificazione della compilazione del campo Verificatore nel registro delle modifiche & Daniele Nuzzaci \\
@@ -157,6 +158,7 @@ Le norme contenute in questo documento si applicano \textbf{esclusivamente} al p
     \item \textbf{GitHub}: utilizzato per ospitare il repository e gestire le \textit{Pull Request}, facilitando la collaborazione e la revisione delle modifiche.
     \item \textbf{GitHub Actions}: utilizzato per automatizzare le attività del repository tramite \href{https://github.com/On-By-One-Team/On-By-One.github.io/tree/main/.github/workflows}{\textit{workflow}}.
     \item \textbf{GitHub Projects}: utilizzato per tracciare l'avanzamento del progetto tramite una board \textbf{Kanban}, organizzando le attività e monitorandone lo stato di avanzamento.
+    \item \textbf{Cruscotto di progetto}: utilizzato per monitorare l'avanzamento delle ore e del budget tramite una pagina dedicata sul \href{https://on-by-one-team.github.io/On-By-One.github.io/dashboard/}{sito web} e indicatori sintetici nel \texttt{README.md}.
 \end{itemize}
 
 \subsection{Documentazione}
@@ -495,6 +497,42 @@ L'autore e il revisore devono controllare l'esito dei \href{https://github.com/O
 
 La presente sezione deve essere aggiornata quando cambiano i percorsi editoriali, le convenzioni di pubblicazione o i workflow che generano e pubblicano il sito.
 
+\section{Monitoraggio delle ore e del cruscotto}
+\label{sec:monitoraggio-cruscotto}
+
+Il \href{https://on-by-one-team.github.io/On-By-One.github.io/dashboard/}{cruscotto web} e gli indicatori sintetici nel \texttt{README.md} vengono aggiornati automaticamente a partire dai dati registrati su GitHub Projects. L'autore dell'attività deve quindi aggiornare i dati nella board Kanban e i file di configurazione, senza intervenire manualmente sui file generati.
+
+\subsection{Registrazione dei dati su GitHub Projects}
+
+Per garantire la correttezza dei calcoli di ore e costi, ogni membro del team deve assicurarsi che le issue completate su GitHub Projects abbiano valorizzati i campi previsti (assegnatario, ore effettive e stato di completamento) e rispettino le seguenti convenzioni sulle label:
+\begin{itemize}
+    \item \textbf{Label di periodo}: ogni issue deve riportare un'unica label relativa allo \textit{sprint} di riferimento, nel formato \texttt{sprint-X} (dove \texttt{X} indica il numero progressivo dello sprint).
+    \item \textbf{Label di ruolo}: per ogni issue deve essere presente esattamente una label che identifichi il ruolo ricoperto nello svolgimento dell'attività:
+    \begin{itemize}
+        \item \texttt{representative}: coordinamento del gruppo e gestione del progetto;
+        \item \texttt{administration}: gestione dell'infrastruttura, dei workflow e dell'ambiente di lavoro;
+        \item \texttt{analysis}: analisi dei requisiti e stesura della documentazione di analisi;
+        \item \texttt{design}: definizione dell'architettura e progettazione tecnica;
+        \item \texttt{development}: implementazione del codice e degli script;
+        \item \texttt{verification}: controllo di qualità, test e revisione dei documenti.
+    \end{itemize}
+\end{itemize}
+
+\noindent L'assenza o la presenza contemporanea di più label di ruolo o di periodo sulla stessa issue compromette la corretta imputazione delle ore e dei costi nel cruscotto.
+
+\subsection{Aggiornamento e verifiche}
+
+L'aggiornamento dei dati è eseguito automaticamente ogni giorno alle 02:00 UTC dal \href{https://github.com/On-By-One-Team/On-By-One.github.io/tree/main/.github/workflows}{workflow} \texttt{update-dashboard.yml}. Quando è necessario aggiornare il cruscotto prima dell'esecuzione programmata, è possibile avviarlo manualmente seguendo questi passaggi:
+\begin{enumerate}
+    \item accedere alla sezione \textit{Actions} del repository su GitHub;
+    \item selezionare il workflow \texttt{Aggiorna Cruscotto} nell'elenco laterale;
+    \item cliccare su \textit{Run workflow} e confermare l'avvio sul branch \texttt{main}.
+\end{enumerate}
+
+\noindent Al termine dell'aggiornamento, il workflow \texttt{deploy-pages.yml} esegue i controlli automatici e pubblica la versione aggiornata. L'autore e il revisore devono controllare l'esito delle verifiche e accertarsi che il cruscotto sia raggiungibile e aggiornato sul sito pubblicato.
+\subsection{Modifiche incrementali}
+
+La presente sezione deve essere aggiornata quando cambiano i campi tracciati su GitHub Projects, i parametri di calcolo o i workflow che aggiornano e pubblicano il cruscotto.
 \section{Policy di revisione}
 \label{sec:policy-di-revisione}
 
