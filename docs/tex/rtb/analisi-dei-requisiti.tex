@@ -1284,9 +1284,73 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 \begingroup
 \setlist{nosep}
 \setlist[itemize]{nosep, leftmargin=*, labelsep=0.5em}
-\setlist[enumerate]{nosep, leftmargin=*, label=\arabic*.}
+\setlist[enumerate]{nosep, leftmargin=*, label=\arabic*., ref=\arabic*}
 
-% Scrivere qui i casi d'uso
+\UC{lettura-datapoint-funzione}{Lettura di una proprietà di un dispositivo}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/diagrams/uc/lettura-datapoint-funzione.png}
+    \caption{Diagramma dei casi d'uso: \ucref{lettura-datapoint-funzione}}
+    \label{fig:lettura-datapoint-funzione}
+\end{figure}
+
+\begin{itemize}[label=\textbullet]
+  \item \textbf{Attore primario:} Utente autenticato
+  \item \textbf{Attori secondari:}
+  \begin{itemize}[label=‣]
+  \item Servizio AI esterno
+    \item Cloud Vimar 
+  \end{itemize}
+  \item \textbf{Pre-condizioni:}
+  \begin{itemize}[label=‣]
+    \item L'utente dispone di una sessione attiva.
+  \end{itemize}
+  \item \textbf{Post-condizioni:}
+  \begin{itemize}[label=‣]
+    \item Il valore della proprietà è nel contesto del servizio AI esterno.
+  \end{itemize}
+  \item \textbf{Scenario principale:}
+  \begin{enumerate}
+    \item L'utente invia un prompt al servizio AI esterno che richiede la lettura di una proprietà di un dispositivo;
+    \item \label{lettura-datapoint-funzione:individua} Il servizio AI esterno individua univocamente impianto, ambiente, dispositivo e proprietà di interesse;
+    \item Il servizio AI esterno richiede la lettura del valore della proprietà al server MCP;
+    \item \label{lettura-datapoint-funzione:interroga} Il server MCP interroga il cloud Vimar per recuperare il valore della proprietà;
+    \item \label{lettura-datapoint-funzione:cloud} Il cloud Vimar restituisce il valore della proprietà al server MCP;
+    \item Il server MCP restituisce il valore della proprietà al servizio AI esterno;
+    \item \label{lettura-datapoint-funzione:ai} Il servizio AI esterno inserisce nel contesto il valore della proprietà.
+  \end{enumerate}
+  \item \textbf{Scenari alternativi:}
+  \begin{itemize}[label=‣]
+    \item [\ref{lettura-datapoint-funzione:individua}a.] Il servizio AI esterno non riesce a individuare univocamente l'impianto di interesse
+    
+    \textrightarrow \ucref{elenco-impianti}, prosegue dal passo \ref{lettura-datapoint-funzione:individua};
+    
+    \item [\ref{lettura-datapoint-funzione:individua}b.] Il servizio AI esterno non riesce a individuare univocamente l'ambiente di interesse
+    
+    \textrightarrow \ucref{struttura}, prosegue dal passo \ref{lettura-datapoint-funzione:individua};
+    
+    \item [\ref{lettura-datapoint-funzione:individua}c.] Il servizio AI esterno non riesce a individuare univocamente il dispositivo di interesse
+    
+    \textrightarrow \ucref{dettaglio-ambiente}, prosegue dal passo \ref{lettura-datapoint-funzione:individua};
+    
+    \item [\ref{lettura-datapoint-funzione:individua}d.] Il servizio AI esterno non riesce a individuare univocamente la proprietà di interesse
+    
+    \textrightarrow \ucref{dettaglio-ambiente}, prosegue dal passo \ref{lettura-datapoint-funzione:individua};
+    
+    \item [\ref{lettura-datapoint-funzione:interroga}a.] Il cloud Vimar risulta irraggiungibile
+    
+    \textrightarrow UC74, termina con fallimento; % fix
+    
+    \item [\ref{lettura-datapoint-funzione:cloud}a.] Il cloud Vimar restituisce un errore
+    
+    \textrightarrow UC74, termina con fallimento; % fix
+    
+    \item [\ref{lettura-datapoint-funzione:ai}a.] Se il prompt richiede la comunicazione del valore della proprietà, il servizio AI esterno lo comunica all'utente
+
+    \textrightarrow termina con successo.
+  \end{itemize}
+\end{itemize}
 
 \endgroup
 

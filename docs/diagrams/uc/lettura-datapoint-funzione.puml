@@ -1,0 +1,49 @@
+@startuml UC23
+left to right direction
+
+skinparam NoteRoundCorner 10
+
+actor "Utente autenticato" as User <<primary>>
+actor "Servizio AI esterno" as LLM <<secondary>>
+actor "Cloud Vimar" as Cloud <<secondary>>
+
+rectangle "AURA" {
+  usecase "UC23\nLettura di una proprietà\ndi un dispositivo" as UC23
+  usecase "UC6\nVisualizzazione elenco\nimpianti associati all'account" as UC6
+  usecase "UC14\nVisualizzazione struttura\ngenerale dell'impianto" as UC14
+  usecase "UC16\nVisualizzazione dettaglio\nsingolo ambiente" as UC16
+  usecase "UC74\nErrore di comunicazione con\nCloud Vimar" as UC74
+}
+
+User -- UC23
+UC23 -- LLM
+UC23 -- Cloud
+
+UC6 .up.> UC23 : <<extend>>
+note top on link
+  **Condizione:**
+  impianto di interesse non individuato
+end note
+
+UC14 .up.> UC23 : <<extend>>
+note top on link
+  **Condizione:**
+  ambiente di interesse non individuato
+end note
+
+UC16 .up.> UC23 : <<extend>>
+note top on link
+  **Condizione:**
+  dispositivo o proprietà di interesse
+  non individuati nell'ambiente di
+  interesse
+end note
+
+UC74 .up.> UC23 : <<extend>>
+note top on link
+  **Condizione:**
+  Il cloud Vimar risulta irraggiungibile
+  o restituisce un errore
+end note
+
+@enduml
