@@ -1,3 +1,0 @@
-@startuml
-Utente -> Sistema: test
-@enduml
