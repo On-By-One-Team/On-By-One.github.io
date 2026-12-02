@@ -28,7 +28,7 @@
     {\fontsize{45}{50}\sffamily\selectfont \textbf{On-By-One}\par}
     \vspace{1cm}
 
-    {\huge \bfseries Verbale esterno 2026/10/28 \par}
+    {\huge \bfseries Verbale esterno 2026/11/12 \par}
 
     \vspace{1.5cm}
 
@@ -58,7 +58,7 @@
             \hline
             \rowcolor{gray!10} \textbf{Versione} & \textbf{Data} & \textbf{Stato} & \multicolumn{1}{c|}{\textbf{Destinatari}} \\
             \hline
-            1.0.0 & 2026/11/12 & Approvato &
+            1.0.0 & 2026/11/12 & Bozza &
             On-By-One \newline
             Prof. Tullio Vardanega \newline
             Prof. Riccardo Cardin \newline
@@ -92,6 +92,8 @@
         \multicolumn{1}{c|}{\textbf{Autore}} &
         \multicolumn{1}{c|}{\textbf{Descrizione}} &
         \multicolumn{1}{c|}{\textbf{Verificatore}} \\
+        \hline
+        -&-&-& Correzione in seguito a revisione esterna &-\\
         \hline
         1.0.0 & 2026/11/16 & Tommazo Zorzetto & Revisione del verbale & Daniele Nuzzaci \\
         \hline
@@ -177,16 +179,17 @@ La riunione si è svolta in presenza con i referenti di Vimar S.p.A. --- Mariano
 \subsection{Presentazione aziendale e dei referenti}
 Alberto Pomella, collegato in via telematica, ha aperto l'incontro descrivendo Vimar S.p.A., le sue principali attività e la copertura tecnologica completa offerta dall'azienda, che spazia dalla progettazione hardware allo sviluppo software. Vimar è un'azienda strutturata con numerose sedi e organizzata al proprio interno in diversi gruppi IT specializzati:
 \begin{itemize}
-    \item un gruppo dedicato allo sviluppo di un'unica applicazione per la gestione integrata di tutti i sottosistemi (illuminazione, climatizzazione, telefonia, ecc.);
+    \item un gruppo dedicato allo sviluppo di un'unica app mobile per la gestione integrata di tutti i sistemi domotici (illuminazione, climatizzazione, videocitofonia, ecc.);
+    \item un gruppo dedicato allo sviluppo dei firmware;
     \item un gruppo incaricato dello sviluppo cloud e del software per PC;
     \item un gruppo dedicato alla cybersecurity;
     \item un gruppo di test sul sistema dei prodotti, responsabile dell'esecuzione di collaudi complessi e prevalentemente automatizzati;
     \item un gruppo di gestione progetti, che raccoglie le esigenze del marketing per ciascun dispositivo e coordina le tempistiche complessive di realizzazione.
 \end{itemize}
-Sono stati quindi presentati i referenti tecnici che affiancheranno il gruppo durante il progetto: Mariano Sciacco (Cloud engineer e sistemi IoT) e Domenico Bevilacqua (Architettura e innovazione). A seguire si sono svolte le presentazioni dei componenti del gruppo di lavoro e l'illustrazione delle modalità operative aziendali, lasciando infine spazio alle domande degli studenti.
+Sono stati quindi presentati i referenti tecnici che affiancheranno il gruppo durante il progetto: Mariano Sciacco (Cloud engineer e sistemi IoT) e Domenico Bevilacqua (Architettura e innovazione). A seguire si sono svolte le presentazioni dei componenti del gruppo di lavoro e l'illustrazione delle modalità operative aziendali, lasciando infine spazio al gruppo per le domande.
 
 \subsection{Premessa del progetto e divisione dei ruoli}
-L'azienda ha raccomandato di mantenere una netta separazione tra la componente accademica e quella aziendale del progetto. Per quanto concerne la documentazione e i materiali prodotti dal gruppo che saranno oggetto di valutazione universitaria (aspetti didattici e obiettivi accademici), il riferimento sono i docenti del corso; in particolare, è stato consigliato di rivolgersi al Prof. Tullio Vardanega o al Prof. Riccardo Cardin per risolvere eventuali dubbi o problematiche riguardanti la documentazione. Per tutto ciò che riguarda invece il capitolato, il valore atteso del prodotto, i bisogni degli utenti, gli esempi di utilizzo e i vincoli aziendali o tecnologici, i referenti Vimar hanno invitato il gruppo a rivolgersi direttamente a loro, sottolineando che il supporto aziendale potrà essere fornito efficacemente solo a fronte di domande attive e puntuali da parte degli studenti.
+L'azienda ha raccomandato di mantenere una netta separazione tra la componente accademica e quella aziendale del progetto. Per quanto concerne la documentazione e i materiali prodotti dal gruppo che saranno oggetto di valutazione universitaria (aspetti didattici e obiettivi accademici), il riferimento sono i docenti del corso; in particolare, è stato consigliato di rivolgersi al Prof. Tullio Vardanega o al Prof. Riccardo Cardin per risolvere eventuali dubbi o problematiche riguardanti la documentazione. Per tutto ciò che riguarda invece il capitolato, il valore atteso del prodotto, i bisogni degli utenti, gli esempi di utilizzo e i vincoli aziendali o tecnologici, i referenti Vimar hanno invitato il gruppo a rivolgersi direttamente a loro, sottolineando che il supporto aziendale potrà essere fornito efficacemente purchè a fronte di domande attive e puntuali da parte nostra.
 
 \subsection{Organizzazione dei SAL periodici}
 Sono state definite le modalità di svolgimento degli incontri periodici di Stato Avanzamento Lavori (SAL), articolate in due fasi:
@@ -215,7 +218,7 @@ Durante l'incontro l'azienda ha consegnato di persona al gruppo un kit d'impiant
     \item \textbf{Utilizzo dei sensori e del kit:} durante la riunione è stato mostrato brevemente il funzionamento dell'applicazione e del kit (attualmente indipendente da una lampada tradizionale). Per testare il sensore di movimento è necessario il movimento fisico di una persona a una distanza di circa 3--4 metri; l'azienda ha inoltre consigliato di mantenere le due scatole fornite relativamente vicine tra loro.
     \item \textbf{Simulazione di consumi energetici elevati (requisito opzionale):} sebbene l'applicazione consenta di monitorare l'energia assorbita, l'azienda ha raccomandato di concentrarsi prioritariamente sui requisiti obbligatori del capitolato prima di affrontare i requisiti opzionali (\emph{nice to have}). Qualora si decidesse di implementare tale funzionalità, è possibile simulare accensioni prolungate delle luci o scenari a basso efficientamento energetico che richiedano l'invio di un avviso da parte dell'applicazione.
     \item \textbf{Granularità dei casi d'uso:} il punto di partenza deve essere la tabella riportata nel capitolato. Vimar potrà fornire chiarimenti sul contenuto applicativo, mentre per gli aspetti legati al formalismo e all'individuazione dei sistemi coinvolti sarà opportuno confrontarsi anche con i docenti del corso.
-    \item \textbf{Scelta architetturale tra AWS e Docker:} alla domanda se convenisse partire direttamente da AWS in ottica di estensibilità, l'azienda ha consigliato di iniziare dai container Docker, più accessibili, economici e adatti a stabilire convenzioni condivise all'interno del team, oltre a rappresentare un'ottima base per rendere accessibile il server MCP via web. L'eventuale passaggio su AWS potrà essere valutato successivamente, all'avvio della fase di MVP.\newpage
+    \item \textbf{Scelta architetturale tra AWS e Docker:} alla domanda se convenisse partire direttamente da AWS in ottica di estensibilità, l'azienda ha consigliato di iniziare dai container Docker, più accessibili e adatti a stabilire convenzioni condivise all'interno del team, oltre a rappresentare un'ottima base per rendere accessibile il server MCP via web. L'eventuale passaggio su AWS potrà essere valutato successivamente, all'avvio della fase di MVP.\newpage
     \item \textbf{Documentazione KNX IoT e pulsanti:} la documentazione fornita costituisce un utile riferimento da approfondire; i pulsanti inclusi nel kit corrispondono ad applicazioni denominate ``function'' utilizzabili per molteplici scopi, su cui i referenti hanno dato piena disponibilità per ulteriori spiegazioni.
     \item \textbf{Utilizzo dell'intelligenza artificiale:} l'azienda incoraggia un uso consapevole degli strumenti di IA come supporto allo sviluppo, ribadendo il divieto assoluto di condividere token o dati riservati. È stata inoltre espressa la disponibilità a valutare un eventuale approfondimento sull'uso corretto dell'IA e delle \emph{skill} al fine di ottenere risposte deterministiche.
 \end{itemize}
