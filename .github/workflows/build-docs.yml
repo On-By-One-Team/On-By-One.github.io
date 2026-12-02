@@ -93,13 +93,13 @@ jobs:
       - name: Genera diagrammi PlantUML (PNG)
         if: steps.find_changed.outputs.skip != 'true'
         run: |
-          if ls docs/diagrams/uc/*.puml 1> /dev/null 2>&1; then
+          if grep -qx "docs/tex/rtb/analisi-dei-requisiti.tex" changed.txt && ls docs/diagrams/uc/*.puml 1> /dev/null 2>&1; then
             sudo apt-get update
             sudo apt-get install -y plantuml
             mkdir -p assets/diagrams/uc
             plantuml -tpng -o "$PWD/assets/diagrams/uc" docs/diagrams/uc/*.puml
           else
-            echo "Nessun file .puml trovato in docs/diagrams/uc/"
+            echo "Nessun diagramma PlantUML da generare"
           fi
 
       - name: Compila i file LaTeX
