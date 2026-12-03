@@ -1,13 +1,14 @@
 name: Compila documenti LaTeX
 
 # Il workflow si attiva sui branch di lavoro quando sono stati toccati dei
-# file .tex. Compila solo i .tex aggiunti o modificati dal commit.
+# file .tex o .puml. Compila solo i .tex aggiunti o modificati dal commit.
 on:
   push:
     branches-ignore:
       - main
     paths:
       - 'docs/tex/**/*.tex'
+      - 'docs/diagrams/**/*.puml'
   workflow_dispatch: # Permette di lanciarlo a mano dalla tab Actions (compila tutto)
 
 # Permessi necessari alla Action per poter fare il commit dei PDF sulla repo
@@ -75,11 +76,31 @@ jobs:
                   R*) echo "$old_path" >> deleted.txt; echo "$new_path" >> changed.txt ;;
                 esac
               done
+
+            # Se è cambiato almeno un diagramma in docs/diagrams/uc/, ricompila analisi-dei-requisiti.tex
+            if git diff --name-only $DIFF_RANGE -- ':(glob)docs/diagrams/uc/*.puml' | grep -q .; then
+              if [ -f "docs/tex/rtb/analisi-dei-requisiti.tex" ] && ! grep -qx "docs/tex/rtb/analisi-dei-requisiti.tex" changed.txt; then
+                echo "docs/tex/rtb/analisi-dei-requisiti.tex" >> changed.txt
+              fi
+            fi
           fi
+
           echo "File da compilare:"
           cat changed.txt
           echo "PDF da rimuovere:"
           cat deleted.txt
+
+      - name: Genera diagrammi PlantUML (PNG)
+        if: steps.find_changed.outputs.skip != 'true'
+        run: |
+          if grep -qx "docs/tex/rtb/analisi-dei-requisiti.tex" changed.txt && ls docs/diagrams/uc/*.puml 1> /dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y plantuml
+            mkdir -p assets/diagrams/uc
+            plantuml -tpng -o "$PWD/assets/diagrams/uc" docs/diagrams/uc/*.puml
+          else
+            echo "Nessun diagramma PlantUML da generare"
+          fi
 
       - name: Compila i file LaTeX
         if: steps.find_changed.outputs.skip != 'true'
@@ -94,14 +115,14 @@ jobs:
           # Usa l'utente di sistema di GitHub per firmare il commit
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          
+
           # Mette in stage solo la cartella dei PDF
           git add docs/pdf/
-          
+
           # Fa il commit rispettando la nomenclatura imposta da WoW (tipo: descrizione)
           # Il tag [skip ci] impedisce a questo commit di far ripartire il workflow
           git commit -m "docs: aggiornamento automatico PDF [skip ci]" || echo "Nessuna modifica al PDF"
-          
+
           # Se il branch è avanzato mentre il job girava, riallinea prima di pushare
           git pull --rebase origin "${{ github.ref_name }}"
           git push origin HEAD:"${{ github.ref_name }}"
