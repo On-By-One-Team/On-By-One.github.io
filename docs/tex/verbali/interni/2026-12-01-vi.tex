@@ -97,7 +97,7 @@
         \multicolumn{1}{c|}{\textbf{Descrizione}} &
         \multicolumn{1}{c|}{\textbf{Verificatore}} \\
         \hline
-        - & - & - & Descrizione mancante & - \\
+        - & - & - & Correzione errori tipografici & - \\
         \hline
         0.1.0 & 2026-12-02 & Daniele Nuzzaci & Stesura del verbale interno & Sara Ballardin \\ % change-log-pr: 158
         \hline
@@ -161,7 +161,7 @@
 
 \section{Ordine del giorno}
 \begin{itemize}
-    \item Allineamento sulla stesura dei Casi d'Uso nell'\textit{Analisi dei Requisiti} (terminologia, diagrammi UML e coerenza tra precondizioni e scenari alternativi).
+    \item Allineamento sulla stesura dei casi d'uso nell'\textit{Analisi dei Requisiti} (terminologia, diagrammi UML e coerenza tra precondizioni e scenari alternativi).
     \item Gestione delle variazioni di convenzione nelle \textit{Norme di Progetto} secondo le indicazioni del Prof. Vardanega.
     \item Organizzazione dello studio pratico a coppie e della riunione interna di condivisione sulle tecnologie (Docker, MCP, KNX).
     \item Pianificazione dello \textit{sprint} corrente in vista del ponte dell'Immacolata e organizzazione delle riunioni periodiche.
@@ -173,8 +173,8 @@
 
 \section{Discussioni}
 
-\subsection{Analisi dei Requisiti e stesura dei Casi d'Uso}
-Gli Analisti si sono confrontati sull'impostazione stilistica e tecnica dei casi d'uso. Sono emersi tre punti principali: la distinzione tra servizio AI esterno e \textit{MCP client} negli scenari, l'opportunità di utilizzare una terminologia generica anziché legata alla specifica tecnologia, e la corretta gestione dei diagrammi UML in \texttt{PlantUML}. Si è inoltre convenuto che negli scenari alternativi non devono essere negate le precondizioni del caso d'uso, bensì gestite le deviazioni o i fallimenti delle postcondizioni.
+\subsection{Analisi dei Requisiti e stesura dei casi d'uso}
+Gli Analisti si sono confrontati sull'impostazione stilistica e tecnica dei casi d'uso. Sono emersi tre punti principali: la distinzione tra servizio AI esterno e \textit{MCP client} negli scenari, l'opportunità di utilizzare una terminologia generica anziché legata alla specifica tecnologia, e la corretta gestione dei diagrammi UML in PlantUML. Si è inoltre convenuto che negli scenari alternativi non devono essere negate le precondizioni del caso d'uso, bensì gestite le deviazioni o i fallimenti delle postcondizioni.
 
 \subsection{Aggiornamento delle convenzioni nelle Norme di Progetto}
 La Responsabile ha riportato il chiarimento ottenuto dal Prof. Vardanega durante il \textit{Diario di Bordo}: in caso di modifica a una convenzione (come il formato delle date o il versionamento), non è necessario modificare retroattivamente i documenti già approvati o firmati. È invece sufficiente documentare nelle \textit{Norme di Progetto} la data di entrata in vigore della nuova regola, specificando la convenzione adottata prima e dopo tale data.
@@ -186,7 +186,7 @@ In preparazione all'incontro tecnico con Vimar S.p.A., il team ha suddiviso lo s
 Il gruppo ha definito nuove prassi operative per rendere più efficaci le riunioni e il tracciamento delle attività: il Responsabile invierà la scaletta il giorno precedente, i dubbi andranno segnalati in privato per essere inseriti in agenda e ogni incontro si aprirà con un breve allineamento per ruolo. Per la retrospettiva si è convenuto di annotare e condividere gli errori bloccanti riscontrati durante lo sprint, prestando inoltre attenzione a una stima prudente delle ore produttive per rispettare il tetto individuale di 89 ore. Le nuove issue emerse in corso d'opera saranno create direttamente su GitHub con descrizione tecnica completa e label di ruolo (senza assegnatario), usando la funzione \texttt{Relationships} (\textit{blocked by} / \textit{blocking}) per le dipendenze.
 
 \subsection{Cruscotto di rendicontazione, milestone e rotazione dei ruoli}
-Simone Giuliano ha presentato il nuovo cruscotto di rendicontazione integrato nel portale web e collegato al \texttt{README} della repository. Il cruscotto legge le issue dotate di monte ore, label di ruolo e sprint; per le \textit{draft issue} dei Verificatori è stato stabilito il prefisso obbligatorio \texttt{Verifica PR}. Attualmente l'aggiornamento avviene alle 02:00 o manualmente tramite GitHub Actions; Daniele Nuzzaci verificherà la fattibilità dell'aggiornamento automatico alla modifica delle issue e rimuoverà la vista settimanale per rendicontare esclusivamente per sprint.
+Simone Giuliano ha presentato il nuovo cruscotto di rendicontazione integrato nel portale web e collegato al \texttt{README.md} della repository. Il cruscotto legge le issue dotate di monte ore, label di ruolo e sprint; per le \textit{draft issue} dei Verificatori è stato stabilito il prefisso obbligatorio \texttt{Verifica PR}. Attualmente l'aggiornamento avviene alle 02:00 o manualmente tramite GitHub Actions; Daniele Nuzzaci verificherà la fattibilità dell'aggiornamento automatico alla modifica delle issue e rimuoverà la vista settimanale per rendicontare esclusivamente per sprint.
 Sul piano pianificatorio, si è concordato di creare una milestone generale \texttt{RTB} per tracciare i verbali e di chiedere al Prof. Cardin chiarimenti sulla granularità delle milestone intermedie (non essendo supportate milestone multiple o annidate su GitHub). È stato inoltre confermato il modello con sprint settimanali e rotazione dei ruoli ogni due settimane. Infine, vista l'assenza di due membri durante il ponte dell'Immacolata, si è deciso di valutare l'estensione dello sprint corrente fino al 2026-12-13 previa conferma del docente.
 
 \newpage
