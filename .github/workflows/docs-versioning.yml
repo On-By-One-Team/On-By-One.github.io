@@ -73,10 +73,25 @@ jobs:
                 R*) echo "$old_path" >> deleted.txt; echo "$new_path" >> changed.txt ;;
               esac
             done
+          if git diff --name-only "${{ github.event.pull_request.base.sha }}" -- ':(glob)docs/diagrams/uc/*.puml' | grep -q .; then
+            if [ -f "docs/tex/rtb/analisi-dei-requisiti.tex" ] && ! grep -qx "docs/tex/rtb/analisi-dei-requisiti.tex" changed.txt; then
+              echo "docs/tex/rtb/analisi-dei-requisiti.tex" >> changed.txt
+            fi
+          fi
           echo "File da compilare:"
           cat changed.txt
           echo "PDF da rimuovere:"
           cat deleted.txt
+      - name: Genera diagrammi PlantUML (PNG)
+        run: |
+          if grep -qx "docs/tex/rtb/analisi-dei-requisiti.tex" changed.txt && ls docs/diagrams/uc/*.puml 1> /dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y plantuml
+            mkdir -p assets/diagrams/uc
+            plantuml -tpng -o "$PWD/assets/diagrams/uc" docs/diagrams/uc/*.puml
+          else
+            echo "Nessun diagramma PlantUML da generare"
+          fi
       - name: Compila i documenti LaTeX
         uses: ./.github/actions/compile-latex
         with:
@@ -171,10 +186,25 @@ jobs:
                 R*) echo "$old_path" >> deleted.txt; echo "$new_path" >> changed.txt ;;
               esac
             done
+          if git diff --name-only "${{ github.event.pull_request.base.sha }}" -- ':(glob)docs/diagrams/uc/*.puml' | grep -q .; then
+            if [ -f "docs/tex/rtb/analisi-dei-requisiti.tex" ] && ! grep -qx "docs/tex/rtb/analisi-dei-requisiti.tex" changed.txt; then
+              echo "docs/tex/rtb/analisi-dei-requisiti.tex" >> changed.txt
+            fi
+          fi
           echo "File da compilare:"
           cat changed.txt
           echo "PDF da rimuovere:"
           cat deleted.txt
+      - name: Genera diagrammi PlantUML (PNG)
+        run: |
+          if grep -qx "docs/tex/rtb/analisi-dei-requisiti.tex" changed.txt && ls docs/diagrams/uc/*.puml 1> /dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y plantuml
+            mkdir -p assets/diagrams/uc
+            plantuml -tpng -o "$PWD/assets/diagrams/uc" docs/diagrams/uc/*.puml
+          else
+            echo "Nessun diagramma PlantUML da generare"
+          fi
       - name: Compila i documenti LaTeX
         uses: ./.github/actions/compile-latex
         with:

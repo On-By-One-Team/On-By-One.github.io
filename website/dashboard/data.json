@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T22:37:41.077436+00:00",
+  "generated_at": "2026-12-02T23:54:37.851159+00:00",
   "is_mock": false,
   "project_title": "@On-By-One's Dashboard",
   "budget": {
@@ -99,6 +99,32 @@
   },
   "entries": [
     {
+      "title": "Aggiornamento glossario",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/115",
+      "issue_number": 115,
+      "member_login": "dan3Nuz",
+      "member_name": "Daniele Nuzzaci",
+      "role": "administration",
+      "sprint": "Sprint 2",
+      "week": "Settimana 3",
+      "week_number": 3,
+      "week_start": "2026-11-23",
+      "hours": 0.12
+    },
+    {
+      "title": "Correzioni sito web",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/100",
+      "issue_number": 100,
+      "member_login": "dan3Nuz",
+      "member_name": "Daniele Nuzzaci",
+      "role": "verification",
+      "sprint": "Sprint 1",
+      "week": "Settimana 2",
+      "week_number": 2,
+      "week_start": "2026-11-16",
+      "hours": 0.5
+    },
+    {
       "title": "Creazione workflow per popolare il contenuto del sito automaticamente",
       "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/61",
       "issue_number": 61,
@@ -175,6 +201,45 @@
       "week_number": 1,
       "week_start": "2026-11-09",
       "hours": 0.1
+    },
+    {
+      "title": "Stesura bozza del documento Piano di Progetto",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/68",
+      "issue_number": 68,
+      "member_login": "alvisegreggio",
+      "member_name": "Alvise Greggio",
+      "role": "representative",
+      "sprint": "Sprint 1",
+      "week": "Settimana 2",
+      "week_number": 2,
+      "week_start": "2026-11-16",
+      "hours": 7.0
+    },
+    {
+      "title": "Correzione verbali esterni sul sito",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/129",
+      "issue_number": 129,
+      "member_login": "dan3Nuz",
+      "member_name": "Daniele Nuzzaci",
+      "role": "administration",
+      "sprint": "Sprint 2",
+      "week": "Settimana 3",
+      "week_number": 3,
+      "week_start": "2026-11-23",
+      "hours": 0.12
+    },
+    {
+      "title": "Modifica norme di progetto documentazione per coerenza alla modifica dell'automazione delle tabelle di tracciabilità documenti",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/114",
+      "issue_number": 114,
+      "member_login": "dan3Nuz",
+      "member_name": "Daniele Nuzzaci",
+      "role": "administration",
+      "sprint": "Sprint 2",
+      "week": "Settimana 3",
+      "week_number": 3,
+      "week_start": "2026-11-23",
+      "hours": 0.12
     },
     {
       "title": "Diario di bordo 2026-11-09",
@@ -487,6 +552,19 @@
       "week_number": 1,
       "week_start": "2026-11-09",
       "hours": 2.5
+    },
+    {
+      "title": "Stesura sezione Descrizione del prodotto",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/112",
+      "issue_number": 112,
+      "member_login": "Pescatore68",
+      "member_name": "Shuhui Chen",
+      "role": "analysis",
+      "sprint": "Sprint 1",
+      "week": "Settimana 1",
+      "week_number": 1,
+      "week_start": "2026-11-09",
+      "hours": 1.5
     },
     {
       "title": "Stesura introduzione ai casi d'uso",

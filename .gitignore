@@ -6,3 +6,6 @@ __pycache__/
 .DS_Store
 **/.DS_Store
 
+
+# Diagrammi generati da PlantUML (non versionati)
+assets/diagrams/**/*.png
