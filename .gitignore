@@ -6,7 +6,6 @@ __pycache__/
 .DS_Store
 **/.DS_Store
 
-# Immagini dei casi d'uso generate dalla CI
-assets/diagrams/uc/*
-!assets/diagrams/uc/.gitkeep
 
+# Diagrammi generati da PlantUML (non versionati)
+assets/diagrams/**/*.png
