@@ -64,7 +64,7 @@
             \hline
             \rowcolor{gray!10} \textbf{Versione} & \textbf{Data} & \textbf{Stato} & \multicolumn{1}{c|}{\textbf{Destinatari}} \\
             \hline
-            1.0.0 & 2026-11-25 & Approvato & On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin \newline Vimar S.p.A. \\
+            - & - & Bozza & On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin \newline \\
             \hline
         \end{tabularx}
         \arrayrulecolor{black}
@@ -96,6 +96,8 @@
         \multicolumn{1}{c|}{\textbf{Autore}} & 
         \multicolumn{1}{c|}{\textbf{Descrizione}} & 
         \multicolumn{1}{c|}{\textbf{Verificatore}} \\
+        \hline
+        - & - & - & Descrizione mancante & - \\
         \hline
         1.0.0 & 2026-11-25 & Sara Ballardin & Modifica a seguito della verifica interna & Simone Giuliano \\
         \hline
@@ -190,7 +192,7 @@ Seguendo i punti dell'ordine del giorno, il confronto si è articolato nei segue
 \subsection{Analisi dei Requisiti, casi d'uso e dubbi emersi}
 \begin{itemize}
     \item \textbf{Ruolo dell'AI:} In merito al dubbio se modellare l'assistente AI come attore secondario o come parte del sistema, è stato consigliato di sottoporre ai docenti una proposta già argomentata che illustri entrambe le alternative e le relative motivazioni.
-    \item \textbf{Granularità, rifattorizzazione e scenari impliciti:} Sul livello di dettaglio dei casi d'uso è stato suggerito di raggruppare i flussi comuni ed estrarre sottofunzionalità riutilizzabili. È stato inoltre raccomandato di includere gli scenari impliciti.
+    \item \textbf{Granularità, rifattorizzazione e scenari impliciti:} Sul livello di dettaglio dei casi d'uso è stato suggerito di raggruppare i flussi comuni ed estrarre sottofunzionalità riutilizzabili, includendo inoltre gli scenari impliciti. Il referente aziendale ha infine suggerito di valutare come approfondire ulteriormente i casi d'uso in vista del prossimo incontro: qualora venissero individuate casistiche in più o in meno rispetto a quelle già riportate, sarà possibile portare degli esempi per discuterne insieme.
     \item \textbf{Livello di astrazione:} È stato ribadito di mantenere la descrizione dei casi d'uso ad alto livello, senza vincolarla alle specificità implementative delle tecnologie. Lo studio tecnico a basso livello resta comunque utile per far emergere vincoli, condizioni di errore e scenari alternativi da valutare nell'analisi.
 \end{itemize}
 
@@ -211,7 +213,7 @@ Al termine dell'incontro viene redatto il presente verbale esterno che, a seguit
 
     \item \textbf{VE-2026-11-24.2} Valutare se compilare il registro delle modifiche manualmente oppure introdurre controlli automatici nelle pull request per verificare la compilazione del registro e il corretto incremento della versione.
 
-    \item \textbf{VE-2026-11-24.3} Rifattorizzare i casi d'uso nell'\textit{Analisi dei Requisiti} raggruppando i flussi comuni e includendo gli scenari impliciti.
+    \item \textbf{VE-2026-11-24.3} Rifattorizzare i casi d'uso nell'\textit{Analisi dei Requisiti} raggruppando i flussi comuni e includendo gli scenari impliciti, valutando inoltre l'eventuale individuazione di casistiche in più o in meno da sottoporre tramite esempi al prossimo SAL.
 
     \item \textbf{VE-2026-11-24.4} Sottoporre ai docenti una proposta argomentata sul ruolo dell'AI (attore secondario o parte del sistema) e sull'opportunità di mantenere la rotazione dei ruoli ogni due sprint.
 
@@ -221,8 +223,7 @@ Al termine dell'incontro viene redatto il presente verbale esterno che, a seguit
 \end{itemize}
 
 \section{To-do}
-\begin{table}[h]
-    \centering
+\begin{center}
     \arrayrulecolor{gray!50}
     \renewcommand{\arraystretch}{1.5}
     \begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{3.5cm}|c|}
@@ -241,7 +242,7 @@ Al termine dell'incontro viene redatto il presente verbale esterno che, a seguit
             \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/105}{\#105} \\
             \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/117}{\#117} \\
             \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/118}{\#118}
-        \end{tabular} & Prosecuzione della stesura dei casi d'uso nell'\textit{Analisi dei Requisiti}, con rifattorizzazione dei flussi comuni e integrazione degli scenari impliciti & Federico Temporin \par Alvise Greggio \par Tommaso Zorzetto & 2026-12-09 \\
+        \end{tabular} & Prosecuzione della stesura dei casi d'uso nell'\textit{Analisi dei Requisiti}, con rifattorizzazione dei flussi comuni, integrazione degli scenari impliciti e valutazione di eventuali casistiche aggiuntive o da rimuovere per il prossimo SAL & Federico Temporin \par Alvise Greggio \par Tommaso Zorzetto & 2026-12-09 \\
         \hline
         \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/123}{\#123} & Aggiornamento del \textit{Piano di Progetto} & Shuhui Chen & 2026-12-09 \\
         \hline
@@ -253,6 +254,6 @@ Al termine dell'incontro viene redatto il presente verbale esterno che, a seguit
         \hline
     \end{tabularx}
     \arrayrulecolor{black}
-\end{table}
+\end{center}
 
 \end{document}
