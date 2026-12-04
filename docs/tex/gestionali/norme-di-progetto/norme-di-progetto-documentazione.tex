@@ -506,11 +506,19 @@ La presente sezione deve essere aggiornata quando cambiano i percorsi editoriali
 
 Il \href{https://on-by-one-team.github.io/On-By-One.github.io/dashboard/}{cruscotto web} e gli indicatori sintetici nel \texttt{README.md} vengono aggiornati automaticamente a partire dai dati registrati su \textit{GitHub Projects}, nella vista dedicata \texttt{Rendicontazione ore}. L'autore dell'attività deve quindi aggiornare i dati nella board Kanban e i file di configurazione, senza intervenire manualmente sui file generati.
 
-Ogni componente è tenuto a registrare le proprie ore al più tardi entro il lunedì, giorno dell'incontro settimanale fisso, per consentire il controllo da parte del Responsabile.
+Ogni componente è tenuto a registrare le proprie ore appena possibile, ma solo dopo aver completato l'\textit{issue} associata. In caso di attività distribuite su più settimane, le ore devono essere registrate settimanalmente, come descritto nella sezione dedicata.
 
 \subsection{Registrazione dei dati su GitHub Projects}
 
 Per garantire la correttezza dei calcoli di ore e costi, ogni membro del team deve assicurarsi che le \textit{issue} completate nella vista \texttt{Rendicontazione ore} abbiano valorizzati i campi previsti:
+\begin{itemize}
+    \item \textbf{Assegnatario}
+    \item \textbf{Ore effettive}
+    \item \textbf{Stato di completamento}
+\end{itemize}
+
+Inoltre, ogni \textit{issue} deve avere le label corrette, secondo le regole seguenti:
+
 \begin{itemize}
     \item \textbf{Label di periodo}: ogni issue deve riportare un'unica label relativa allo \textit{sprint} di riferimento, nel formato \texttt{sprint-X} (dove \texttt{X} indica il numero progressivo dello sprint).
     \item \textbf{Label di ruolo}: per ogni issue deve essere presente esattamente una label che identifichi il ruolo ricoperto nello svolgimento dell'attività:
@@ -542,7 +550,7 @@ Le attività di verifica delle Pull Request, quando non associate a un'\textit{i
 
 \subsection{Aggiornamento e verifiche}
 
-L'aggiornamento dei dati è eseguito automaticamente ogni giorno alle 02:00 UTC dal \href{https://github.com/On-By-One-Team/On-By-One.github.io/tree/main/.github/workflows}{workflow} \texttt{update-dashboard.yml} (tramite lo script \texttt{scripts/fetch-dashboard-data.py}). I dati estratti alimentano le verifiche settimanali del Responsabile, il consuntivo di \textit{sprint} e l'aggiornamento del preventivo a finire descritti nel \textit{Piano di Progetto}.
+L'aggiornamento dei dati è eseguito automaticamente ogni giorno alle 02:00 UTC dal \href{https://github.com/On-By-One-Team/On-By-One.github.io/tree/main/.github/workflows}{workflow} \texttt{update-dashboard.yml}. I dati estratti alimentano le verifiche settimanali del Responsabile, il consuntivo di \textit{sprint} e l'aggiornamento del preventivo a finire descritti nel \textit{Piano di Progetto}.
 
 Quando è necessario aggiornare il cruscotto prima dell'esecuzione programmata, è possibile avviarlo manualmente seguendo questi passaggi:
 \begin{enumerate}
