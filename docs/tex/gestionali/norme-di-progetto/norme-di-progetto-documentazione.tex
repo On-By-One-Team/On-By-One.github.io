@@ -514,12 +514,13 @@ Ogni componente è tenuto a registrare le proprie ore appena possibile, ma solo 
 
 Per garantire la correttezza dei calcoli di ore e costi, ogni membro del team deve assicurarsi che le \textit{issue} completate nella vista \texttt{Rendicontazione ore} abbiano valorizzati i campi previsti:
 \begin{itemize}
-    \item \textbf{Assegnatario}
-    \item \textbf{Ore effettive}
-    \item \textbf{Stato di completamento}
+    \item \textbf{Assegnatario}: il membro o i membri che hanno svolto l'attività (in presenza di più assegnatari, le ore vengono ripartite equamente).
+    \item \textbf{Settimana}: iterazione settimanale in cui l'attività è stata svolta (a partire da \texttt{Settimana 1}).
+    \item \textbf{Ore produttive}: quantità di ore effettivamente impiegate nella settimana indicata.
+    \item \textbf{Stato di completamento}: impostato su \texttt{Done} (oppure \textit{issue} chiusa).
 \end{itemize}
 
-Inoltre, ogni \textit{issue} deve avere le label corrette, secondo le regole seguenti:
+Inoltre, ogni \textit{issue} di repository deve avere le label corrette, secondo le regole seguenti:
 
 \begin{itemize}
     \item \textbf{Label di periodo}: ogni issue deve riportare un'unica label relativa allo \textit{sprint} di riferimento, nel formato \texttt{sprint-X} (dove \texttt{X} indica il numero progressivo dello sprint).
@@ -540,15 +541,23 @@ Inoltre, ogni \textit{issue} deve avere le label corrette, secondo le regole seg
 
 Quando un'attività si protrae su più settimane, l'\textit{issue} reale su GitHub rimane unica per non frammentare \textit{branch}, Pull Request e tracciabilità tecnica. La ripartizione oraria segue queste regole:
 \begin{itemize}
-    \item \textbf{Settimane intermedie}: mentre l'\textit{issue} è ancora aperta, le ore svolte in ciascuna settimana precedente alla chiusura vengono registrate creando un'apposita \textit{issue} in stato \textit{draft} nella vista \texttt{Rendicontazione ore}, valorizzando \texttt{Assignees}, \texttt{Settimana} e \texttt{Ore produttive}, e indicando nel titolo o nei campi dedicati il riferimento all'\textit{issue} reale e il ruolo svolto secondo la convenzione adottata dallo script di estrazione.
+    \item \textbf{Settimane intermedie}: mentre l'\textit{issue} è ancora aperta, le ore svolte in ciascuna settimana precedente alla chiusura vengono registrate creando un'apposita \textit{issue} in stato \textit{draft} nella vista \texttt{Rendicontazione ore}, seguendo le convenzioni della sottosezione dedicata e indicando il riferimento all'\textit{issue} reale nel titolo.
     \item \textbf{Settimana finale}: alla chiusura dell'\textit{issue} reale vengono indicate su di essa esclusivamente le ore residue svolte nella settimana di completamento, insieme alla relativa \texttt{Settimana} e alle label previste.
 \end{itemize}
 
 \noindent In questo modo le somme settimanali nella vista \textit{GitHub Projects} e nel cruscotto web rimangono accurate settimana per settimana, evitando di concentrare l'intero carico su un solo periodo.
 
-\subsection{Verifiche di Pull Request}
+\subsection{Convenzioni per le issue in stato draft}
 
-Le attività di verifica delle Pull Request, quando non associate a un'\textit{issue} dedicata, sono registrate tramite \textit{issue} in stato \textit{draft} nella vista \texttt{Rendicontazione ore} con titolo nel formato \texttt{Verifica pr \#<numero>}, valorizzando \texttt{Assignees}, \texttt{Settimana} e \texttt{Ore produttive}. Il sistema di estrazione associa automaticamente tali voci al ruolo \texttt{verification} e allo \textit{sprint} prevalente della settimana indicata.
+Tutte le attività registrate tramite \textit{issue} in stato \textit{draft} nella vista \texttt{Rendicontazione ore} — sia per le settimane intermedie di attività multi-settimana, sia per le attività prive di un'\textit{issue} autonoma come le verifiche di Pull Request — seguono un'unica convenzione, poiché le \textit{draft} su GitHub Projects non supportano le label di repository:
+\begin{itemize}
+    \item \textbf{Campi obbligatori}: valorizzare \textbf{Assegnatario}, \textbf{Settimana}, \textbf{Ore produttive} e lo stato \texttt{Done}.
+    \item \textbf{Indicazione del ruolo}: specificare il ruolo nel titolo tramite un tag tra parentesi quadre o tonde con il nome del ruolo in italiano o in inglese (ad esempio \texttt{[Analista]}, \texttt{[Programmatore]}, \texttt{[Verificatore]} oppure \texttt{[analysis]}, \texttt{[development]}, \texttt{[verification]}).
+    \item \textbf{Verifiche di Pull Request}: rientrano nella medesima regola generale (ad esempio \texttt{[Verificatore] Revisione PR \#140}), senza obbligo di utilizzare un titolo fisso; per retrocompatibilità restano comunque riconosciute le voci storiche nel formato \texttt{Verifica pr \#<numero>}.
+    \item \textbf{Sprint opzionale}: è possibile includere nel tag o nell'eventuale campo dedicato anche lo \textit{sprint} di riferimento (ad esempio \texttt{[Analista, sprint-2]}); se omesso, il cruscotto associa automaticamente la voce allo \textit{sprint} prevalente della settimana indicata.
+\end{itemize}
+
+\noindent{\footnotesize \textit{Nota:} a partire dal 2026-12-04 la regola per il verificatore è stata modificata e uniformata alla convenzione generale con tag nel titolo; in precedenza le verifiche di Pull Request dovevano essere registrate obbligatoriamente nel formato \texttt{Verifica pr \#<numero>} (tuttora riconosciuto per retrocompatibilità sulle voci storiche).}
 
 \subsection{Aggiornamento e verifiche}
 
