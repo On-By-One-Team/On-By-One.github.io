@@ -19,8 +19,12 @@ OUTPUT_PATH = ROOT / "website" / "dashboard" / "data.json"
 GRAPHQL_URL = "https://api.github.com/graphql"
 
 SPRINT_RE = re.compile(r"^sprint-(\d+)$", re.IGNORECASE)
+FLEXIBLE_SPRINT_RE = re.compile(r"^sprint[-_\s]*(\d+)$", re.IGNORECASE)
+INLINE_SPRINT_RE = re.compile(r"\bsprint[-_\s]*(\d+)\b", re.IGNORECASE)
 WEEK_RE = re.compile(r"(\d+)")
+# Fallback retrocompatibile per le Draft Issue storiche "Verifica pr #..." già presenti (Settimana 1-2)
 DRAFT_VERIFICATION_RE = re.compile(r"\bverifica\b.*\bpr\b", re.IGNORECASE)
+DRAFT_TAG_GROUP_RE = re.compile(r"\[([^\]]+)\]|\(([^)]+)\)")
 
 QUERY = """
 query($org: String!, $number: Int!, $cursor: String) {
@@ -38,6 +42,10 @@ query($org: String!, $number: Int!, $cursor: String) {
             nodes {
               ... on ProjectV2ItemFieldSingleSelectValue {
                 name
+                field { ... on ProjectV2FieldCommon { name } }
+              }
+              ... on ProjectV2ItemFieldTextValue {
+                text
                 field { ... on ProjectV2FieldCommon { name } }
               }
               ... on ProjectV2ItemFieldNumberValue {
@@ -111,17 +119,184 @@ def graphql_request(token: str, variables: dict) -> dict:
     return data["data"]
 
 
-def extract_items(config: dict, token: str) -> tuple[str, list[dict]]:
-    org = config["org"]
-    number = config["project_number"]
+def build_role_aliases(config: dict) -> dict[str, str]:
+    """Map canonical role keys and localized labels (lowercased) to canonical role keys."""
+    aliases: dict[str, str] = {}
+    for role_key, role_cfg in config["roles"].items():
+        aliases[role_key.lower()] = role_key
+        label = (role_cfg.get("label") or "").strip().lower()
+        if label:
+            aliases[label] = role_key
+    return aliases
+
+
+def parse_sprint_value(raw_value: str | None) -> str | None:
+    if not raw_value:
+        return None
+    match = FLEXIBLE_SPRINT_RE.match(raw_value.strip())
+    return f"Sprint {match.group(1)}" if match else None
+
+
+def parse_draft_tags(title: str, role_aliases: dict[str, str]) -> tuple[str | None, str | None]:
+    """Extract optional role and sprint tags like [analysis] or [Analista, sprint-2] from a draft title."""
+    role: str | None = None
+    sprint: str | None = None
+
+    for match in DRAFT_TAG_GROUP_RE.finditer(title or ""):
+        raw_group = (match.group(1) or match.group(2) or "").strip()
+        if not raw_group:
+            continue
+
+        for part in re.split(r"[,;|/]+", raw_group):
+            cleaned = part.strip()
+            if not cleaned:
+                continue
+            low = cleaned.lower()
+            if role is None and low in role_aliases:
+                role = role_aliases[low]
+                continue
+            if sprint is None:
+                parsed_sprint = parse_sprint_value(cleaned)
+                if parsed_sprint:
+                    sprint = parsed_sprint
+                    continue
+            for token in cleaned.split():
+                tok_low = token.lower()
+                if role is None and tok_low in role_aliases:
+                    role = role_aliases[tok_low]
+                elif sprint is None:
+                    parsed_sprint = parse_sprint_value(token)
+                    if parsed_sprint:
+                        sprint = parsed_sprint
+            if sprint is None:
+                inline_match = INLINE_SPRINT_RE.search(cleaned)
+                if inline_match:
+                    sprint = f"Sprint {inline_match.group(1)}"
+
+    return role, sprint
+
+
+def parse_project_item(
+    node: dict,
+    config: dict,
+    role_aliases: dict[str, str],
+) -> tuple[list[dict], str | None]:
+    """Convert a single GitHub Project item node into dashboard entries or a skip reason."""
+    content = node.get("content")
+    if not content:
+        return [], None
+
     fields_cfg = config["fields"]
     known_roles = set(config["roles"].keys())
     members_map = config["members"]
+    role_field_name = fields_cfg.get("role", "Ruolo")
+    sprint_field_name = fields_cfg.get("sprint", "Sprint")
+
+    status = None
+    week_label = None
+    week_number = None
+    week_start = None
+    field_role = None
+    field_sprint = None
+    hours = 0.0
+
+    for fv in node.get("fieldValues", {}).get("nodes", []):
+        field_name = (fv.get("field") or {}).get("name")
+        if not field_name:
+            continue
+        if field_name == fields_cfg["status"] and "name" in fv:
+            status = fv["name"]
+        elif field_name == fields_cfg["hours"] and fv.get("number") is not None:
+            hours = float(fv["number"])
+        elif field_name == fields_cfg["week"]:
+            raw_week = fv.get("title") or fv.get("name") or fv.get("text")
+            if raw_week:
+                week_label = raw_week
+                match = WEEK_RE.search(raw_week)
+                week_number = int(match.group(1)) if match else None
+            if fv.get("startDate"):
+                week_start = fv["startDate"]
+        elif field_name == role_field_name:
+            raw_role = (fv.get("name") or fv.get("text") or "").strip().lower()
+            if raw_role in role_aliases:
+                field_role = role_aliases[raw_role]
+        elif field_name == sprint_field_name:
+            raw_sprint = fv.get("title") or fv.get("name") or fv.get("text")
+            parsed_sprint = parse_sprint_value(raw_sprint)
+            if parsed_sprint:
+                field_sprint = parsed_sprint
+
+    # Esclude voci senza ore o precedenti alla Settimana 1
+    if hours <= 0 or week_number is None or week_number < 1:
+        return [], None
+
+    is_draft = content.get("__typename") == "DraftIssue"
+    if not is_draft and status != fields_cfg["done_value"] and content.get("state") != "CLOSED":
+        return [], None
+
+    labels = [lbl["name"] for lbl in (content.get("labels") or {}).get("nodes", [])]
+    sprint = None
+    role = None
+    for lbl in labels:
+        low = lbl.lower()
+        sprint_match = SPRINT_RE.match(low)
+        if sprint_match:
+            sprint = f"Sprint {sprint_match.group(1)}"
+        elif low in known_roles:
+            role = low
+
+    title = content.get("title", "Senza titolo")
+    if is_draft:
+        tag_role, tag_sprint = parse_draft_tags(title, role_aliases)
+        if role is None:
+            if field_role is not None:
+                role = field_role
+            elif tag_role is not None:
+                role = tag_role
+            elif DRAFT_VERIFICATION_RE.search(title):
+                # Retrocompatibilità per vecchie Draft Issue "Verifica pr #..." prive di tag [Verificatore]
+                role = "verification"
+        if sprint is None:
+            sprint = field_sprint or tag_sprint
+
+    # Ignora voci prive di una label di ruolo valida
+    if role is None:
+        return [], "no_role"
+
+    assignees = [a["login"] for a in (content.get("assignees") or {}).get("nodes", [])]
+    if not assignees:
+        return [], "no_assignee"
+
+    split_hours = round(hours / len(assignees), 2)
+    item_entries = [
+        {
+            "title": title,
+            "url": content.get("url"),
+            "issue_number": content.get("number"),
+            "member_login": login,
+            "member_name": members_map.get(login, login),
+            "role": role,
+            "sprint": sprint,
+            "week": week_label,
+            "week_number": week_number,
+            "week_start": week_start,
+            "hours": split_hours,
+        }
+        for login in assignees
+    ]
+    return item_entries, None
+
+
+def extract_items(config: dict, token: str) -> tuple[str, list[dict]]:
+    org = config["org"]
+    number = config["project_number"]
+    role_aliases = build_role_aliases(config)
 
     cursor = None
     project_title = "Rendicontazione ore"
     entries: list[dict] = []
-    skipped_no_role = 0
+    skipped_no_role: list[str] = []
+    skipped_no_assignee: list[str] = []
 
     while True:
         data = graphql_request(token, {"org": org, "number": number, "cursor": cursor})
@@ -132,82 +307,15 @@ def extract_items(config: dict, token: str) -> tuple[str, list[dict]]:
 
         items = project["items"]
         for node in items["nodes"]:
-            content = node.get("content")
-            if not content:
-                continue
-
-            status = None
-            week_label = None
-            week_number = None
-            week_start = None
-            hours = 0.0
-
-            for fv in node.get("fieldValues", {}).get("nodes", []):
-                field_name = (fv.get("field") or {}).get("name")
-                if not field_name:
-                    continue
-                if field_name == fields_cfg["status"] and "name" in fv:
-                    status = fv["name"]
-                elif field_name == fields_cfg["hours"] and fv.get("number") is not None:
-                    hours = float(fv["number"])
-                elif field_name == fields_cfg["week"]:
-                    raw_week = fv.get("title") or fv.get("name")
-                    if raw_week:
-                        week_label = raw_week
-                        match = WEEK_RE.search(raw_week)
-                        week_number = int(match.group(1)) if match else None
-                    if fv.get("startDate"):
-                        week_start = fv["startDate"]
-
-            # Esclude voci senza ore o precedenti alla Settimana 1
-            if hours <= 0 or week_number is None or week_number < 1:
-                continue
-
-            is_draft = content.get("__typename") == "DraftIssue"
-            if not is_draft and status != fields_cfg["done_value"] and content.get("state") != "CLOSED":
-                continue
-
-            labels = [lbl["name"] for lbl in (content.get("labels") or {}).get("nodes", [])]
-            sprint = None
-            role = None
-            for lbl in labels:
-                low = lbl.lower()
-                sprint_match = SPRINT_RE.match(low)
-                if sprint_match:
-                    sprint = f"Sprint {sprint_match.group(1)}"
-                elif low in known_roles:
-                    role = low
-
-            if is_draft and role is None:
-                if DRAFT_VERIFICATION_RE.search(content.get("title", "")):
-                    role = "verification"
-                    
-            # Ignora voci prive di una label di ruolo valida
-            if role is None:
-                skipped_no_role += 1
-                continue
-
-            assignees = [a["login"] for a in (content.get("assignees") or {}).get("nodes", [])]
-            if not assignees:
-                continue
-
-            split_hours = round(hours / len(assignees), 2)
-            for login in assignees:
-                entries.append(
-                    {
-                        "title": content.get("title", "Senza titolo"),
-                        "url": content.get("url"),
-                        "issue_number": content.get("number"),
-                        "member_login": login,
-                        "member_name": members_map.get(login, login),
-                        "role": role,
-                        "sprint": sprint,
-                        "week": week_label,
-                        "week_number": week_number,
-                        "week_start": week_start,
-                        "hours": split_hours,
-                    }
-                )
+            item_entries, skip_reason = parse_project_item(node, config, role_aliases)
+            if skip_reason == "no_role":
+                title = (node.get("content") or {}).get("title", "Senza titolo")
+                skipped_no_role.append(title)
+            elif skip_reason == "no_assignee":
+                title = (node.get("content") or {}).get("title", "Senza titolo")
+                skipped_no_assignee.append(title)
+            else:
+                entries.extend(item_entries)
 
         if not items["pageInfo"]["hasNextPage"]:
             break
@@ -215,7 +323,12 @@ def extract_items(config: dict, token: str) -> tuple[str, list[dict]]:
 
     if skipped_no_role:
         print(
-            f"Avviso: ignorate {skipped_no_role} voci con ore ma senza label di ruolo.",
+            f"Avviso: ignorate {len(skipped_no_role)} voci con ore ma senza ruolo valido: {', '.join(skipped_no_role)}",
+            file=sys.stderr,
+        )
+    if skipped_no_assignee:
+        print(
+            f"Avviso: ignorate {len(skipped_no_assignee)} voci con ore ma senza assegnatario: {', '.join(skipped_no_assignee)}",
             file=sys.stderr,
         )
 
