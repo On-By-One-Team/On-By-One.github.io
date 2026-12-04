@@ -1,7 +1,7 @@
 name: Aggiorna registro delle modifiche
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
   pull_request_review:
     types: [submitted]
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   update-from-pull-request:
-    if: github.event_name == 'pull_request_target'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Verifica repository del branch

@@ -103,9 +103,9 @@
         \multicolumn{1}{c|}{\textbf{Descrizione}} & 
         \multicolumn{1}{c|}{\textbf{Verificatore}} \\
         \hline
-        - & - & - & Descrizione mancante & - \\
+        - & - & - & Modifica alla rendicontazione oraria & - \\
         \hline
-        - & 2026-12-03 & Daniele Nuzzaci & Inserimento della rendicontazione oraria & - \\ % change-log-pr: 166
+        3.2.0 & 2026-12-04 & Simone Giuliano & Aggiornammento delle norme sul monitoraggio delle ore e del cruscotto & Sara Ballardin \\ % change-log-pr: 149
         \hline
         3.1.0 & 2026-11-27 & Daniele Nuzzaci & Modifica versionamento e descrizione tabella modifiche & Sara Ballardin \\ % change-log-pr: 141
         \hline
@@ -140,7 +140,7 @@ Si descrivono le modalità operative da seguire nella gestione del \href{https:/
 
 \section{Ambito di applicazione}
 
-Le norme contenute in questo documento si applicano al processo di documentazione del progetto, rappresentato dal \href{https://github.com/On-By-One-Team/On-By-One.github.io}{repository}, nonché alle procedure comuni di pubblicazione e rendicontazione delle ore gestite al suo interno.
+Le norme contenute in questo documento si applicano al processo di documentazione del progetto, rappresentato dal \href{https://github.com/On-By-One-Team/On-By-One.github.io}{repository}, nonché alle procedure comuni di pubblicazione e monitoraggio delle ore gestite al suo interno.
 
 \section{Strumenti di lavoro}
 
@@ -162,6 +162,7 @@ Le norme contenute in questo documento si applicano al processo di documentazion
     \item \textbf{GitHub}: utilizzato per ospitare il repository e gestire le \textit{Pull Request}, facilitando la collaborazione e la revisione delle modifiche.
     \item \textbf{GitHub Actions}: utilizzato per automatizzare le attività del repository tramite \href{https://github.com/On-By-One-Team/On-By-One.github.io/tree/main/.github/workflows}{\textit{workflow}}.
     \item \textbf{GitHub Projects}: utilizzato per tracciare l'avanzamento del progetto tramite una board \textbf{Kanban}, organizzando le attività e monitorandone lo stato di avanzamento.
+    \item \textbf{Cruscotto di progetto}: utilizzato per monitorare l'avanzamento delle ore e del budget tramite una pagina dedicata sul \href{https://on-by-one-team.github.io/On-By-One.github.io/dashboard/}{sito web} e indicatori sintetici nel \texttt{README.md}.
 \end{itemize}
 
 \subsection{Documentazione}
@@ -500,6 +501,62 @@ L'autore e il revisore devono controllare l'esito dei \href{https://github.com/O
 
 La presente sezione deve essere aggiornata quando cambiano i percorsi editoriali, le convenzioni di pubblicazione o i workflow che generano e pubblicano il sito.
 
+\section{Monitoraggio delle ore e del cruscotto}
+\label{sec:monitoraggio-cruscotto}
+
+Il \href{https://on-by-one-team.github.io/On-By-One.github.io/dashboard/}{cruscotto web} e gli indicatori sintetici nel \texttt{README.md} vengono aggiornati automaticamente a partire dai dati registrati su \textit{GitHub Projects}, nella vista dedicata \texttt{Rendicontazione ore}. L'autore dell'attività deve quindi aggiornare i dati nella board Kanban e i file di configurazione, senza intervenire manualmente sui file generati.
+
+Ogni componente è tenuto a registrare le proprie ore al più tardi entro il lunedì, giorno dell'incontro settimanale fisso, per consentire il controllo da parte del Responsabile.
+
+\subsection{Registrazione dei dati su GitHub Projects}
+
+Per garantire la correttezza dei calcoli di ore e costi, ogni membro del team deve assicurarsi che le \textit{issue} completate nella vista \texttt{Rendicontazione ore} abbiano valorizzati i campi previsti:
+\begin{itemize}
+    \item \textbf{Label di periodo}: ogni issue deve riportare un'unica label relativa allo \textit{sprint} di riferimento, nel formato \texttt{sprint-X} (dove \texttt{X} indica il numero progressivo dello sprint).
+    \item \textbf{Label di ruolo}: per ogni issue deve essere presente esattamente una label che identifichi il ruolo ricoperto nello svolgimento dell'attività:
+    \begin{itemize}
+        \item \texttt{representative}: coordinamento del gruppo e gestione del progetto;
+        \item \texttt{administration}: gestione dell'infrastruttura, dei workflow e dell'ambiente di lavoro;
+        \item \texttt{analysis}: analisi dei requisiti e stesura della documentazione di analisi;
+        \item \texttt{design}: definizione dell'architettura e progettazione tecnica;
+        \item \texttt{development}: implementazione del codice e degli script;
+        \item \texttt{verification}: controllo di qualità, test e revisione dei documenti.
+    \end{itemize}
+\end{itemize}
+
+\noindent L'assenza o la presenza contemporanea di più label di ruolo o di periodo sulla stessa \textit{issue} compromette la corretta imputazione delle ore e dei costi nel cruscotto.
+
+\subsection{Attività distribuite su più settimane}
+
+Quando un'attività si protrae su più settimane, l'\textit{issue} reale su GitHub rimane unica per non frammentare \textit{branch}, Pull Request e tracciabilità tecnica. La ripartizione oraria segue queste regole:
+\begin{itemize}
+    \item \textbf{Settimane intermedie}: mentre l'\textit{issue} è ancora aperta, le ore svolte in ciascuna settimana precedente alla chiusura vengono registrate creando un'apposita \textit{issue} in stato \textit{draft} nella vista \texttt{Rendicontazione ore}, valorizzando \texttt{Assignees}, \texttt{Settimana} e \texttt{Ore produttive}, e indicando nel titolo o nei campi dedicati il riferimento all'\textit{issue} reale e il ruolo svolto secondo la convenzione adottata dallo script di estrazione.
+    \item \textbf{Settimana finale}: alla chiusura dell'\textit{issue} reale vengono indicate su di essa esclusivamente le ore residue svolte nella settimana di completamento, insieme alla relativa \texttt{Settimana} e alle label previste.
+\end{itemize}
+
+\noindent In questo modo le somme settimanali nella vista \textit{GitHub Projects} e nel cruscotto web rimangono accurate settimana per settimana, evitando di concentrare l'intero carico su un solo periodo.
+
+\subsection{Verifiche di Pull Request}
+
+Le attività di verifica delle Pull Request, quando non associate a un'\textit{issue} dedicata, sono registrate tramite \textit{issue} in stato \textit{draft} nella vista \texttt{Rendicontazione ore} con titolo nel formato \texttt{Verifica pr \#<numero>}, valorizzando \texttt{Assignees}, \texttt{Settimana} e \texttt{Ore produttive}. Il sistema di estrazione associa automaticamente tali voci al ruolo \texttt{verification} e allo \textit{sprint} prevalente della settimana indicata.
+
+\subsection{Aggiornamento e verifiche}
+
+L'aggiornamento dei dati è eseguito automaticamente ogni giorno alle 02:00 UTC dal \href{https://github.com/On-By-One-Team/On-By-One.github.io/tree/main/.github/workflows}{workflow} \texttt{update-dashboard.yml} (tramite lo script \texttt{scripts/fetch-dashboard-data.py}). I dati estratti alimentano le verifiche settimanali del Responsabile, il consuntivo di \textit{sprint} e l'aggiornamento del preventivo a finire descritti nel \textit{Piano di Progetto}.
+
+Quando è necessario aggiornare il cruscotto prima dell'esecuzione programmata, è possibile avviarlo manualmente seguendo questi passaggi:
+\begin{enumerate}
+    \item accedere alla sezione \textit{Actions} del repository su GitHub;
+    \item selezionare il workflow \texttt{Aggiorna Cruscotto} nell'elenco laterale;
+    \item cliccare su \textit{Run workflow} e confermare l'avvio sul branch \texttt{main}.
+\end{enumerate}
+
+\noindent Al termine dell'aggiornamento, il workflow \texttt{deploy-pages.yml} esegue i controlli automatici e pubblica la versione aggiornata. L'autore e il revisore devono controllare l'esito delle verifiche e accertarsi che il cruscotto sia raggiungibile e aggiornato sul sito pubblicato.
+
+\subsection{Modifiche incrementali}
+
+La presente sezione deve essere aggiornata quando cambiano i campi tracciati su GitHub Projects, le convenzioni sulle \textit{issue} in stato \textit{draft}, i parametri di calcolo o i workflow che aggiornano e pubblicano il cruscotto.
+
 \section{Policy di revisione}
 \label{sec:policy-di-revisione}
 
@@ -707,56 +764,6 @@ Le eccezioni non devono compromettere la qualità delle modifiche, la tracciabil
 \subsection{Modifiche incrementali}
 
 La presente sezione può essere modificata tramite Pull Request quando emergono esigenze organizzative o tecniche che rendono necessario aggiornare le procedure di revisione.
-
-\section{Rendicontazione delle ore}
-\label{sec:rendicontazione-delle-ore}
-
-Questa sezione definisce le modalità operative per la registrazione delle ore produttive svolte dai componenti del team, al fine di garantire il monitoraggio dell'avanzamento rispetto al preventivo.
-
-\subsection{Strumento e vista di riferimento}
-
-La rendicontazione viene effettuata sulla \textit{board} \textit{GitHub Projects} del gruppo, all'interno della vista dedicata \texttt{Rendicontazione ore}.
-
-Ogni componente è tenuto a registrare le proprie ore al più tardi entro il lunedì, giorno dell'incontro settimanale fisso, per consentire il controllo da parte del Responsabile.
-
-\subsection{Campi ed etichette obbligatorie}
-
-Per ciascuna attività rendicontata tramite \textit{issue} devono essere valorizzati:
-\begin{itemize}
-    \item \textbf{Assegnatario (\texttt{Assignees})}: il membro che ha svolto l'attività.
-    \item \textbf{Settimana}: iterazione settimanale in cui l'attività è stata effettivamente svolta (a partire da \texttt{Settimana 1}).
-    \item \textbf{Ore produttive}: quantità di ore effettivamente impiegate nella settimana indicata.
-    \item \textbf{Etichette (\texttt{Labels})}:
-    \begin{itemize}
-        \item l'etichetta di ruolo corrispondente all'attività svolta (\texttt{representative}, \texttt{administration}, \texttt{analysis}, \texttt{design}, \texttt{development}, \texttt{verification});
-        \item l'etichetta dello \textit{sprint} di appartenenza nel formato \texttt{sprint-<n>} (ad esempio \texttt{sprint-1}, \texttt{sprint-2}).
-        \item altre etichette possono essere aggiunte a discrezione del componente, purché coerenti con il contesto dell'attività.
-    \end{itemize}
-\end{itemize}
-
-\subsection{Attività distribuite su più settimane}
-
-Quando un'attività si protrae su più settimane, l'\textit{issue} reale su GitHub rimane unica per non frammentare \textit{branch}, Pull Request e tracciabilità tecnica. La ripartizione oraria segue queste regole:
-\begin{itemize}
-    \item \textbf{Settimane intermedie}: mentre l'\textit{issue} è ancora aperta, le ore svolte in ciascuna settimana precedente alla chiusura vengono registrate creando un'apposita \textit{issue} in stato \textit{draft} nella vista \texttt{Rendicontazione ore}, valorizzando \texttt{Assignees}, \texttt{Settimana} e \texttt{Ore produttive}, e indicando nel titolo il riferimento all'\textit{issue} reale.
-    \item \textbf{Settimana finale}: alla chiusura dell'\textit{issue} reale vengono indicate su di essa esclusivamente le ore residue svolte nella settimana di completamento, insieme alla relativa \texttt{Settimana} e alle etichette previste.
-\end{itemize}
-
-\noindent In questo modo le somme settimanali nella vista \textit{GitHub Projects} e nel cruscotto web rimangono accurate settimana per settimana, evitando di concentrare l'intero carico su un solo periodo.
-
-\subsection{Verifiche di Pull Request}
-
-Le attività di verifica delle Pull Request, quando non associate a un'\textit{issue} dedicata, sono registrate tramite \textit{issue} in stato \textit{draft} nella vista \texttt{Rendicontazione ore} con titolo nel formato \texttt{Verifica pr \#<numero>}, valorizzando \texttt{Assignees}, \texttt{Settimana} e \texttt{Ore produttive}. Il sistema di estrazione associa automaticamente tali voci al ruolo \texttt{verification} e allo \textit{sprint} prevalente della settimana indicata.
-
-\subsection{Aggiornamento del cruscotto}
-
-I dati della vista \texttt{Rendicontazione ore} vengono raccolti automaticamente dal \href{https://github.com/On-By-One-Team/On-By-One.github.io/tree/main/.github/workflows}{workflow} dedicato tramite lo script \texttt{scripts/fetch-dashboard-data.py}, che genera i dati per il \href{https://on-by-one-team.github.io/On-By-One.github.io/dashboard/}{cruscotto interattivo} in \texttt{website/dashboard/} e aggiorna i riepiloghi nel \texttt{README.md}.
-
-I valori estratti alimentano le verifiche periodiche del Responsabile, il consuntivo di \textit{sprint} e l'aggiornamento del preventivo a finire descritti nel \textit{Piano di Progetto}.
-
-\subsection{Modifiche incrementali}
-
-La presente sezione può essere aggiornata tramite Pull Request quando cambiano i campi della \textit{board}, le convenzioni sulle \textit{issue} in stato \textit{draft} o il funzionamento del sistema di raccolta dati.
 
 \section{Definition of Done}
 \label{sec:definition-of-done}
