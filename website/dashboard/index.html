@@ -26,7 +26,7 @@
             <ul>
                 <li><a href="#panoramica"><span class="step-num">01</span> Panoramica e budget</a></li>
                 <li><a href="#grafici-ruoli"><span class="step-num">02</span> Ruoli e membri</a></li>
-                <li><a href="#andamento-settimanale"><span class="step-num">03</span> Andamento settimanale</a></li>
+                <li><a href="#andamento-sprint"><span class="step-num">03</span> Andamento sprint</a></li>
                 <li><a href="#tabella-persone"><span class="step-num">04</span> Ore e costi per persona</a></li>
                 <li><a href="#tabella-ruoli"><span class="step-num">05</span> Riepilogo per ruolo</a></li>
             </ul>
@@ -68,8 +68,8 @@
             <div class="filter-controls">
                 <div class="mode-switcher" role="group" aria-label="Tipo di visualizzazione">
                     <button type="button" class="mode-btn is-active" data-mode="all" aria-pressed="true">Tutto</button>
-                    <button type="button" class="mode-btn" data-mode="week" aria-pressed="false">Settimana</button>
                     <button type="button" class="mode-btn" data-mode="sprint" aria-pressed="false">Sprint</button>
+                    <button type="button" class="mode-btn" data-mode="cycle" aria-pressed="false">Turno ruoli (2 sett.)</button>
                     <button type="button" class="mode-btn" data-mode="block" aria-pressed="false">Blocco (4 sett.)</button>
                 </div>
 
@@ -106,7 +106,7 @@
                 </div>
 
                 <div class="summary-card">
-                    <div class="kpi-label">Ore medie lavorate a settimana</div>
+                    <div class="kpi-label" id="kpi-pace-label">Ritmo medio equivalente</div>
                     <div class="summary-main" id="kpi-weekly-avg">—</div>
                     <div class="kpi-sub" id="kpi-weekly-sub">—</div>
                     <div class="summary-divider"></div>
@@ -117,6 +117,10 @@
                     <div class="summary-row">
                         <span>Target / Max individuale</span>
                         <strong id="kpi-member-target">—</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span id="kpi-variance-label">Scostamento sul maturato</span>
+                        <strong id="kpi-variance">—</strong>
                     </div>
                     <div class="summary-row">
                         <span>Ore residue periodo</span>
@@ -150,18 +154,26 @@
             </div>
         </section>
 
-        <!-- 03. ANDAMENTO SETTIMANALE -->
-        <section id="andamento-settimanale" class="milestone-section" aria-labelledby="title-andamento-settimanale">
+        <!-- 03. ANDAMENTO SPRINT -->
+        <section id="andamento-sprint" class="milestone-section" aria-labelledby="title-andamento-sprint">
             <div class="milestone-header">
                 <div>
                     <span class="milestone-tag">Sezione 03</span>
-                    <h2 id="title-andamento-settimanale">Andamento settimanale</h2>
+                    <h2 id="title-andamento-sprint">Andamento sprint e preventivo</h2>
                 </div>
             </div>
 
             <div class="dash-card">
-                <h3 id="trend-chart-title">Consuntivo vs Preventivo settimanale</h3>
-                <p class="card-desc" id="trend-chart-desc">Andamento pianificato su tutte le 20 settimane rispetto alle ore rendicontate</p>
+                <div class="card-head">
+                    <div>
+                        <h3 id="trend-chart-title">Consuntivo vs Preventivo per Sprint</h3>
+                        <p class="card-desc" id="trend-chart-desc">Confronto tra ore rendicontate e preventivo pianificato per ciascuno sprint</p>
+                    </div>
+                    <div class="mode-switcher trend-switcher" role="group" aria-label="Modalita grafico andamento">
+                        <button type="button" class="trend-btn is-active" data-trend="period" aria-pressed="true">Per Sprint</button>
+                        <button type="button" class="trend-btn" data-trend="cumulative" aria-pressed="false">Cumulativo</button>
+                    </div>
+                </div>
                 <div class="chart-box"><canvas id="weekChart"></canvas></div>
             </div>
         </section>

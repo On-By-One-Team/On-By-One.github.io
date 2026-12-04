@@ -1,5 +1,6 @@
 let rawData = null;
-let currentMode = "all"; // "all" | "week" | "sprint" | "block"
+let currentMode = "all"; // "all" | "sprint" | "cycle" | "block"
+let currentTrend = "period"; // "period" | "cumulative"
 let hoursGaugeChart = null;
 let costGaugeChart = null;
 let roleChart = null;
@@ -72,47 +73,132 @@ const gaugeNeedlePlugin = {
     }
 };
 
-const plannedHoursForWeek = (roleCfg, weekNum) => {
-    if (!weekNum || weekNum < 1) return 0;
-    const blockIdx = Math.min(Math.floor((weekNum - 1) / 4), roleCfg.weekly_plan_by_block.length - 1);
-    return roleCfg.weekly_plan_by_block[blockIdx];
-};
-
 const parseSprintNum = (sprintStr) => {
-    const match = sprintStr && sprintStr.match(/\d+/);
+    if (typeof sprintStr === "number") return sprintStr;
+    const match = sprintStr && String(sprintStr).match(/\d+/);
     return match ? parseInt(match[0], 10) : 0;
 };
 
-const sprintLabelForWeek = (entries, weekNum) => {
-    const sprints = [...new Set(
-        entries
-            .filter((e) => e.week_number === weekNum && e.sprint)
-            .map((e) => e.sprint)
-    )].sort((a, b) => parseSprintNum(a) - parseSprintNum(b));
-    return sprints.join(" / ");
+const getEntrySprintNum = (entry) => entry.sprint_number || parseSprintNum(entry.sprint);
+
+const plannedHoursForWeek = (roleCfg, weekNum, projectWeeks = 20) => {
+    if (!weekNum || weekNum < 1 || weekNum > projectWeeks) return 0;
+    const blockIdx = Math.min(
+        Math.floor((weekNum - 1) / 4),
+        roleCfg.weekly_plan_by_block.length - 1
+    );
+    return roleCfg.weekly_plan_by_block[blockIdx];
 };
 
-// Mappa ogni settimana allo sprint prevalente, cosi' le Draft Issue senza label rientrano nel loro sprint
-const buildWeekPrimarySprintMap = (entries) => {
-    const countsByWeek = {};
-    entries.forEach((e) => {
-        if (!e.week_number || !e.sprint) return;
-        if (!countsByWeek[e.week_number]) countsByWeek[e.week_number] = {};
-        countsByWeek[e.week_number][e.sprint] = (countsByWeek[e.week_number][e.sprint] || 0) + 1;
+const plannedHoursForWeeks = (roles, roleKeys, weeks, projectWeeks) =>
+    weeks.reduce(
+        (acc, wn) => acc + roleKeys.reduce((rSum, rk) => rSum + plannedHoursForWeek(roles[rk], wn, projectWeeks), 0),
+        0
+    );
+
+const buildFallbackSprintSchedule = (validEntries, projectWeeks) => {
+    const byNum = {};
+    validEntries.forEach((e) => {
+        const num = getEntrySprintNum(e);
+        if (num < 1) return;
+        if (!byNum[num]) {
+            byNum[num] = {
+                number: num,
+                name: `Sprint ${num}`,
+                start: e.sprint_start || null,
+                durationDays: e.sprint_duration_days || null
+            };
+        }
     });
 
-    const primary = {};
-    Object.entries(countsByWeek).forEach(([wn, counts]) => {
-        const sorted = Object.entries(counts).sort(
-            (a, b) => b[1] - a[1] || parseSprintNum(b[0]) - parseSprintNum(a[0])
-        );
-        primary[wn] = sorted[0][0];
+    const maxObs = Math.max(0, ...Object.keys(byNum).map(Number));
+    const schedule = [];
+    let lastWeek = 0;
+    let num = 1;
+
+    while (num <= maxObs || lastWeek < projectWeeks) {
+        const obs = byNum[num];
+        const span = obs && obs.durationDays
+            ? Math.max(1, Math.round(obs.durationDays / 7))
+            : num <= 2
+                ? 2
+                : 1;
+        const weeks = Array.from({ length: span }, (_, idx) => lastWeek + idx + 1);
+        lastWeek += span;
+        schedule.push({
+            number: num,
+            name: `Sprint ${num}`,
+            weeks,
+            start: obs ? obs.start : null,
+            end: null,
+            role_cycle: null
+        });
+        num += 1;
+    }
+
+    let cycleNum = 1;
+    let weeksInCycle = 0;
+    schedule.forEach((sp) => {
+        const span = sp.weeks.length;
+        if (weeksInCycle > 0 && weeksInCycle + span > 2) {
+            cycleNum += 1;
+            weeksInCycle = 0;
+        }
+        sp.role_cycle = cycleNum;
+        weeksInCycle += span;
+        if (weeksInCycle >= 2) {
+            cycleNum += 1;
+            weeksInCycle = 0;
+        }
     });
-    return primary;
+
+    return schedule;
 };
 
-const resolveEntrySprint = (entry, weekPrimarySprint) =>
-    entry.sprint || weekPrimarySprint[entry.week_number] || "";
+const getSprintSchedule = (validEntries) => {
+    const projectWeeks = rawData.budget.project_weeks || 20;
+    const configured = rawData.budget.sprints;
+    if (Array.isArray(configured) && configured.length > 0) {
+        return [...configured].sort((a, b) => a.number - b.number);
+    }
+    return buildFallbackSprintSchedule(validEntries, projectWeeks);
+};
+
+const buildRoleCycles = (schedule) => {
+    const byCycle = {};
+    schedule.forEach((sp) => {
+        const cNum = sp.role_cycle || 1;
+        if (!byCycle[cNum]) {
+            byCycle[cNum] = { number: cNum, sprints: [], weeks: [] };
+        }
+        byCycle[cNum].sprints.push(sp);
+        sp.weeks.forEach((w) => {
+            if (!byCycle[cNum].weeks.includes(w)) byCycle[cNum].weeks.push(w);
+        });
+    });
+
+    return Object.values(byCycle)
+        .sort((a, b) => a.number - b.number)
+        .map((c) => {
+            c.weeks.sort((a, b) => a - b);
+            const firstSp = c.sprints[0];
+            const lastSp = c.sprints[c.sprints.length - 1];
+            const sprintTxt = firstSp.number === lastSp.number
+                ? `S${firstSp.number}`
+                : `S${firstSp.number}–S${lastSp.number}`;
+            const wkTxt = c.weeks.length === 1
+                ? `Sett. ${c.weeks[0]}`
+                : `Sett. ${c.weeks[0]}–${c.weeks[c.weeks.length - 1]}`;
+            return {
+                ...c,
+                label: `Turno ${c.number}`,
+                sprintRangeLabel: sprintTxt,
+                weekRangeLabel: wkTxt,
+                start: firstSp.start || null,
+                end: lastSp.end || null
+            };
+        });
+};
 
 const blockWeekRange = (blockNum, projectWeeks) => {
     const start = (blockNum - 1) * 4 + 1;
@@ -122,6 +208,31 @@ const blockWeekRange = (blockNum, projectWeeks) => {
 
 const weeksInRange = (start, end) =>
     Array.from({ length: Math.max(0, end - start + 1) }, (_, i) => start + i);
+
+const blockWeightForSprint = (sprintObj, start, end) => {
+    if (!sprintObj || !sprintObj.weeks || !sprintObj.weeks.length) return 0;
+    const overlap = sprintObj.weeks.filter((w) => w >= start && w <= end).length;
+    return overlap / sprintObj.weeks.length;
+};
+
+const formatDateShort = (isoStr) => {
+    if (!isoStr) return "";
+    const parts = isoStr.split("-");
+    if (parts.length !== 3) return isoStr;
+    return `${parts[2]}/${parts[1]}`;
+};
+
+const formatSprintDates = (sp) => {
+    if (!sp || !sp.start) return "";
+    const s = formatDateShort(sp.start);
+    const e = sp.end ? formatDateShort(sp.end) : "";
+    return e ? `${s}–${e}` : s;
+};
+
+const formatWeekSpan = (weeks) => {
+    if (!weeks || !weeks.length) return "";
+    return weeks.length === 1 ? "1 sett." : `${weeks.length} sett.`;
+};
 
 const orderedMembers = (membersObj, entries) => {
     const set = new Set([
@@ -179,8 +290,13 @@ const buildGauge = (canvasId, prevInstance, pct) => {
 };
 
 const getValidEntries = () => {
-    const { roles } = rawData.budget;
-    return rawData.entries.filter((e) => roles[e.role] && e.week_number >= 1);
+    const { roles, project_start_date: projectStart = "2026-11-09" } = rawData.budget;
+    return rawData.entries.filter((e) => {
+        if (!roles[e.role]) return false;
+        if (getEntrySprintNum(e) < 1) return false;
+        if (e.sprint_start && e.sprint_start < projectStart) return false;
+        return true;
+    });
 };
 
 const populatePeriodSelect = () => {
@@ -196,54 +312,53 @@ const populatePeriodSelect = () => {
 
     wrap.hidden = false;
     const validEntries = getValidEntries();
-    const weekPrimarySprint = buildWeekPrimarySprintMap(validEntries);
+    const schedule = getSprintSchedule(validEntries);
     const projectWeeks = rawData.budget.project_weeks || 20;
-
-    if (currentMode === "week") {
-        labelEl.textContent = "Settimana";
-        const weekNums = [...new Set(validEntries.map((e) => e.week_number))].sort((a, b) => a - b);
-        if (!weekNums.length) {
-            selectEl.innerHTML = `<option value="">Nessuna settimana attiva</option>`;
-            return;
-        }
-        selectEl.innerHTML = weekNums.map((wn) => {
-            const sp = sprintLabelForWeek(validEntries, wn);
-            const txt = sp ? `Settimana ${wn} (${sp})` : `Settimana ${wn}`;
-            return `<option value="${wn}">${txt}</option>`;
-        }).join("");
-        selectEl.value = String(weekNums[weekNums.length - 1]);
-        return;
-    }
+    const lastLoggedSprintNum = Math.max(0, ...validEntries.map(getEntrySprintNum));
 
     if (currentMode === "sprint") {
         labelEl.textContent = "Sprint";
-        const sprints = [...new Set(
-            validEntries.map((e) => resolveEntrySprint(e, weekPrimarySprint)).filter(Boolean)
-        )].sort((a, b) => parseSprintNum(a) - parseSprintNum(b));
+        const activeNums = new Set(validEntries.map(getEntrySprintNum));
+        const visibleSprints = schedule.filter(
+            (sp) => activeNums.has(sp.number) || sp.number <= lastLoggedSprintNum
+        );
+        const list = visibleSprints.length ? visibleSprints : schedule.slice(0, 1);
 
-        if (!sprints.length) {
-            selectEl.innerHTML = `<option value="">Nessuno sprint rilevato</option>`;
-            return;
-        }
-        selectEl.innerHTML = sprints.map((sp) => {
-            const wks = [...new Set(
-                validEntries
-                    .filter((e) => resolveEntrySprint(e, weekPrimarySprint) === sp)
-                    .map((e) => e.week_number)
-            )].sort((a, b) => a - b);
-            const wkTxt = wks.length === 1
-                ? `Sett. ${wks[0]}`
-                : `Sett. ${wks[0]}–${wks[wks.length - 1]}`;
-            return `<option value="${sp}">${sp} (${wkTxt})</option>`;
+        selectEl.innerHTML = list.map((sp) => {
+            const dates = formatSprintDates(sp);
+            const span = formatWeekSpan(sp.weeks);
+            const meta = dates ? `${span} · ${dates}` : span;
+            return `<option value="${sp.number}">${sp.name} (${meta})</option>`;
         }).join("");
-        selectEl.value = sprints[sprints.length - 1];
+        selectEl.value = String(
+            lastLoggedSprintNum > 0 ? lastLoggedSprintNum : list[list.length - 1].number
+        );
+        return;
+    }
+
+    if (currentMode === "cycle") {
+        labelEl.textContent = "Turno ruoli";
+        const cycles = buildRoleCycles(schedule);
+        const activeCycles = cycles.filter((c) =>
+            c.sprints.some((sp) => sp.number <= Math.max(1, lastLoggedSprintNum))
+        );
+        const list = activeCycles.length ? activeCycles : cycles;
+
+        selectEl.innerHTML = list.map((c) => (
+            `<option value="${c.number}">${c.label} (${c.sprintRangeLabel} · ${c.weekRangeLabel})</option>`
+        )).join("");
+        const currentCycle = cycles.find((c) =>
+            c.sprints.some((sp) => sp.number === lastLoggedSprintNum)
+        );
+        selectEl.value = String(currentCycle ? currentCycle.number : list[list.length - 1].number);
         return;
     }
 
     if (currentMode === "block") {
         labelEl.textContent = "Blocco";
         const totalBlocks = Math.ceil(projectWeeks / 4);
-        const lastLoggedWeek = Math.max(0, ...validEntries.map((e) => e.week_number || 0));
+        const lastSprintObj = schedule.find((sp) => sp.number === lastLoggedSprintNum);
+        const lastLoggedWeek = lastSprintObj ? Math.max(...lastSprintObj.weeks) : 0;
         const activeBlock = lastLoggedWeek > 0
             ? Math.min(Math.ceil(lastLoggedWeek / 4), totalBlocks)
             : 1;
@@ -257,6 +372,33 @@ const populatePeriodSelect = () => {
     }
 };
 
+const updateTrendButtons = () => {
+    const periodLabelMap = {
+        all: "Per Sprint",
+        sprint: "Per Sprint",
+        cycle: "Per Turno",
+        block: "Per Blocco"
+    };
+    document.querySelectorAll(".trend-btn").forEach((btn) => {
+        const isPeriod = btn.dataset.trend === "period";
+        if (isPeriod) {
+            btn.textContent = periodLabelMap[currentMode] || "Per Sprint";
+        }
+        const active = btn.dataset.trend === currentTrend;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+    });
+};
+
+const formatSignedHoursPct = (diffHours, plannedHours) => {
+    const sign = diffHours > 0 ? "+" : "";
+    if (!plannedHours || plannedHours <= 0) {
+        return `${sign}${diffHours.toFixed(1)} h`;
+    }
+    const pct = (diffHours / plannedHours) * 100;
+    return `${sign}${diffHours.toFixed(1)} h (${sign}${pct.toFixed(1)}%)`;
+};
+
 const render = () => {
     const {
         roles,
@@ -267,55 +409,85 @@ const render = () => {
     } = rawData.budget;
     const roleKeys = Object.keys(roles);
     const validEntries = getValidEntries();
-    const weekPrimarySprint = buildWeekPrimarySprintMap(validEntries);
+    const schedule = getSprintSchedule(validEntries);
+    const sprintMap = Object.fromEntries(schedule.map((sp) => [sp.number, sp]));
+    const cycles = buildRoleCycles(schedule);
     const selectVal = document.getElementById("period-select").value;
 
     const isFullProject = currentMode === "all";
-    const selectedWeekNum = currentMode === "week" && selectVal ? parseInt(selectVal, 10) : null;
-    const selectedSprint = currentMode === "sprint" && selectVal ? selectVal : null;
+    const selectedSprintNum = currentMode === "sprint" && selectVal ? parseInt(selectVal, 10) : null;
+    const selectedCycleNum = currentMode === "cycle" && selectVal ? parseInt(selectVal, 10) : null;
     const selectedBlockNum = currentMode === "block" && selectVal ? parseInt(selectVal, 10) : null;
 
-    // Filtraggio esclusivo in base alla modalita' selezionata
-    let filtered = validEntries;
+    const lastLoggedSprintNum = Math.max(0, ...validEntries.map(getEntrySprintNum));
+    const activeSprintNums = [...new Set(validEntries.map(getEntrySprintNum))].sort((a, b) => a - b);
+
+    let weightedEntries = [];
     let plannedWeeks = [];
     let periodDesc = `intero progetto (${projectWeeks} settimane)`;
     let hintText = "";
 
     if (isFullProject) {
-        const allSprints = [...new Set(validEntries.map((e) => e.sprint).filter(Boolean))]
-            .sort((a, b) => parseSprintNum(a) - parseSprintNum(b));
-        const latestSprint = allSprints[allSprints.length - 1];
-        hintText = latestSprint
-            ? `Ultimo sprint attivo: ${latestSprint} (${allSprints.length} registrati)`
-            : "";
-    } else if (currentMode === "week" && selectedWeekNum) {
-        filtered = validEntries.filter((e) => e.week_number === selectedWeekNum);
-        plannedWeeks = [selectedWeekNum];
-        periodDesc = `la Settimana ${selectedWeekNum}`;
-        const bNum = Math.ceil(selectedWeekNum / 4);
-        const sp = sprintLabelForWeek(validEntries, selectedWeekNum);
-        hintText = sp ? `Blocco ${bNum} · ${sp}` : `Blocco ${bNum}`;
-    } else if (currentMode === "sprint" && selectedSprint) {
-        filtered = validEntries.filter((e) => resolveEntrySprint(e, weekPrimarySprint) === selectedSprint);
-        plannedWeeks = [...new Set(filtered.map((e) => e.week_number))].sort((a, b) => a - b);
-        periodDesc = selectedSprint;
-        hintText = plannedWeeks.length
-            ? `Settimane coperte: ${plannedWeeks.map((w) => `S${w}`).join(", ")}`
-            : "Nessuna settimana associata";
+        weightedEntries = validEntries.map((e) => ({ ...e, weight: 1 }));
+        const latestSp = sprintMap[lastLoggedSprintNum];
+        hintText = latestSp
+            ? `Ultimo sprint attivo: ${latestSp.name} (${activeSprintNums.length} sprint rendicontati)`
+            : "Nessuno sprint rendicontato";
+    } else if (currentMode === "sprint" && selectedSprintNum) {
+        const spObj = sprintMap[selectedSprintNum];
+        weightedEntries = validEntries
+            .filter((e) => getEntrySprintNum(e) === selectedSprintNum)
+            .map((e) => ({ ...e, weight: 1 }));
+        plannedWeeks = spObj ? spObj.weeks : [];
+        periodDesc = spObj ? spObj.name : `Sprint ${selectedSprintNum}`;
+        if (spObj) {
+            const wkTxt = spObj.weeks.length === 1
+                ? `Sett. ${spObj.weeks[0]}`
+                : `Sett. ${spObj.weeks[0]}–${spObj.weeks[spObj.weeks.length - 1]}`;
+            const dateTxt = formatSprintDates(spObj);
+            hintText = dateTxt
+                ? `Turno ${spObj.role_cycle} · ${formatWeekSpan(spObj.weeks)} (${wkTxt} · ${dateTxt})`
+                : `Turno ${spObj.role_cycle} · ${formatWeekSpan(spObj.weeks)} (${wkTxt})`;
+        }
+    } else if (currentMode === "cycle" && selectedCycleNum) {
+        const cycleObj = cycles.find((c) => c.number === selectedCycleNum);
+        const cycleSprintNums = new Set(cycleObj ? cycleObj.sprints.map((s) => s.number) : []);
+        weightedEntries = validEntries
+            .filter((e) => cycleSprintNums.has(getEntrySprintNum(e)))
+            .map((e) => ({ ...e, weight: 1 }));
+        plannedWeeks = cycleObj ? cycleObj.weeks : [];
+        periodDesc = cycleObj ? `${cycleObj.label} (${cycleObj.sprintRangeLabel})` : `Turno ${selectedCycleNum}`;
+        if (cycleObj) {
+            const dates = formatSprintDates(cycleObj);
+            hintText = dates
+                ? `Sprint inclusi: ${cycleObj.sprintRangeLabel} · ${cycleObj.weekRangeLabel} (${dates})`
+                : `Sprint inclusi: ${cycleObj.sprintRangeLabel} · ${cycleObj.weekRangeLabel}`;
+        }
     } else if (currentMode === "block" && selectedBlockNum) {
         const { start, end } = blockWeekRange(selectedBlockNum, projectWeeks);
-        filtered = validEntries.filter((e) => e.week_number >= start && e.week_number <= end);
         plannedWeeks = weeksInRange(start, end);
         periodDesc = `il Blocco ${selectedBlockNum} (Sett. ${start}–${end})`;
-        const blockSprints = [...new Set(
-            filtered.map((e) => resolveEntrySprint(e, weekPrimarySprint)).filter(Boolean)
-        )].sort((a, b) => parseSprintNum(a) - parseSprintNum(b));
-        hintText = blockSprints.length
-            ? `Sprint inclusi: ${blockSprints.join(", ")}`
-            : `Settimane ${start}–${end} (nessuna ora rendicontata)`;
-    } else {
-        filtered = [];
-        plannedWeeks = [];
+
+        let hasPartialSprint = false;
+        const includedSprints = [];
+        schedule.forEach((sp) => {
+            const w = blockWeightForSprint(sp, start, end);
+            if (w > 0) {
+                if (w < 1) hasPartialSprint = true;
+                includedSprints.push(w < 1 ? `${sp.name} (${Math.round(w * 100)}%)` : sp.name);
+            }
+        });
+
+        weightedEntries = validEntries
+            .map((e) => ({
+                ...e,
+                weight: blockWeightForSprint(sprintMap[getEntrySprintNum(e)], start, end)
+            }))
+            .filter((e) => e.weight > 0);
+
+        hintText = includedSprints.length
+            ? `Sprint nel blocco: ${includedSprints.join(", ")}${hasPartialSprint ? " · quota proporzionale su sprint a cavallo" : ""}`
+            : `Settimane ${start}–${end}`;
     }
 
     document.getElementById("filter-sprint-info").textContent = hintText;
@@ -325,7 +497,7 @@ const render = () => {
     roleKeys.forEach((rk) => {
         plannedByRole[rk] = isFullProject
             ? roles[rk].total_hours
-            : plannedWeeks.reduce((sum, wn) => sum + plannedHoursForWeek(roles[rk], wn), 0);
+            : plannedWeeks.reduce((sum, wn) => sum + plannedHoursForWeek(roles[rk], wn, projectWeeks), 0);
     });
 
     // Consuntivo per ruolo
@@ -333,12 +505,12 @@ const render = () => {
     roleKeys.forEach((rk) => {
         actualByRole[rk] = 0;
     });
-    filtered.forEach((e) => {
-        actualByRole[e.role] += e.hours;
+    weightedEntries.forEach((e) => {
+        actualByRole[e.role] += e.hours * e.weight;
     });
 
     const totalPlannedHours = Object.values(plannedByRole).reduce((a, b) => a + b, 0);
-    const totalActualHours = filtered.reduce((a, e) => a + e.hours, 0);
+    const totalActualHours = weightedEntries.reduce((a, e) => a + e.hours * e.weight, 0);
     const totalActualCost = roleKeys.reduce((acc, rk) => acc + actualByRole[rk] * roles[rk].hourly_rate, 0);
     const periodBudgetEur = isFullProject
         ? totalBudget
@@ -362,26 +534,63 @@ const render = () => {
     document.getElementById("gauge-cost-sub").textContent =
         `€ ${totalActualCost.toFixed(0)} spesi su € ${periodBudgetEur.toFixed(0)} preventivati`;
 
-    // 2. Scheda Ore Medie a Settimana
-    const activeWeekNums = [...new Set(filtered.map((e) => e.week_number))];
-    const weeksCount = activeWeekNums.length;
-    const avgWeeklyHours = weeksCount > 0 ? totalActualHours / weeksCount : 0;
-    const plannedActiveWeeks = activeWeekNums.reduce(
-        (sum, wn) => sum + roleKeys.reduce((rSum, rk) => rSum + plannedHoursForWeek(roles[rk], wn), 0),
-        0
-    );
-    const avgPlannedWeekly = weeksCount > 0 ? plannedActiveWeeks / weeksCount : 0;
+    // 2. Scheda Ritmo Medio e Scostamento dal Preventivo Maturato
     const allMembers = orderedMembers(rawData.members, validEntries);
     const memberCount = allMembers.length || 7;
     const remainingHours = totalPlannedHours - totalActualHours;
 
+    let equivalentWeeks = 0;
+    let avgPlannedEquivalent = 0;
+    let paceSubText = "Nessuno sprint rendicontato nel periodo";
+
+    if (isFullProject) {
+        const activeSprints = schedule.filter((sp) => activeSprintNums.includes(sp.number));
+        const activeWeeks = activeSprints.flatMap((sp) => sp.weeks);
+        equivalentWeeks = activeWeeks.length;
+        const plannedActiveTotal = plannedHoursForWeeks(roles, roleKeys, activeWeeks, projectWeeks);
+        avgPlannedEquivalent = equivalentWeeks > 0 ? plannedActiveTotal / equivalentWeeks : 0;
+        if (equivalentWeeks > 0) {
+            paceSubText = `Su ${activeSprints.length} sprint attivi (${equivalentWeeks} sett. equiv. · prev. medio: ${avgPlannedEquivalent.toFixed(1)} h/sett)`;
+        }
+    } else {
+        equivalentWeeks = plannedWeeks.length;
+        avgPlannedEquivalent = equivalentWeeks > 0 ? totalPlannedHours / equivalentWeeks : 0;
+        if (equivalentWeeks > 0) {
+            paceSubText = `Su ${equivalentWeeks} ${equivalentWeeks === 1 ? "settimana" : "settimane"} di piano (prev. medio: ${avgPlannedEquivalent.toFixed(1)} h/sett)`;
+        }
+    }
+
+    const avgWeeklyHours = equivalentWeeks > 0 ? totalActualHours / equivalentWeeks : 0;
+    document.getElementById("kpi-pace-label").textContent = isFullProject
+        ? "Ritmo medio equivalente"
+        : "Ritmo medio nel periodo";
     document.getElementById("kpi-weekly-avg").textContent = `${avgWeeklyHours.toFixed(1)} h/sett`;
-    document.getElementById("kpi-weekly-sub").textContent = weeksCount > 0
-        ? `Su ${weeksCount} ${weeksCount === 1 ? "settimana" : "settimane"} attive (preventivo medio: ${avgPlannedWeekly.toFixed(1)} h/sett)`
-        : "Nessuna settimana rendicontata nel periodo";
+    document.getElementById("kpi-weekly-sub").textContent = paceSubText;
     document.getElementById("kpi-member-avg").textContent = `${(totalActualHours / memberCount).toFixed(1)} h`;
     document.getElementById("kpi-member-target").textContent = `${targetMember} h / ${maxMember} h`;
     document.getElementById("kpi-hours-remaining").textContent = `${remainingHours.toFixed(1)} h`;
+
+    const varianceLabelEl = document.getElementById("kpi-variance-label");
+    const varianceEl = document.getElementById("kpi-variance");
+    if (isFullProject) {
+        const maturedWeeks = schedule
+            .filter((sp) => sp.number <= lastLoggedSprintNum)
+            .flatMap((sp) => sp.weeks);
+        const maturedPlanned = plannedHoursForWeeks(roles, roleKeys, maturedWeeks, projectWeeks);
+        const diff = totalActualHours - maturedPlanned;
+        varianceLabelEl.textContent = lastLoggedSprintNum > 0
+            ? `Scostamento maturato (S1–S${lastLoggedSprintNum})`
+            : "Scostamento sul maturato";
+        varianceEl.textContent = maturedPlanned > 0 ? formatSignedHoursPct(diff, maturedPlanned) : "—";
+        const absPct = maturedPlanned > 0 ? Math.abs((diff / maturedPlanned) * 100) : 0;
+        varianceEl.style.color = diff > 0 && absPct > 10 ? "#dc2626" : absPct > 10 ? "#d97706" : "";
+    } else {
+        const diff = totalActualHours - totalPlannedHours;
+        varianceLabelEl.textContent = "Scostamento periodo";
+        varianceEl.textContent = totalPlannedHours > 0 ? formatSignedHoursPct(diff, totalPlannedHours) : "—";
+        const absPct = totalPlannedHours > 0 ? Math.abs((diff / totalPlannedHours) * 100) : 0;
+        varianceEl.style.color = diff > 0 && absPct > 10 ? "#dc2626" : absPct > 10 ? "#d97706" : "";
+    }
 
     // 3. Grafico Preventivo vs Consuntivo per Ruolo
     document.getElementById("role-chart-desc").textContent = `Confronto ore per ${periodDesc}`;
@@ -394,7 +603,7 @@ const render = () => {
             datasets: [
                 {
                     label: "Preventivo (h)",
-                    data: roleKeys.map((rk) => plannedByRole[rk]),
+                    data: roleKeys.map((rk) => Number(plannedByRole[rk].toFixed(2))),
                     backgroundColor: "rgba(93, 58, 155, 0.22)",
                     borderColor: "#5d3a9b",
                     borderWidth: 1.5
@@ -412,9 +621,9 @@ const render = () => {
     // 4. Grafico Carico per Singolo Membro
     const memberTotals = allMembers.map((m) =>
         Number(
-            filtered
+            weightedEntries
                 .filter((e) => e.member_name === m)
-                .reduce((s, e) => s + e.hours, 0)
+                .reduce((s, e) => s + e.hours * e.weight, 0)
                 .toFixed(2)
         )
     );
@@ -486,124 +695,162 @@ const render = () => {
         }
     });
 
-    // 5. Grafico Andamento Temporale (adattato alla modalita' scelta)
+    // 5. Grafico Andamento Temporale (Per Sprint/Turno/Blocco o Cumulativo)
+    updateTrendButtons();
     const trendTitleEl = document.getElementById("trend-chart-title");
     const trendDescEl = document.getElementById("trend-chart-desc");
-    const lastLoggedWeek = Math.max(0, ...validEntries.map((e) => e.week_number || 0));
 
     let trendLabels = [];
     let trendActuals = [];
     let trendPlans = [];
     let trendColors = [];
     let planSeriesLabel = "Preventivo (h)";
+    let periodNoun = "Sprint";
 
     if (currentMode === "block") {
-        trendTitleEl.textContent = "Consuntivo vs Preventivo per Blocco (4 settimane)";
-        trendDescEl.textContent = "Confronto sui 5 blocchi pianificati con evidenza sul blocco selezionato";
+        periodNoun = "Blocco";
         planSeriesLabel = "Preventivo blocco (h)";
-
         const totalBlocks = Math.ceil(projectWeeks / 4);
+        const lastSprintObj = sprintMap[lastLoggedSprintNum];
+        const lastLoggedWeek = lastSprintObj ? Math.max(...lastSprintObj.weeks) : 0;
+
         for (let b = 1; b <= totalBlocks; b += 1) {
             const { start, end } = blockWeekRange(b, projectWeeks);
             trendLabels.push([`Blocco ${b}`, `S${start}–S${end}`]);
-
-            const planned = weeksInRange(start, end).reduce(
-                (acc, wn) => acc + roleKeys.reduce((rSum, rk) => rSum + plannedHoursForWeek(roles[rk], wn), 0),
-                0
-            );
-            trendPlans.push(planned);
+            trendPlans.push(plannedHoursForWeeks(roles, roleKeys, weeksInRange(start, end), projectWeeks));
 
             if (start > lastLoggedWeek) {
                 trendActuals.push(null);
             } else {
-                const actual = validEntries
-                    .filter((e) => e.week_number >= start && e.week_number <= end)
-                    .reduce((s, e) => s + e.hours, 0);
+                const actual = validEntries.reduce(
+                    (sum, e) => sum + e.hours * blockWeightForSprint(sprintMap[getEntrySprintNum(e)], start, end),
+                    0
+                );
                 trendActuals.push(Number(actual.toFixed(2)));
             }
             trendColors.push(b === selectedBlockNum ? "#2e1065" : "rgba(93, 58, 155, 0.3)");
         }
-    } else if (currentMode === "sprint") {
-        trendTitleEl.textContent = "Consuntivo vs Preventivo per Sprint";
-        trendDescEl.textContent = "Confronto sugli sprint rilevati rispetto al preventivo delle settimane coperte";
-        planSeriesLabel = "Preventivo sprint (h)";
-
-        const allSprints = [...new Set(
-            validEntries.map((e) => resolveEntrySprint(e, weekPrimarySprint)).filter(Boolean)
-        )].sort((a, b) => parseSprintNum(a) - parseSprintNum(b));
-
-        allSprints.forEach((sp) => {
-            const spEntries = validEntries.filter((e) => resolveEntrySprint(e, weekPrimarySprint) === sp);
-            const spWeeks = [...new Set(spEntries.map((e) => e.week_number))].sort((a, b) => a - b);
-            const wkRange = spWeeks.length === 1
-                ? `S${spWeeks[0]}`
-                : `S${spWeeks[0]}–S${spWeeks[spWeeks.length - 1]}`;
-
-            trendLabels.push([sp, wkRange]);
-            trendActuals.push(Number(spEntries.reduce((s, e) => s + e.hours, 0).toFixed(2)));
-            trendPlans.push(
-                spWeeks.reduce(
-                    (acc, wn) => acc + roleKeys.reduce((rSum, rk) => rSum + plannedHoursForWeek(roles[rk], wn), 0),
-                    0
-                )
-            );
-            trendColors.push(sp === selectedSprint ? "#2e1065" : "rgba(93, 58, 155, 0.3)");
+    } else if (currentMode === "cycle") {
+        periodNoun = "Turno ruoli";
+        planSeriesLabel = "Preventivo turno (h)";
+        cycles.forEach((c) => {
+            trendLabels.push([c.label, c.sprintRangeLabel]);
+            trendPlans.push(plannedHoursForWeeks(roles, roleKeys, c.weeks, projectWeeks));
+            const minSprintInCycle = Math.min(...c.sprints.map((s) => s.number));
+            if (minSprintInCycle > lastLoggedSprintNum) {
+                trendActuals.push(null);
+            } else {
+                const cycleNums = new Set(c.sprints.map((s) => s.number));
+                const actual = validEntries
+                    .filter((e) => cycleNums.has(getEntrySprintNum(e)))
+                    .reduce((s, e) => s + e.hours, 0);
+                trendActuals.push(Number(actual.toFixed(2)));
+            }
+            trendColors.push(c.number === selectedCycleNum ? "#2e1065" : "rgba(93, 58, 155, 0.3)");
         });
     } else {
-        trendTitleEl.textContent = "Consuntivo vs Preventivo settimanale";
-        trendDescEl.textContent = `Andamento pianificato su tutte le ${projectWeeks} settimane rispetto alle ore rendicontate`;
-        planSeriesLabel = "Preventivo settimanale (h)";
-
-        const totalWeeks = Math.max(projectWeeks, lastLoggedWeek);
-        const weekNums = Array.from({ length: totalWeeks }, (_, i) => i + 1);
-        trendLabels = weekNums.map((wn) => {
-            const sp = sprintLabelForWeek(validEntries, wn);
-            return sp ? [`S${wn}`, sp] : `S${wn}`;
-        });
-        trendActuals = weekNums.map((wn) => {
-            if (wn > lastLoggedWeek) return null;
-            return Number(
-                validEntries
-                    .filter((e) => e.week_number === wn)
-                    .reduce((s, e) => s + e.hours, 0)
-                    .toFixed(2)
+        periodNoun = "Sprint";
+        planSeriesLabel = "Preventivo sprint (h)";
+        schedule.forEach((sp) => {
+            trendLabels.push([`S${sp.number}`, formatWeekSpan(sp.weeks)]);
+            trendPlans.push(plannedHoursForWeeks(roles, roleKeys, sp.weeks, projectWeeks));
+            if (sp.number > lastLoggedSprintNum) {
+                trendActuals.push(null);
+            } else {
+                const actual = validEntries
+                    .filter((e) => getEntrySprintNum(e) === sp.number)
+                    .reduce((s, e) => s + e.hours, 0);
+                trendActuals.push(Number(actual.toFixed(2)));
+            }
+            trendColors.push(
+                isFullProject
+                    ? "#5d3a9b"
+                    : sp.number === selectedSprintNum
+                        ? "#2e1065"
+                        : "rgba(93, 58, 155, 0.3)"
             );
         });
-        trendPlans = weekNums.map((wn) =>
-            roleKeys.reduce((acc, rk) => acc + plannedHoursForWeek(roles[rk], wn), 0)
-        );
-        trendColors = weekNums.map((wn) => {
-            if (isFullProject) return "#5d3a9b";
-            return wn === selectedWeekNum ? "#2e1065" : "rgba(93, 58, 155, 0.3)";
+    }
+
+    let chartDatasets;
+    if (currentTrend === "cumulative") {
+        trendTitleEl.textContent = `Andamento cumulativo per ${periodNoun} (Ore reali vs Preventivo)`;
+        trendDescEl.textContent = "Confronto progressivo tra ore accumulate fino allo sprint corrente e traiettoria del preventivo totale";
+
+        let runPlan = 0;
+        const cumPlans = trendPlans.map((p) => {
+            runPlan += p;
+            return Number(runPlan.toFixed(2));
         });
+
+        let runActual = 0;
+        const cumActuals = trendActuals.map((a) => {
+            if (a === null) return null;
+            runActual += a;
+            return Number(runActual.toFixed(2));
+        });
+
+        chartDatasets = [
+            {
+                type: "line",
+                label: "Preventivo cumulativo (h)",
+                data: cumPlans,
+                borderColor: "#dc2626",
+                backgroundColor: "#dc2626",
+                borderDash: [6, 4],
+                borderWidth: 2,
+                tension: 0.15,
+                pointRadius: 3,
+                order: 1
+            },
+            {
+                type: "line",
+                label: "Ore reali cumulative (h)",
+                data: cumActuals,
+                borderColor: "#5d3a9b",
+                backgroundColor: "rgba(93, 58, 155, 0.12)",
+                fill: true,
+                borderWidth: 2.5,
+                tension: 0.15,
+                pointRadius: 4,
+                spanGaps: false,
+                order: 2
+            }
+        ];
+    } else {
+        trendTitleEl.textContent = `Consuntivo vs Preventivo per ${periodNoun}`;
+        trendDescEl.textContent = currentMode === "block"
+            ? "Confronto sui 5 blocchi da 4 settimane rispetto alle ore rendicontate"
+            : currentMode === "cycle"
+                ? "Confronto sui turni di rotazione ruoli (2 settimane) rispetto alle ore rendicontate"
+                : "Andamento su tutti gli sprint pianificati (considerando la durata effettiva di ciascuno sprint)";
+
+        chartDatasets = [
+            {
+                type: "line",
+                label: planSeriesLabel,
+                data: trendPlans,
+                borderColor: "#dc2626",
+                backgroundColor: "#dc2626",
+                borderDash: [6, 4],
+                borderWidth: 2,
+                tension: 0.15,
+                order: 1
+            },
+            {
+                type: "bar",
+                label: "Ore rendicontate (h)",
+                data: trendActuals,
+                backgroundColor: trendColors,
+                order: 2
+            }
+        ];
     }
 
     if (weekChart) weekChart.destroy();
     weekChart = new Chart(document.getElementById("weekChart"), {
-        type: "bar",
-        data: {
-            labels: trendLabels,
-            datasets: [
-                {
-                    type: "line",
-                    label: planSeriesLabel,
-                    data: trendPlans,
-                    borderColor: "#dc2626",
-                    backgroundColor: "#dc2626",
-                    borderDash: [6, 4],
-                    borderWidth: 2,
-                    tension: 0.15,
-                    order: 1
-                },
-                {
-                    type: "bar",
-                    label: "Ore rendicontate (h)",
-                    data: trendActuals,
-                    backgroundColor: trendColors,
-                    order: 2
-                }
-            ]
-        },
+        type: currentTrend === "cumulative" ? "line" : "bar",
+        data: { labels: trendLabels, datasets: chartDatasets },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
     });
 
@@ -622,9 +869,9 @@ const render = () => {
         let memberCost = 0;
 
         const roleCells = roleKeys.map((rk) => {
-            const h = filtered
+            const h = weightedEntries
                 .filter((e) => e.member_name === member && e.role === rk)
-                .reduce((s, e) => s + e.hours, 0);
+                .reduce((s, e) => s + e.hours * e.weight, 0);
             memberHours += h;
             memberCost += h * roles[rk].hourly_rate;
             return h > 0
@@ -694,6 +941,11 @@ const setMode = (mode) => {
     render();
 };
 
+const setTrend = (trend) => {
+    currentTrend = trend;
+    render();
+};
+
 const init = async () => {
     const resp = await fetch("./data.json");
     rawData = await resp.json();
@@ -706,6 +958,9 @@ const init = async () => {
 
     document.querySelectorAll(".mode-btn").forEach((btn) => {
         btn.addEventListener("click", () => setMode(btn.dataset.mode));
+    });
+    document.querySelectorAll(".trend-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setTrend(btn.dataset.trend));
     });
     document.getElementById("period-select").addEventListener("change", render);
 

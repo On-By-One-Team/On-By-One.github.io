@@ -2,15 +2,51 @@
   "org": "On-By-One-Team",
   "project_number": 1,
   "project_weeks": 20,
+  "project_start_date": "2026-11-09",
   "target_hours_per_member": 88,
   "max_hours_per_member": 95,
   "total_budget_eur": 12840,
   "fields": {
     "status": "Status",
     "done_value": "Done",
-    "week": "Settimana",
+    "sprint": "Sprint",
     "hours": "Ore produttive"
   },
+  "sprints": [
+    {
+      "number": 1,
+      "name": "Sprint 1",
+      "weeks": [1, 2],
+      "role_cycle": 1,
+      "start": "2026-11-09",
+      "end": "2026-11-22"
+    },
+    {
+      "number": 2,
+      "name": "Sprint 2",
+      "weeks": [3, 4],
+      "manual_weeks": true,
+      "role_cycle": 2,
+      "start": "2026-11-23",
+      "end": "2026-12-13"
+    },
+    {
+      "number": 3,
+      "name": "Sprint 3",
+      "weeks": [5],
+      "role_cycle": 3,
+      "start": "2026-12-14",
+      "end": "2026-12-20"
+    },
+    {
+      "number": 4,
+      "name": "Sprint 4",
+      "weeks": [6],
+      "role_cycle": 3,
+      "start": "2026-12-21",
+      "end": "2026-12-27"
+    }
+  ],
   "members": {
     "simonegiuliano": "Simone Giuliano",
     "ballasa": "Sara Ballardin",

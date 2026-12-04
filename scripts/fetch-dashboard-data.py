@@ -10,7 +10,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,8 +18,8 @@ CONFIG_PATH = ROOT / "scripts" / "budget-config.json"
 OUTPUT_PATH = ROOT / "website" / "dashboard" / "data.json"
 GRAPHQL_URL = "https://api.github.com/graphql"
 
-SPRINT_RE = re.compile(r"^sprint-(\d+)$", re.IGNORECASE)
-WEEK_RE = re.compile(r"(\d+)")
+SPRINT_LABEL_RE = re.compile(r"^sprint-(\d+)$", re.IGNORECASE)
+SPRINT_FIELD_RE = re.compile(r"^sprint[-_\s]*(\d+)$", re.IGNORECASE)
 DRAFT_VERIFICATION_RE = re.compile(r"\bverifica\b.*\bpr\b", re.IGNORECASE)
 
 QUERY = """
@@ -38,6 +38,10 @@ query($org: String!, $number: Int!, $cursor: String) {
             nodes {
               ... on ProjectV2ItemFieldSingleSelectValue {
                 name
+                field { ... on ProjectV2FieldCommon { name } }
+              }
+              ... on ProjectV2ItemFieldTextValue {
+                text
                 field { ... on ProjectV2FieldCommon { name } }
               }
               ... on ProjectV2ItemFieldNumberValue {
@@ -111,17 +115,226 @@ def graphql_request(token: str, variables: dict) -> dict:
     return data["data"]
 
 
+def parse_sprint_number(raw_value: str | None, *, strict_label: bool = False) -> int | None:
+    if not raw_value:
+        return None
+    pattern = SPRINT_LABEL_RE if strict_label else SPRINT_FIELD_RE
+    match = pattern.match(raw_value.strip())
+    return int(match.group(1)) if match else None
+
+
+def parse_project_item(node: dict, config: dict) -> tuple[list[dict], str | None]:
+    """Convert a GitHub Project item node into dashboard entries or a skip reason."""
+    content = node.get("content")
+    if not content:
+        return [], None
+
+    fields_cfg = config["fields"]
+    sprint_field_name = fields_cfg.get("sprint", "Sprint")
+    project_start_date = config.get("project_start_date", "2026-11-09")
+    known_roles = set(config["roles"].keys())
+    members_map = config["members"]
+
+    status = None
+    raw_sprint_field = None
+    sprint_number = None
+    sprint_start = None
+    sprint_duration_days = None
+    hours = 0.0
+
+    for fv in node.get("fieldValues", {}).get("nodes", []):
+        field_name = (fv.get("field") or {}).get("name")
+        if not field_name:
+            continue
+        if field_name == fields_cfg["status"] and "name" in fv:
+            status = fv["name"]
+        elif field_name == fields_cfg["hours"] and fv.get("number") is not None:
+            hours = float(fv["number"])
+        elif field_name == sprint_field_name:
+            raw_sprint = fv.get("title") or fv.get("name") or fv.get("text")
+            if raw_sprint:
+                raw_sprint_field = raw_sprint.strip()
+                sprint_number = parse_sprint_number(raw_sprint_field)
+            if fv.get("startDate"):
+                sprint_start = fv["startDate"]
+            if fv.get("duration") is not None:
+                sprint_duration_days = int(fv["duration"])
+
+    if hours <= 0:
+        return [], None
+
+    # Ignora esplicitamente qualsiasi voce precedente al primo sprint (es. Candidatura / Sprint 0)
+    if sprint_start and project_start_date and sprint_start < project_start_date:
+        return [], None
+    if raw_sprint_field is not None and (sprint_number is None or sprint_number < 1):
+        return [], None
+
+    is_draft = content.get("__typename") == "DraftIssue"
+    if not is_draft and status != fields_cfg["done_value"] and content.get("state") != "CLOSED":
+        return [], None
+
+    labels = [lbl["name"] for lbl in (content.get("labels") or {}).get("nodes", [])]
+    label_sprint_number = None
+    role = None
+    for lbl in labels:
+        low = lbl.lower()
+        parsed_lbl_sprint = parse_sprint_number(low, strict_label=True)
+        if parsed_lbl_sprint is not None:
+            label_sprint_number = parsed_lbl_sprint
+        elif low in known_roles:
+            role = low
+
+    # Fallback transitorio alle vecchie label sprint-X se il campo Sprint in board non è compilato
+    if sprint_number is None:
+        sprint_number = label_sprint_number
+
+    if sprint_number is None or sprint_number < 1:
+        return [], "no_sprint"
+
+    title = content.get("title", "Senza titolo")
+    if is_draft and role is None:
+        if DRAFT_VERIFICATION_RE.search(title):
+            role = "verification"
+
+    if role is None:
+        return [], "no_role"
+
+    assignees = [a["login"] for a in (content.get("assignees") or {}).get("nodes", [])]
+    if not assignees:
+        return [], "no_assignee"
+
+    sprint_label = f"Sprint {sprint_number}"
+    split_hours = round(hours / len(assignees), 2)
+    item_entries = [
+        {
+            "title": title,
+            "url": content.get("url"),
+            "issue_number": content.get("number"),
+            "member_login": login,
+            "member_name": members_map.get(login, login),
+            "role": role,
+            "sprint": sprint_label,
+            "sprint_number": sprint_number,
+            "sprint_start": sprint_start,
+            "sprint_duration_days": sprint_duration_days,
+            "hours": split_hours,
+        }
+        for login in assignees
+    ]
+    return item_entries, None
+
+
+def build_sprint_schedule(config: dict, entries: list[dict]) -> list[dict]:
+    """Build ordered sprint schedule combining config defaults, GitHub Iteration dates, and 1-week defaults."""
+    project_weeks = int(config.get("project_weeks", 20))
+    project_start = date.fromisoformat(config.get("project_start_date", "2026-11-09"))
+
+    configured: dict[int, dict] = {
+        int(s["number"]): dict(s) for s in config.get("sprints", []) if s.get("number")
+    }
+    observed: dict[int, dict] = {}
+    for entry in entries:
+        num = entry.get("sprint_number")
+        if not num or num < 1:
+            continue
+        obs = observed.setdefault(num, {"start": None, "duration_days": None})
+        if entry.get("sprint_start") and not obs["start"]:
+            obs["start"] = entry["sprint_start"]
+        if entry.get("sprint_duration_days") and not obs["duration_days"]:
+            obs["duration_days"] = int(entry["sprint_duration_days"])
+
+    max_explicit = max([0, *configured.keys(), *observed.keys()])
+    schedule: list[dict] = []
+    last_covered_week = 0
+    last_end_dt = project_start - timedelta(days=1)
+    num = 1
+
+    while num <= max_explicit or last_covered_week < project_weeks:
+        cfg = configured.get(num, {})
+        obs = observed.get(num, {})
+        manual_weeks = bool(cfg.get("manual_weeks"))
+
+        start_str = obs.get("start") or cfg.get("start")
+        duration_days = obs.get("duration_days")
+        weeks: list[int] | None = None
+        fallback_start_dt = last_end_dt + timedelta(days=1)
+
+        if not manual_weeks and duration_days:
+            start_week = last_covered_week + 1
+            num_weeks = max(1, round(duration_days / 7))
+            weeks = list(range(start_week, start_week + num_weeks))
+            start_dt = date.fromisoformat(start_str) if start_str else fallback_start_dt
+            start_str = start_dt.isoformat()
+            end_str = (start_dt + timedelta(days=duration_days - 1)).isoformat()
+        elif cfg.get("weeks") is not None:
+            raw_weeks = cfg["weeks"]
+            weeks = (
+                [int(raw_weeks)]
+                if isinstance(raw_weeks, int)
+                else [int(w) for w in raw_weeks]
+            )
+            start_dt = date.fromisoformat(start_str) if start_str else fallback_start_dt
+            start_str = start_dt.isoformat()
+            if obs.get("start") and duration_days:
+                end_str = (start_dt + timedelta(days=duration_days - 1)).isoformat()
+            else:
+                end_str = cfg.get("end") or (
+                    start_dt + timedelta(days=len(weeks) * 7 - 1)
+                ).isoformat()
+        else:
+            start_week = last_covered_week + 1
+            weeks = [start_week]
+            start_dt = date.fromisoformat(start_str) if start_str else fallback_start_dt
+            start_str = start_dt.isoformat()
+            end_str = cfg.get("end") or (start_dt + timedelta(days=6)).isoformat()
+
+        last_covered_week = max(last_covered_week, max(weeks))
+        last_end_dt = date.fromisoformat(end_str)
+        schedule.append(
+            {
+                "number": num,
+                "name": cfg.get("name") or f"Sprint {num}",
+                "weeks": weeks,
+                "start": start_str,
+                "end": end_str,
+                "explicit_role_cycle": cfg.get("role_cycle"),
+            }
+        )
+        num += 1
+
+    # Assegna i cicli di rotazione ruoli (~2 settimane), gestendo eventuali sprint estesi
+    cycle_num = 1
+    weeks_in_cycle = 0
+    for item in schedule:
+        explicit = item.pop("explicit_role_cycle", None)
+        span = len(item["weeks"])
+        if explicit is not None:
+            item["role_cycle"] = int(explicit)
+            cycle_num = int(explicit) + 1
+            weeks_in_cycle = 0
+            continue
+        if weeks_in_cycle > 0 and weeks_in_cycle + span > 2:
+            cycle_num += 1
+            weeks_in_cycle = 0
+        item["role_cycle"] = cycle_num
+        weeks_in_cycle += span
+        if weeks_in_cycle >= 2:
+            cycle_num += 1
+            weeks_in_cycle = 0
+
+    return schedule
+
+
 def extract_items(config: dict, token: str) -> tuple[str, list[dict]]:
     org = config["org"]
     number = config["project_number"]
-    fields_cfg = config["fields"]
-    known_roles = set(config["roles"].keys())
-    members_map = config["members"]
 
     cursor = None
     project_title = "Rendicontazione ore"
     entries: list[dict] = []
-    skipped_no_role = 0
+    skipped_no_role: list[str] = []
+    skipped_no_sprint: list[str] = []
+    skipped_no_assignee: list[str] = []
 
     while True:
         data = graphql_request(token, {"org": org, "number": number, "cursor": cursor})
@@ -132,90 +345,34 @@ def extract_items(config: dict, token: str) -> tuple[str, list[dict]]:
 
         items = project["items"]
         for node in items["nodes"]:
-            content = node.get("content")
-            if not content:
-                continue
-
-            status = None
-            week_label = None
-            week_number = None
-            week_start = None
-            hours = 0.0
-
-            for fv in node.get("fieldValues", {}).get("nodes", []):
-                field_name = (fv.get("field") or {}).get("name")
-                if not field_name:
-                    continue
-                if field_name == fields_cfg["status"] and "name" in fv:
-                    status = fv["name"]
-                elif field_name == fields_cfg["hours"] and fv.get("number") is not None:
-                    hours = float(fv["number"])
-                elif field_name == fields_cfg["week"]:
-                    raw_week = fv.get("title") or fv.get("name")
-                    if raw_week:
-                        week_label = raw_week
-                        match = WEEK_RE.search(raw_week)
-                        week_number = int(match.group(1)) if match else None
-                    if fv.get("startDate"):
-                        week_start = fv["startDate"]
-
-            # Esclude voci senza ore o precedenti alla Settimana 1
-            if hours <= 0 or week_number is None or week_number < 1:
-                continue
-
-            is_draft = content.get("__typename") == "DraftIssue"
-            if not is_draft and status != fields_cfg["done_value"] and content.get("state") != "CLOSED":
-                continue
-
-            labels = [lbl["name"] for lbl in (content.get("labels") or {}).get("nodes", [])]
-            sprint = None
-            role = None
-            for lbl in labels:
-                low = lbl.lower()
-                sprint_match = SPRINT_RE.match(low)
-                if sprint_match:
-                    sprint = f"Sprint {sprint_match.group(1)}"
-                elif low in known_roles:
-                    role = low
-
-            if is_draft and role is None:
-                if DRAFT_VERIFICATION_RE.search(content.get("title", "")):
-                    role = "verification"
-                    
-            # Ignora voci prive di una label di ruolo valida
-            if role is None:
-                skipped_no_role += 1
-                continue
-
-            assignees = [a["login"] for a in (content.get("assignees") or {}).get("nodes", [])]
-            if not assignees:
-                continue
-
-            split_hours = round(hours / len(assignees), 2)
-            for login in assignees:
-                entries.append(
-                    {
-                        "title": content.get("title", "Senza titolo"),
-                        "url": content.get("url"),
-                        "issue_number": content.get("number"),
-                        "member_login": login,
-                        "member_name": members_map.get(login, login),
-                        "role": role,
-                        "sprint": sprint,
-                        "week": week_label,
-                        "week_number": week_number,
-                        "week_start": week_start,
-                        "hours": split_hours,
-                    }
-                )
+            item_entries, skip_reason = parse_project_item(node, config)
+            title = (node.get("content") or {}).get("title", "Senza titolo")
+            if skip_reason == "no_sprint":
+                skipped_no_sprint.append(title)
+            elif skip_reason == "no_role":
+                skipped_no_role.append(title)
+            elif skip_reason == "no_assignee":
+                skipped_no_assignee.append(title)
+            else:
+                entries.extend(item_entries)
 
         if not items["pageInfo"]["hasNextPage"]:
             break
         cursor = items["pageInfo"]["endCursor"]
 
+    if skipped_no_sprint:
+        print(
+            f"Avviso: ignorate {len(skipped_no_sprint)} voci senza campo Sprint valido: {', '.join(skipped_no_sprint)}",
+            file=sys.stderr,
+        )
     if skipped_no_role:
         print(
-            f"Avviso: ignorate {skipped_no_role} voci con ore ma senza label di ruolo.",
+            f"Avviso: ignorate {len(skipped_no_role)} voci con ore ma senza label di ruolo: {', '.join(skipped_no_role)}",
+            file=sys.stderr,
+        )
+    if skipped_no_assignee:
+        print(
+            f"Avviso: ignorate {len(skipped_no_assignee)} voci con ore ma senza assegnatario: {', '.join(skipped_no_assignee)}",
             file=sys.stderr,
         )
 
@@ -223,26 +380,31 @@ def extract_items(config: dict, token: str) -> tuple[str, list[dict]]:
 
 
 def mock_entries(config: dict) -> list[dict]:
-    """Dati di esempio su 3 settimane (2 sprint) con rotazione ruoli per test locale."""
+    """Dati di esempio su 4 sprint (2 bisettimanali + 2 settimanali) con rotazione ruoli ogni 2 settimane."""
     return [
-        # Settimana 1 - Sprint 1
-        {"title": "Stesura bozza Analisi dei Requisiti", "url": None, "issue_number": 62, "member_login": "simonegiuliano", "member_name": "Simone Giuliano", "role": "analysis", "sprint": "Sprint 1", "week": "Settimana 1", "week_number": 1, "week_start": "2026-11-09", "hours": 4.0},
-        {"title": "Casi d'uso autenticazione", "url": None, "issue_number": 97, "member_login": "username-sara", "member_name": "Sara Ballardin", "role": "analysis", "sprint": "Sprint 1", "week": "Settimana 1", "week_number": 1, "week_start": "2026-11-09", "hours": 5.0},
-        {"title": "Setup CI/CD e repository", "url": None, "issue_number": 40, "member_login": "username-alvise", "member_name": "Alvise Greggio", "role": "administration", "sprint": "Sprint 1", "week": "Settimana 1", "week_number": 1, "week_start": "2026-11-09", "hours": 4.5},
-        {"title": "Coordinamento sprint 1", "url": None, "issue_number": 51, "member_login": "username-tommaso", "member_name": "Tommaso Zorzetto", "role": "representative", "sprint": "Sprint 1", "week": "Settimana 1", "week_number": 1, "week_start": "2026-11-09", "hours": 5.0},
-        {"title": "Verifica struttura documenti", "url": None, "issue_number": 70, "member_login": "username-daniele", "member_name": "Daniele Nuzzaci", "role": "verification", "sprint": "Sprint 1", "week": "Settimana 1", "week_number": 1, "week_start": "2026-11-09", "hours": 4.0},
-        # Settimana 2 - Sprint 1
-        {"title": "Stesura introduzione ai casi d'uso", "url": None, "issue_number": 113, "member_login": "simonegiuliano", "member_name": "Simone Giuliano", "role": "analysis", "sprint": "Sprint 1", "week": "Settimana 2", "week_number": 2, "week_start": "2026-11-16", "hours": 3.5},
-        {"title": "Casi d'uso struttura impianto", "url": None, "issue_number": 105, "member_login": "username-shuhui", "member_name": "Shuhui Chen", "role": "analysis", "sprint": "Sprint 1", "week": "Settimana 2", "week_number": 2, "week_start": "2026-11-16", "hours": 5.5},
-        {"title": "Verifica casi d'uso autenticazione", "url": None, "issue_number": 99, "member_login": "username-federico", "member_name": "Federico Temporin", "role": "verification", "sprint": "Sprint 1", "week": "Settimana 2", "week_number": 2, "week_start": "2026-11-16", "hours": 4.5},
-        {"title": "Prototipo iniziale server MCP", "url": None, "issue_number": 118, "member_login": "username-alvise", "member_name": "Alvise Greggio", "role": "development", "sprint": "Sprint 1", "week": "Settimana 2", "week_number": 2, "week_start": "2026-11-16", "hours": 3.0},
-        # Settimana 3 - Sprint 2 (cambio ruoli!)
-        {"title": "Implementazione cruscotto ore", "url": None, "issue_number": 135, "member_login": "simonegiuliano", "member_name": "Simone Giuliano", "role": "administration", "sprint": "Sprint 2", "week": "Settimana 3", "week_number": 3, "week_start": "2026-11-23", "hours": 5.0},
-        {"title": "Architettura connettore KNX", "url": None, "issue_number": 136, "member_login": "username-sara", "member_name": "Sara Ballardin", "role": "design", "sprint": "Sprint 2", "week": "Settimana 3", "week_number": 3, "week_start": "2026-11-23", "hours": 4.0},
-        {"title": "Sviluppo client MCP base", "url": None, "issue_number": 137, "member_login": "username-tommaso", "member_name": "Tommaso Zorzetto", "role": "development", "sprint": "Sprint 2", "week": "Settimana 3", "week_number": 3, "week_start": "2026-11-23", "hours": 4.5},
-        {"title": "Coordinamento sprint 2", "url": None, "issue_number": 138, "member_login": "username-daniele", "member_name": "Daniele Nuzzaci", "role": "representative", "sprint": "Sprint 2", "week": "Settimana 3", "week_number": 3, "week_start": "2026-11-23", "hours": 4.0},
-        {"title": "Verifica Analisi dei Requisiti", "url": None, "issue_number": 139, "member_login": "username-shuhui", "member_name": "Shuhui Chen", "role": "verification", "sprint": "Sprint 2", "week": "Settimana 3", "week_number": 3, "week_start": "2026-11-23", "hours": 5.0},
-        {"title": "Test integrazione OAuth2", "url": None, "issue_number": 140, "member_login": "username-federico", "member_name": "Federico Temporin", "role": "development", "sprint": "Sprint 2", "week": "Settimana 3", "week_number": 3, "week_start": "2026-11-23", "hours": 4.0},
+        # Sprint 1 (2 settimane, Turno ruoli 1)
+        {"title": "Stesura bozza Analisi dei Requisiti", "url": None, "issue_number": 62, "member_login": "simonegiuliano", "member_name": "Simone Giuliano", "role": "analysis", "sprint": "Sprint 1", "sprint_number": 1, "sprint_start": "2026-11-09", "sprint_duration_days": 14, "hours": 7.5},
+        {"title": "Casi d'uso autenticazione", "url": None, "issue_number": 97, "member_login": "ballasa", "member_name": "Sara Ballardin", "role": "analysis", "sprint": "Sprint 1", "sprint_number": 1, "sprint_start": "2026-11-09", "sprint_duration_days": 14, "hours": 6.5},
+        {"title": "Casi d'uso struttura impianto", "url": None, "issue_number": 105, "member_login": "Pescatore68", "member_name": "Shuhui Chen", "role": "analysis", "sprint": "Sprint 1", "sprint_number": 1, "sprint_start": "2026-11-09", "sprint_duration_days": 14, "hours": 5.5},
+        {"title": "Setup CI/CD e repository", "url": None, "issue_number": 40, "member_login": "FedeEdu", "member_name": "Federico Temporin", "role": "administration", "sprint": "Sprint 1", "sprint_number": 1, "sprint_start": "2026-11-09", "sprint_duration_days": 14, "hours": 10.0},
+        {"title": "Coordinamento sprint 1", "url": None, "issue_number": 51, "member_login": "alvisegreggio", "member_name": "Alvise Greggio", "role": "representative", "sprint": "Sprint 1", "sprint_number": 1, "sprint_start": "2026-11-09", "sprint_duration_days": 14, "hours": 9.0},
+        {"title": "Verifica pr #78", "url": None, "issue_number": None, "member_login": "dan3Nuz", "member_name": "Daniele Nuzzaci", "role": "verification", "sprint": "Sprint 1", "sprint_number": 1, "sprint_start": "2026-11-09", "sprint_duration_days": 14, "hours": 5.0},
+        {"title": "Verifica struttura documenti", "url": None, "issue_number": 70, "member_login": "fantasiapic", "member_name": "Tommaso Zorzetto", "role": "verification", "sprint": "Sprint 1", "sprint_number": 1, "sprint_start": "2026-11-09", "sprint_duration_days": 14, "hours": 4.0},
+        # Sprint 2 (2 settimane, Turno ruoli 2)
+        {"title": "Implementazione cruscotto ore", "url": None, "issue_number": 135, "member_login": "simonegiuliano", "member_name": "Simone Giuliano", "role": "administration", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 14, "hours": 8.0},
+        {"title": "Architettura connettore KNX", "url": None, "issue_number": 136, "member_login": "ballasa", "member_name": "Sara Ballardin", "role": "representative", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 14, "hours": 6.0},
+        {"title": "Analisi requisiti estesa", "url": None, "issue_number": 137, "member_login": "alvisegreggio", "member_name": "Alvise Greggio", "role": "analysis", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 14, "hours": 9.0},
+        {"title": "Automazione registro modifiche", "url": None, "issue_number": 110, "member_login": "dan3Nuz", "member_name": "Daniele Nuzzaci", "role": "administration", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 14, "hours": 5.0},
+        {"title": "Verifica Analisi dei Requisiti", "url": None, "issue_number": 139, "member_login": "Pescatore68", "member_name": "Shuhui Chen", "role": "verification", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 14, "hours": 6.0},
+        # Sprint 3 (1 settimana, Turno ruoli 3)
+        {"title": "Studio server MCP", "url": None, "issue_number": 141, "member_login": "dan3Nuz", "member_name": "Daniele Nuzzaci", "role": "development", "sprint": "Sprint 3", "sprint_number": 3, "sprint_start": "2026-12-07", "sprint_duration_days": 7, "hours": 5.0},
+        {"title": "Progettazione adattatore KNX", "url": None, "issue_number": 142, "member_login": "ballasa", "member_name": "Sara Ballardin", "role": "design", "sprint": "Sprint 3", "sprint_number": 3, "sprint_start": "2026-12-07", "sprint_duration_days": 7, "hours": 4.5},
+        {"title": "Coordinamento sprint 3", "url": None, "issue_number": 143, "member_login": "Pescatore68", "member_name": "Shuhui Chen", "role": "representative", "sprint": "Sprint 3", "sprint_number": 3, "sprint_start": "2026-12-07", "sprint_duration_days": 7, "hours": 4.0},
+        {"title": "Verifica pr #141", "url": None, "issue_number": None, "member_login": "FedeEdu", "member_name": "Federico Temporin", "role": "verification", "sprint": "Sprint 3", "sprint_number": 3, "sprint_start": "2026-12-07", "sprint_duration_days": 7, "hours": 3.0},
+        # Sprint 4 (1 settimana, stesso Turno ruoli 3!)
+        {"title": "Prototipo client MCP", "url": None, "issue_number": 144, "member_login": "dan3Nuz", "member_name": "Daniele Nuzzaci", "role": "development", "sprint": "Sprint 4", "sprint_number": 4, "sprint_start": "2026-12-14", "sprint_duration_days": 7, "hours": 5.5},
+        {"title": "Specifiche interfaccia API", "url": None, "issue_number": 145, "member_login": "ballasa", "member_name": "Sara Ballardin", "role": "design", "sprint": "Sprint 4", "sprint_number": 4, "sprint_start": "2026-12-14", "sprint_duration_days": 7, "hours": 4.0},
+        {"title": "Verifica prototipo MCP", "url": None, "issue_number": 146, "member_login": "FedeEdu", "member_name": "Federico Temporin", "role": "verification", "sprint": "Sprint 4", "sprint_number": 4, "sprint_start": "2026-12-14", "sprint_duration_days": 7, "hours": 4.0},
     ]
 
 
@@ -261,15 +423,19 @@ def main() -> None:
             sys.exit("Errore: imposta la variabile d'ambiente GH_PROJECT_TOKEN (con permesso read:project).")
         project_title, entries = extract_items(config, token)
 
+    sprints = build_sprint_schedule(config, entries)
+
     output = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "is_mock": args.mock,
         "project_title": project_title,
         "budget": {
             "project_weeks": config["project_weeks"],
+            "project_start_date": config.get("project_start_date", "2026-11-09"),
             "target_hours_per_member": config["target_hours_per_member"],
             "max_hours_per_member": config.get("max_hours_per_member", 95),
             "total_budget_eur": config["total_budget_eur"],
+            "sprints": sprints,
             "roles": config["roles"],
         },
         "members": config["members"],
@@ -339,13 +505,13 @@ def _render_gauge_card(
   </g>"""
 
 
-def generate_readme_gauges() -> None:
+def generate_readme_gauges(root: Path | None = None) -> None:
     import json
     import re
     from datetime import datetime
     from pathlib import Path
 
-    root = Path(__file__).resolve().parent.parent
+    root = root or Path(__file__).resolve().parent.parent
     data_path = root / "website" / "dashboard" / "data.json"
     svg_path = root / "assets" / "dashboard-kpi.svg"
     readme_path = root / "README.md"
@@ -353,9 +519,12 @@ def generate_readme_gauges() -> None:
     raw = json.loads(data_path.read_text(encoding="utf-8"))
     budget = raw["budget"]
     roles = budget["roles"]
+    project_start = budget.get("project_start_date", "2026-11-09")
     valid_entries = [
         e for e in raw.get("entries", [])
-        if e.get("role") in roles and (e.get("week_number") or 0) >= 1
+        if e.get("role") in roles
+        and (e.get("sprint_number") or 0) >= 1
+        and (not e.get("sprint_start") or e["sprint_start"] >= project_start)
     ]
 
     total_planned_hours = sum(r["total_hours"] for r in roles.values())
