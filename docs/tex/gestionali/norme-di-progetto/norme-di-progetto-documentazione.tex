@@ -547,9 +547,11 @@ Quando un'attività si protrae su più \textit{sprint}, l'\textit{issue} reale s
 Tutte le attività registrate tramite \textit{issue} in stato \textit{draft} nella vista \texttt{Rendicontazione ore} — sia per gli \textit{sprint} intermedi di attività multi-sprint, sia per attività prive di un'\textit{issue} autonoma come le verifiche di Pull Request — seguono queste regole, poiché le \textit{draft} su GitHub Projects non supportano le label di repository:
 \begin{itemize}
     \item \textbf{Campi obbligatori}: valorizzare \textbf{Assegnatario}, \textbf{Sprint}, \textbf{Ore produttive} e lo stato \texttt{Done}.
-    \item \textbf{Indicazione del ruolo}: specificare il ruolo nel titolo tramite un tag tra parentesi quadre o tonde con il nome del ruolo in italiano o in inglese (ad esempio \texttt{[Analista]}, \texttt{[Programmatore]}, \texttt{[Verificatore]} oppure \texttt{[analysis]}, \texttt{[development]}, \texttt{[verification]}), oppure tramite l'eventuale campo \texttt{Ruolo} sulla board.
-    \item \textbf{Verifiche di Pull Request}: possono utilizzare sia la convenzione generale (ad esempio \texttt{[Verificatore] Revisione PR \#140}), sia il formato dedicato \texttt{Verifica PR \#<numero>} / \texttt{Verifica pr \#<numero>}, riconosciuto automaticamente come ruolo \texttt{verification}.
+    \item \textbf{Indicazione del ruolo}: specificare il ruolo nel titolo tramite un tag tra parentesi quadre o tonde con il nome del ruolo in italiano o in inglese (ad esempio \texttt{[Analista]}, \texttt{[Programmatore]}, \texttt{[Verificatore]} oppure \texttt{[analysis]}, \texttt{[development]}, \texttt{[verification]}). Un esempio di titolo corretto per una draft issue è: \texttt{[Analista] Issue \#100 Sprint 2}. È corretto anche un altro titolo, purché contenga il ruolo tra parentesi quadre o tonde.
+    \item \textbf{Verifiche di Pull Request}: analogamente al punto precedente, i verificatori devono utilizzare la stessa convenzione generale (ad esempio \texttt{[Verificatore] Verifica PR \#140}).
 \end{itemize}
+
+\noindent{\footnotesize \textit{Nota:} a partire dal 2026-12-04 i verificatori si adattano alla procedura generale prevista per le \textit{draft issue} tramite tag di ruolo nel titolo; in precedenza le verifiche di Pull Request venivano registrate senza tag di ruolo, utilizzando obbligatoriamente il formato \texttt{Verifica pr \#<numero>} (tuttora supportato per retrocompatibilità sulle voci storiche).}
 
 \subsection{Aggiornamento e verifiche}
 
