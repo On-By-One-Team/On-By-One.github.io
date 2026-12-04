@@ -22,6 +22,7 @@ def make_field_values(
     sprint: str | None = "Sprint 2",
     sprint_start: str | None = "2026-11-23",
     sprint_duration: int | None = 14,
+    role: str | None = None,
     hours: float | None = 4.0,
 ) -> dict:
     nodes = []
@@ -36,6 +37,8 @@ def make_field_values(
         if sprint_duration is not None:
             item["duration"] = sprint_duration
         nodes.append(item)
+    if role is not None:
+        nodes.append({"name": role, "field": {"name": "Ruolo"}})
     return {"nodes": nodes}
 
 
@@ -152,6 +155,59 @@ class FetchDashboardDataTests(unittest.TestCase):
         self.assertEqual(entries[0]["sprint"], "Sprint 1")
         self.assertEqual(entries[0]["sprint_number"], 1)
         self.assertEqual(entries[0]["sprint_duration_days"], 14)
+
+    def test_multi_sprint_draft_issue_supports_all_roles_and_optional_sprint_tag(self):
+        cases = [
+            ("[Responsabile] Coordinamento #101", "representative"),
+            ("[Amministratore] Workflow #102", "administration"),
+            ("[Analista] Casi d'uso #105", "analysis"),
+            ("[design] Architettura #106", "design"),
+            ("(Programmatore) Client MCP #141", "development"),
+            ("[Verificatore] Revisione PR #140", "verification"),
+        ]
+        for title, expected_role in cases:
+            with self.subTest(title=title):
+                node = make_draft_node(
+                    title,
+                    assignees=["simonegiuliano"],
+                    sprint="Sprint 3",
+                    sprint_start="2026-12-14",
+                    sprint_duration=7,
+                    hours=3.5,
+                )
+                entries, skip = fetch_dashboard_data.parse_project_item(node, self.config)
+                self.assertIsNone(skip)
+                self.assertEqual(entries[0]["role"], expected_role)
+                self.assertEqual(entries[0]["sprint_number"], 3)
+                self.assertEqual(entries[0]["hours"], 3.5)
+
+        field_role_draft = make_draft_node(
+            "Lavoro Sprint 3 su #150",
+            assignees=["FedeEdu"],
+            sprint="Sprint 3",
+            sprint_start="2026-12-14",
+            sprint_duration=7,
+            role="Programmatore",
+            hours=4.0,
+        )
+        entries, skip = fetch_dashboard_data.parse_project_item(
+            field_role_draft, self.config
+        )
+        self.assertIsNone(skip)
+        self.assertEqual(entries[0]["role"], "development")
+
+        tag_sprint_fallback = make_draft_node(
+            "[Analista, sprint-3] #105 - parte 1",
+            assignees=["ballasa"],
+            sprint=None,
+            hours=2.5,
+        )
+        entries, skip = fetch_dashboard_data.parse_project_item(
+            tag_sprint_fallback, self.config
+        )
+        self.assertIsNone(skip)
+        self.assertEqual(entries[0]["role"], "analysis")
+        self.assertEqual(entries[0]["sprint_number"], 3)
 
     def test_sprint_field_wins_over_label_and_label_works_as_fallback(self):
         both = make_issue_node(

@@ -20,7 +20,10 @@ GRAPHQL_URL = "https://api.github.com/graphql"
 
 SPRINT_LABEL_RE = re.compile(r"^sprint-(\d+)$", re.IGNORECASE)
 SPRINT_FIELD_RE = re.compile(r"^sprint[-_\s]*(\d+)$", re.IGNORECASE)
+INLINE_SPRINT_RE = re.compile(r"\bsprint[-_\s]*(\d+)\b", re.IGNORECASE)
+# Fallback retrocompatibile per le Draft Issue storiche "Verifica pr #..." prive di tag [Verificatore]
 DRAFT_VERIFICATION_RE = re.compile(r"\bverifica\b.*\bpr\b", re.IGNORECASE)
+DRAFT_TAG_GROUP_RE = re.compile(r"\[([^\]]+)\]|\(([^)]+)\)")
 
 QUERY = """
 query($org: String!, $number: Int!, $cursor: String) {
@@ -115,6 +118,17 @@ def graphql_request(token: str, variables: dict) -> dict:
     return data["data"]
 
 
+def build_role_aliases(config: dict) -> dict[str, str]:
+    """Map canonical role keys and localized labels (lowercased) to canonical role keys."""
+    aliases: dict[str, str] = {}
+    for role_key, role_cfg in config["roles"].items():
+        aliases[role_key.lower()] = role_key
+        label = (role_cfg.get("label") or "").strip().lower()
+        if label:
+            aliases[label] = role_key
+    return aliases
+
+
 def parse_sprint_number(raw_value: str | None, *, strict_label: bool = False) -> int | None:
     if not raw_value:
         return None
@@ -123,7 +137,50 @@ def parse_sprint_number(raw_value: str | None, *, strict_label: bool = False) ->
     return int(match.group(1)) if match else None
 
 
-def parse_project_item(node: dict, config: dict) -> tuple[list[dict], str | None]:
+def parse_draft_tags(title: str, role_aliases: dict[str, str]) -> tuple[str | None, int | None]:
+    """Extract optional role and sprint number from tags like [Analista] or [analysis, sprint-3] in a draft title."""
+    role: str | None = None
+    sprint_number: int | None = None
+
+    for match in DRAFT_TAG_GROUP_RE.finditer(title or ""):
+        raw_group = (match.group(1) or match.group(2) or "").strip()
+        if not raw_group:
+            continue
+
+        for part in re.split(r"[,;|/]+", raw_group):
+            cleaned = part.strip()
+            if not cleaned:
+                continue
+            low = cleaned.lower()
+            if role is None and low in role_aliases:
+                role = role_aliases[low]
+                continue
+            if sprint_number is None:
+                parsed_sprint = parse_sprint_number(cleaned)
+                if parsed_sprint is not None:
+                    sprint_number = parsed_sprint
+                    continue
+            for token in cleaned.split():
+                tok_low = token.lower()
+                if role is None and tok_low in role_aliases:
+                    role = role_aliases[tok_low]
+                elif sprint_number is None:
+                    parsed_sprint = parse_sprint_number(token)
+                    if parsed_sprint is not None:
+                        sprint_number = parsed_sprint
+            if sprint_number is None:
+                inline_match = INLINE_SPRINT_RE.search(cleaned)
+                if inline_match:
+                    sprint_number = int(inline_match.group(1))
+
+    return role, sprint_number
+
+
+def parse_project_item(
+    node: dict,
+    config: dict,
+    role_aliases: dict[str, str] | None = None,
+) -> tuple[list[dict], str | None]:
     """Convert a GitHub Project item node into dashboard entries or a skip reason."""
     content = node.get("content")
     if not content:
@@ -131,8 +188,11 @@ def parse_project_item(node: dict, config: dict) -> tuple[list[dict], str | None
 
     fields_cfg = config["fields"]
     sprint_field_name = fields_cfg.get("sprint", "Sprint")
+    role_field_name = fields_cfg.get("role", "Ruolo")
     project_start_date = config.get("project_start_date", "2026-11-09")
     known_roles = set(config["roles"].keys())
+    if role_aliases is None:
+        role_aliases = build_role_aliases(config)
     members_map = config["members"]
 
     status = None
@@ -140,6 +200,7 @@ def parse_project_item(node: dict, config: dict) -> tuple[list[dict], str | None
     sprint_number = None
     sprint_start = None
     sprint_duration_days = None
+    field_role = None
     hours = 0.0
 
     for fv in node.get("fieldValues", {}).get("nodes", []):
@@ -159,6 +220,10 @@ def parse_project_item(node: dict, config: dict) -> tuple[list[dict], str | None
                 sprint_start = fv["startDate"]
             if fv.get("duration") is not None:
                 sprint_duration_days = int(fv["duration"])
+        elif field_name == role_field_name:
+            raw_role = (fv.get("name") or fv.get("text") or "").strip().lower()
+            if raw_role in role_aliases:
+                field_role = role_aliases[raw_role]
 
     if hours <= 0:
         return [], None
@@ -184,16 +249,22 @@ def parse_project_item(node: dict, config: dict) -> tuple[list[dict], str | None
         elif low in known_roles:
             role = low
 
-    # Fallback transitorio alle vecchie label sprint-X se il campo Sprint in board non è compilato
+    title = content.get("title", "Senza titolo")
+    tag_role, tag_sprint_number = parse_draft_tags(title, role_aliases) if is_draft else (None, None)
+
+    # Fallback transitorio alle vecchie label sprint-X (o al tag della draft) se il campo Sprint in board manca
     if sprint_number is None:
-        sprint_number = label_sprint_number
+        sprint_number = label_sprint_number if label_sprint_number is not None else tag_sprint_number
 
     if sprint_number is None or sprint_number < 1:
         return [], "no_sprint"
 
-    title = content.get("title", "Senza titolo")
     if is_draft and role is None:
-        if DRAFT_VERIFICATION_RE.search(title):
+        if field_role is not None:
+            role = field_role
+        elif tag_role is not None:
+            role = tag_role
+        elif DRAFT_VERIFICATION_RE.search(title):
             role = "verification"
 
     if role is None:
@@ -328,6 +399,7 @@ def build_sprint_schedule(config: dict, entries: list[dict]) -> list[dict]:
 def extract_items(config: dict, token: str) -> tuple[str, list[dict]]:
     org = config["org"]
     number = config["project_number"]
+    role_aliases = build_role_aliases(config)
 
     cursor = None
     project_title = "Rendicontazione ore"
@@ -345,7 +417,7 @@ def extract_items(config: dict, token: str) -> tuple[str, list[dict]]:
 
         items = project["items"]
         for node in items["nodes"]:
-            item_entries, skip_reason = parse_project_item(node, config)
+            item_entries, skip_reason = parse_project_item(node, config, role_aliases)
             title = (node.get("content") or {}).get("title", "Senza titolo")
             if skip_reason == "no_sprint":
                 skipped_no_sprint.append(title)
