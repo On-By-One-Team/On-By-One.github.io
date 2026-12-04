@@ -136,19 +136,21 @@ const buildFallbackSprintSchedule = (validEntries, projectWeeks) => {
         num += 1;
     }
 
+    const sprintsPerCycle = Math.max(1, Number(rawData.budget.role_sprints_per_cycle) || 2);
     let cycleNum = 1;
-    let weeksInCycle = 0;
+    let sprintsInCycle = 0;
     schedule.forEach((sp) => {
-        const span = sp.weeks.length;
-        if (weeksInCycle > 0 && weeksInCycle + span > 2) {
-            cycleNum += 1;
-            weeksInCycle = 0;
+        if (sp.number <= 2) {
+            sp.role_cycle = sp.number;
+            cycleNum = sp.number + 1;
+            sprintsInCycle = 0;
+            return;
         }
         sp.role_cycle = cycleNum;
-        weeksInCycle += span;
-        if (weeksInCycle >= 2) {
+        sprintsInCycle += 1;
+        if (sprintsInCycle >= sprintsPerCycle) {
             cycleNum += 1;
-            weeksInCycle = 0;
+            sprintsInCycle = 0;
         }
     });
 
@@ -189,9 +191,10 @@ const buildRoleCycles = (schedule) => {
             const wkTxt = c.weeks.length === 1
                 ? `Sett. ${c.weeks[0]}`
                 : `Sett. ${c.weeks[0]}–${c.weeks[c.weeks.length - 1]}`;
+            const customLabel = c.sprints.find((s) => s.role_cycle_label)?.role_cycle_label;
             return {
                 ...c,
-                label: `Turno ${c.number}`,
+                label: customLabel || `Turno ${c.number}`,
                 sprintRangeLabel: sprintTxt,
                 weekRangeLabel: wkTxt,
                 start: firstSp.start || null,
@@ -822,7 +825,7 @@ const render = () => {
         trendDescEl.textContent = currentMode === "block"
             ? "Confronto sui 5 blocchi da 4 settimane rispetto alle ore rendicontate"
             : currentMode === "cycle"
-                ? "Confronto sui turni di rotazione ruoli (2 settimane) rispetto alle ore rendicontate"
+                ? "Confronto sui turni di rotazione ruoli rispetto alle ore rendicontate"
                 : "Andamento su tutti gli sprint pianificati (considerando la durata effettiva di ciascuno sprint)";
 
         chartDatasets = [

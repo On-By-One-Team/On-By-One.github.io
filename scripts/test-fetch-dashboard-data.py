@@ -273,7 +273,7 @@ class FetchDashboardDataTests(unittest.TestCase):
         self.assertGreaterEqual(max(schedule[-1]["weeks"]), 20)
 
     def test_schedule_role_cycle_handles_mid_project_two_week_exception(self):
-        # Sprint 5 (1 sett.) poi eccezione Sprint 6 (2 sett.): non accorpa in un turno da 3 sett.
+        # Anche se uno sprint dura più di una settimana (Sprint 6 = 2 sett.), il turno resta di 2 sprint (S5+S6)
         entries = [
             {"sprint_number": 5, "sprint_start": "2026-12-28", "sprint_duration_days": 7},
             {"sprint_number": 6, "sprint_start": "2027-01-04", "sprint_duration_days": 14},
@@ -284,9 +284,27 @@ class FetchDashboardDataTests(unittest.TestCase):
         self.assertEqual(by_num[5]["weeks"], [7])
         self.assertEqual(by_num[5]["role_cycle"], 4)
         self.assertEqual(by_num[6]["weeks"], [8, 9])
-        self.assertEqual(by_num[6]["role_cycle"], 5)
+        self.assertEqual(by_num[6]["role_cycle"], 4)
         self.assertEqual(by_num[7]["weeks"], [10])
-        self.assertEqual(by_num[7]["role_cycle"], 6)
+        self.assertEqual(by_num[7]["role_cycle"], 5)
+
+    def test_schedule_supports_custom_role_cycles_override(self):
+        cfg_custom = json.loads(json.dumps(self.config))
+        cfg_custom["role_cycles"] = [
+            {"cycle": 1, "sprints": [1]},
+            {"cycle": 2, "sprints": [2]},
+            {"cycle": 3, "sprints": [3, 4, 5], "label": "Turno Ponte"},
+            {"cycle": 4, "sprints": [6]},
+        ]
+        schedule = fetch_dashboard_data.build_sprint_schedule(cfg_custom, [])
+        by_num = {s["number"]: s for s in schedule}
+
+        self.assertEqual(by_num[3]["role_cycle"], 3)
+        self.assertEqual(by_num[5]["role_cycle"], 3)
+        self.assertEqual(by_num[5]["role_cycle_label"], "Turno Ponte")
+        self.assertEqual(by_num[6]["role_cycle"], 4)
+        self.assertEqual(by_num[7]["role_cycle"], 5)
+        self.assertEqual(by_num[8]["role_cycle"], 5)
 
     def test_schedule_handles_scalar_weeks_in_config(self):
         cfg_scalar = dict(self.config)

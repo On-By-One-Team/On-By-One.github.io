@@ -373,25 +373,43 @@ def build_sprint_schedule(config: dict, entries: list[dict]) -> list[dict]:
         )
         num += 1
 
-    # Assegna i cicli di rotazione ruoli (~2 settimane), gestendo eventuali sprint estesi
-    cycle_num = 1
-    weeks_in_cycle = 0
+    # Assegna i cicli di rotazione ruoli: usa role_cycles/role_cycle espliciti se presenti,
+    # altrimenti raggruppa automaticamente ogni role_sprints_per_cycle sprint (default: 2 sprint).
+    sprints_per_cycle = max(1, int(config.get("role_sprints_per_cycle", 2)))
+    cycle_from_list: dict[int, int] = {}
+    cycle_labels: dict[int, str] = {}
+    for idx, rc in enumerate(config.get("role_cycles", []), start=1):
+        c_num = int(rc.get("cycle") or idx)
+        if rc.get("label"):
+            cycle_labels[c_num] = str(rc["label"])
+        for sp_num in rc.get("sprints", []):
+            cycle_from_list[int(sp_num)] = c_num
+
+    max_assigned_cycle = 0
+    current_auto_cycle = 1
+    sprints_in_auto_cycle = 0
+
     for item in schedule:
-        explicit = item.pop("explicit_role_cycle", None)
-        span = len(item["weeks"])
+        explicit_from_sprint = item.pop("explicit_role_cycle", None)
+        explicit = cycle_from_list.get(item["number"])
+        if explicit is None and explicit_from_sprint is not None:
+            explicit = int(explicit_from_sprint)
+
         if explicit is not None:
             item["role_cycle"] = int(explicit)
-            cycle_num = int(explicit) + 1
-            weeks_in_cycle = 0
+            if item["role_cycle"] in cycle_labels:
+                item["role_cycle_label"] = cycle_labels[item["role_cycle"]]
+            max_assigned_cycle = max(max_assigned_cycle, item["role_cycle"])
+            sprints_in_auto_cycle = 0
             continue
-        if weeks_in_cycle > 0 and weeks_in_cycle + span > 2:
-            cycle_num += 1
-            weeks_in_cycle = 0
-        item["role_cycle"] = cycle_num
-        weeks_in_cycle += span
-        if weeks_in_cycle >= 2:
-            cycle_num += 1
-            weeks_in_cycle = 0
+
+        if sprints_in_auto_cycle == 0:
+            current_auto_cycle = max_assigned_cycle + 1
+        item["role_cycle"] = current_auto_cycle
+        max_assigned_cycle = max(max_assigned_cycle, current_auto_cycle)
+        sprints_in_auto_cycle += 1
+        if sprints_in_auto_cycle >= sprints_per_cycle:
+            sprints_in_auto_cycle = 0
 
     return schedule
 
@@ -504,6 +522,7 @@ def main() -> None:
         "budget": {
             "project_weeks": config["project_weeks"],
             "project_start_date": config.get("project_start_date", "2026-11-09"),
+            "role_sprints_per_cycle": config.get("role_sprints_per_cycle", 2),
             "target_hours_per_member": config["target_hours_per_member"],
             "max_hours_per_member": config.get("max_hours_per_member", 95),
             "total_budget_eur": config["total_budget_eur"],
