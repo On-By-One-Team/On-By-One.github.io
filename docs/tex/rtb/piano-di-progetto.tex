@@ -144,7 +144,7 @@
 				On-By-One \newline
 				Prof. Tullio Vardanega \newline
 				Prof. Riccardo Cardin \newline
-				Vimar S.P.A.                                                                                                      \\
+				Vimar S.p.A.                                                                                                      \\
 				\hline
 			\end{tabularx}
 			\arrayrulecolor{black}
@@ -176,6 +176,8 @@
 			\multicolumn{1}{c|}{\textbf{Autore}}      &
 			\multicolumn{1}{c|}{\textbf{Descrizione}} &
 			\multicolumn{1}{c|}{\textbf{Verificatore}} \\
+			\hline
+			- & - & - & Aggiornamento modello sprint, rotazione ruoli e rendicontazione oraria & - \\
 			\hline
 			1.0.0 & 2026-11-23 & Alvise Greggio & Compilate sezioni su rischi e pianificazione, aggiunto attività sprint 1 & Sara Ballardin \\
 			\hline
@@ -264,7 +266,7 @@
 	
 	\rischio{RO-3}{Ore non registrate in tempo}
 	{Registrazioni tardive o mancanti falserebbero il consuntivo di periodo.}
-	{Le ore si registrano entro il giorno dell'incontro fisso (il lunedì); il responsabile si assicura ogni settimana che tutti abbiano rendicontato correttamente le proprie ore.}
+	{Le ore si registrano al completamento delle attività e, per quelle multi-\textit{sprint}, alla chiusura di ciascuno \textit{sprint} intermedio; il responsabile verifica periodicamente la completezza dei dati nel cruscotto.}
 	{Media}{Medio}
 	
 	\subsection{Rischi legati a requisiti e comunicazione}
@@ -302,13 +304,13 @@
 	\section{Pianificazione generale}
 	
 	\subsection{Modello di sviluppo}
-	Il gruppo adotta un approccio \textit{Agile} ispirato a \textit{Scrum}. Il lavoro è diviso in \textit{sprint} di due settimane, allineati ai \textit{SAL} con Vimar S.p.A. per le prime quattro settimane, dopodiché gli \textit{sprint} diventano settimanali (rotazione dei ruoli non obbligatoria). Fino al \textit{PoC} i \textit{SAL} durano 60 minuti ogni due settimane, su \textit{Teams} o in presenza su richiesta; dopo il \textit{PoC} durano 30 minuti ogni settimana.
+	Il gruppo adotta un approccio \textit{Agile} ispirato a \textit{Scrum}. Il lavoro è suddiviso inizialmente in due \textit{sprint} estesi (\textit{Sprint} 1 di due settimane fino al 2026-11-22 e \textit{Sprint} 2 esteso fino al 2026-12-13), dopodiché gli \textit{sprint} assumono cadenza settimanale e il cambio ruoli avviene ogni due settimane; qualora gli \textit{sprint} abbiano durata superiore a una settimana, i ruoli restano di norma invariati per due \textit{sprint}, mantenendo comunque la cadenza dei turni facilmente configurabile nel cruscotto in base alle decisioni del team. Fino al \textit{PoC} i \textit{SAL} durano 60 minuti ogni due settimane, su \textit{Teams} o in presenza su richiesta; dopo il \textit{PoC} durano 30 minuti ogni settimana.
 	
 	Ogni \textit{sprint} prevede:
 	\begin{itemize}
 		\item \textbf{Pianificazione}: scelta delle attività dal \textit{backlog}, tenuto sulla \textit{board} \textit{GitHub} del progetto;
 		\item \textbf{Esecuzione e verifica}: le attività sono svolte dai membri e verificate da una persona diversa dall'autore;
-		\item \textbf{Consuntivazione}: ad ogni settimana (fine \textit{sprint} se settimanale e metà \textit{sprint} se bisettimanale) si riportano le ore effettive e si aggiorna il preventivo a finire;
+		\item \textbf{Consuntivazione}: a fine \textit{sprint} (e settimanalmente in caso di \textit{sprint} estesi) si riportano le ore effettive sul cruscotto e si aggiorna il preventivo a finire;
 		\item \textbf{Retrospettiva}: riunione interna, verbalizzata, su punti di forza, difficoltà e azioni correttive.
 	\end{itemize}
 	Il modello è scelto perché i requisiti vanno chiariti progressivamente, la proponente offre \textit{feedback} frequenti e un gruppo senza esperienza quale siamo deve poter correggere il più presto possibile le proprie stime. I verbali degli incontri esterni sono controllati e firmati su \textit{Round Review}, la piattaforma di Vimar S.p.A..
@@ -371,12 +373,12 @@
 			]{2026-11-09}{2027-01-17}
 			\gantttitlecalendar{year, month=name} \\
 			\ganttbar{\textit{Sprint} 1}{2026-11-09}{2026-11-22} \\
-			\ganttbar{\textit{Sprint} 2}{2026-11-23}{2026-12-06} \\
-			\ganttbar{\textit{Sprint} 3}{2026-12-07}{2026-12-13} \\
-			\ganttbar{\textit{Sprint} 4}{2026-12-14}{2026-12-20} \\
-			\ganttbar{\textit{Sprint} 5}{2026-12-21}{2026-12-27} \\
-			\ganttbar{\textit{Sprint} 6}{2026-12-28}{2027-01-03} \\
-			\ganttbar{\textit{Sprint} 7}{2027-01-04}{2027-01-10} \\
+			\ganttbar{\textit{Sprint} 2}{2026-11-23}{2026-12-13} \\
+			\ganttbar{\textit{Sprint} 3}{2026-12-14}{2026-12-20} \\
+			\ganttbar{\textit{Sprint} 4}{2026-12-21}{2026-12-27} \\
+			\ganttbar{\textit{Sprint} 5}{2026-12-28}{2027-01-03} \\
+			\ganttbar{\textit{Sprint} 6}{2027-01-04}{2027-01-10} \\
+			\ganttbar{\textit{Sprint} 7}{2027-01-11}{2027-01-17} \\
 			%possibili valori da modificare per coerenza
 			\ganttbar{Analisi dei requisiti}{2026-11-09}{2026-12-18} \\
 			\ganttbar{Studio tecnologie e \textit{PoC}}{2026-11-16}{2027-01-03} \\
@@ -412,9 +414,9 @@
 	I macro-periodi reali (analisi, \textit{RTB} e seguenti) non coincidono con le cinque tabelle da quattro settimane della candidatura. Le ore verranno quindi ridistribuite sui periodi effettivi senza cambiare i totali per ruolo né il costo complessivo; la differenza sarà spiegata qui. \ds
 	
 	\subsection{Meccanismi di controllo e rendicontazione}
-	\paragraph{Registrazione.} Ogni membro scrive le proprie ore su una vista dedicata chiamata "rendicontazione ore" su \textit{GitHub}, indicando, a partire dall'\textit{issue} collegata, ore produttive, settimana in cui si è svolta l'attività e aggiungendo le etichette del caso. Si registra al più tardi il lunedì, giorno dell'incontro fisso.
+	\paragraph{Registrazione.} Ogni membro scrive le proprie ore nella vista dedicata \texttt{Rendicontazione ore} su \textit{GitHub Projects}, indicando, a partire dall'\textit{issue} collegata, ore produttive, \textit{sprint} di riferimento tramite l'apposito campo \texttt{Sprint} ed etichetta di ruolo. Qualora un'\textit{issue} si estenda su più \textit{sprint}, l'\textit{issue} reale rimane unica: per gli \textit{sprint} precedenti a quello di completamento le ore parziali vengono registrate tramite apposita \textit{issue} in stato \textit{draft} secondo le convenzioni delle \textit{Norme di Progetto}, lasciando sull'\textit{issue} reale alla chiusura le sole ore residue dell'ultimo \textit{sprint}.
 	
-	\paragraph{Controllo.} Il responsabile si assicura ad ogni incontro settimanale che tutti i componenti del gruppo abbiano riempito la tabella di rendicontazione ore adeguatamente.
+	\paragraph{Controllo.} Il responsabile si assicura ad ogni incontro settimanale e a fine \textit{sprint} che tutti i componenti del gruppo abbiano riempito la tabella di rendicontazione ore adeguatamente, verificando l'andamento rispetto al preventivo maturato sul cruscotto.
 	
 	\paragraph{Consuntivo e preventivo a finire.} A fine \textit{sprint} il consuntivo si ottiene sommando le ore per membro e ruolo e applicando le tariffe. Il preventivo a finire è la differenza tra il preventivo e quanto già speso, per ruolo, in ore e in euro; si verifica che il totale resti entro 620 ore e 12.840 euro.
 	

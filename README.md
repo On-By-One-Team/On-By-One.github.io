@@ -8,7 +8,7 @@
 <p>I documenti possono essere consultati tramite il nostro <a href="https://on-by-one-team.github.io/On-By-One.github.io/"><strong>sito internet dedicato</strong></a>.</p>
 
 <h2>Cruscotto Ore e Budget</h2>
-<p>Lo stato di avanzamento dettagliato (con filtri per settimana, sprint, blocco e ripartizione per membro) è consultabile sul <a href="https://on-by-one-team.github.io/On-By-One.github.io/dashboard/"><strong>cruscotto interattivo</strong></a>.</p>
+<p>Lo stato di avanzamento dettagliato (con filtri per sprint, turno ruoli, blocco e ripartizione per membro) è consultabile sul <a href="https://on-by-one-team.github.io/On-By-One.github.io/dashboard/"><strong>cruscotto interattivo</strong></a>.</p>
 <!-- DASHBOARD-SUMMARY:START -->
 <p align="center">
   <img src="assets/dashboard-kpi.svg" alt="Avanzamento ore e consumo budget" width="760">
