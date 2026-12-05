@@ -13,7 +13,7 @@
 <p align="center">
   <img src="assets/dashboard-kpi.svg" alt="Avanzamento ore e consumo budget" width="760">
 </p>
-<p align="center"><sub>Dati complessivi di progetto · Aggiornato il 04/12/2026 02:52 UTC</sub></p>
+<p align="center"><sub>Dati complessivi di progetto · Aggiornato il 05/12/2026 10:15 UTC</sub></p>
 <!-- DASHBOARD-SUMMARY:END -->
 
 <h2>Contatti</h2>

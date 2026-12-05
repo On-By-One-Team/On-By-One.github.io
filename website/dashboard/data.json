@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T02:52:30.340075+00:00",
+  "generated_at": "2026-12-05T10:15:31.061585+00:00",
   "is_mock": false,
   "project_title": "@On-By-One's Dashboard",
   "budget": {
@@ -110,6 +110,32 @@
       "week_number": 3,
       "week_start": "2026-11-23",
       "hours": 0.12
+    },
+    {
+      "title": "Aggiornamento workflow introducendo draft issue",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/157",
+      "issue_number": 157,
+      "member_login": "dan3Nuz",
+      "member_name": "Daniele Nuzzaci",
+      "role": "administration",
+      "sprint": "Sprint 2",
+      "week": "Settimana 4",
+      "week_number": 4,
+      "week_start": "2026-11-30",
+      "hours": 0.5
+    },
+    {
+      "title": "Correzione rendicontazione oraria per issue lunghe",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/156",
+      "issue_number": 156,
+      "member_login": "dan3Nuz",
+      "member_name": "Daniele Nuzzaci",
+      "role": "administration",
+      "sprint": "Sprint 2",
+      "week": "Settimana 4",
+      "week_number": 4,
+      "week_start": "2026-11-30",
+      "hours": 0.5
     },
     {
       "title": "Correzioni sito web",
