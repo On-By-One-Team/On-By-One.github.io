@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T11:00:06.508545+00:00",
+  "generated_at": "2026-12-07T15:02:49.706067+00:00",
   "is_mock": false,
   "project_title": "@On-By-One's Dashboard",
   "budget": {
@@ -138,6 +138,32 @@
       "hours": 0.5
     },
     {
+      "title": "Aggiunta di PlantUML tra gli strumenti di lavoro",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/127",
+      "issue_number": 127,
+      "member_login": "simonegiuliano",
+      "member_name": "Simone Giuliano",
+      "role": "administration",
+      "sprint": "Sprint 2",
+      "week": "Settimana 4",
+      "week_number": 4,
+      "week_start": "2026-11-30",
+      "hours": 2.5
+    },
+    {
+      "title": "Aggiornamento norme di progetto per funzionamento cruscotto",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/147",
+      "issue_number": 147,
+      "member_login": "simonegiuliano",
+      "member_name": "Simone Giuliano",
+      "role": "administration",
+      "sprint": "Sprint 2",
+      "week": "Settimana 4",
+      "week_number": 4,
+      "week_start": "2026-11-30",
+      "hours": 0.25
+    },
+    {
       "title": "Correzioni sito web",
       "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/100",
       "issue_number": 100,
@@ -253,6 +279,19 @@
       "week_number": 3,
       "week_start": "2026-11-23",
       "hours": 0.12
+    },
+    {
+      "title": "Individuazione e implementazioni strumenti per cruscotto",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/108",
+      "issue_number": 108,
+      "member_login": "simonegiuliano",
+      "member_name": "Simone Giuliano",
+      "role": "administration",
+      "sprint": "Sprint 2",
+      "week": "Settimana 3",
+      "week_number": 3,
+      "week_start": "2026-11-23",
+      "hours": 3.0
     },
     {
       "title": "Modifica norme di progetto documentazione per coerenza alla modifica dell'automazione delle tabelle di tracciabilità documenti",
