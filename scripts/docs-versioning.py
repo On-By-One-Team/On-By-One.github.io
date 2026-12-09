@@ -477,10 +477,17 @@ def update_pr(args: argparse.Namespace) -> int:
 
 def update_review(args: argparse.Namespace) -> int:
     verifier = author_name(args.reviewer_id)
+    author_id = getattr(args, "author_id", "")
     changed = False
     for path in versioned_documents(args.base_sha, args.head_sha):
         recipient_type = resolve_recipient_type(path, args.recipient_type)
         version = next_version(path, args.pr_number, args.kind, args.state)
+        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+        start, end = registry_bounds(lines)
+        if marker_line(lines, start, end, args.pr_number) is None and author_id:
+            changed |= update_pr_row(
+                path, iso_date(args.date), author_name(author_id), args.pr_number
+            )
         changed |= update_review_row(path, args.pr_number, version, verifier)
         if args.state == "approved":
             changed |= update_information(
@@ -508,6 +515,7 @@ def parser() -> argparse.ArgumentParser:
     review.add_argument("--base-sha", required=True)
     review.add_argument("--head-sha", required=True)
     review.add_argument("--pr-number", type=int, required=True)
+    review.add_argument("--author-id", default="")
     review.add_argument("--reviewer-id", required=True)
     review.add_argument("--state", choices=("approved", "changes_requested"), required=True)
     review.add_argument("--kind", choices=VERSION_KINDS)
