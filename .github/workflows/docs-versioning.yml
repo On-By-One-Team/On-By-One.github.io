@@ -165,11 +165,15 @@ jobs:
           if [[ -n "$KIND" ]]; then
             KIND_ARGS=(--kind "$KIND")
           fi
+          AUTHOR_ARGS=()
+          if python "$RUNNER_TEMP/docs-versioning.py" review --help | grep -q -- '--author-id'; then
+            AUTHOR_ARGS=(--author-id "${{ github.event.pull_request.user.id }}")
+          fi
           CHANGELOG_ROOT="$GITHUB_WORKSPACE" python "$RUNNER_TEMP/docs-versioning.py" review \
             --base-sha "${{ github.event.pull_request.base.sha }}" \
             --head-sha "${{ github.event.pull_request.head.sha }}" \
             --pr-number "${{ github.event.pull_request.number }}" \
-            --author-id "${{ github.event.pull_request.user.id }}" \
+            "${AUTHOR_ARGS[@]}" \
             --reviewer-id "${{ github.event.review.user.id }}" \
             --state "${{ github.event.review.state }}" \
             --date "${{ github.event.review.submitted_at }}" \
