@@ -24,24 +24,9 @@
     {
       "number": 2,
       "name": "Sprint 2",
-      "weeks": [3, 4],
-      "manual_weeks": true,
+      "weeks": [3, 4, 5],
       "start": "2026-11-23",
       "end": "2026-12-13"
-    },
-    {
-      "number": 3,
-      "name": "Sprint 3",
-      "weeks": [5],
-      "start": "2026-12-14",
-      "end": "2026-12-20"
-    },
-    {
-      "number": 4,
-      "name": "Sprint 4",
-      "weeks": [6],
-      "start": "2026-12-21",
-      "end": "2026-12-27"
     }
   ],
   "role_cycles": [

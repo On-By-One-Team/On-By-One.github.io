@@ -275,7 +275,7 @@ def parse_project_item(
         return [], "no_assignee"
 
     sprint_label = f"Sprint {sprint_number}"
-    split_hours = round(hours / len(assignees), 2)
+    split_hours = round(hours / len(assignees), 4)
     item_entries = [
         {
             "title": title,
@@ -344,6 +344,9 @@ def build_sprint_schedule(config: dict, entries: list[dict]) -> list[dict]:
                 if isinstance(raw_weeks, int)
                 else [int(w) for w in raw_weeks]
             )
+            if not manual_weeks and weeks and min(weeks) <= last_covered_week:
+                start_week = last_covered_week + 1
+                weeks = list(range(start_week, start_week + len(weeks)))
             start_dt = date.fromisoformat(start_str) if start_str else fallback_start_dt
             start_str = start_dt.isoformat()
             if obs.get("start") and duration_days:
@@ -480,21 +483,21 @@ def mock_entries(config: dict) -> list[dict]:
         {"title": "Coordinamento sprint 1", "url": None, "issue_number": 51, "member_login": "alvisegreggio", "member_name": "Alvise Greggio", "role": "representative", "sprint": "Sprint 1", "sprint_number": 1, "sprint_start": "2026-11-09", "sprint_duration_days": 14, "hours": 9.0},
         {"title": "Verifica pr #78", "url": None, "issue_number": None, "member_login": "dan3Nuz", "member_name": "Daniele Nuzzaci", "role": "verification", "sprint": "Sprint 1", "sprint_number": 1, "sprint_start": "2026-11-09", "sprint_duration_days": 14, "hours": 5.0},
         {"title": "Verifica struttura documenti", "url": None, "issue_number": 70, "member_login": "fantasiapic", "member_name": "Tommaso Zorzetto", "role": "verification", "sprint": "Sprint 1", "sprint_number": 1, "sprint_start": "2026-11-09", "sprint_duration_days": 14, "hours": 4.0},
-        # Sprint 2 (2 settimane, Turno ruoli 2)
-        {"title": "Implementazione cruscotto ore", "url": None, "issue_number": 135, "member_login": "simonegiuliano", "member_name": "Simone Giuliano", "role": "administration", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 14, "hours": 8.0},
-        {"title": "Architettura connettore KNX", "url": None, "issue_number": 136, "member_login": "ballasa", "member_name": "Sara Ballardin", "role": "representative", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 14, "hours": 6.0},
-        {"title": "Analisi requisiti estesa", "url": None, "issue_number": 137, "member_login": "alvisegreggio", "member_name": "Alvise Greggio", "role": "analysis", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 14, "hours": 9.0},
-        {"title": "Automazione registro modifiche", "url": None, "issue_number": 110, "member_login": "dan3Nuz", "member_name": "Daniele Nuzzaci", "role": "administration", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 14, "hours": 5.0},
-        {"title": "Verifica Analisi dei Requisiti", "url": None, "issue_number": 139, "member_login": "Pescatore68", "member_name": "Shuhui Chen", "role": "verification", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 14, "hours": 6.0},
+        # Sprint 2 (3 settimane, Turno ruoli 2)
+        {"title": "Implementazione cruscotto ore", "url": None, "issue_number": 135, "member_login": "simonegiuliano", "member_name": "Simone Giuliano", "role": "administration", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 21, "hours": 8.0},
+        {"title": "Architettura connettore KNX", "url": None, "issue_number": 136, "member_login": "ballasa", "member_name": "Sara Ballardin", "role": "representative", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 21, "hours": 6.0},
+        {"title": "Analisi requisiti estesa", "url": None, "issue_number": 137, "member_login": "alvisegreggio", "member_name": "Alvise Greggio", "role": "analysis", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 21, "hours": 9.0},
+        {"title": "Automazione registro modifiche", "url": None, "issue_number": 110, "member_login": "dan3Nuz", "member_name": "Daniele Nuzzaci", "role": "administration", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 21, "hours": 5.0},
+        {"title": "Verifica Analisi dei Requisiti", "url": None, "issue_number": 139, "member_login": "Pescatore68", "member_name": "Shuhui Chen", "role": "verification", "sprint": "Sprint 2", "sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 21, "hours": 6.0},
         # Sprint 3 (1 settimana, Turno ruoli 3)
-        {"title": "Studio server MCP", "url": None, "issue_number": 141, "member_login": "dan3Nuz", "member_name": "Daniele Nuzzaci", "role": "development", "sprint": "Sprint 3", "sprint_number": 3, "sprint_start": "2026-12-07", "sprint_duration_days": 7, "hours": 5.0},
-        {"title": "Progettazione adattatore KNX", "url": None, "issue_number": 142, "member_login": "ballasa", "member_name": "Sara Ballardin", "role": "design", "sprint": "Sprint 3", "sprint_number": 3, "sprint_start": "2026-12-07", "sprint_duration_days": 7, "hours": 4.5},
-        {"title": "Coordinamento sprint 3", "url": None, "issue_number": 143, "member_login": "Pescatore68", "member_name": "Shuhui Chen", "role": "representative", "sprint": "Sprint 3", "sprint_number": 3, "sprint_start": "2026-12-07", "sprint_duration_days": 7, "hours": 4.0},
-        {"title": "Verifica pr #141", "url": None, "issue_number": None, "member_login": "FedeEdu", "member_name": "Federico Temporin", "role": "verification", "sprint": "Sprint 3", "sprint_number": 3, "sprint_start": "2026-12-07", "sprint_duration_days": 7, "hours": 3.0},
+        {"title": "Studio server MCP", "url": None, "issue_number": 141, "member_login": "dan3Nuz", "member_name": "Daniele Nuzzaci", "role": "development", "sprint": "Sprint 3", "sprint_number": 3, "sprint_start": "2026-12-14", "sprint_duration_days": 7, "hours": 5.0},
+        {"title": "Progettazione adattatore KNX", "url": None, "issue_number": 142, "member_login": "ballasa", "member_name": "Sara Ballardin", "role": "design", "sprint": "Sprint 3", "sprint_number": 3, "sprint_start": "2026-12-14", "sprint_duration_days": 7, "hours": 4.5},
+        {"title": "Coordinamento sprint 3", "url": None, "issue_number": 143, "member_login": "Pescatore68", "member_name": "Shuhui Chen", "role": "representative", "sprint": "Sprint 3", "sprint_number": 3, "sprint_start": "2026-12-14", "sprint_duration_days": 7, "hours": 4.0},
+        {"title": "Verifica pr #141", "url": None, "issue_number": None, "member_login": "FedeEdu", "member_name": "Federico Temporin", "role": "verification", "sprint": "Sprint 3", "sprint_number": 3, "sprint_start": "2026-12-14", "sprint_duration_days": 7, "hours": 3.0},
         # Sprint 4 (1 settimana, stesso Turno ruoli 3!)
-        {"title": "Prototipo client MCP", "url": None, "issue_number": 144, "member_login": "dan3Nuz", "member_name": "Daniele Nuzzaci", "role": "development", "sprint": "Sprint 4", "sprint_number": 4, "sprint_start": "2026-12-14", "sprint_duration_days": 7, "hours": 5.5},
-        {"title": "Specifiche interfaccia API", "url": None, "issue_number": 145, "member_login": "ballasa", "member_name": "Sara Ballardin", "role": "design", "sprint": "Sprint 4", "sprint_number": 4, "sprint_start": "2026-12-14", "sprint_duration_days": 7, "hours": 4.0},
-        {"title": "Verifica prototipo MCP", "url": None, "issue_number": 146, "member_login": "FedeEdu", "member_name": "Federico Temporin", "role": "verification", "sprint": "Sprint 4", "sprint_number": 4, "sprint_start": "2026-12-14", "sprint_duration_days": 7, "hours": 4.0},
+        {"title": "Prototipo client MCP", "url": None, "issue_number": 144, "member_login": "dan3Nuz", "member_name": "Daniele Nuzzaci", "role": "development", "sprint": "Sprint 4", "sprint_number": 4, "sprint_start": "2026-12-21", "sprint_duration_days": 7, "hours": 5.5},
+        {"title": "Specifiche interfaccia API", "url": None, "issue_number": 145, "member_login": "ballasa", "member_name": "Sara Ballardin", "role": "design", "sprint": "Sprint 4", "sprint_number": 4, "sprint_start": "2026-12-21", "sprint_duration_days": 7, "hours": 4.0},
+        {"title": "Verifica prototipo MCP", "url": None, "issue_number": 146, "member_login": "FedeEdu", "member_name": "Federico Temporin", "role": "verification", "sprint": "Sprint 4", "sprint_number": 4, "sprint_start": "2026-12-21", "sprint_duration_days": 7, "hours": 4.0},
     ]
 
 

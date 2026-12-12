@@ -235,28 +235,14 @@ class FetchDashboardDataTests(unittest.TestCase):
         self.assertEqual(entries[0]["sprint_number"], 1)
 
     def test_schedule_adapts_dynamically_when_sprint_is_lengthened(self):
-        # Con manual_weeks=True su Sprint 2 (esteso come calendario al 13 dic ma 2 sett. di budget),
-        # Sprint 2 resta su [3, 4] e Sprint 3 prende [5] senza sovrapposizioni.
-        entries_manual = [
+        # Con la configurazione reale: Sprint 1 = 2 sett. [1, 2], Sprint 2 = 3 sett. [3, 4, 5]
+        # (2 sett. Blocco 1 + 1 sett. Blocco 2 -> 62 + 30 = 92 h), Sprint 3 = [6], ..., Sprint 17 = [20].
+        entries = [
             {"sprint_number": 1, "sprint_start": "2026-11-09", "sprint_duration_days": 14},
             {"sprint_number": 2, "sprint_start": "2026-11-23", "sprint_duration_days": 21},
             {"sprint_number": 3, "sprint_start": "2026-12-14", "sprint_duration_days": 7},
         ]
-        schedule_manual = fetch_dashboard_data.build_sprint_schedule(self.config, entries_manual)
-        by_num_manual = {s["number"]: s for s in schedule_manual}
-        self.assertEqual(by_num_manual[2]["weeks"], [3, 4])
-        self.assertEqual(by_num_manual[3]["weeks"], [5])
-        self.assertEqual(by_num_manual[4]["weeks"], [6])
-        self.assertEqual(by_num_manual[5]["start"], "2026-12-28")
-        self.assertEqual(by_num_manual[5]["end"], "2027-01-03")
-
-        # Senza manual_weeks, l'allungamento su GitHub (21 gg) aggiorna le settimane in [3, 4, 5]
-        cfg_dynamic = dict(self.config)
-        cfg_dynamic["sprints"] = [
-            {"number": 1, "name": "Sprint 1", "weeks": [1, 2], "role_cycle": 1},
-            {"number": 2, "name": "Sprint 2", "weeks": [3, 4], "role_cycle": 2},
-        ]
-        schedule = fetch_dashboard_data.build_sprint_schedule(cfg_dynamic, entries_manual)
+        schedule = fetch_dashboard_data.build_sprint_schedule(self.config, entries)
         by_num = {s["number"]: s for s in schedule}
 
         self.assertEqual(by_num[1]["weeks"], [1, 2])
@@ -265,12 +251,40 @@ class FetchDashboardDataTests(unittest.TestCase):
         self.assertEqual(by_num[2]["end"], "2026-12-13")
         self.assertEqual(by_num[2]["role_cycle"], 2)
         self.assertEqual(by_num[3]["weeks"], [6])
+        self.assertEqual(by_num[3]["start"], "2026-12-14")
         self.assertEqual(by_num[3]["role_cycle"], 3)
         self.assertEqual(by_num[4]["weeks"], [7])
         self.assertEqual(by_num[4]["role_cycle"], 3)
         self.assertEqual(by_num[5]["weeks"], [8])
         self.assertEqual(by_num[5]["role_cycle"], 4)
-        self.assertGreaterEqual(max(schedule[-1]["weeks"]), 20)
+        self.assertEqual(schedule[-1]["number"], 17)
+        self.assertEqual(schedule[-1]["weeks"], [20])
+        self.assertEqual(schedule[-1]["end"], "2027-03-28")
+
+        # Verifica che la somma delle ore preventivate di Sprint 2 sia esattamente 62 + 30 = 92 h e EUR 2060
+        roles = self.config["roles"]
+        s2_hours = sum(
+            r["weekly_plan_by_block"][(w - 1) // 4]
+            for w in by_num[2]["weeks"]
+            for r in roles.values()
+        )
+        s2_eur = sum(
+            r["weekly_plan_by_block"][(w - 1) // 4] * r["hourly_rate"]
+            for w in by_num[2]["weeks"]
+            for r in roles.values()
+        )
+        self.assertEqual(s2_hours, 92)
+        self.assertEqual(s2_eur, 2060)
+
+        # Se manual_weeks=True viene esplicitamente configurato, prevale comunque sulla durata GitHub
+        cfg_manual = json.loads(json.dumps(self.config))
+        cfg_manual["sprints"][1]["weeks"] = [3, 4]
+        cfg_manual["sprints"][1]["manual_weeks"] = True
+        schedule_manual = fetch_dashboard_data.build_sprint_schedule(cfg_manual, entries)
+        by_num_manual = {s["number"]: s for s in schedule_manual}
+        self.assertEqual(by_num_manual[2]["weeks"], [3, 4])
+        self.assertEqual(by_num_manual[3]["weeks"], [5])
+        self.assertEqual(by_num_manual[4]["weeks"], [6])
 
     def test_schedule_role_cycle_handles_mid_project_two_week_exception(self):
         # Anche se uno sprint dura più di una settimana (Sprint 6 = 2 sett.), il turno resta di 2 sprint (S5+S6)
@@ -281,11 +295,11 @@ class FetchDashboardDataTests(unittest.TestCase):
         schedule = fetch_dashboard_data.build_sprint_schedule(self.config, entries)
         by_num = {s["number"]: s for s in schedule}
 
-        self.assertEqual(by_num[5]["weeks"], [7])
+        self.assertEqual(by_num[5]["weeks"], [8])
         self.assertEqual(by_num[5]["role_cycle"], 4)
-        self.assertEqual(by_num[6]["weeks"], [8, 9])
+        self.assertEqual(by_num[6]["weeks"], [9, 10])
         self.assertEqual(by_num[6]["role_cycle"], 4)
-        self.assertEqual(by_num[7]["weeks"], [10])
+        self.assertEqual(by_num[7]["weeks"], [11])
         self.assertEqual(by_num[7]["role_cycle"], 5)
 
     def test_schedule_supports_custom_role_cycles_override(self):
@@ -335,13 +349,42 @@ class FetchDashboardDataTests(unittest.TestCase):
             labels=["design"],
             assignees=["ballasa", "Pescatore68"],
             sprint="Sprint 3",
-            sprint_start="2026-12-07",
+            sprint_start="2026-12-14",
             sprint_duration=7,
             hours=3.0,
         )
         entries, skip = fetch_dashboard_data.parse_project_item(shared, self.config)
         self.assertIsNone(skip)
         self.assertEqual([e["hours"] for e in entries], [1.5, 1.5])
+
+        eighth_hour = make_draft_node(
+            "Verifica pr #90",
+            assignees=["dan3Nuz"],
+            sprint="Sprint 1",
+            sprint_start="2026-11-09",
+            sprint_duration=14,
+            hours=0.125,
+        )
+        entries_eighth, skip_eighth = fetch_dashboard_data.parse_project_item(
+            eighth_hour, self.config
+        )
+        self.assertIsNone(skip_eighth)
+        self.assertEqual(entries_eighth[0]["hours"], 0.125)
+
+        shared_quarter = make_issue_node(
+            "Revisione rapida in coppia",
+            labels=["verification"],
+            assignees=["dan3Nuz", "fantasiapic"],
+            sprint="Sprint 1",
+            sprint_start="2026-11-09",
+            sprint_duration=14,
+            hours=0.25,
+        )
+        entries_q, skip_q = fetch_dashboard_data.parse_project_item(
+            shared_quarter, self.config
+        )
+        self.assertIsNone(skip_q)
+        self.assertEqual([e["hours"] for e in entries_q], [0.125, 0.125])
 
     def test_extract_items_pagination_and_main_output(self):
         page_1 = {
@@ -404,8 +447,8 @@ class FetchDashboardDataTests(unittest.TestCase):
             self.assertTrue(payload["is_mock"])
             self.assertIn("sprints", payload["budget"])
             self.assertEqual(payload["budget"]["sprints"][0]["weeks"], [1, 2])
-            self.assertEqual(payload["budget"]["sprints"][1]["weeks"], [3, 4])
-            self.assertEqual(payload["budget"]["sprints"][2]["weeks"], [5])
+            self.assertEqual(payload["budget"]["sprints"][1]["weeks"], [3, 4, 5])
+            self.assertEqual(payload["budget"]["sprints"][2]["weeks"], [6])
             self.assertTrue(all("week_number" not in e for e in payload["entries"]))
 
     def test_generate_readme_gauges_uses_sprint_filter_and_ignores_pre_sprint(self):
