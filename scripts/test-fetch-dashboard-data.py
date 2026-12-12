@@ -349,13 +349,42 @@ class FetchDashboardDataTests(unittest.TestCase):
             labels=["design"],
             assignees=["ballasa", "Pescatore68"],
             sprint="Sprint 3",
-            sprint_start="2026-12-07",
+            sprint_start="2026-12-14",
             sprint_duration=7,
             hours=3.0,
         )
         entries, skip = fetch_dashboard_data.parse_project_item(shared, self.config)
         self.assertIsNone(skip)
         self.assertEqual([e["hours"] for e in entries], [1.5, 1.5])
+
+        eighth_hour = make_draft_node(
+            "Verifica pr #90",
+            assignees=["dan3Nuz"],
+            sprint="Sprint 1",
+            sprint_start="2026-11-09",
+            sprint_duration=14,
+            hours=0.125,
+        )
+        entries_eighth, skip_eighth = fetch_dashboard_data.parse_project_item(
+            eighth_hour, self.config
+        )
+        self.assertIsNone(skip_eighth)
+        self.assertEqual(entries_eighth[0]["hours"], 0.125)
+
+        shared_quarter = make_issue_node(
+            "Revisione rapida in coppia",
+            labels=["verification"],
+            assignees=["dan3Nuz", "fantasiapic"],
+            sprint="Sprint 1",
+            sprint_start="2026-11-09",
+            sprint_duration=14,
+            hours=0.25,
+        )
+        entries_q, skip_q = fetch_dashboard_data.parse_project_item(
+            shared_quarter, self.config
+        )
+        self.assertIsNone(skip_q)
+        self.assertEqual([e["hours"] for e in entries_q], [0.125, 0.125])
 
     def test_extract_items_pagination_and_main_output(self):
         page_1 = {

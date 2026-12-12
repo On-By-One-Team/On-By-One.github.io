@@ -275,7 +275,7 @@ def parse_project_item(
         return [], "no_assignee"
 
     sprint_label = f"Sprint {sprint_number}"
-    split_hours = round(hours / len(assignees), 2)
+    split_hours = round(hours / len(assignees), 4)
     item_entries = [
         {
             "title": title,
