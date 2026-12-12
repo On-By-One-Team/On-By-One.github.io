@@ -1,12 +1,198 @@
 {
-  "generated_at": "2026-12-12T16:32:39.338541+00:00",
+  "generated_at": "2026-12-12T17:52:45.529675+00:00",
   "is_mock": false,
   "project_title": "@On-By-One's Dashboard",
   "budget": {
     "project_weeks": 20,
+    "project_start_date": "2026-11-09",
+    "role_sprints_per_cycle": 2,
     "target_hours_per_member": 88,
     "max_hours_per_member": 95,
     "total_budget_eur": 12840,
+    "sprints": [
+      {
+        "number": 1,
+        "name": "Sprint 1",
+        "weeks": [
+          1,
+          2
+        ],
+        "start": "2026-11-09",
+        "end": "2026-11-22",
+        "role_cycle": 1
+      },
+      {
+        "number": 2,
+        "name": "Sprint 2",
+        "weeks": [
+          3,
+          4
+        ],
+        "start": "2026-11-23",
+        "end": "2026-12-13",
+        "role_cycle": 2
+      },
+      {
+        "number": 3,
+        "name": "Sprint 3",
+        "weeks": [
+          5
+        ],
+        "start": "2026-12-14",
+        "end": "2026-12-20",
+        "role_cycle": 3
+      },
+      {
+        "number": 4,
+        "name": "Sprint 4",
+        "weeks": [
+          6
+        ],
+        "start": "2026-12-21",
+        "end": "2026-12-27",
+        "role_cycle": 3
+      },
+      {
+        "number": 5,
+        "name": "Sprint 5",
+        "weeks": [
+          7
+        ],
+        "start": "2026-12-28",
+        "end": "2027-01-03",
+        "role_cycle": 4
+      },
+      {
+        "number": 6,
+        "name": "Sprint 6",
+        "weeks": [
+          8
+        ],
+        "start": "2027-01-04",
+        "end": "2027-01-10",
+        "role_cycle": 4
+      },
+      {
+        "number": 7,
+        "name": "Sprint 7",
+        "weeks": [
+          9
+        ],
+        "start": "2027-01-11",
+        "end": "2027-01-17",
+        "role_cycle": 5
+      },
+      {
+        "number": 8,
+        "name": "Sprint 8",
+        "weeks": [
+          10
+        ],
+        "start": "2027-01-18",
+        "end": "2027-01-24",
+        "role_cycle": 5
+      },
+      {
+        "number": 9,
+        "name": "Sprint 9",
+        "weeks": [
+          11
+        ],
+        "start": "2027-01-25",
+        "end": "2027-01-31",
+        "role_cycle": 6
+      },
+      {
+        "number": 10,
+        "name": "Sprint 10",
+        "weeks": [
+          12
+        ],
+        "start": "2027-02-01",
+        "end": "2027-02-07",
+        "role_cycle": 6
+      },
+      {
+        "number": 11,
+        "name": "Sprint 11",
+        "weeks": [
+          13
+        ],
+        "start": "2027-02-08",
+        "end": "2027-02-14",
+        "role_cycle": 7
+      },
+      {
+        "number": 12,
+        "name": "Sprint 12",
+        "weeks": [
+          14
+        ],
+        "start": "2027-02-15",
+        "end": "2027-02-21",
+        "role_cycle": 7
+      },
+      {
+        "number": 13,
+        "name": "Sprint 13",
+        "weeks": [
+          15
+        ],
+        "start": "2027-02-22",
+        "end": "2027-02-28",
+        "role_cycle": 8
+      },
+      {
+        "number": 14,
+        "name": "Sprint 14",
+        "weeks": [
+          16
+        ],
+        "start": "2027-03-01",
+        "end": "2027-03-07",
+        "role_cycle": 8
+      },
+      {
+        "number": 15,
+        "name": "Sprint 15",
+        "weeks": [
+          17
+        ],
+        "start": "2027-03-08",
+        "end": "2027-03-14",
+        "role_cycle": 9
+      },
+      {
+        "number": 16,
+        "name": "Sprint 16",
+        "weeks": [
+          18
+        ],
+        "start": "2027-03-15",
+        "end": "2027-03-21",
+        "role_cycle": 9
+      },
+      {
+        "number": 17,
+        "name": "Sprint 17",
+        "weeks": [
+          19
+        ],
+        "start": "2027-03-22",
+        "end": "2027-03-28",
+        "role_cycle": 10
+      },
+      {
+        "number": 18,
+        "name": "Sprint 18",
+        "weeks": [
+          20
+        ],
+        "start": "2027-03-29",
+        "end": "2027-04-04",
+        "role_cycle": 10
+      }
+    ],
     "roles": {
       "representative": {
         "label": "Responsabile",
@@ -99,6 +285,19 @@
   },
   "entries": [
     {
+      "title": "Conversione rendicontazione oraria da settimanale a sprint",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/168",
+      "issue_number": 168,
+      "member_login": "dan3Nuz",
+      "member_name": "Daniele Nuzzaci",
+      "role": "administration",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 4.0
+    },
+    {
       "title": "Aggiornamento glossario",
       "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/115",
       "issue_number": 115,
@@ -106,9 +305,9 @@
       "member_name": "Daniele Nuzzaci",
       "role": "administration",
       "sprint": "Sprint 2",
-      "week": "Settimana 3",
-      "week_number": 3,
-      "week_start": "2026-11-23",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
       "hours": 0.12
     },
     {
@@ -119,9 +318,9 @@
       "member_name": "Daniele Nuzzaci",
       "role": "administration",
       "sprint": "Sprint 2",
-      "week": "Settimana 4",
-      "week_number": 4,
-      "week_start": "2026-11-30",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
       "hours": 0.5
     },
     {
@@ -132,9 +331,9 @@
       "member_name": "Daniele Nuzzaci",
       "role": "administration",
       "sprint": "Sprint 2",
-      "week": "Settimana 4",
-      "week_number": 4,
-      "week_start": "2026-11-30",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
       "hours": 0.5
     },
     {
@@ -145,9 +344,9 @@
       "member_name": "Simone Giuliano",
       "role": "administration",
       "sprint": "Sprint 2",
-      "week": "Settimana 4",
-      "week_number": 4,
-      "week_start": "2026-11-30",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
       "hours": 2.5
     },
     {
@@ -158,9 +357,9 @@
       "member_name": "Simone Giuliano",
       "role": "administration",
       "sprint": "Sprint 2",
-      "week": "Settimana 4",
-      "week_number": 4,
-      "week_start": "2026-11-30",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
       "hours": 0.25
     },
     {
@@ -171,9 +370,9 @@
       "member_name": "Daniele Nuzzaci",
       "role": "verification",
       "sprint": "Sprint 1",
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.5
     },
     {
@@ -184,9 +383,9 @@
       "member_name": "Federico Temporin",
       "role": "administration",
       "sprint": "Sprint 1",
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 2.0
     },
     {
@@ -197,9 +396,9 @@
       "member_name": "Alvise Greggio",
       "role": "representative",
       "sprint": "Sprint 1",
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.5
     },
     {
@@ -210,9 +409,9 @@
       "member_name": "Federico Temporin",
       "role": "administration",
       "sprint": "Sprint 1",
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 2.0
     },
     {
@@ -223,9 +422,9 @@
       "member_name": "Federico Temporin",
       "role": "administration",
       "sprint": "Sprint 1",
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.25
     },
     {
@@ -236,9 +435,9 @@
       "member_name": "Federico Temporin",
       "role": "administration",
       "sprint": "Sprint 1",
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 1.0
     },
     {
@@ -249,9 +448,9 @@
       "member_name": "Federico Temporin",
       "role": "administration",
       "sprint": "Sprint 1",
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.1
     },
     {
@@ -262,9 +461,9 @@
       "member_name": "Alvise Greggio",
       "role": "representative",
       "sprint": "Sprint 1",
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 7.0
     },
     {
@@ -275,9 +474,9 @@
       "member_name": "Daniele Nuzzaci",
       "role": "administration",
       "sprint": "Sprint 2",
-      "week": "Settimana 3",
-      "week_number": 3,
-      "week_start": "2026-11-23",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
       "hours": 0.12
     },
     {
@@ -288,9 +487,9 @@
       "member_name": "Simone Giuliano",
       "role": "administration",
       "sprint": "Sprint 2",
-      "week": "Settimana 3",
-      "week_number": 3,
-      "week_start": "2026-11-23",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
       "hours": 3.0
     },
     {
@@ -301,9 +500,9 @@
       "member_name": "Daniele Nuzzaci",
       "role": "administration",
       "sprint": "Sprint 2",
-      "week": "Settimana 3",
-      "week_number": 3,
-      "week_start": "2026-11-23",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
       "hours": 0.12
     },
     {
@@ -314,9 +513,9 @@
       "member_name": "Daniele Nuzzaci",
       "role": "administration",
       "sprint": "Sprint 2",
-      "week": "Settimana 4",
-      "week_number": 4,
-      "week_start": "2026-11-30",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
       "hours": 0.12
     },
     {
@@ -327,9 +526,9 @@
       "member_name": "Alvise Greggio",
       "role": "representative",
       "sprint": "Sprint 1",
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.5
     },
     {
@@ -340,9 +539,9 @@
       "member_name": "Shuhui Chen",
       "role": "analysis",
       "sprint": "Sprint 1",
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 3.5
     },
     {
@@ -353,9 +552,9 @@
       "member_name": "Daniele Nuzzaci",
       "role": "administration",
       "sprint": "Sprint 2",
-      "week": "Settimana 3",
-      "week_number": 3,
-      "week_start": "2026-11-23",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
       "hours": 0.12
     },
     {
@@ -366,9 +565,9 @@
       "member_name": "Simone Giuliano",
       "role": "analysis",
       "sprint": "Sprint 1",
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 3.0
     },
     {
@@ -379,9 +578,9 @@
       "member_name": "Federico Temporin",
       "role": "administration",
       "sprint": "Sprint 1",
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.5
     },
     {
@@ -392,9 +591,9 @@
       "member_name": "Federico Temporin",
       "role": "administration",
       "sprint": "Sprint 1",
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 3.0
     },
     {
@@ -405,9 +604,9 @@
       "member_name": "Alvise Greggio",
       "role": "representative",
       "sprint": "Sprint 1",
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 1.0
     },
     {
@@ -418,9 +617,9 @@
       "member_name": "Federico Temporin",
       "role": "administration",
       "sprint": "Sprint 1",
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.5
     },
     {
@@ -430,10 +629,10 @@
       "member_login": "FedeEdu",
       "member_name": "Federico Temporin",
       "role": "administration",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.25
     },
     {
@@ -444,9 +643,9 @@
       "member_name": "Sara Ballardin",
       "role": "analysis",
       "sprint": "Sprint 1",
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 4.0
     },
     {
@@ -457,9 +656,9 @@
       "member_name": "Federico Temporin",
       "role": "administration",
       "sprint": "Sprint 1",
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.4
     },
     {
@@ -469,10 +668,10 @@
       "member_login": "dan3Nuz",
       "member_name": "Daniele Nuzzaci",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.25
     },
     {
@@ -482,10 +681,10 @@
       "member_login": "dan3Nuz",
       "member_name": "Daniele Nuzzaci",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.5
     },
     {
@@ -495,10 +694,10 @@
       "member_login": "dan3Nuz",
       "member_name": "Daniele Nuzzaci",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.25
     },
     {
@@ -508,10 +707,10 @@
       "member_login": "dan3Nuz",
       "member_name": "Daniele Nuzzaci",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.25
     },
     {
@@ -521,10 +720,10 @@
       "member_login": "dan3Nuz",
       "member_name": "Daniele Nuzzaci",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.5
     },
     {
@@ -534,10 +733,10 @@
       "member_login": "dan3Nuz",
       "member_name": "Daniele Nuzzaci",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.25
     },
     {
@@ -547,10 +746,10 @@
       "member_login": "dan3Nuz",
       "member_name": "Daniele Nuzzaci",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.25
     },
     {
@@ -560,10 +759,10 @@
       "member_login": "dan3Nuz",
       "member_name": "Daniele Nuzzaci",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.12
     },
     {
@@ -573,10 +772,10 @@
       "member_login": "dan3Nuz",
       "member_name": "Daniele Nuzzaci",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.5
     },
     {
@@ -586,10 +785,10 @@
       "member_login": "dan3Nuz",
       "member_name": "Daniele Nuzzaci",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.5
     },
     {
@@ -599,10 +798,10 @@
       "member_login": "dan3Nuz",
       "member_name": "Daniele Nuzzaci",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.5
     },
     {
@@ -612,10 +811,10 @@
       "member_login": "dan3Nuz",
       "member_name": "Daniele Nuzzaci",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.12
     },
     {
@@ -626,9 +825,9 @@
       "member_name": "Sara Ballardin",
       "role": "analysis",
       "sprint": "Sprint 1",
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 2.5
     },
     {
@@ -639,9 +838,9 @@
       "member_name": "Shuhui Chen",
       "role": "analysis",
       "sprint": "Sprint 1",
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 1.5
     },
     {
@@ -652,10 +851,23 @@
       "member_name": "Simone Giuliano",
       "role": "analysis",
       "sprint": "Sprint 1",
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 1.5
+    },
+    {
+      "title": "Verifica PR #120 - correzione workflow sito web",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.5
     },
     {
       "title": "Adattare i documenti al sistema delle descrizioni",
@@ -665,9 +877,9 @@
       "member_name": "Daniele Nuzzaci",
       "role": "administration",
       "sprint": "Sprint 2",
-      "week": "Settimana 3",
-      "week_number": 3,
-      "week_start": "2026-11-23",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
       "hours": 0.25
     },
     {
@@ -678,9 +890,9 @@
       "member_name": "Daniele Nuzzaci",
       "role": "administration",
       "sprint": "Sprint 2",
-      "week": "Settimana 3",
-      "week_number": 3,
-      "week_start": "2026-11-23",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
       "hours": 0.12
     },
     {
@@ -691,9 +903,9 @@
       "member_name": "Daniele Nuzzaci",
       "role": "administration",
       "sprint": "Sprint 2",
-      "week": "Settimana 3",
-      "week_number": 3,
-      "week_start": "2026-11-23",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
       "hours": 4.0
     },
     {
@@ -703,10 +915,10 @@
       "member_login": "fantasiapic",
       "member_name": "Tommaso Zorzetto",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.25
     },
     {
@@ -716,10 +928,10 @@
       "member_login": "fantasiapic",
       "member_name": "Tommaso Zorzetto",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.25
     },
     {
@@ -729,10 +941,10 @@
       "member_login": "fantasiapic",
       "member_name": "Tommaso Zorzetto",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.25
     },
     {
@@ -742,10 +954,10 @@
       "member_login": "fantasiapic",
       "member_name": "Tommaso Zorzetto",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 1",
-      "week_number": 1,
-      "week_start": "2026-11-09",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.25
     },
     {
@@ -755,10 +967,10 @@
       "member_login": "fantasiapic",
       "member_name": "Tommaso Zorzetto",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.25
     },
     {
@@ -768,10 +980,10 @@
       "member_login": "fantasiapic",
       "member_name": "Tommaso Zorzetto",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.5
     },
     {
@@ -781,10 +993,10 @@
       "member_login": "fantasiapic",
       "member_name": "Tommaso Zorzetto",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.75
     },
     {
@@ -794,10 +1006,10 @@
       "member_login": "fantasiapic",
       "member_name": "Tommaso Zorzetto",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.75
     },
     {
@@ -807,10 +1019,10 @@
       "member_login": "fantasiapic",
       "member_name": "Tommaso Zorzetto",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.25
     },
     {
@@ -820,11 +1032,271 @@
       "member_login": "fantasiapic",
       "member_name": "Tommaso Zorzetto",
       "role": "verification",
-      "sprint": null,
-      "week": "Settimana 2",
-      "week_number": 2,
-      "week_start": "2026-11-16",
+      "sprint": "Sprint 1",
+      "sprint_number": 1,
+      "sprint_start": "2026-11-09",
+      "sprint_duration_days": 14,
       "hours": 0.5
+    },
+    {
+      "title": "Verifica PR #109 - casi d'uso struttura e ambienti dell'impianto",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 1.5
+    },
+    {
+      "title": "Verifica PR #134 - aggiunto DS_Store al gitignore",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.1
+    },
+    {
+      "title": "Verifica PR #128 - correzione registro delle modifiche e aggiornamento sistema di versionamento",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 3.0
+    },
+    {
+      "title": "Verifica PR #135 - casi d'uso gestione dell'impianto",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 1.5
+    },
+    {
+      "title": "Verifica PR #137 - prima stesura Piano di Progetto",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.5
+    },
+    {
+      "title": "Verifica PR #144 - correzione versioni verbali esterni sul sito",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.5
+    },
+    {
+      "title": "Verifica PR #143 - controllo formato data",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.1
+    },
+    {
+      "title": "Verifica PR #138 - adattamento tabelle delle modifiche dei file .tex",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.2
+    },
+    {
+      "title": "Verifica PR #146 - individuazione e implementazione strumenti per cruscotto",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 2.0
+    },
+    {
+      "title": "Verifica PR #141 - modifica norme di progetto documentazione per coerenza alla modifica dell'automazione delle tabelle di tracciabilità documenti",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.5
+    },
+    {
+      "title": "Verifica PR #150 - organizzazione della cartella assets",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.2
+    },
+    {
+      "title": "Verifica PR #140 - aggiornamento del glossario",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.35
+    },
+    {
+      "title": "Verifica PR #152 - automazione generazione diagrammi PlantUML",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 1.35
+    },
+    {
+      "title": "Verifica PR #161 - correzione verbale esterno 2026-11-12",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.25
+    },
+    {
+      "title": "Verifica PR #149 - aggiornamento norme di progetto per funzionamento cruscotto",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.35
+    },
+    {
+      "title": "Verifica PR #163 - inserimento diario di bordo 2026-11-30",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.1
+    },
+    {
+      "title": "Verifica PR #165 - aggiunta workflow per PlantUML",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.35
+    },
+    {
+      "title": "Verifica PR #158 - stesura verbale interno 2026-12-01",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.2
+    },
+    {
+      "title": "[Verificatore] Verifica PR #169 - rendicontazione oraria per sprint",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 1.7
+    },
+    {
+      "title": "[Verificatore] Verifica PR #173 - aggiornamento norme di progetto e template UML",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.35
     }
   ]
 }
