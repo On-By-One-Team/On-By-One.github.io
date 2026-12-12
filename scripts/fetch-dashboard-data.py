@@ -498,9 +498,45 @@ def mock_entries(config: dict) -> list[dict]:
     ]
 
 
-def main() -> None:
+def _canonical_entry_key(entry: dict) -> str:
+    return json.dumps(entry, sort_keys=True, ensure_ascii=False)
+
+
+def _semantic_payload(payload: dict) -> dict:
+    """Return payload without volatile timestamp and with canonical entry order."""
+    entries = payload.get("entries")
+    canonical_entries = (
+        sorted(entries, key=_canonical_entry_key) if isinstance(entries, list) else entries
+    )
+    return {
+        "is_mock": payload.get("is_mock"),
+        "project_title": payload.get("project_title"),
+        "budget": payload.get("budget"),
+        "members": payload.get("members"),
+        "entries": canonical_entries,
+    }
+
+
+def _has_semantic_changes(output_path: Path, new_payload: dict) -> bool:
+    if not output_path.exists():
+        return True
+    try:
+        existing_payload = json.loads(output_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return True
+    if not isinstance(existing_payload, dict):
+        return True
+    return _semantic_payload(existing_payload) != _semantic_payload(new_payload)
+
+
+def main() -> bool:
     parser = argparse.ArgumentParser(description="Genera i dati JSON per il cruscotto.")
     parser.add_argument("--mock", action="store_true", help="Genera dati di esempio senza chiamare GitHub API.")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Rigenera data.json anche se i dati non sono cambiati.",
+    )
     args = parser.parse_args()
 
     config = load_config()
@@ -533,9 +569,14 @@ def main() -> None:
         "entries": entries,
     }
 
+    if not args.force and not _has_semantic_changes(OUTPUT_PATH, output):
+        print(f"Nessuna modifica nei dati del cruscotto ({len(entries)} voci invariate).")
+        return False
+
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Salvato {OUTPUT_PATH} ({len(entries)} voci).")
+    return True
 
 def _gauge_color(pct: float) -> str:
     if pct > 100:
@@ -677,5 +718,7 @@ def generate_readme_gauges(root: Path | None = None) -> None:
 
             
 if __name__ == "__main__":
-    main()
-    generate_readme_gauges()
+    changed = main()
+    svg_path = Path(__file__).resolve().parent.parent / "assets" / "dashboard-kpi.svg"
+    if changed or not svg_path.exists():
+        generate_readme_gauges()
