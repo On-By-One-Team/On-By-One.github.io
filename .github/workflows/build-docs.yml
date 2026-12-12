@@ -111,19 +111,43 @@ jobs:
 
       - name: Commit e push dei PDF generati
         if: steps.find_changed.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # Ricontrolla se nel frattempo è stata aperta una PR: in tal caso i PDF sono gestiti da docs-versioning.yml
+          if [ "${{ github.event_name }}" = "push" ]; then
+            PR_NUM=$(gh pr list --head "${{ github.ref_name }}" --state open --json number --jq '.[0].number' 2>/dev/null || echo "")
+            if [ -n "$PR_NUM" ]; then
+              echo "PR #$PR_NUM aperta durante la compilazione: salto il push dei PDF (gestito dal workflow di versionamento)."
+              exit 0
+            fi
+          fi
+
           # Usa l'utente di sistema di GitHub per firmare il commit
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           # Mette in stage solo la cartella dei PDF
           git add docs/pdf/
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica al PDF"
+            exit 0
+          fi
 
           # Fa il commit rispettando la nomenclatura imposta da WoW (tipo: descrizione)
           # Non usare [skip ci]: GITHUB_TOKEN evita comunque loop ricorsivi su push,
           # mentre [skip ci] in HEAD farebbe saltare pull_request:opened all'apertura della PR.
-          git commit -m "docs: aggiornamento automatico PDF" || echo "Nessuna modifica al PDF"
+          git commit -m "docs: aggiornamento automatico PDF"
 
           # Se il branch è avanzato mentre il job girava, riallinea prima di pushare
-          git pull --rebase origin "${{ github.ref_name }}"
+          if ! git pull --rebase origin "${{ github.ref_name }}"; then
+            git rebase --abort || true
+            PR_NUM=$(gh pr list --head "${{ github.ref_name }}" --state open --json number --jq '.[0].number' 2>/dev/null || echo "")
+            if [ -n "$PR_NUM" ]; then
+              echo "PR #$PR_NUM aperta durante il rebase: salto il push dei PDF (gestito dal workflow di versionamento)."
+              exit 0
+            fi
+            echo "Il branch è avanzato con conflitti sui PDF durante la compilazione; il nuovo commit gestirà la rigenerazione."
+            exit 0
+          fi
           git push origin HEAD:"${{ github.ref_name }}"
