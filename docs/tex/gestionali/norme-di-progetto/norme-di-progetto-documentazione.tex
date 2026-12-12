@@ -103,7 +103,7 @@
         \multicolumn{1}{c|}{\textbf{Descrizione}} & 
         \multicolumn{1}{c|}{\textbf{Verificatore}} \\
         \hline
-        - & - & - & Descrizione mancante & - \\
+        - & - & - & Aggiornamento norme sulla frequenza di aggiornamento automatico del cruscotto & - \\
         \hline
         3.2.0 & 2026-12-12 & Daniele Nuzzaci & Aggiornamento norme di rendicontazione oraria per gestione a sprint e draft issue multi-sprint & Sara Ballardin \\ % change-log-pr: 169
         \hline
@@ -557,14 +557,18 @@ Tutte le attività registrate tramite \textit{issue} in stato \textit{draft} nel
 
 \subsection{Aggiornamento e verifiche}
 
+Il workflow \texttt{Aggiorna Cruscotto} (\texttt{update-dashboard.yml}) verifica automaticamente eventuali variazioni su \textit{GitHub Projects} ogni 30 minuti. Lo script confronta i dati reali ignorando il solo timestamp di generazione: se non rileva modifiche effettive non effettua alcun commit né avvia la pubblicazione; in presenza di variazioni aggiorna i file generati sul branch \texttt{main} e richiama automaticamente il workflow \texttt{deploy-pages.yml} per validare e pubblicare il sito aggiornato.
+
 Quando è necessario aggiornare il cruscotto prima dell'esecuzione programmata, è possibile avviarlo manualmente seguendo questi passaggi:
 \begin{enumerate}
     \item accedere alla sezione \textit{Actions} del repository su GitHub;
     \item selezionare il workflow \texttt{Aggiorna Cruscotto} nell'elenco laterale;
-    \item cliccare su \textit{Run workflow} e confermare l'avvio sul branch \texttt{main}.
+    \item cliccare su \textit{Run workflow}, selezionare il branch \texttt{main} (spuntando eventualmente l'opzione \texttt{force} per forzare la rigenerazione anche senza variazioni ai dati) e confermare l'avvio.
 \end{enumerate}
 
-\noindent Al termine dell'aggiornamento, il workflow \texttt{deploy-pages.yml} esegue i controlli automatici e pubblica la versione aggiornata. L'autore e il revisore devono controllare l'esito delle verifiche e accertarsi che il cruscotto sia raggiungibile e aggiornato sul sito pubblicato.
+\noindent Al termine dell'aggiornamento, quando sono presenti modifiche (o con opzione \texttt{force}), il workflow \texttt{deploy-pages.yml} esegue i controlli automatici e pubblica la versione aggiornata. L'autore e il revisore devono controllare l'esito delle verifiche e accertarsi che il cruscotto sia raggiungibile e aggiornato sul sito pubblicato.
+
+\noindent{\footnotesize \textit{Nota sull'aggiornamento del workflow:} a partire dal 2026-12-12 l'aggiornamento automatico del cruscotto viene eseguito ogni 30 minuti con controllo semantico delle variazioni e pubblicazione condizionale tramite \texttt{deploy-pages.yml}; in precedenza il workflow veniva eseguito una sola volta al giorno alle 02:00 UTC (03:00 CET / 04:00 CEST) e rigenerava i file e il deploy a ogni esecuzione anche in assenza di modifiche ai dati.}
 
 \subsection{Modifiche incrementali}
 
