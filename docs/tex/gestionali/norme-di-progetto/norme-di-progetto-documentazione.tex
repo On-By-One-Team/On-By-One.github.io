@@ -103,7 +103,7 @@
         \multicolumn{1}{c|}{\textbf{Descrizione}} & 
         \multicolumn{1}{c|}{\textbf{Verificatore}} \\
         \hline
-        - & - & - & Descrizione mancante & - \\
+        - & - & - & Descrizione automazione PlantUML e template associato. Aggiornamento sezione formato date & - \\
         \hline
         - & 2026-12-04 & Simone Giuliano & Aggiornammento delle norme sul monitoraggio delle ore e del cruscotto & - \\ % change-log-pr: 149
         \hline
@@ -388,6 +388,7 @@ Le date devono essere espresse nel formato \texttt{AAAA-MM-GG}, dove:
 
 \noindent Il formato deve essere utilizzato in modo uniforme in tutti i documenti e nei nomi dei file che contengono una data.
 
+\noindent Tale convenzione è stata introdotta ufficialmente a partire dal \texttt{2026-11-30}; di conseguenza, i documenti redatti in precedenza potrebbero essere non conformi a questo formato.
 \subsection{Denominazione dei verbali}
 
 I \href{https://github.com/On-By-One-Team/On-By-One.github.io/tree/main/docs/pdf/verbali}{verbali delle riunioni} devono includere la data della riunione e un suffisso che ne identifichi la tipologia.
@@ -500,6 +501,28 @@ L'autore e il revisore devono controllare l'esito dei \href{https://github.com/O
 \subsection{Modifiche incrementali}
 
 La presente sezione deve essere aggiornata quando cambiano i percorsi editoriali, le convenzioni di pubblicazione o i workflow che generano e pubblicano il sito.
+
+\section{Generazione automatica dei diagrammi UML}
+\label{sec:generazione-diagrammi-uml}
+
+I diagrammi UML della documentazione vengono generati automaticamente a partire dai file sorgente PlantUML presenti nel \href{https://github.com/On-By-One-Team/On-By-One.github.io}{repository}. L'autore dell'attività deve quindi redigere e mantenere esclusivamente i sorgenti testuali dei diagrammi, senza versionare le immagini generate.
+
+\subsection{Gestione dei sorgenti e integrazione}
+
+Per la realizzazione dei diagrammi esiste un apposito \href{https://github.com/On-By-One-Team/On-By-One.github.io/blob/main/docs/diagrams/templates/uc.puml}{template} che deve essere rispettato, così da garantire l'uniformità stilistica tra tutti i modelli del progetto. Per inserire o aggiornare un diagramma dei casi d'uso, l'autore deve:
+\begin{enumerate}
+    \item collocare il file sorgente con estensione \texttt{.puml} nella directory \texttt{docs/diagrams/uc/}, rispettando il template e le \hyperref[sec:convenzioni-denominazione]{convenzioni di denominazione};
+    \item includere il diagramma in \texttt{analisi-dei-requisiti.tex} (in \texttt{docs/tex/rtb/}) puntando all'immagine generata in \texttt{assets/diagrams/uc/} con lo stesso nome del file \texttt{.puml};
+    \item evitare di versionare i file \texttt{.png} generati localmente in \texttt{assets/diagrams/uc/}, già esclusi tramite \texttt{.gitignore}.
+\end{enumerate}
+
+\subsection{Compilazione automatica e verifiche}
+
+I \href{https://github.com/On-By-One-Team/On-By-One.github.io/tree/main/.github/workflows}{workflow} \texttt{build-docs.yml} e \texttt{docs-versioning.yml} generano automaticamente le immagini PNG dai sorgenti \texttt{.puml} e aggiornano il PDF corrispondente in \texttt{docs/pdf/}. L'autore e il revisore devono controllare l'esito delle verifiche automatiche e accertarsi che i diagrammi risultino correttamente visibili nel documento generato.
+
+\subsection{Modifiche incrementali}
+
+La presente sezione deve essere aggiornata quando cambiano i percorsi dei sorgenti, i documenti LaTeX associati o i workflow che generano e compilano i diagrammi.
 
 \section{Monitoraggio delle ore e del cruscotto}
 \label{sec:monitoraggio-cruscotto}
