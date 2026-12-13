@@ -310,6 +310,86 @@ class DocsVersioningTests(unittest.TestCase):
         with patch.object(docs_versioning, "changed_documents", return_value=[]):
             self.assertEqual(docs_versioning.update_review(args_no_docs), 0)
 
+    def test_update_review_claims_draft_row_when_pr_step_was_skipped(self):
+        import argparse
+        from unittest.mock import patch
+
+        tex_client = TEX.replace(
+            "Team",
+            r"On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin",
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "document.tex"
+            path.write_text(tex_client, encoding="utf-8")
+            args = argparse.Namespace(
+                base_sha="base",
+                head_sha="head",
+                pr_number=169,
+                author_id="263198226",
+                reviewer_id="37457532",
+                state="approved",
+                kind="minor",
+                date="2026-12-09T12:00:00Z",
+                recipient_type="",
+            )
+            with patch.object(docs_versioning, "changed_documents", return_value=[path]):
+                self.assertEqual(docs_versioning.update_review(args), 1)
+            content = path.read_text(encoding="utf-8")
+            self.assertIn(
+                "1.3.0 & 2026-12-09 & Federico Temporin & Aggiornata la norma & Daniele Nuzzaci \\\\ % change-log-pr: 169",
+                content,
+            )
+            self.assertIn("- & - & - & Descrizione mancante & - \\\\", content)
+            self.assertIn("1.3.0 & 2026-12-09 & Approvato &", content)
+
+    def test_update_review_still_fails_when_marker_missing_without_author_or_description(self):
+        import argparse
+        from unittest.mock import patch
+
+        tex_client = TEX.replace(
+            "Team",
+            r"On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin",
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "document.tex"
+            path.write_text(tex_client, encoding="utf-8")
+            args_no_author = argparse.Namespace(
+                base_sha="base",
+                head_sha="head",
+                pr_number=169,
+                author_id="",
+                reviewer_id="37457532",
+                state="approved",
+                kind="minor",
+                date="2026-12-09T12:00:00Z",
+                recipient_type="",
+            )
+            with patch.object(docs_versioning, "changed_documents", return_value=[path]):
+                with self.assertRaisesRegex(ValueError, "Riga della PR #169 non trovata"):
+                    docs_versioning.update_review(args_no_author)
+
+            path.write_text(
+                tex_with_description("Descrizione mancante").replace(
+                    "Team",
+                    r"On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin",
+                ),
+                encoding="utf-8",
+            )
+            args_missing_desc = argparse.Namespace(
+                base_sha="base",
+                head_sha="head",
+                pr_number=169,
+                author_id="263198226",
+                reviewer_id="37457532",
+                state="approved",
+                kind="minor",
+                date="2026-12-09T12:00:00Z",
+                recipient_type="",
+            )
+            with patch.object(docs_versioning, "changed_documents", return_value=[path]):
+                with self.assertRaisesRegex(ValueError, "Descrizione mancante"):
+                    docs_versioning.update_review(args_missing_desc)
+
     def test_versioned_documents_filters_non_changelog_tex(self):
         from unittest.mock import patch
 
