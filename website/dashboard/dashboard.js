@@ -120,9 +120,11 @@ const buildFallbackSprintSchedule = (validEntries, projectWeeks) => {
         const obs = byNum[num];
         const span = obs && obs.durationDays
             ? Math.max(1, Math.round(obs.durationDays / 7))
-            : num <= 2
+            : num === 1
                 ? 2
-                : 1;
+                : num === 2
+                    ? 3
+                    : 1;
         const weeks = Array.from({ length: span }, (_, idx) => lastWeek + idx + 1);
         lastWeek += span;
         schedule.push({
@@ -569,8 +571,17 @@ const render = () => {
         : "Ritmo medio nel periodo";
     document.getElementById("kpi-weekly-avg").textContent = `${avgWeeklyHours.toFixed(1)} h/sett`;
     document.getElementById("kpi-weekly-sub").textContent = paceSubText;
+    const periodMemberAvgPlanned = memberCount > 0 ? totalPlannedHours / memberCount : 0;
     document.getElementById("kpi-member-avg").textContent = `${(totalActualHours / memberCount).toFixed(1)} h`;
-    document.getElementById("kpi-member-target").textContent = `${targetMember} h / ${maxMember} h`;
+    const memberTargetLabelEl = document.getElementById("kpi-member-target-label");
+    if (memberTargetLabelEl) {
+        memberTargetLabelEl.textContent = isFullProject
+            ? "Target / Max individuale"
+            : "Media prevista / membro";
+    }
+    document.getElementById("kpi-member-target").textContent = isFullProject
+        ? `${targetMember} h / ${maxMember} h`
+        : `${periodMemberAvgPlanned.toFixed(1)} h`;
     document.getElementById("kpi-hours-remaining").textContent = `${remainingHours.toFixed(1)} h`;
 
     const varianceLabelEl = document.getElementById("kpi-variance-label");
@@ -640,7 +651,7 @@ const render = () => {
 
     document.getElementById("member-chart-desc").textContent = isFullProject
         ? `Ore totali per persona rispetto al target (${targetMember} h) e al limite massimo (${maxMember} h)`
-        : `Ore svolte da ciascun componente in ${periodDesc}`;
+        : `Ore svolte da ciascun componente in ${periodDesc} (media prevista di gruppo: ${periodMemberAvgPlanned.toFixed(1)} h/membro)`;
 
     const memberDatasets = [
         {
@@ -680,6 +691,20 @@ const render = () => {
                 order: 1
             }
         );
+    } else if (periodMemberAvgPlanned > 0) {
+        memberDatasets.push({
+            type: "line",
+            label: `Media prevista/membro (${periodMemberAvgPlanned.toFixed(1)} h)`,
+            data: allMembers.map(() => Number(periodMemberAvgPlanned.toFixed(2))),
+            borderColor: "#d97706",
+            backgroundColor: "#d97706",
+            borderDash: [6, 4],
+            borderWidth: 2,
+            pointRadius: 0,
+            pointHoverRadius: 0,
+            pointHitRadius: 0,
+            order: 1
+        });
     }
 
     if (memberChart) memberChart.destroy();
@@ -719,7 +744,7 @@ const render = () => {
 
         for (let b = 1; b <= totalBlocks; b += 1) {
             const { start, end } = blockWeekRange(b, projectWeeks);
-            trendLabels.push([`Blocco ${b}`, `S${start}–S${end}`]);
+            trendLabels.push([`Blocco ${b}`, `Sett. ${start}–${end}`]);
             trendPlans.push(plannedHoursForWeeks(roles, roleKeys, weeksInRange(start, end), projectWeeks));
 
             if (start > lastLoggedWeek) {
