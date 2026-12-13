@@ -1,0 +1,81 @@
+@startuml
+' ====================================================================
+' 1. CONFIGURAZIONE GLOBALE E STILE
+' ====================================================================
+' Imposta l'attore come omino stilizzato
+skinparam actorStyle stick
+
+' Forza tutte le linee e frecce a essere segmenti diritti
+skinparam linetype polyline
+
+' Distanza minima orizzontale (nodesep) e verticale (ranksep)
+skinparam nodesep 50
+skinparam ranksep 50
+
+' Stile grafico del contenitore principale (Confine del sistema)
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor black
+    FontStyle bold
+}
+
+' Stile grafico degli ovali dei Casi d'Uso e delle relative frecce
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+    FontStyle bold
+}
+
+' Stile grafico del riquadro della Condizione
+skinparam note {
+    BackgroundColor white
+    BorderColor black
+}
+
+
+' ====================================================================
+' 2. DEFINIZIONE ATTORI
+' ====================================================================
+actor "**Attore A**" as AttoreSX
+actor "**Attore B**" as AttoreDX
+
+' ====================================================================
+' 3. CONFINE DEL SISTEMA
+' ====================================================================
+rectangle "Nome Sistema" {
+
+    ' Caso d'uso principale (centrale) 
+    usecase "UCX - Nome Caso\nd'Uso Principale" as UC_Main
+    
+    ' Casi d'uso secondari (posizionabili in alto, in basso o a destra)
+    usecase "UCY - Nome Caso\nd'Uso Estensione" as UC_Ext
+    usecase "UCX.1 - Nome Caso\nd'Uso Incluso 1" as UC_Inc1
+    usecase "UCX.2 - Nome Caso\nd'Uso Incluso 2" as UC_Inc2
+
+    ' Nodo di giunzione con etichetta <<extend>> e riquadro condizione (usare SOLO se <<extend>> ha una condizione)
+    label "<<extend>>" as J1
+    note as NotaCond1
+      Condizione: inserisci qui
+      la condizione specifica
+    end note
+
+    ' ================================================================
+    ' 4. RELAZIONI E REGOLE GEOMETRICHE
+    ' ================================================================
+    ' Attori
+    AttoreSX -right- UC_Main
+    UC_Main -right- AttoreDX
+
+    ' Verso e direzione (usa .up., .down., .left., .right. in base allo spazio libero):
+    ' - <<include>>: parte sempre da UC_Main verso il figlio
+    ' - <<extend>> senza condizione: freccia diretta dall'estensione a UC_Main
+    ' - <<extend>> con condizione: passa per J1 e aggancia NotaCond dal lato libero
+    UC_Ext .down. J1
+    J1 .down.> UC_Main
+    NotaCond1 .right. J1
+
+    UC_Main .down.> UC_Inc1 : <<include>>
+    UC_Main .down.> UC_Inc2 : <<include>>
+}
+@enduml
