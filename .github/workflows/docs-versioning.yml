@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   pull-requests: read
+  statuses: write
 
 concurrency:
   group: change-log-pr-${{ github.event.pull_request.number }}
@@ -98,6 +99,8 @@ jobs:
           changed-files: changed.txt
           deleted-files: deleted.txt
       - name: Commit e push delle righe e dei PDF aggiornati
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet docs/tex/ docs/pdf/; then
             echo "Nessuna modifica a registro o PDF da aggiornare"
@@ -109,6 +112,12 @@ jobs:
           git commit -m "docs: aggiornato registro e PDF PR #${{ github.event.pull_request.number }} [skip ci]"
           git pull --rebase origin "${{ github.event.pull_request.head.ref }}"
           git push origin HEAD:"${{ github.event.pull_request.head.ref }}"
+          NEW_SHA=$(git rev-parse HEAD)
+          gh api "repos/${{ github.repository }}/statuses/$NEW_SHA" \
+            -f state=success \
+            -f context="Registro modifiche e PDF" \
+            -f description="Registro e PDF aggiornati correttamente" \
+            -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
   update-from-review:
     if: github.event_name == 'pull_request_review' && (github.event.review.state == 'approved' || github.event.review.state == 'changes_requested')
@@ -216,6 +225,8 @@ jobs:
           changed-files: changed.txt
           deleted-files: deleted.txt
       - name: Commit e push della revisione e dei PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet docs/tex/ docs/pdf/; then
             echo "Nessuna modifica a registro o PDF da aggiornare"
@@ -227,3 +238,9 @@ jobs:
           git commit -m "docs: aggiornato registro revisione e PDF PR #${{ github.event.pull_request.number }} [skip ci]"
           git pull --rebase origin "${{ github.event.pull_request.head.ref }}"
           git push origin HEAD:"${{ github.event.pull_request.head.ref }}"
+          NEW_SHA=$(git rev-parse HEAD)
+          gh api "repos/${{ github.repository }}/statuses/$NEW_SHA" \
+            -f state=success \
+            -f context="Registro modifiche e PDF" \
+            -f description="Versione, verificatore e PDF aggiornati correttamente" \
+            -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

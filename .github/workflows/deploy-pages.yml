@@ -2,9 +2,16 @@ name: CI/CD Sito Web
 
 on:
   workflow_run:
-    workflows: ["Controllo Link Sito", "Aggiorna Cruscotto"]
+    workflows: ["Controllo Link Sito"]
     types:
       - completed
+  workflow_call:
+    inputs:
+      from-dashboard-update:
+        description: "Avviato dal workflow Aggiorna Cruscotto dopo nuovi dati"
+        required: false
+        type: boolean
+        default: false
   workflow_dispatch:
 
 permissions:
@@ -20,12 +27,12 @@ concurrency:
 jobs:
   ci-validate:
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: inputs.from-dashboard-update == true || github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     steps:
       - name: Checkout del repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ inputs.from-dashboard-update == true && 'main' || github.event.workflow_run.head_sha || github.sha }}
 
       - name: Genera indice del sito dai PDF
         run: python scripts/generate-site.py
@@ -55,6 +62,7 @@ jobs:
   cd-build:
     needs: ci-validate
     if: |
+      (inputs.from-dashboard-update == true && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
@@ -68,6 +76,7 @@ jobs:
         run: python scripts/generate-site.py
 
       - name: Aggiorna dati cruscotto da GitHub Projects
+        if: inputs.from-dashboard-update != true
         env:
           GH_PROJECT_TOKEN: ${{ secrets.GH_PROJECT_TOKEN }}
         run: |

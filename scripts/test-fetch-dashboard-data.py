@@ -500,6 +500,101 @@ class FetchDashboardDataTests(unittest.TestCase):
             self.assertIn("€ 250 spesi su € 12840 preventivati", svg)
             self.assertIn("04/12/2026 18:00 UTC", readme)
 
+    def test_main_skips_write_when_only_timestamp_or_order_changes(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_path = Path(tmpdir) / "data.json"
+            sample_entries = [
+                {
+                    "title": "Voce A",
+                    "url": None,
+                    "issue_number": 1,
+                    "member_login": "dan3Nuz",
+                    "member_name": "Daniele Nuzzaci",
+                    "role": "administration",
+                    "sprint": "Sprint 2",
+                    "sprint_number": 2,
+                    "sprint_start": "2026-11-23",
+                    "sprint_duration_days": 21,
+                    "hours": 2.0,
+                },
+                {
+                    "title": "Voce B",
+                    "url": None,
+                    "issue_number": 2,
+                    "member_login": "ballasa",
+                    "member_name": "Sara Ballardin",
+                    "role": "verification",
+                    "sprint": "Sprint 2",
+                    "sprint_number": 2,
+                    "sprint_start": "2026-11-23",
+                    "sprint_duration_days": 21,
+                    "hours": 1.5,
+                },
+            ]
+
+            with (
+                mock.patch.object(fetch_dashboard_data, "OUTPUT_PATH", out_path),
+                mock.patch.object(
+                    fetch_dashboard_data,
+                    "extract_items",
+                    return_value=("@On-By-One's Dashboard", list(sample_entries)),
+                ),
+                mock.patch.dict("os.environ", {"GH_PROJECT_TOKEN": "tok"}),
+                mock.patch.object(sys, "argv", ["fetch-dashboard-data.py"]),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertTrue(fetch_dashboard_data.main())
+
+            first_raw = out_path.read_text(encoding="utf-8")
+
+            # Stessi dati ma in ordine inverso: non deve riscrivere data.json (timestamp preservato)
+            with (
+                mock.patch.object(fetch_dashboard_data, "OUTPUT_PATH", out_path),
+                mock.patch.object(
+                    fetch_dashboard_data,
+                    "extract_items",
+                    return_value=("@On-By-One's Dashboard", list(reversed(sample_entries))),
+                ),
+                mock.patch.dict("os.environ", {"GH_PROJECT_TOKEN": "tok"}),
+                mock.patch.object(sys, "argv", ["fetch-dashboard-data.py"]),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertFalse(fetch_dashboard_data.main())
+
+            self.assertEqual(out_path.read_text(encoding="utf-8"), first_raw)
+
+            # Con --force deve riscrivere anche se i dati sono identici
+            with (
+                mock.patch.object(fetch_dashboard_data, "OUTPUT_PATH", out_path),
+                mock.patch.object(
+                    fetch_dashboard_data,
+                    "extract_items",
+                    return_value=("@On-By-One's Dashboard", list(sample_entries)),
+                ),
+                mock.patch.dict("os.environ", {"GH_PROJECT_TOKEN": "tok"}),
+                mock.patch.object(sys, "argv", ["fetch-dashboard-data.py", "--force"]),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertTrue(fetch_dashboard_data.main())
+
+            # Se cambia un'ora deve rilevare la modifica e riscrivere data.json
+            updated_entries = [dict(sample_entries[0], hours=3.0), sample_entries[1]]
+            with (
+                mock.patch.object(fetch_dashboard_data, "OUTPUT_PATH", out_path),
+                mock.patch.object(
+                    fetch_dashboard_data,
+                    "extract_items",
+                    return_value=("@On-By-One's Dashboard", updated_entries),
+                ),
+                mock.patch.dict("os.environ", {"GH_PROJECT_TOKEN": "tok"}),
+                mock.patch.object(sys, "argv", ["fetch-dashboard-data.py"]),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertTrue(fetch_dashboard_data.main())
+
+            updated_payload = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertEqual(updated_payload["entries"][0]["hours"], 3.0)
+
 
 if __name__ == "__main__":
     unittest.main()
