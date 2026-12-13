@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T15:34:50.967248+00:00",
+  "generated_at": "2026-12-13T20:33:17.634965+00:00",
   "is_mock": false,
   "project_title": "@On-By-One's Dashboard",
   "budget": {
@@ -26,7 +26,8 @@
         "name": "Sprint 2",
         "weeks": [
           3,
-          4
+          4,
+          5
         ],
         "start": "2026-11-23",
         "end": "2026-12-13",
@@ -36,7 +37,7 @@
         "number": 3,
         "name": "Sprint 3",
         "weeks": [
-          5
+          6
         ],
         "start": "2026-12-14",
         "end": "2026-12-20",
@@ -46,7 +47,7 @@
         "number": 4,
         "name": "Sprint 4",
         "weeks": [
-          6
+          7
         ],
         "start": "2026-12-21",
         "end": "2026-12-27",
@@ -56,7 +57,7 @@
         "number": 5,
         "name": "Sprint 5",
         "weeks": [
-          7
+          8
         ],
         "start": "2026-12-28",
         "end": "2027-01-03",
@@ -66,7 +67,7 @@
         "number": 6,
         "name": "Sprint 6",
         "weeks": [
-          8
+          9
         ],
         "start": "2027-01-04",
         "end": "2027-01-10",
@@ -76,7 +77,7 @@
         "number": 7,
         "name": "Sprint 7",
         "weeks": [
-          9
+          10
         ],
         "start": "2027-01-11",
         "end": "2027-01-17",
@@ -86,7 +87,7 @@
         "number": 8,
         "name": "Sprint 8",
         "weeks": [
-          10
+          11
         ],
         "start": "2027-01-18",
         "end": "2027-01-24",
@@ -96,7 +97,7 @@
         "number": 9,
         "name": "Sprint 9",
         "weeks": [
-          11
+          12
         ],
         "start": "2027-01-25",
         "end": "2027-01-31",
@@ -106,7 +107,7 @@
         "number": 10,
         "name": "Sprint 10",
         "weeks": [
-          12
+          13
         ],
         "start": "2027-02-01",
         "end": "2027-02-07",
@@ -116,7 +117,7 @@
         "number": 11,
         "name": "Sprint 11",
         "weeks": [
-          13
+          14
         ],
         "start": "2027-02-08",
         "end": "2027-02-14",
@@ -126,7 +127,7 @@
         "number": 12,
         "name": "Sprint 12",
         "weeks": [
-          14
+          15
         ],
         "start": "2027-02-15",
         "end": "2027-02-21",
@@ -136,7 +137,7 @@
         "number": 13,
         "name": "Sprint 13",
         "weeks": [
-          15
+          16
         ],
         "start": "2027-02-22",
         "end": "2027-02-28",
@@ -146,7 +147,7 @@
         "number": 14,
         "name": "Sprint 14",
         "weeks": [
-          16
+          17
         ],
         "start": "2027-03-01",
         "end": "2027-03-07",
@@ -156,7 +157,7 @@
         "number": 15,
         "name": "Sprint 15",
         "weeks": [
-          17
+          18
         ],
         "start": "2027-03-08",
         "end": "2027-03-14",
@@ -166,7 +167,7 @@
         "number": 16,
         "name": "Sprint 16",
         "weeks": [
-          18
+          19
         ],
         "start": "2027-03-15",
         "end": "2027-03-21",
@@ -176,20 +177,10 @@
         "number": 17,
         "name": "Sprint 17",
         "weeks": [
-          19
+          20
         ],
         "start": "2027-03-22",
         "end": "2027-03-28",
-        "role_cycle": 10
-      },
-      {
-        "number": 18,
-        "name": "Sprint 18",
-        "weeks": [
-          20
-        ],
-        "start": "2027-03-29",
-        "end": "2027-04-04",
         "role_cycle": 10
       }
     ],
@@ -298,6 +289,19 @@
       "hours": 1.0
     },
     {
+      "title": "Correzione ore e costi preventivati del cruscotto",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/174",
+      "issue_number": 174,
+      "member_login": "dan3Nuz",
+      "member_name": "Daniele Nuzzaci",
+      "role": "administration",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.5
+    },
+    {
       "title": "Conversione rendicontazione oraria da settimanale a sprint",
       "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/168",
       "issue_number": 168,
@@ -321,7 +325,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 0.12
+      "hours": 0.125
     },
     {
       "title": "Aggiornamento workflow introducendo draft issue",
@@ -490,7 +494,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 0.12
+      "hours": 0.125
     },
     {
       "title": "Individuazione e implementazioni strumenti per cruscotto",
@@ -516,7 +520,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 0.12
+      "hours": 0.125
     },
     {
       "title": "Aggiunta di sottocartelle in assets",
@@ -529,7 +533,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 0.12
+      "hours": 0.125
     },
     {
       "title": "Diario di bordo 2026-11-09",
@@ -568,7 +572,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 0.12
+      "hours": 0.125
     },
     {
       "title": "Contributo casi d'uso 2 - sprint 1",
@@ -776,7 +780,7 @@
       "sprint_number": 1,
       "sprint_start": "2026-11-09",
       "sprint_duration_days": 14,
-      "hours": 0.12
+      "hours": 0.125
     },
     {
       "title": "Verifica pr #91",
@@ -828,7 +832,7 @@
       "sprint_number": 1,
       "sprint_start": "2026-11-09",
       "sprint_duration_days": 14,
-      "hours": 0.12
+      "hours": 0.125
     },
     {
       "title": "Struttura e introduzione documento analisi dei requisiti",
@@ -906,7 +910,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 0.12
+      "hours": 0.125
     },
     {
       "title": "Modifica automazione tabelle tracciabilità documenti per valorizzazione campo descrizione e campo versione registro delle modifiche",
