@@ -1,0 +1,245 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- PACCHETTI ---
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage[margin=2.5cm]{geometry} % Imposta i margini della pagina
+\usepackage{graphicx}               % Per inserire il logo
+\usepackage{tabularx}               % Per tabelle larghe quanto la pagina
+\usepackage[table]{xcolor}          % Per colorare le celle delle tabelle
+\usepackage[hidelinks]{hyperref}    % Per stile link cliccabili
+\usepackage{lmodern}      % Rende i font scalabili all'infinito
+\usepackage{anyfontsize}  % Permette di usare dimensioni personalizzate
+\usepackage[T1]{fontenc}
+
+\begin{document}
+
+% ==============================================================================
+% FRONTESPIZIO (PAGINA 1)
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+
+    % LOGHI
+    \includegraphics[width=0.45\textwidth]{assets/logo_unipd.jpg}
+    \hfill
+    \includegraphics[width=0.45\textwidth]{assets/logo.png}\par
+    \vspace{0.5cm}
+
+    % NOME DEL GRUPPO
+    {\fontsize{45}{50}\sffamily\selectfont \textbf{On-By-One}\par}
+    \vspace{1cm}
+
+    % TITOLO DEL VERBALE
+    {\huge \bfseries Verbale interno 2026-12-14 \par}
+
+    \vspace{1.5cm}
+
+    % MEMBRI DEL GRUPPO
+    {\large
+    \textbf{On-By-One}:\par
+    \vspace{0.3cm}
+    \begin{tabular}{l l}
+        Sara Ballardin & 2101048 \\
+        Shuhui Chen & 2138001 \\
+        Simone Giuliano & 2145591 \\
+        Alvise Greggio & 2141004 \\
+        Daniele Nuzzaci & 2139039 \\
+        Federico Temporin & 2146764 \\
+        Tommaso Zorzetto & 2148629 \\
+    \end{tabular}
+    \par}
+
+    \vfill
+
+    % TABELLA INFORMAZIONI DOCUMENTO E DESTINATARI
+    \begin{table}[h]
+        \centering
+        \arrayrulecolor{gray!50}
+        \renewcommand{\arraystretch}{1.5}
+        \begin{tabularx}{\textwidth}{|c|c|c|X|}
+            \hline
+            \rowcolor{gray!10} \multicolumn{4}{|c|}{\textbf{Informazioni documento}} \\
+            \hline
+            \rowcolor{gray!10} \textbf{Versione} & \textbf{Data} & \textbf{Stato} & \multicolumn{1}{c|}{\textbf{Destinatari}} \\
+            \hline
+            - & - & Bozza & On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin \\
+            \hline
+        \end{tabularx}
+        \arrayrulecolor{black}
+    \end{table}
+
+    \vspace{0.5cm}
+
+    % CONTATTI
+    {\large Contatti: \href{mailto:onbyone.swe@gmail.com}{onbyone.swe@gmail.com}}
+
+\end{titlepage}
+
+\newpage
+
+% ==============================================================================
+% REGISTRO DELLE MODIFICHE (PAGINA 2)
+% ==============================================================================
+\section*{Registro delle modifiche}
+
+\vspace{1cm}
+\begin{center}
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|c|c|X|c|}
+        \hline
+        \rowcolor{gray!10}
+        \multicolumn{1}{|c|}{\textbf{Versione}} &
+        \multicolumn{1}{c|}{\textbf{Data}} &
+        \multicolumn{1}{c|}{\textbf{Autore}} &
+        \multicolumn{1}{c|}{\textbf{Descrizione}} &
+        \multicolumn{1}{c|}{\textbf{Verificatore}} \\
+        \hline
+        - & - & - & Stesura del verbale interno & - \\
+        \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{center}
+\vfill
+\newpage
+
+% ==============================================================================
+% INDICE (PAGINA 3)
+% ==============================================================================
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% INFORMAZIONI GENERALI
+% ==============================================================================
+\section{Informazioni generali}
+
+\begin{table}[h]
+    \centering
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|>{\centering\arraybackslash}X|}
+        \hline
+        \rowcolor{gray!10} \multicolumn{2}{|c|}{\textbf{Dettagli della riunione}} \\
+        \hline
+        \textbf{Data} & 2026-12-14 \\ \hline
+        \textbf{Ora inizio} & 17:30 \\ \hline
+        \textbf{Ora fine} & 18:20 \\ \hline
+        \textbf{Modalità} & Discord \\ \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+        \hline
+        \rowcolor{gray!10} \multicolumn{3}{|c|}{\textbf{Partecipanti}} \\
+        \hline
+        \rowcolor{gray!10} \textbf{Nome e cognome} & \textbf{Ruolo} & \textbf{Presenza} \\
+        \hline
+        Sara Ballardin & Amministratore & Presente \\ \hline
+        Shuhui Chen & Verificatore & Presente \\ \hline
+        Simone Giuliano & Responsabile & Presente \\ \hline
+        Alvise Greggio & Programmatore & Presente \\ \hline
+        Daniele Nuzzaci & Analista & Presente \\ \hline
+        Federico Temporin & Analista & Presente \\ \hline
+        Tommaso Zorzetto & Amministratore & Assente \\ \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{table}
+
+% ==============================================================================
+% CORPO DEL VERBALE
+% ==============================================================================
+
+\section{Ordine del giorno}
+\begin{itemize}
+    \item Esito del ricevimento con il Prof. Riccardo Cardin, gestione delle ore degli Analisti e rinvio della retrospettiva dello \textit{sprint} 2.
+    \item Rotazione e assegnazione dei ruoli per lo sprint 3 e valutazione dell'avvio del \textit{Piano di Qualifica}.
+    \item Definizione del \textit{backlog} dello sprint 3, predisposizione del \textit{repository} per il \textit{Proof of Concept} (PoC) e approccio allo sviluppo assistito da AI.
+    \item Rendicontazione delle ore dello sprint 2 e chiarimenti sui criteri di conteggio per il ruolo di Responsabile.
+    \item Gestione delle \textit{milestone} tra più repository.
+\end{itemize}
+
+\newpage
+
+\section{Discussioni}
+
+\subsection{Esito del ricevimento con il Prof. Cardin e rinvio della retrospettiva}
+Il team ha discusso le ricadute del ricevimento sostenuto con il Prof. Riccardo Cardin sui casi d'uso e le indicazioni ricevute dal Prof. Tullio Vardanega durante il \textit{Diario di Bordo} in merito alla rendicontazione delle ore impiegate sulle parti da scartare o rivedere.
+
+\subsection{Rotazione dei ruoli per lo sprint 3 e Piano di Qualifica}
+Daniele Nuzzaci si è reso disponibile per la redazione del verbale interno odierno. Il gruppo ha quindi definito la nuova ripartizione dei ruoli per lo sprint 3 (2026-12-14 -- 2026-12-20), tenendo conto delle disponibilità individuali e delle priorità operative del periodo:
+\begin{itemize}
+    \item \textbf{Responsabile:} Simone Giuliano.
+    \item \textbf{Analisti:} Federico Temporin (unico membro che prosegue nello stesso ruolo, secondo quanto già confermato ammissibile dal docente) e Daniele Nuzzaci, ritenendo due Analisti la dotazione minima necessaria per recuperare la stesura dell'\textit{Analisi dei Requisiti}.
+    \item \textbf{Amministratori:} Sara Ballardin e Tommaso Zorzetto.
+    \item \textbf{Verificatore:} Shuhui Chen.
+    \item \textbf{Programmatore:} Alvise Greggio.
+\end{itemize}
+Il team ha chiarito che non è ancora necessario assegnare il ruolo di Progettista, poiché la progettazione architetturale formale riguarda il \textit{Minimum Viable Product} (MVP) e non la fase esplorativa del PoC. L'assegnazione di due Amministratori nello sprint settimanale consente di allestire rapidamente una base solida per il repository del codice, mentre un singolo Programmatore evita sovrapposizioni nella fase esplorativa in \textit{vibe coding}. È stata inoltre discussa la possibilità di introdurre un'eccezione alla rotazione bisettimanale in occasione dello sprint 4, spostando un Amministratore al ruolo di Programmatore una volta completata l'infrastruttura del PoC e mantenendo invariati gli altri ruoli.
+
+\subsection{Definizione del backlog per lo sprint 3 e sviluppo del PoC}
+Il gruppo ha definito le principali attività di backlog suddivise per ruolo:
+\begin{itemize}
+    \item \textbf{Analisti:} valutare come gestire le \textit{issue} pregresse dello sprint 2 relative ai casi d'uso evitando di eliminarle per preservarne la tracciabilità (chiudendole o annullandole in modo coerente una volta chiarito il conteggio delle ore il 2026-12-15), e aprire le nuove issue dello sprint 3 per la stesura dei casi d'uso.
+    \item \textbf{Verificatore:} non risultano al momento \textit{Pull Request} aperte; le attività di verifica verranno svolte man mano che le nuove proposte di modifica saranno sottomesse nel corso dello sprint.
+    \item \textbf{Amministratori:} completate le automazioni dello sprint precedente, il lavoro si concentrerà interamente sul PoC. Le attività comprendono la creazione di un repository GitHub dedicato al codice del PoC (separato dal repository documentale \texttt{On-By-One.github.io}), la configurazione dei \textit{workflow} di integrazione continua, analisi statica e test automatici, nonché la predisposizione dei file di contesto e delle regole per lo sviluppo assistito da AI (quali \texttt{CLAUDE.md} e \texttt{AGENT.md}), recependo le indicazioni del Prof. Cardin e del seminario tecnico tenuto in data odierna con Vimar S.p.A.
+    \item \textbf{Programmatore:} aprire un'apposita issue di contributo al PoC nel nuovo repository (collegato al GitHub Project di gruppo), curando che il codice prodotto rimanga riutilizzabile ai fini del PoC ed evitando attività non rendicontabili. Sul piano metodologico, il team ha convenuto di iniziare subito l'esplorazione in vibe coding mentre gli Amministratori predispongono l'ambiente, per poi sperimentare lo \textit{Spec-Driven Development} (SDD) non appena il setup di contesto sarà pronto, così da innalzare la qualità e acquisire dimestichezza prima dell'MVP.
+\end{itemize}
+Sul fronte tecnico, Shuhui Chen ha segnalato alcune difficoltà riscontrate nei due giorni precedenti nell'implementazione dell'autenticazione OAuth2; Alvise Greggio approfondirà sia OAuth2 sia la connessione KNX, partendo da un confronto diretto sul codice di Shuhui Chen al termine della riunione.
+
+\subsection{Rendicontazione delle ore dello sprint 2 e criteri per il Responsabile}
+Daniele Nuzzaci ha segnalato che sul cruscotto di rendicontazione mancano ancora le ore dello sprint 2 relative agli Analisti e alla Responsabile uscente (Shuhui Chen). Gli Analisti registreranno le proprie ore dopo aver concordato le parti da scartare; Shuhui Chen completerà prima la sezione di retrospettiva dello sprint 2 nel \textit{Piano di Progetto} e successivamente procederà alla rendicontazione.
+
+Si è aperto quindi un confronto sulle attività rendicontabili dal Responsabile, per cui Shuhui Chen chiederà un chiarimento esplicito al Prof. Vardanega nella giornata del 2026-12-15. Qualora il carico effettivo del Responsabile risultasse inferiore a quanto preventivato, il team valuterà una riallocazione delle ore tra i ruoli nel \textit{Piano di Progetto}, nel rispetto del budget complessivo.
+
+\subsection{Gestione delle milestone}
+In vista dell'introduzione del repository separato per il codice del PoC, collegato al medesimo GitHub Project del repository documentale, il gruppo ha rilevato che le milestone su GitHub (tra cui \texttt{RTB}) sono legate al singolo repository. Gli Amministratori verificheranno quindi come gestire e mantenere allineate le milestone tra i due repository.
+
+\newpage
+
+\section{Decisioni}
+\begin{itemize}
+    \item \textbf{VI-2026-12-14.1} Assegnata la definizione del conteggio orario agli Analisti per i casi d'uso, rivisti a una loro attenta valutazione in modo da eliminare dalla rendicontazione delle ore esclusivamente le ore di lavoro che hanno prodotto un lavoro errato.
+    \item \textbf{VI-2026-12-14.2} Approvare la ripartizione dei ruoli per lo sprint 3 (2026-12-14 -- 2026-12-20): Simone Giuliano (Responsabile), Federico Temporin e Daniele Nuzzaci (Analisti), Sara Ballardin e Tommaso Zorzetto (Amministratori), Shuhui Chen (Verificatore), Alvise Greggio (Programmatore), prevedendo la possibilità di un'eccezione alla rotazione bisettimanale nello sprint 4 per spostare un Amministratore al ruolo di Programmatore una volta consolidata l'infrastruttura del PoC.
+    \item \textbf{VI-2026-12-14.3} Rinviare l'avvio della stesura del \textit{Piano di Qualifica} (affidata al Verificatore in coordinamento con il Responsabile) a uno sprint successivo, una volta consolidati i requisiti nell'\textit{Analisi dei Requisiti}.
+    \item \textbf{VI-2026-12-14.4} Creare un repository GitHub dedicato al codice del PoC, collegato al GitHub Project di gruppo, configurandovi i workflow di integrazione continua, analisi statica, test e i file di contesto AI (\texttt{CLAUDE.md}, \texttt{AGENT.md}), e verificare la gestione coordinata della milestone \texttt{RTB} tra i due repository.
+    \item \textbf{VI-2026-12-14.5} Avviare lo sviluppo esplorativo del PoC (incluse le verifiche su autenticazione OAuth2 e connessione KNX) in vibe coding tramite apposita issue, per poi sperimentare lo Spec-Driven Development non appena gli Amministratori avranno completato il setup dell'ambiente.
+    \item \textbf{VI-2026-12-14.6} Richiedere al Prof. Tullio Vardanega in data 2026-12-15 un chiarimento sui criteri di rendicontazione delle attività del Responsabile e valutare un eventuale riallineamento del preventivo orario per ruolo nel \textit{Piano di Progetto}.
+\end{itemize}
+
+\section{To-do}
+\begin{center}
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}X|p{3.4cm}|c|}
+        \hline
+        \rowcolor{gray!10}
+        \multicolumn{1}{|c|}{\textbf{ID issue}} &
+        \multicolumn{1}{c|}{\textbf{Task}} &
+        \multicolumn{1}{c|}{\textbf{Assegnatario}} &
+        \multicolumn{1}{c|}{\textbf{Scadenza}} \\
+        \hline
+        \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/177}{\#177} & Stesura del verbale interno del 2026-12-14 & Daniele Nuzzaci & 2026-12-16 \\
+        \hline
+        - & Richiesta di chiarimento al Prof. Vardanega sui criteri di rendicontazione del Responsabile & Shuhui Chen & 2026-12-15 \\
+        \hline
+        \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/123}{\#123} & Aggiornamento del \textit{Piano di Progetto} con la retrospettiva dello sprint 2 e rendicontazione ore & Shuhui Chen & 2026-12-15 \\
+        \hline
+        - & Gestione delle issue pregresse sui casi d'uso, apertura delle nuove issue di sprint 3 e stesura casi d'uso & Federico Temporin \newline Daniele Nuzzaci & 2026-12-20 \\
+        \hline
+        - & Creazione del repository dedicato al PoC, configurazione dei workflow CI/analisi statica/test, predisposizione dei file di contesto AI e verifica gestione milestone \texttt{RTB} & Sara Ballardin \newline Tommaso Zorzetto & 2026-12-20 \\
+        \hline
+        - & Apertura issue di contributo al PoC e avvio sviluppo esplorativo (incluse verifiche OAuth2 e connessione KNX) & Alvise Greggio & 2026-12-20 \\
+        \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{center}
+
+\end{document}
