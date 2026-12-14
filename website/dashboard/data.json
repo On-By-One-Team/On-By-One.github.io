@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T20:33:17.634965+00:00",
+  "generated_at": "2026-12-14T09:44:19.392821+00:00",
   "is_mock": false,
   "project_title": "@On-By-One's Dashboard",
   "budget": {
@@ -300,6 +300,19 @@
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
       "hours": 0.5
+    },
+    {
+      "title": "Modifica all'aggiornamento del workflow del cruscotto",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/170",
+      "issue_number": 170,
+      "member_login": "dan3Nuz",
+      "member_name": "Daniele Nuzzaci",
+      "role": "administration",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.4
     },
     {
       "title": "Conversione rendicontazione oraria da settimanale a sprint",
