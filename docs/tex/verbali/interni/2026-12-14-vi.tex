@@ -126,7 +126,7 @@
         \hline
         \textbf{Data} & 2026-12-14 \\ \hline
         \textbf{Ora inizio} & 17:30 \\ \hline
-        \textbf{Ora fine} & 18:20 \\ \hline
+        \textbf{Ora fine} & 20:00 \\ \hline
         \textbf{Modalità} & Discord \\ \hline
     \end{tabularx}
     \arrayrulecolor{black}
@@ -159,19 +159,35 @@
 
 \section{Ordine del giorno}
 \begin{itemize}
-    \item Esito del ricevimento con il Prof. Riccardo Cardin, gestione delle ore degli Analisti e rinvio della retrospettiva dello \textit{sprint} 2.
+    \item Esito del ricevimento con il Prof. Riccardo Cardin sui casi d'uso, revisione dell'\textit{Analisi dei Requisiti} e allineamento con Vimar S.p.A. in vista del prossimo SAL.
+    \item Rettifica e rendicontazione delle ore degli Analisti (\textit{sprint} 1 e 2) e retrospettiva dello sprint 2.
     \item Rotazione e assegnazione dei ruoli per lo sprint 3 e valutazione dell'avvio del \textit{Piano di Qualifica}.
     \item Definizione del \textit{backlog} dello sprint 3, predisposizione del \textit{repository} per il \textit{Proof of Concept} (PoC) e approccio allo sviluppo assistito da AI.
-    \item Rendicontazione delle ore dello sprint 2 e chiarimenti sui criteri di conteggio per il ruolo di Responsabile.
-    \item Gestione delle \textit{milestone} tra più repository.
+    \item Rendicontazione delle ore dello sprint 2, struttura del consuntivo di periodo nel \textit{Piano di Progetto} e criteri di conteggio per il ruolo di Responsabile.
+    \item Gestione delle \textit{milestone} tra più repository, convenzioni per il registro delle modifiche e il versionamento, e pianificazione della riunione sulle scadenze.
 \end{itemize}
 
 \newpage
 
 \section{Discussioni}
 
-\subsection{Esito del ricevimento con il Prof. Cardin e rinvio della retrospettiva}
-Il team ha discusso le ricadute del ricevimento sostenuto con il Prof. Riccardo Cardin sui casi d'uso e le indicazioni ricevute dal Prof. Tullio Vardanega durante il \textit{Diario di Bordo} in merito alla rendicontazione delle ore impiegate sulle parti da scartare o rivedere.
+\subsection{Esito del ricevimento con il Prof. Cardin e revisione dei casi d'uso}
+Federico Temporin ha illustrato al gruppo le indicazioni ricevute dal Prof. Riccardo Cardin durante il ricevimento e nella successiva comunicazione via email, insieme a un chiarimento emerso dal confronto con Vimar S.p.A. sul \textit{client} MCP: quest'ultimo andrà implementato dal gruppo solo se non già integrato nei servizi AI utilizzati oppure, previa verifica tecnica, per eventuali requisiti opzionali (interfaccia CLI o estensione VS Code).
+
+In merito alla redazione dell'\textit{Analisi dei Requisiti}, sono stati definiti i seguenti punti chiave:
+\begin{itemize}
+    \item \textbf{Perimetro del sistema e attori:} il sistema da realizzare (\textit{server} MCP) non prevede un vero \textit{front-end} rivolto all'utente umano, poiché quest'ultimo interagisce esclusivamente con il servizio AI esterno. Di conseguenza, l'\textbf{attore primario} dei casi d'uso è il servizio AI esterno (che invoca \textit{tool} e risorse MCP), mentre l'\textbf{attore secondario} è il Cloud Vimar interrogato dal sistema. A causa di questo cambio di prospettiva, tutti i casi d'uso redatti finora negli sprint 1 e 2 risultano non conformi e dovranno essere riscritti integralmente da zero.
+    \item \textbf{Struttura di scenari alternativi, inclusioni ed errori:} gli scenari alternativi devono richiamare esplicitamente il passo corrispondente dello scenario principale (es. \texttt{1a}, \texttt{1b} per il passo \texttt{1}), corrispondono a relazioni di estensione (\texttt{extend}) e devono condurre alle medesime postcondizioni dello scenario principale; le inclusioni (\texttt{include}) sono invece riservate ai sotto-casi d'uso riutilizzati nello scenario principale. La gestione degli errori non va modellata come casi d'uso distinti (non costituendo obiettivi di un attore), bensì descritta \textit{inline} in un'apposita sezione \textit{Scenari di errore} allo stesso livello degli scenari alternativi.
+    \item \textbf{Completezza dei diagrammi UML:} diagramma UML e descrizione testuale devono essere entrambi completi e autoconsistenti; nei diagrammi vanno pertanto rappresentati sempre anche gli attori secondari, oltre alle relazioni di inclusione ed estensione.
+    \item \textbf{Numerazione e documentazione delle convenzioni:} tra numerazione gerarchica e lineare, il docente richiede esclusivamente che la scelta sia esplicitata e motivata. Federico Temporin ha proposto la numerazione lineare per maggiore manutenibilità (evitando ambiguità quando un sotto-caso d'uso è incluso da più casi d'uso). Il gruppo ha concordato di documentare struttura, numerazione e convenzioni dei casi d'uso in una sezione introduttiva dell'\textit{Analisi dei Requisiti}, mantenendo nelle \textit{Norme di Progetto} le regole di \textit{workflow} e il riferimento al \textit{template}.
+\end{itemize}
+
+\subsection{Allineamento con Vimar S.p.A. e gestione del prossimo SAL}
+Il cambio di perimetro emerso dal ricevimento genera un disallineamento rispetto ad alcuni scenari di interazione diretta utente--AI riportati nel capitolato di Vimar S.p.A. (quali la gestione di richieste ambigue, le richieste di conferma o annullamento e la generazione di grafici), che ricadono lato servizio AI e non direttamente nel server MCP. Come confermato dal Prof. Tullio Vardanega durante il \textit{Diario di Bordo}, sui formalismi dell'\textit{Analisi dei Requisiti} occorre attenersi alle direttive del Prof. Cardin, informando comunque in modo trasparente l'azienda proponente.
+
+Il team ha discusso brevemente due possibili soluzioni tecniche per rispondere comunque alle esigenze espresse dall'azienda: l'introduzione di \textit{skill} dedicate per guidare il comportamento dell'AI (soluzione che amplierebbe tuttavia il perimetro del sistema oltre il solo server MCP) oppure l'uso di istruzioni globali lato server (\texttt{instructions} in FastMCP), rispetto alle quali è stato osservato che un carico eccessivo in fase di inizializzazione satura inutilmente il contesto (rispetto a un caricamento \textit{lazy} tramite descrizioni dei tool e risorse) e che costituiscono un dettaglio implementativo non modellabile come caso d'uso. Si è quindi deciso di chiarire preventivamente questo aspetto con il Prof. Cardin prima di sottoporlo all'azienda.
+
+Per il confronto con Vimar S.p.A., il gruppo ha deciso di non richiedere un incontro straordinario così da rispettare le disponibilità aziendali, affrontando il tema nel SAL già programmato per martedì. Per garantire una gestione ordinata dei tempi, verranno presentati inizialmente e in modo sintetico gli aggiornamenti su PoC e amministrazione, riservando la parte conclusiva del SAL all'esposizione delle indicazioni ricevute dal Prof. Cardin e alla discussione sull'eventuale utilizzo di skill, con rinvio via email per eventuali dubbi residui.
 
 \subsection{Rotazione dei ruoli per lo sprint 3 e Piano di Qualifica}
 Daniele Nuzzaci si è reso disponibile per la redazione del verbale interno odierno. Il gruppo ha quindi definito la nuova ripartizione dei ruoli per lo sprint 3 (2026-12-14 -- 2026-12-20), tenendo conto delle disponibilità individuali e delle priorità operative del periodo:
@@ -187,31 +203,55 @@ Il team ha chiarito che non è ancora necessario assegnare il ruolo di Progettis
 \subsection{Definizione del backlog per lo sprint 3 e sviluppo del PoC}
 Il gruppo ha definito le principali attività di backlog suddivise per ruolo:
 \begin{itemize}
-    \item \textbf{Analisti:} valutare come gestire le \textit{issue} pregresse dello sprint 2 relative ai casi d'uso evitando di eliminarle per preservarne la tracciabilità (chiudendole o annullandole in modo coerente una volta chiarito il conteggio delle ore il 2026-12-15), e aprire le nuove issue dello sprint 3 per la stesura dei casi d'uso.
+    \item \textbf{Analisti:} chiudere le \textit{issue} pregresse dello sprint 2 relative ai casi d'uso con le ore ricalcolate evitando di eliminarle per preservarne la tracciabilità (rimuovendo i \textit{branch} non più validi), aggiornare la sezione introduttiva dell'\textit{Analisi dei Requisiti} con le nuove convenzioni e aprire le nuove issue dello sprint 3 per la riscrittura completa dei casi d'uso.
     \item \textbf{Verificatore:} non risultano al momento \textit{Pull Request} aperte; le attività di verifica verranno svolte man mano che le nuove proposte di modifica saranno sottomesse nel corso dello sprint.
-    \item \textbf{Amministratori:} completate le automazioni dello sprint precedente, il lavoro si concentrerà interamente sul PoC. Le attività comprendono la creazione di un repository GitHub dedicato al codice del PoC (separato dal repository documentale \texttt{On-By-One.github.io}), la configurazione dei \textit{workflow} di integrazione continua, analisi statica e test automatici, nonché la predisposizione dei file di contesto e delle regole per lo sviluppo assistito da AI (quali \texttt{CLAUDE.md} e \texttt{AGENT.md}), recependo le indicazioni del Prof. Cardin e del seminario tecnico tenuto in data odierna con Vimar S.p.A.
+    \item \textbf{Amministratori:} completate le automazioni dello sprint precedente, il lavoro si concentrerà interamente sul PoC. Le attività comprendono la creazione di un repository GitHub dedicato al codice del PoC (separato dal repository documentale \texttt{On-By-One.github.io}), la configurazione dei workflow di integrazione continua, analisi statica e test automatici, nonché la predisposizione dei file di contesto e delle regole per lo sviluppo assistito da AI (quali \texttt{CLAUDE.md} e \texttt{AGENT.md}), recependo le indicazioni del Prof. Cardin e del seminario tecnico tenuto in data odierna con Vimar S.p.A. A queste si aggiungono l'aggiornamento del cruscotto per includere lo sprint 3, l'introduzione su GitHub Projects del campo per le ore produttive stimate per ciascuna issue (come indicato dal Prof. Vardanega) e il chiarimento delle convenzioni sul registro delle modifiche nelle \textit{Norme di Progetto}.
     \item \textbf{Programmatore:} aprire un'apposita issue di contributo al PoC nel nuovo repository (collegato al GitHub Project di gruppo), curando che il codice prodotto rimanga riutilizzabile ai fini del PoC ed evitando attività non rendicontabili. Sul piano metodologico, il team ha convenuto di iniziare subito l'esplorazione in vibe coding mentre gli Amministratori predispongono l'ambiente, per poi sperimentare lo \textit{Spec-Driven Development} (SDD) non appena il setup di contesto sarà pronto, così da innalzare la qualità e acquisire dimestichezza prima dell'MVP.
 \end{itemize}
 Sul fronte tecnico, Shuhui Chen ha segnalato alcune difficoltà riscontrate nei due giorni precedenti nell'implementazione dell'autenticazione OAuth2; Alvise Greggio approfondirà sia OAuth2 sia la connessione KNX, partendo da un confronto diretto sul codice di Shuhui Chen al termine della riunione.
 
-\subsection{Rendicontazione delle ore dello sprint 2 e criteri per il Responsabile}
-Daniele Nuzzaci ha segnalato che sul cruscotto di rendicontazione mancano ancora le ore dello sprint 2 relative agli Analisti e alla Responsabile uscente (Shuhui Chen). Gli Analisti registreranno le proprie ore dopo aver concordato le parti da scartare; Shuhui Chen completerà prima la sezione di retrospettiva dello sprint 2 nel \textit{Piano di Progetto} e successivamente procederà alla rendicontazione.
+\subsection{Rendicontazione delle ore degli Analisti e criteri per il Responsabile}
+Applicando le indicazioni del Prof. Vardanega sulla necessità di escludere dalla rendicontazione le ore relative al lavoro errato preservando solo quanto rimane valido (impostazione e introduzione dell'\textit{Analisi dei Requisiti}, descrizione del prodotto e comprensione delle interazioni di sistema), il gruppo ha concordato il seguente ricalcolo delle ore per gli Analisti:
+\begin{itemize}
+    \item \textbf{Sprint 1 (rettifica):} Simone Giuliano 1,5 ore (da 4,5), Sara Ballardin 2,5 ore (da 6,5) e Shuhui Chen 1,5 ore (da 5).
+    \item \textbf{Sprint 2:} a fronte di circa 6--8 ore produttive svolte da ciascun Analista, vengono rendicontate 2 ore ciascuno per Federico Temporin, Alvise Greggio e Tommaso Zorzetto (6 ore complessive), escludendo le ore di studio e riprogettazione concettuale; Federico Temporin comunicherà il valore concordato a Tommaso Zorzetto per l'aggiornamento e la chiusura della propria issue.
+\end{itemize}
+Shuhui Chen completerà prima la sezione di retrospettiva dello sprint 2 nel \textit{Piano di Progetto} e procederà poi alla rendicontazione delle proprie ore da Responsabile uscente.
 
-Si è aperto quindi un confronto sulle attività rendicontabili dal Responsabile, per cui Shuhui Chen chiederà un chiarimento esplicito al Prof. Vardanega nella giornata del 2026-12-15. Qualora il carico effettivo del Responsabile risultasse inferiore a quanto preventivato, il team valuterà una riallocazione delle ore tra i ruoli nel \textit{Piano di Progetto}, nel rispetto del budget complessivo.
+Si è aperto quindi un confronto sia sulle attività rendicontabili dal Responsabile (al netto delle attività di coordinamento e gestione, il solo lavoro sul \textit{Piano di Progetto} coprirebbe infatti una quota ridotta di ore) sia sull'impostazione del consuntivo di periodo nel \textit{Piano di Progetto}, in merito all'eventuale inclusione di una previsione sull'andamento dello sprint successivo anziché di una sola fotografia dello stato corrente. Simone Giuliano sottoporrà entrambi i quesiti al Prof. Vardanega per ottenere chiarimenti; qualora il carico rendicontabile del Responsabile risultasse inferiore a quanto preventivato, il team valuterà una riallocazione delle ore tra i ruoli nel \textit{Piano di Progetto}, nel rispetto del budget complessivo.
 
 \subsection{Gestione delle milestone}
 In vista dell'introduzione del repository separato per il codice del PoC, collegato al medesimo GitHub Project del repository documentale, il gruppo ha rilevato che le milestone su GitHub (tra cui \texttt{RTB}) sono legate al singolo repository. Gli Amministratori verificheranno quindi come gestire e mantenere allineate le milestone tra i due repository.
+
+\subsection{Convenzioni per il registro delle modifiche e il versionamento}
+Per chiarire il funzionamento del workflow automatico sul registro delle modifiche, il team ha stabilito che ogni Pull Request documentale corrisponde a una sola riga del registro (le correzioni richieste in sede di verifica rientrano nella stessa Pull Request senza generare versioni intermedie non approvate) e che la data registrata è quella di approvazione. Gli Amministratori verificheranno che tali convenzioni siano esplicitate chiaramente nelle \textit{Norme di Progetto}.
+
+\subsection{Pianificazione delle scadenze e disponibilità nel periodo festivo}
+Il gruppo ha concordato di fissare una riunione interna per venerdì 2026-12-18 (indicativamente nella fascia 16:30 -- 18:15, da confermare tramite sondaggio esteso anche a Tommaso Zorzetto) dedicata alla definizione delle scadenze interne verso la RTB e alla raccolta delle disponibilità individuali durante le vacanze natalizie e la sessione d'esami. Simone Giuliano predisporrà sia il sondaggio per la riunione sia uno strumento per rilevare le ore lavorabili da ciascun membro nel periodo d'esami.
+
+\section{Retrospettiva}
+Dal confronto sullo sprint 2 appena concluso sono emersi lo stato dei lavori svolti, le principali criticità e alcuni consigli operativi per chi subentra nei rispettivi ruoli:
+\begin{itemize}
+    \item \textbf{Verificatore:} attività (circa 16 ore) incentrata soprattutto su workflow e automazioni. Si consiglia di confrontare ogni Pull Request con la relativa issue e di verificare direttamente sul branch i contenuti non visibili nei \textit{diff} (file binari e grafici nel \texttt{README.md}), sfruttando l'AI come supporto per individuare refusi, controllare l'aderenza alle \textit{Norme di Progetto} e comprendere il codice dei workflow.
+    \item \textbf{Responsabile:} aggiornato il \textit{Piano di Progetto} (integrando la sezione dei rischi attesi) e chiarito che il \textit{Piano di Qualifica} non compete al solo Responsabile. Le principali criticità riguardano il coordinamento delle disponibilità del team e la rendicontabilità delle attività gestionali (2--5 ore sul solo \textit{Piano di Progetto}). Per chi subentra si suggerisce di muoversi con almeno due giorni di anticipo nelle richieste al gruppo e di usare la CLI GitHub (\texttt{gh}) con supporto AI per avere una panoramica di Pull Request e issue.
+    \item \textbf{Amministratori:} completati il cruscotto di rendicontazione, l'automazione del registro delle modifiche e il workflow di compilazione PlantUML con relativo template UML (circa 11 ore Daniele Nuzzaci, 6,75 ore Simone Giuliano). Per ridurre rifacimenti e attese nei cicli di verifica, si raccomanda di concordare preventivamente le modifiche strutturali con il gruppo, evitare di complicare inutilmente workflow e test, verificare le modifiche in locale prima di aprire la Pull Request e supervisionare sempre l'output degli agenti AI utilizzati con visibilità sull'intero progetto.
+\end{itemize}
 
 \newpage
 
 \section{Decisioni}
 \begin{itemize}
-    \item \textbf{VI-2026-12-14.1} Assegnata la definizione del conteggio orario agli Analisti per i casi d'uso, rivisti a una loro attenta valutazione in modo da eliminare dalla rendicontazione delle ore esclusivamente le ore di lavoro che hanno prodotto un lavoro errato.
+    \item \textbf{VI-2026-12-14.1} Scartare i casi d'uso redatti negli sprint 1 e 2 in quanto non conformi al perimetro del sistema (attore primario: servizio AI esterno; attore secondario: Cloud Vimar) e ricalcolare la rendicontazione degli Analisti escludendo le ore del lavoro errato: per lo sprint 1 sono confermate 1,5 ore a Simone Giuliano, 2,5 ore a Sara Ballardin e 1,5 ore a Shuhui Chen; per lo sprint 2 sono rendicontate 2 ore ciascuno a Federico Temporin, Alvise Greggio e Tommaso Zorzetto.
     \item \textbf{VI-2026-12-14.2} Approvare la ripartizione dei ruoli per lo sprint 3 (2026-12-14 -- 2026-12-20): Simone Giuliano (Responsabile), Federico Temporin e Daniele Nuzzaci (Analisti), Sara Ballardin e Tommaso Zorzetto (Amministratori), Shuhui Chen (Verificatore), Alvise Greggio (Programmatore), prevedendo la possibilità di un'eccezione alla rotazione bisettimanale nello sprint 4 per spostare un Amministratore al ruolo di Programmatore una volta consolidata l'infrastruttura del PoC.
     \item \textbf{VI-2026-12-14.3} Rinviare l'avvio della stesura del \textit{Piano di Qualifica} (affidata al Verificatore in coordinamento con il Responsabile) a uno sprint successivo, una volta consolidati i requisiti nell'\textit{Analisi dei Requisiti}.
     \item \textbf{VI-2026-12-14.4} Creare un repository GitHub dedicato al codice del PoC, collegato al GitHub Project di gruppo, configurandovi i workflow di integrazione continua, analisi statica, test e i file di contesto AI (\texttt{CLAUDE.md}, \texttt{AGENT.md}), e verificare la gestione coordinata della milestone \texttt{RTB} tra i due repository.
     \item \textbf{VI-2026-12-14.5} Avviare lo sviluppo esplorativo del PoC (incluse le verifiche su autenticazione OAuth2 e connessione KNX) in vibe coding tramite apposita issue, per poi sperimentare lo Spec-Driven Development non appena gli Amministratori avranno completato il setup dell'ambiente.
-    \item \textbf{VI-2026-12-14.6} Richiedere al Prof. Tullio Vardanega in data 2026-12-15 un chiarimento sui criteri di rendicontazione delle attività del Responsabile e valutare un eventuale riallineamento del preventivo orario per ruolo nel \textit{Piano di Progetto}.
+    \item \textbf{VI-2026-12-14.6} Richiedere al Prof. Tullio Vardanega chiarimenti sui criteri di rendicontazione delle attività del Responsabile (valutando un eventuale riallineamento del preventivo orario per ruolo) e sulla struttura del consuntivo di periodo nel \textit{Piano di Progetto}.
+    \item \textbf{VI-2026-12-14.7} Confermare le convenzioni per il registro delle modifiche (una riga per Pull Request con data di approvazione, tracciando solo versioni approvate) e l'uso delle label \texttt{patch}, \texttt{minor} e \texttt{major}, verificandone la chiarezza nelle \textit{Norme di Progetto}.
+    \item \textbf{VI-2026-12-14.8} Aggiornare il cruscotto di rendicontazione per includere lo sprint 3 e introdurre su GitHub Projects il campo per le ore produttive stimate per ciascuna issue.
+    \item \textbf{VI-2026-12-14.9} Adottare le nuove convenzioni nell'\textit{Analisi dei Requisiti} in conformità alle indicazioni del Prof. Riccardo Cardin: collegamento degli scenari alternativi ai passi dello scenario principale, sezione dedicata \textit{Scenari di errore} inline (senza casi d'uso separati), diagrammi UML completi di attori secondari e documentazione motivata della struttura e della numerazione nella sezione introduttiva del documento.
+    \item \textbf{VI-2026-12-14.10} Richiedere al Prof. Riccardo Cardin un chiarimento sull'eventuale modellazione di comportamenti guidati dell'AI (skill vs. istruzioni lato server MCP) e affrontare l'allineamento sui casi d'uso con Vimar S.p.A. nel SAL già programmato (senza incontri straordinari), presentando prima sinteticamente gli avanzamenti di PoC e amministrazione e dedicando la parte conclusiva all'analisi.
+    \item \textbf{VI-2026-12-14.11} Pianificare una riunione interna per venerdì 2026-12-18 (indicativamente 16:30 -- 18:15, previa conferma tramite sondaggio) per stabilire le scadenze interne verso la RTB e raccogliere le disponibilità del gruppo per festività e sessione d'esami.
 \end{itemize}
 
 \section{To-do}
@@ -228,13 +268,19 @@ In vista dell'introduzione del repository separato per il codice del PoC, colleg
         \hline
         \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/177}{\#177} & Stesura del verbale interno del 2026-12-14 & Daniele Nuzzaci & 2026-12-16 \\
         \hline
-        - & Richiesta di chiarimento al Prof. Vardanega sui criteri di rendicontazione del Responsabile & Shuhui Chen & 2026-12-15 \\
+        - & Richiesta di chiarimento al Prof. Vardanega sui criteri di rendicontazione del Responsabile e sul consuntivo di periodo nel \textit{Piano di Progetto} & Simone Giuliano & 2026-12-18 \\
+        \hline
+        - & Sondaggio per confermare la riunione del 2026-12-18 e predisposizione dello strumento per rilevare le disponibilità durante festività e sessione d'esami & Simone Giuliano & 2026-12-17 \\
         \hline
         \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/123}{\#123} & Aggiornamento del \textit{Piano di Progetto} con la retrospettiva dello sprint 2 e rendicontazione ore & Shuhui Chen & 2026-12-15 \\
         \hline
-        - & Gestione delle issue pregresse sui casi d'uso, apertura delle nuove issue di sprint 3 e stesura casi d'uso & Federico Temporin \newline Daniele Nuzzaci & 2026-12-20 \\
+        - & Richiesta di chiarimento al Prof. Cardin su skill e istruzioni lato server MCP e comunicazione a Tommaso Zorzetto delle 2 ore da rendicontare per la chiusura della issue dello sprint 2 & Federico Temporin & 2026-12-18 \\
+        \hline
+        - & Aggiornamento delle convenzioni nell'\textit{Analisi dei Requisiti}, apertura delle nuove issue di sprint 3 e riscrittura dei casi d'uso secondo le direttive del Prof. Cardin & Federico Temporin \newline Daniele Nuzzaci & 2026-12-20 \\
         \hline
         - & Creazione del repository dedicato al PoC, configurazione dei workflow CI/analisi statica/test, predisposizione dei file di contesto AI e verifica gestione milestone \texttt{RTB} & Sara Ballardin \newline Tommaso Zorzetto & 2026-12-20 \\
+        \hline
+        - & Aggiornamento del cruscotto per lo sprint 3, aggiunta del campo ore produttive stimate su GitHub Projects e chiarimento nelle \textit{Norme di Progetto} delle convenzioni sul registro delle modifiche & Sara Ballardin \newline Tommaso Zorzetto & 2026-12-20 \\
         \hline
         - & Apertura issue di contributo al PoC e avvio sviluppo esplorativo (incluse verifiche OAuth2 e connessione KNX) & Alvise Greggio & 2026-12-20 \\
         \hline
