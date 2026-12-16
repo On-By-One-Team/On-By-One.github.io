@@ -174,7 +174,7 @@
 \section{Discussioni}
 
 \subsection{Esito del ricevimento con il Prof. Cardin e revisione dei casi d'uso}
-Federico Temporin ha illustrato al gruppo le indicazioni ricevute dal Prof. Riccardo Cardin durante il ricevimento e nella successiva comunicazione via email, insieme a un chiarimento emerso dal confronto con Vimar S.p.A. sul \textit{client} MCP: quest'ultimo andrà implementato dal gruppo solo se non già integrato nei servizi AI utilizzati oppure, previa verifica tecnica, per eventuali requisiti opzionali (interfaccia CLI o estensione VS Code).
+Federico Temporin ha illustrato al gruppo le indicazioni ricevute dal Prof. Riccardo Cardin durante il ricevimento e nella successiva comunicazione via email, insieme a un chiarimento emerso dal confronto con Vimar S.p.A. sul \textit{client} MCP: quest'ultimo andrà implementato dal gruppo solo se non è già integrato nei servizi AI utilizzati oppure, previa verifica tecnica, per eventuali requisiti opzionali (interfaccia CLI o estensione VS Code).
 
 In merito alla redazione dell'\textit{Analisi dei Requisiti}, sono stati definiti i seguenti punti chiave:
 \begin{itemize}
@@ -185,7 +185,7 @@ In merito alla redazione dell'\textit{Analisi dei Requisiti}, sono stati definit
 \end{itemize}
 
 \subsection{Allineamento con Vimar S.p.A. e gestione del prossimo SAL}
-Il cambio di perimetro emerso dal ricevimento genera un disallineamento rispetto ad alcuni scenari di interazione diretta utente--AI riportati nel capitolato di Vimar S.p.A. (quali la gestione di richieste ambigue, le richieste di conferma o annullamento e la generazione di grafici), che ricadono lato servizio AI e non direttamente nel server MCP. Come confermato dal Prof. Tullio Vardanega durante il \textit{Diario di Bordo}, sui formalismi dell'\textit{Analisi dei Requisiti} occorre attenersi alle direttive del Prof. Cardin, informando comunque in modo trasparente l'azienda proponente.
+Il cambio di perimetro emerso dal ricevimento genera un disallineamento rispetto ad alcuni scenari di interazione diretta utente--AI riportati nel capitolato di Vimar S.p.A. (quali la gestione di richieste ambigue e le richieste di conferma o annullamento), poiché tali logiche sono gestite autonomamente dal servizio AI esterno e non ricadono tra le responsabilità dirette del server MCP. Di fronte a questo contrasto tra le aspettative del capitolato e l'impostazione richiesta dal docente, il gruppo ha richiamato quanto confermato dal Prof. Tullio Vardanega durante il \textit{Diario di Bordo}: sul perimetro e sui formalismi dell'\textit{Analisi dei Requisiti} occorre attenersi prioritariamente alle direttive del Prof. Cardin, informando comunque in modo trasparente l'azienda proponente.
 
 Il team ha discusso brevemente due possibili soluzioni tecniche per rispondere comunque alle esigenze espresse dall'azienda: l'introduzione di \textit{skill} dedicate per guidare il comportamento dell'AI (soluzione che amplierebbe tuttavia il perimetro del sistema oltre il solo server MCP) oppure l'uso di istruzioni globali lato server (\texttt{instructions} in FastMCP), rispetto alle quali è stato osservato che un carico eccessivo in fase di inizializzazione satura inutilmente il contesto (rispetto a un caricamento \textit{lazy} tramite descrizioni dei tool e risorse) e che costituiscono un dettaglio implementativo non modellabile come caso d'uso. Si è quindi deciso di chiarire preventivamente questo aspetto con il Prof. Cardin prima di sottoporlo all'azienda.
 
