@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T09:44:19.392821+00:00",
+  "generated_at": "2026-12-16T03:01:43.746396+00:00",
   "is_mock": false,
   "project_title": "@On-By-One's Dashboard",
   "budget": {
@@ -572,7 +572,7 @@
       "sprint_number": 1,
       "sprint_start": "2026-11-09",
       "sprint_duration_days": 14,
-      "hours": 3.5
+      "hours": 0.5
     },
     {
       "title": "Eventuale correzione action CI/CD Sito Web",
@@ -598,7 +598,7 @@
       "sprint_number": 1,
       "sprint_start": "2026-11-09",
       "sprint_duration_days": 14,
-      "hours": 3.0
+      "hours": 0.5
     },
     {
       "title": "Modifica convenzione di versionamento nel processo di approvazione documenti",
@@ -676,7 +676,7 @@
       "sprint_number": 1,
       "sprint_start": "2026-11-09",
       "sprint_duration_days": 14,
-      "hours": 4.0
+      "hours": 0.5
     },
     {
       "title": "Setup per rendicontazione ore",
@@ -690,6 +690,19 @@
       "sprint_start": "2026-11-09",
       "sprint_duration_days": 14,
       "hours": 0.4
+    },
+    {
+      "title": "Contributo casi d'uso 1 - sprint 2",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/105",
+      "issue_number": 105,
+      "member_login": "FedeEdu",
+      "member_name": "Federico Temporin",
+      "role": "analysis",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 2.0
     },
     {
       "title": "Verifica pr #66",
@@ -858,7 +871,7 @@
       "sprint_number": 1,
       "sprint_start": "2026-11-09",
       "sprint_duration_days": 14,
-      "hours": 2.5
+      "hours": 2.0
     },
     {
       "title": "Stesura sezione Descrizione del prodotto",
@@ -871,7 +884,7 @@
       "sprint_number": 1,
       "sprint_start": "2026-11-09",
       "sprint_duration_days": 14,
-      "hours": 1.5
+      "hours": 1.0
     },
     {
       "title": "Stesura introduzione ai casi d'uso",
@@ -884,7 +897,7 @@
       "sprint_number": 1,
       "sprint_start": "2026-11-09",
       "sprint_duration_days": 14,
-      "hours": 1.5
+      "hours": 1.0
     },
     {
       "title": "[Verificatore] Verifica PR #120 - correzione workflow sito web",
@@ -1313,7 +1326,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 1.7
+      "hours": 1.35
     },
     {
       "title": "[Verificatore] Verifica PR #173 - aggiornamento norme di progetto e template UML",
