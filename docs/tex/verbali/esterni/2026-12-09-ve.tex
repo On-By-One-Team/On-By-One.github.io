@@ -1,0 +1,255 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- PACCHETTI ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage[margin=2.5cm]{geometry} % Imposta i margini della pagina
+\usepackage{graphicx}               % Per inserire il logo
+\usepackage{tabularx}               % Per tabelle larghe quanto la pagina
+\usepackage[table]{xcolor}          % Per colorare le celle delle tabelle
+\usepackage[hidelinks]{hyperref}    % Per stile link cliccabili
+\usepackage{lmodern}                % Rende i font scalabili all'infinito
+\usepackage{anyfontsize}            % Permette di usare dimensioni personalizzate
+
+\begin{document}
+
+% ==============================================================================
+% FRONTESPIZIO (PAGINA 1)
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+
+    % LOGHI
+    \includegraphics[width=0.45\textwidth]{assets/logo_unipd.jpg}
+    \hfill
+    \includegraphics[width=0.45\textwidth]{assets/logo.png}\par
+    \vspace{0.5cm}
+
+    % NOME DEL GRUPPO
+    {\fontsize{45}{50}\sffamily\selectfont \textbf{On-By-One}\par} 
+    \vspace{1cm}
+
+    % TITOLO DEL VERBALE
+    {\huge \bfseries Verbale esterno 2026-12-09 \par}
+    
+    \vspace{1.5cm}
+
+    % MEMBRI DEL GRUPPO
+    {\large
+    \textbf{On-By-One}:\par
+    \vspace{0.3cm}
+    \begin{tabular}{l l}
+        Sara Ballardin & 2101048 \\
+        Shuhui Chen & 2138001 \\
+        Simone Giuliano & 2145591 \\
+        Alvise Greggio & 2141004 \\
+        Daniele Nuzzaci & 2139039 \\
+        Federico Temporin & 2146764 \\
+        Tommaso Zorzetto & 2148629 \\
+    \end{tabular}
+    \par}
+
+    \vfill
+
+    % TABELLA INFORMAZIONI DOCUMENTO E DESTINATARI
+    \begin{table}[h]
+        \centering
+        \arrayrulecolor{gray!50}
+        \renewcommand{\arraystretch}{1.5}
+        \begin{tabularx}{\textwidth}{|c|c|c|X|}
+            \hline
+            \rowcolor{gray!10} \multicolumn{4}{|c|}{\textbf{Informazioni documento}} \\
+            \hline
+            \rowcolor{gray!10} \textbf{Versione} & \textbf{Data} & \textbf{Stato} & \multicolumn{1}{c|}{\textbf{Destinatari}} \\
+            \hline
+            1.1.0 & 2026-12-12 & Approvato & On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin \newline Vimar S.p.A. \\
+            \hline
+        \end{tabularx}
+        \arrayrulecolor{black}
+    \end{table}
+    
+    \vspace{0.5cm}
+    
+    % CONTATTI
+    {\large Contatti: \href{mailto:onbyone.swe@gmail.com}{onbyone.swe@gmail.com} }
+    
+\end{titlepage}
+
+\newpage
+
+% ==============================================================================
+% REGISTRO DELLE MODIFICHE (PAGINA 2)
+% ==============================================================================
+\section*{Registro delle modifiche}
+
+\vspace{1cm}
+\begin{center}
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|c|c|X|c|}
+        \hline
+        \rowcolor{gray!10} 
+        \multicolumn{1}{|c|}{\textbf{Versione}} & 
+        \multicolumn{1}{c|}{\textbf{Data}} & 
+        \multicolumn{1}{c|}{\textbf{Autore}} & 
+        \multicolumn{1}{c|}{\textbf{Descrizione}} & 
+        \multicolumn{1}{c|}{\textbf{Verificatore}} \\
+        \hline
+        - & - & - & Descrizione mancante & - \\
+        \hline
+        1.1.0 & 2026-12-11 & Sara Ballardin & Correzione a seguito della revisione interna & Shuhui Chen \\ % change-log-pr: 172
+        \hline
+        1.0.0 & 2026-12-10 & Sara Ballardin & Stesura del verbale esterno & Shuhui Chen \\
+        \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{center}
+\vfill
+\newpage
+
+% ==============================================================================
+% INDICE (PAGINA 3)
+% ==============================================================================
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% INFORMAZIONI GENERALI
+% ==============================================================================
+\section{Informazioni generali}
+
+\begin{table}[h]
+    \centering
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|>{\centering\arraybackslash}X|}
+        \hline
+        \rowcolor{gray!10} \multicolumn{2}{|c|}{\textbf{Dettagli della riunione}} \\
+        \hline
+        \textbf{Data} & 2026-12-09 \\ \hline
+        \textbf{Ora inizio} & 15:00 \\ \hline
+        \textbf{Ora fine} & 16:00 \\ \hline
+        \textbf{Modalità} & Teams \\ \hline
+        \textbf{Segretario} & Sara Ballardin \\ \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+        \hline
+        \rowcolor{gray!10} \multicolumn{3}{|c|}{\textbf{Partecipanti}} \\
+        \hline
+        \rowcolor{gray!10} \textbf{Nome e cognome} & \textbf{Ruolo} & \textbf{Presenza} \\
+        \hline
+        Sara Ballardin & Verificatore & Presente \\ \hline
+        Shuhui Chen & Responsabile & Presente \\ \hline
+        Simone Giuliano & Amministratore & Presente \\ \hline
+        Alvise Greggio & Analista & Presente \\ \hline
+        Daniele Nuzzaci & Amministratore & Presente \\ \hline
+        Federico Temporin & Analista & Presente \\ \hline
+        Tommaso Zorzetto & Analista & Presente \\ \hline
+        Mariano Sciacco & Referente Vimar S.p.A. & Presente \\ \hline
+        Domenico Bevilacqua & Referente Vimar S.p.A. & Presente \\ \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{table}
+\newpage
+
+% ==============================================================================
+% CORPO DEL VERBALE
+% ==============================================================================
+\section{Introduzione}
+Questo documento raccoglie i punti principali del secondo incontro di Stato Avanzamento Lavori (SAL) tra il gruppo On-By-One e Vimar S.p.A.. La riunione è servita per fare il punto sulle attività svolte e sulle nuove automazioni per versionamento e rendicontazione, chiarire alcuni dubbi sui casi d'uso dell'\textit{Analisi dei Requisiti} e organizzare i prossimi passi verso il \textit{Proof of Concept} (PoC).
+
+\section{Ordine del giorno}
+\begin{itemize}
+    \item Aggiornamento sui ruoli e sui progressi del secondo sprint.
+    \item Nuove automazioni: versionamento semantico, registro delle modifiche, diagrammi UML e cruscotto per le ore.
+    \item Punto sull'\textit{Analisi dei Requisiti}, studio delle tecnologie e avvio del \textit{Proof of Concept}.
+    \item Dubbi sui casi d'uso: divisione tra \textit{front-end} e \textit{back-end}, livello di dettaglio, attori e ruolo dell'AI.
+    \item Comunicazione del ricevimento con il Prof. Riccardo Cardin e organizzazione dell'incontro del 14 dicembre 2026.
+\end{itemize}
+
+\section{Discussioni}
+Seguendo i punti dell'ordine del giorno, la discussione si è concentrata su questi temi:
+
+\subsection{Avanzamento dello sprint, organizzazione e automazioni}
+\begin{itemize}
+    \item \textbf{Estensione dello sprint e stato delle attività:} La Responsabile ha riepilogato i ruoli e comunicato l'estensione del secondo sprint da due a tre settimane per motivi di disponibilità, con chiusura e retrospettiva lunedì 14 dicembre 2026. Finora il team ha caricato nel \textit{repository} i primi casi d'uso (autenticazione, struttura e gestione dell'impianto), aggiornato il \textit{Piano di Progetto} e attivato le automazioni per versionamento, cruscotto ore e diagrammi UML. Restano da sistemare la rendicontazione per sprint, alcuni dettagli nei workflow CI (LaTeX e PlantUML), l'aggiornamento delle \textit{Norme di Progetto} e l'aggiunta della sezione sullo sprint corrente nel \textit{Piano di Progetto} dopo la retrospettiva.
+    \item \textbf{Sessione interna di studio tra pari:} Il gruppo ha organizzato una lezione interna dividendosi in due coppie e un gruppo da tre per studiare Docker, MCP e KNX con esempi pratici e codice. Questo metodo ha aiutato tutti a capire meglio le tecnologie anche se restano alcuni punti da chiarire su come collegare in pratica MCP e KNX.
+    \item \textbf{Versionamento semantico e gestione di issue e pull request:} Gli Amministratori hanno spiegato il funzionamento dell'automazione che compila il registro delle modifiche tramite le \textit{label} di GitHub (bloccando la procedura se manca la descrizione), aggiornando di conseguenza \textit{Norme di Progetto} e \textit{Glossario}. In risposta a un dubbio del referente aziendale sull'alto numero di \textit{issue} e \textit{pull request}, il team ha chiarito che suddividere il lavoro in piccoli task (una pull request per issue) semplifica la verifica, garantisce tracciabilità e facilita eventuali ripristini.
+    \item \textbf{Cruscotto delle ore e diagrammi UML:} È stato presentato il cruscotto integrato nel portale web che, leggendo le \textit{issue} (con aggiornamento automatico notturno o manuale via GitHub Actions), riporta il monte ore (suddiviso per sprint e totale di progetto), i relativi costi e il confronto tra ore preventivate ed effettive per persona e per ruolo. Il referente aziendale ha apprezzato lo strumento, consigliando di mostrarlo al Prof. Tullio Vardanega per monitorare tempi e costi. La vista settimanale verrà rimossa a favore di quella per sprint. Inoltre, i diagrammi dei casi d'uso sono ora generati direttamente da file PlantUML (\texttt{.puml}) senza salvare immagini (\texttt{.png}) nel \textit{repository}.
+\end{itemize}
+
+\subsection{Analisi dei Requisiti, modellazione dei casi d'uso e ruolo dell'AI}
+\begin{itemize}
+    \item \textbf{Punto sull'analisi e ricevimento con il Prof. Cardin:} Gli Analisti si sono occupati della scrittura dei casi d'uso relativi a comando e controllo dei dispositivi (controllo binario e regolazione continua) e a storico dati e telemetrie. Il team ha poi comunicato all'azienda di aver già fissato un ricevimento con il Prof. Riccardo Cardin per venerdì 11 dicembre 2026 alle 14:30 in modo da chiarire i dubbi formali prima di passare al codice.
+    \item \textbf{Divisione front-end/back-end e livello di dettaglio:} Sono stati esposti alcuni dubbi sulla strutturazione dei casi d'uso, in particolare riguardo alla granularità, al riutilizzo e alla divisione tra \textit{front-end} (interazione utente) e \textit{back-end} (passaggi interni tra AI, MCP e KNX). Dal confronto è emerso che converrebbe concentrarsi principalmente su ciò che l'utente osserva, evitando dettagli architetturali interni o mantenendoli su un piano molto generico.
+    \item \textbf{Coerenza degli attori e gestione dell'AI:} Esponendo un caso d'uso d'esempio è emerso un disallineamento tra l'attore primario (utente autenticato) e lo scenario descritto dal punto di vista dell'AI. In base all'esito del ricevimento con il Prof. Cardin si valuterà come rendere coerenti casi d'uso e attori. Si è anche valutato se includere nei casi d'uso alcuni comportamenti dell'AI, come la creazione automatica di grafici o la gestione di risposte parziali o errate negli scenari alternativi.
+    \item \textbf{Due proposte a confronto per il ricevimento:} Il referente aziendale ha consigliato di portare al Prof. Cardin due esempi diversi: uno più semplice basato solo su ciò che osserva l'utente e uno con la separazione \textit{front-end}/\textit{back-end}. Una volta chiarita l'impostazione con il professore, il gruppo invierà i casi d'uso aggiornati a Vimar S.p.A. la settimana prossima per una revisione sul lato funzionale.
+\end{itemize}
+
+\subsection{Avvio del Proof of Concept e prossimi incontri}
+\begin{itemize}
+    \item \textbf{Stato del Proof of Concept e prove pratiche:} Il gruppo ha confermato di non aver ancora avviato il codice del \textit{Proof of Concept} (PoC), avendo dato priorità allo studio delle tecnologie e ai requisiti, e intende creare un \textit{repository} separato per il codice mantenendo quello attuale solo per la documentazione. Il referente aziendale ha approvato l'approccio, consigliando di iniziare già dal prossimo sprint con le prime prove pratiche su KNX, MCP, Docker e AI (testando anche risposte e grafici) per raccogliere riscontri concreti.
+    \item \textbf{Incontro tecnico del 14 dicembre 2026 e registrazione:} È stato confermato per lunedì 14 dicembre 2026 l'approfondimento tecnico congiunto con l'altro gruppo su Docker, AI per la programmazione e Integrazioni in Cloud Vimar. Dato che Tommaso Zorzetto non potrà esserci, si è deciso di registrare la riunione fin dall'inizio per permettergli di recuperarla.
+\end{itemize}
+
+\section{Note finali}
+Al termine dell'incontro viene redatto il presente verbale esterno che, a seguito della verifica interna, verrà caricato sulla piattaforma Round Review per consentire eventuali osservazioni e l'approvazione finale da parte di Vimar S.p.A..
+
+\section{Decisioni}
+\begin{itemize}
+    \item \textbf{VE-2026-12-09.1} Portare al ricevimento con il Prof. Riccardo Cardin di venerdì 11 dicembre 2026 due esempi alternativi di casi d'uso (uno basato solo su ciò che osserva l'utente e uno con separazione tra \textit{front-end} e \textit{back-end}) per chiarire l'impostazione formale prima di procedere a eventuali riscritture.
+
+    \item \textbf{VE-2026-12-09.2} Valutare, in base all'esito del ricevimento con il Prof. Cardin, come rendere coerenti attori primari e scenari nei casi d'uso, decidendo se includere anche eventuali comportamenti inattesi dell'AI (come la generazione automatica di grafici).
+
+    \item \textbf{VE-2026-12-09.3} Inviare a Vimar S.p.A. i casi d'uso aggiornati dopo il ricevimento con il Prof. Cardin per una revisione sul lato funzionale.
+
+    \item \textbf{VE-2026-12-09.4} Avviare dal prossimo sprint lo sviluppo del \textit{Proof of Concept} (PoC), creando un \textit{repository} separato dedicato al codice.
+
+    \item \textbf{VE-2026-12-09.5} Completare la rendicontazione per sprint nel cruscotto, sistemare i workflow CI e aggiornare le \textit{Norme di Progetto}.
+
+    \item \textbf{VE-2026-12-09.6} Mostrare al Prof. Tullio Vardanega il cruscotto delle ore per raccogliere un feedback sul monitoraggio di tempi e costi.
+
+\end{itemize}
+
+\section{To-do}
+\begin{center}
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{3.5cm}|c|}
+        \hline
+        \rowcolor{gray!10}
+        \textbf{ID issue} &
+        \textbf{Task} &
+        \textbf{Assegnatario} &
+        \textbf{Scadenza} \\
+        \hline
+        \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/171}{\#171} & Stesura del verbale esterno del 2026-12-09 e caricamento su Round Review & Sara Ballardin & 2026-12-11 \\
+        \hline
+        - & Preparazione dei due esempi di casi d'uso e partecipazione al ricevimento con il Prof. Cardin & Alvise Greggio \par Federico Temporin \par Tommaso Zorzetto & 2026-12-11 \\
+        \hline
+        \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/168}{\#168} & Conversione della rendicontazione oraria da settimanale a sprint, adattamento del cruscotto e dei workflow CI e aggiornamento delle \textit{Norme di Progetto} & Daniele Nuzzaci \par Simone Giuliano & 2026-12-14 \\
+        \hline
+        \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/123}{\#123} & Aggiornamento del \textit{Piano di Progetto} dopo la retrospettiva & Shuhui Chen & 2026-12-15 \\
+        \hline
+        \begin{tabular}[t]{@{}c@{}}
+            \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/105}{\#105} \\
+            \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/117}{\#117} \\
+            \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/118}{\#118}
+        \end{tabular} & Revisione dei casi d'uso in base al ricevimento con il Prof. Cardin & Alvise Greggio \par Federico Temporin \par Tommaso Zorzetto & 2026-12-16 \\
+        \hline
+        - & Presentazione del cruscotto delle ore al Prof. Tullio Vardanega per raccogliere feedback & Shuhui Chen & 2026-12-16 \\
+        \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{center}
+
+\end{document}

@@ -1,0 +1,79 @@
+name: Aggiorna Cruscotto
+
+on:
+  schedule:
+    # Controllo ogni 30 minuti: fa commit e deploy solo se i dati sono cambiati davvero
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Forza rigenerazione e deploy anche senza modifiche ai dati"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: update-dashboard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scarica dati da GitHub Projects
+        env:
+          GH_PROJECT_TOKEN: ${{ secrets.GH_PROJECT_TOKEN }}
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python3 scripts/fetch-dashboard-data.py --force
+          else
+            python3 scripts/fetch-dashboard-data.py
+          fi
+
+      - name: Commit e push solo se ci sono modifiche
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website/dashboard/data.json
+          if [ -f assets/dashboard-kpi.svg ]; then
+            git add assets/dashboard-kpi.svg
+          fi
+          if [ -f README.md ]; then
+            git add README.md
+          fi
+          if git diff --cached --quiet; then
+            echo "Nessun cambiamento nei dati del cruscotto."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore(dashboard): aggiorna dati cruscotto"
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push origin "HEAD:${{ github.ref_name }}"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
+    uses: ./.github/workflows/deploy-pages.yml
+    with:
+      from-dashboard-update: true

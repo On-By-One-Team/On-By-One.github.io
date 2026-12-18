@@ -70,7 +70,7 @@
             \hline
             \rowcolor{gray!10} \textbf{Versione} & \textbf{Data} & \textbf{Stato} & \multicolumn{1}{c|}{\textbf{Destinatari}} \\
             \hline
-            3.0.0 & 2026-11-19 & Approvato & On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin \\
+            3.4.0 & 2026-12-13 & Approvato & On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin \\
             \hline
         \end{tabularx}
         \arrayrulecolor{black}
@@ -105,7 +105,16 @@
         \hline
         - & - & - & Descrizione mancante & - \\
         \hline
+        3.4.0 & 2026-12-13 & Daniele Nuzzaci & Aggiornamento norme sulla frequenza di aggiornamento automatico del cruscotto & Sara Ballardin \\ % change-log-pr: 176
+        \hline
+        3.3.0 & 2026-12-12 & Daniele Nuzzaci & Aggiornamento norme di rendicontazione oraria per gestione a sprint e draft issue multi-sprint & Sara Ballardin \\ % change-log-pr: 169
+        \hline
+        3.2.0 & 2026-12-04 & Simone Giuliano & Aggiornammento delle norme sul monitoraggio delle ore e del cruscotto & Sara Ballardin \\ % change-log-pr: 149
+        \hline
+        3.1.0 & 2026-11-27 & Daniele Nuzzaci & Modifica versionamento e descrizione tabella modifiche & Sara Ballardin \\ % change-log-pr: 141
+        \hline
         3.0.0 & 2026-11-19 & Federico Temporin & Aggiornamento delle norme di tracciabilità dei documenti rispetto alla relativa automazione & Tommaso Zorzetto \\ % change-log-pr: 98
+        \hline
         2.0.0 & 2026-11-15 & Federico Temporin & Definizione del processo di pubblicazione automatica dei contenuti sul sito & Daniele Nuzzaci \\
         \hline
         1.0.0 & 2026-11-08 & Federico Temporin & Specificazione della compilazione del campo Verificatore nel registro delle modifiche & Daniele Nuzzaci \\
@@ -135,7 +144,7 @@ Si descrivono le modalità operative da seguire nella gestione del \href{https:/
 
 \section{Ambito di applicazione}
 
-Le norme contenute in questo documento si applicano \textbf{esclusivamente} al processo di documentazione del progetto, rappresentato dal \href{https://github.com/On-By-One-Team/On-By-One.github.io}{repository}.
+Le norme contenute in questo documento si applicano al processo di documentazione del progetto, rappresentato dal \href{https://github.com/On-By-One-Team/On-By-One.github.io}{repository}, nonché alle procedure comuni di pubblicazione e monitoraggio delle ore gestite al suo interno.
 
 \section{Strumenti di lavoro}
 
@@ -157,6 +166,7 @@ Le norme contenute in questo documento si applicano \textbf{esclusivamente} al p
     \item \textbf{GitHub}: utilizzato per ospitare il repository e gestire le \textit{Pull Request}, facilitando la collaborazione e la revisione delle modifiche.
     \item \textbf{GitHub Actions}: utilizzato per automatizzare le attività del repository tramite \href{https://github.com/On-By-One-Team/On-By-One.github.io/tree/main/.github/workflows}{\textit{workflow}}.
     \item \textbf{GitHub Projects}: utilizzato per tracciare l'avanzamento del progetto tramite una board \textbf{Kanban}, organizzando le attività e monitorandone lo stato di avanzamento.
+    \item \textbf{Cruscotto di progetto}: utilizzato per monitorare l'avanzamento delle ore e del budget tramite una pagina dedicata sul \href{https://on-by-one-team.github.io/On-By-One.github.io/dashboard/}{sito web} e indicatori sintetici nel \texttt{README.md}.
 \end{itemize}
 
 \subsection{Documentazione}
@@ -251,7 +261,7 @@ Non devono essere integrate modifiche che introducano conflitti irrisolti o comp
 Ogni Pull Request deve:
 \begin{itemize}
     \item Avere un titolo chiaro e descrittivo.
-    \item Descrivere le modifiche introdotte e la loro motivazione.
+    \item Descrivere le modifiche introdotte e la loro motivazione; per ogni documento \texttt{.tex} creato o modificato soggetto a tracciabilità, compilare la descrizione direttamente nella riga segnaposto (\texttt{- \& - \& - \& Descrizione mancante \& -}) del rispettivo \textit{Registro delle modifiche}.
     \item Applicare le label richieste per la tracciabilità dei documenti, secondo le regole definite nella \hyperref[subsec:approvazione-e-merge]{policy di revisione}.
     \item Fare riferimento all'issue associata, se presente.
     \item Essere sottoposta a revisione secondo la \hyperref[subsec:regole-generali]{policy del repository}.
@@ -382,6 +392,7 @@ Le date devono essere espresse nel formato \texttt{AAAA-MM-GG}, dove:
 
 \noindent Il formato deve essere utilizzato in modo uniforme in tutti i documenti e nei nomi dei file che contengono una data.
 
+\noindent Tale convenzione è stata introdotta ufficialmente a partire dal \texttt{2026-11-30}; di conseguenza, i documenti redatti in precedenza potrebbero essere non conformi a questo formato.
 \subsection{Denominazione dei verbali}
 
 I \href{https://github.com/On-By-One-Team/On-By-One.github.io/tree/main/docs/pdf/verbali}{verbali delle riunioni} devono includere la data della riunione e un suffisso che ne identifichi la tipologia.
@@ -495,6 +506,99 @@ L'autore e il revisore devono controllare l'esito dei \href{https://github.com/O
 
 La presente sezione deve essere aggiornata quando cambiano i percorsi editoriali, le convenzioni di pubblicazione o i workflow che generano e pubblicano il sito.
 
+\section{Generazione automatica dei diagrammi UML}
+\label{sec:generazione-diagrammi-uml}
+
+I diagrammi UML della documentazione vengono generati automaticamente a partire dai file sorgente PlantUML presenti nel \href{https://github.com/On-By-One-Team/On-By-One.github.io}{repository}. L'autore dell'attività deve quindi redigere e mantenere esclusivamente i sorgenti testuali dei diagrammi, senza versionare le immagini generate.
+
+\subsection{Gestione dei sorgenti e integrazione}
+
+Per la realizzazione dei diagrammi esiste un apposito \href{https://github.com/On-By-One-Team/On-By-One.github.io/blob/main/docs/diagrams/templates/uc.puml}{template} che deve essere rispettato, così da garantire l'uniformità stilistica tra tutti i modelli del progetto. Per inserire o aggiornare un diagramma dei casi d'uso, l'autore deve:
+\begin{enumerate}
+    \item collocare il file sorgente con estensione \texttt{.puml} nella directory \texttt{docs/diagrams/uc/}, rispettando il template e le \hyperref[sec:convenzioni-denominazione]{convenzioni di denominazione};
+    \item includere il diagramma in \texttt{analisi-dei-requisiti.tex} (in \texttt{docs/tex/rtb/}) puntando all'immagine generata in \texttt{assets/diagrams/uc/} con lo stesso nome del file \texttt{.puml};
+    \item evitare di versionare i file \texttt{.png} generati localmente in \texttt{assets/diagrams/uc/}, già esclusi tramite \texttt{.gitignore}.
+\end{enumerate}
+
+\subsection{Compilazione automatica e verifiche}
+
+I \href{https://github.com/On-By-One-Team/On-By-One.github.io/tree/main/.github/workflows}{workflow} \texttt{build-docs.yml} e \texttt{docs-versioning.yml} generano automaticamente le immagini PNG dai sorgenti \texttt{.puml} e aggiornano il PDF corrispondente in \texttt{docs/pdf/}. L'autore e il revisore devono controllare l'esito delle verifiche automatiche e accertarsi che i diagrammi risultino correttamente visibili nel documento generato.
+
+\subsection{Modifiche incrementali}
+
+La presente sezione deve essere aggiornata quando cambiano i percorsi dei sorgenti, i documenti LaTeX associati o i workflow che generano e compilano i diagrammi.
+
+\section{Monitoraggio delle ore e del cruscotto}
+\label{sec:monitoraggio-cruscotto}
+
+Il \href{https://on-by-one-team.github.io/On-By-One.github.io/dashboard/}{cruscotto web} e gli indicatori sintetici nel \texttt{README.md} vengono aggiornati automaticamente a partire dai dati registrati su \textit{GitHub Projects}, nella vista dedicata \texttt{Rendicontazione ore}. L'autore dell'attività deve quindi aggiornare i dati nella board Kanban e i file di configurazione, senza intervenire manualmente sui file generati.
+
+Ogni componente è tenuto a registrare le proprie ore al completamento dell'\textit{issue} associata; qualora un'attività prosegua su più \textit{sprint}, le ore svolte negli \textit{sprint} precedenti a quello di completamento devono essere registrate al termine di ciascuno \textit{sprint} secondo la procedura dedicata.
+
+\subsection{Registrazione dei dati su GitHub Projects}
+
+Per garantire la correttezza dei calcoli di ore e costi, ogni membro del team deve assicurarsi che le \textit{issue} completate nella vista \texttt{Rendicontazione ore} abbiano valorizzati i campi previsti:
+\begin{itemize}
+    \item \textbf{Assegnatario}: il membro o i membri che hanno svolto l'attività (in presenza di più assegnatari, le ore vengono ripartite equamente).
+    \item \textbf{Sprint}: iterazione di appartenenza sullo specifico campo \texttt{Sprint} della board (a partire da \texttt{Sprint 1}). Le attività svolte prima del primo sprint (fase di candidatura) non vanno associate a uno sprint valido e vengono escluse dai conteggi.
+    \item \textbf{Ore produttive}: quantità di ore effettivamente impiegate nello sprint indicato.
+    \item \textbf{Stato di completamento}: impostato su \texttt{Done} (oppure \textit{issue} chiusa).
+\end{itemize}
+
+Inoltre, ogni \textit{issue} di repository deve riportare esattamente una label che identifichi il ruolo ricoperto nello svolgimento dell'attività:
+\begin{itemize}
+    \item \texttt{representative}: coordinamento del gruppo e gestione del progetto;
+    \item \texttt{administration}: gestione dell'infrastruttura, dei workflow e dell'ambiente di lavoro;
+    \item \texttt{analysis}: analisi dei requisiti e stesura della documentazione di analisi;
+    \item \texttt{design}: definizione dell'architettura e progettazione tecnica;
+    \item \texttt{development}: implementazione del codice e degli script;
+    \item \texttt{verification}: controllo di qualità, test e revisione dei documenti.
+\end{itemize}
+
+\noindent L'assenza o la presenza contemporanea di più label di ruolo sulla stessa \textit{issue} compromette la corretta imputazione delle ore e dei costi nel cruscotto.
+
+\noindent{\footnotesize \textit{Nota sul cambio convenzione:} a partire dal 2026-12-04 la rendicontazione è stata unificata interamente sugli sprint, sostituendo il precedente campo \texttt{Settimana} e le label \texttt{sprint-X} sulle repository con il campo \texttt{Sprint} su \textit{GitHub Projects} (mantenendo temporaneamente le label \texttt{sprint-X} come fallback sulle voci pregresse durante la migrazione).}
+
+\subsection{Attività distribuite su più sprint}
+
+Quando un'attività si protrae su più \textit{sprint}, l'\textit{issue} reale su GitHub rimane unica per non frammentare \textit{branch}, Pull Request e tracciabilità tecnica. La ripartizione oraria segue queste regole:
+\begin{itemize}
+    \item \textbf{Sprint precedenti alla chiusura}: per ciascuno \textit{sprint} precedente a quello di completamento dell'\textit{issue}, le ore svolte in quel periodo vengono registrate creando un'apposita \textit{issue} in stato \textit{draft} nella vista \texttt{Rendicontazione ore}, seguendo le convenzioni della sottosezione dedicata e indicando nel titolo il riferimento all'\textit{issue} reale.
+    \item \textbf{Sprint finale}: alla chiusura dell'\textit{issue} reale vengono indicate su di essa esclusivamente le ore residue svolte nell'ultimo \textit{sprint}, insieme al relativo campo \texttt{Sprint} e alla label di ruolo prevista.
+\end{itemize}
+
+\noindent In questo modo il consuntivo per sprint e per turno di rotazione ruoli rimane accurato senza dover suddividere l'\textit{issue} tecnica.
+
+\subsection{Convenzioni per le issue in stato draft}
+
+Tutte le attività registrate tramite \textit{issue} in stato \textit{draft} nella vista \texttt{Rendicontazione ore} — sia per gli \textit{sprint} intermedi di attività multi-sprint, sia per attività prive di un'\textit{issue} autonoma come le verifiche di Pull Request — seguono queste regole, poiché le \textit{draft} su GitHub Projects non supportano le label di repository:
+\begin{itemize}
+    \item \textbf{Campi obbligatori}: valorizzare \textbf{Assegnatario}, \textbf{Sprint}, \textbf{Ore produttive} e lo stato \texttt{Done}.
+    \item \textbf{Indicazione del ruolo}: specificare il ruolo nel titolo tramite un tag tra parentesi quadre o tonde con il nome del ruolo in italiano (\texttt{[Responsabile]}, \texttt{[Amministratore]}, \texttt{[Analista]}, \texttt{[Progettista]}, \texttt{[Programmatore]}, \texttt{[Verificatore]}). Un esempio di titolo corretto per una draft issue è: \texttt{[Analista] Issue \#100 Sprint 2}. È corretto anche un altro titolo, purché contenga il ruolo in italiano tra parentesi quadre o tonde.
+    \item \textbf{Verifiche di Pull Request}: analogamente al punto precedente, i verificatori devono utilizzare la stessa convenzione generale (ad esempio \texttt{[Verificatore] Verifica PR \#140}).
+\end{itemize}
+
+\noindent{\footnotesize \textit{Nota:} a partire dal 2026-12-04 i verificatori si adattano alla procedura generale prevista per le \textit{draft issue} tramite tag di ruolo nel titolo; in precedenza le verifiche di Pull Request venivano registrate senza tag di ruolo, utilizzando obbligatoriamente il formato \texttt{Verifica pr \#<numero>} (tuttora supportato per retrocompatibilità sulle voci storiche).}
+
+\subsection{Aggiornamento e verifiche}
+
+Il workflow \texttt{Aggiorna Cruscotto} (\texttt{update-dashboard.yml}) verifica automaticamente eventuali variazioni su \textit{GitHub Projects} ogni 30 minuti. Lo script confronta i dati reali ignorando il solo timestamp di generazione: se non rileva modifiche effettive non effettua alcun commit né avvia la pubblicazione; in presenza di variazioni aggiorna i file generati sul branch \texttt{main} e richiama automaticamente il workflow \texttt{deploy-pages.yml} per validare e pubblicare il sito aggiornato.
+
+Quando è necessario aggiornare il cruscotto prima dell'esecuzione programmata, è possibile avviarlo manualmente seguendo questi passaggi:
+\begin{enumerate}
+    \item accedere alla sezione \textit{Actions} del repository su GitHub;
+    \item selezionare il workflow \texttt{Aggiorna Cruscotto} nell'elenco laterale;
+    \item cliccare su \textit{Run workflow}, selezionare il branch \texttt{main} (spuntando eventualmente l'opzione \texttt{force} per forzare la rigenerazione anche senza variazioni ai dati) e confermare l'avvio.
+\end{enumerate}
+
+\noindent Al termine dell'aggiornamento, quando sono presenti modifiche (o con opzione \texttt{force}), il workflow \texttt{deploy-pages.yml} esegue i controlli automatici e pubblica la versione aggiornata. L'autore e il revisore devono controllare l'esito delle verifiche e accertarsi che il cruscotto sia raggiungibile e aggiornato sul sito pubblicato.
+
+\noindent{\footnotesize \textit{Nota sull'aggiornamento del workflow:} a partire dal 2026-12-12 l'aggiornamento automatico del cruscotto viene eseguito ogni 30 minuti con controllo semantico delle variazioni e pubblicazione condizionale tramite \texttt{deploy-pages.yml}; in precedenza il workflow veniva eseguito una sola volta al giorno alle 02:00 UTC (03:00 CET / 04:00 CEST) e rigenerava i file e il deploy a ogni esecuzione anche in assenza di modifiche ai dati.}
+
+\subsection{Modifiche incrementali}
+
+La presente sezione deve essere aggiornata quando cambiano i campi tracciati su GitHub Projects, le convenzioni sulle \textit{issue} in stato \textit{draft}, i parametri di calcolo o i workflow che aggiornano e pubblicano il cruscotto.
+
 \section{Policy di revisione}
 \label{sec:policy-di-revisione}
 
@@ -605,9 +709,9 @@ L'approvazione della Pull Request non sostituisce la responsabilità dell'autore
 
 Per i documenti che richiedono un'approvazione formale e una cronologia delle versioni consultabile dai lettori, sono previste due tabelle: \textbf{Informazioni documento} e \textbf{Registro delle modifiche}. La prima riporta le informazioni relative allo stato corrente del documento, mentre la seconda tiene traccia delle modifiche apportate nel tempo.
 
-La compilazione e l'aggiornamento di entrambe le tabelle sono gestiti automaticamente attraverso un'apposita automazione, attivata dagli eventi relativi alle Pull Request (PR) che modificano i documenti (esclusi i file in \texttt{docs/tex/templates}). L'automazione utilizza le label e il titolo della PR, le informazioni relative al suo autore e alle \textit{review}, nonché le associazioni tra gli account GitHub dei membri del team e i rispettivi nomi e cognomi.
+La compilazione e l'aggiornamento di entrambe le tabelle sono gestiti automaticamente attraverso un'apposita automazione, attivata dagli eventi relativi alle Pull Request (PR) che creano o modificano uno o più documenti (esclusi i file in \texttt{docs/tex/templates}). L'automazione utilizza le label della PR, la descrizione inserita manualmente dall'autore nel \textit{Registro delle modifiche} di ciascun file \texttt{.tex}, le informazioni relative all'autore e alle \textit{review}, nonché le associazioni tra gli account GitHub dei membri del team e i rispettivi nomi e cognomi.
 
-Non è pertanto richiesto agli autori o ai revisori di compilare manualmente le tabelle. È responsabilità dell'autore della PR applicare le label richieste e assegnare alla PR un titolo che descriva adeguatamente le modifiche introdotte. Le eventuali condizioni di errore segnalate dall'automazione devono essere risolte affinché le informazioni riportate nelle tabelle siano coerenti.
+Non è pertanto richiesto agli autori o ai revisori di compilare manualmente i campi di versione, data, autore o verificatore nelle tabelle. In cima al \textit{Registro delle modifiche} di ogni file \texttt{.tex} tracciato è sempre presente una riga segnaposto (\texttt{- \& - \& - \& Descrizione mancante \& -}): chi modifica o crea il file deve sostituire \texttt{Descrizione mancante} con la descrizione delle proprie modifiche (supportando codice LaTeX valido). L'automazione compila i campi restanti sulla riga della PR e aggiunge sopra di essa una nuova riga segnaposto per le modifiche future; durante la generazione del PDF, tale riga vuota viene rimossa temporaneamente affinché non compaia nel documento finale. È inoltre responsabilità dell'autore applicare le label richieste: in presenza di più file \texttt{.tex} modificati nella stessa PR, ciascun documento mantiene la propria descrizione individuale, mentre la stessa label di versionamento della PR si applica uniformemente a tutti i documenti interessati (ognuno calcolando la nuova versione a partire dalla propria cronologia). Le eventuali condizioni di errore segnalate dall'automazione (inclusa la mancata compilazione della descrizione o eventuali errori di sintassi LaTeX) devono essere risolte affinché le informazioni riportate nelle tabelle siano coerenti e i documenti risultino compilabili.
 
 \paragraph{Informazioni documento}
 
@@ -636,16 +740,16 @@ Per i documenti già presenti nel repository, le regole descritte si applicano a
 
 \paragraph{Registro delle modifiche}
 
-La tabella \textit{Registro delle modifiche} contiene una riga per ogni PR che introduce modifiche al documento. La riga viene generata e inserita automaticamente dall'automazione all'apertura della PR, con valori provvisori (\texttt{-}) per la versione e il verificatore. Gli aggiornamenti successivi della stessa PR modificano la riga già associata ad essa, senza generarne ulteriori. Le righe sono ordinate per versione in senso decrescente.
+La tabella \textit{Registro delle modifiche} contiene una riga per ogni PR che crea o modifica il documento. La riga compilata dall'autore viene completata automaticamente dall'automazione all'apertura della PR, con valori provvisori (\texttt{-}) per la versione e il verificatore, predisponendo sopra di essa una nuova riga segnaposto per le modifiche successive. Gli aggiornamenti successivi della stessa PR modificano la riga già associata ad essa, senza generarne ulteriori e preservando eventuali modifiche alla descrizione apportate direttamente nel file \texttt{.tex}. Le righe sono ordinate per versione in senso decrescente.
 
 La tabella contiene i seguenti campi:
 
 \begin{itemize}
     \item \textbf{Versione}: identifica la versione assegnata alle modifiche introdotte dalla PR. Il formato adottato è \texttt{X.Y.Z}, in cui:
     \begin{itemize}
-        \item \textbf{Contatore sinistro (X)}: indica il numero di approvazioni del documento. Viene incrementato di uno a ogni nuova approvazione;
-        \item \textbf{Contatore centrale (Y)}: indica il numero di modifiche maggiori apportate al documento dall'ultima approvazione. Viene incrementato di uno quando viene introdotta una modifica sostanziale;
-        \item \textbf{Contatore destro (Z)}: indica il numero di modifiche minori apportate al documento dall'ultima modifica maggiore o approvazione. Viene incrementato di uno quando viene introdotta una modifica non sostanziale.
+        \item \textbf{Contatore sinistro (X)}: indica la versione principale del documento; vale \texttt{0} finché il documento è in bozza prima della prima approvazione e viene incrementato di uno dalla versione \texttt{1.0.0} in poi quando una PR approvata introduce modifiche importanti e sostanziali (ad esempio modifiche rilevanti al contenuto o cambio di struttura del documento) oppure porta al completamento di una \textit{milestone};
+        \item \textbf{Contatore centrale (Y)}: indica le modifiche di media entità apportate al documento dopo la prima approvazione (ad esempio l'aggiunta di nuove sezioni o un insieme consistente di modifiche), oppure le modifiche sostanziali in stato di bozza (\texttt{X = 0}) o di revisione non superata;
+        \item \textbf{Contatore destro (Z)}: indica le piccole modifiche apportate al documento dopo la prima approvazione (ad esempio correzioni puntuali), oppure le modifiche successive in stato di bozza (\texttt{X = 0}) o di revisione non superata.
     \end{itemize}
 
     I contatori possono assumere qualsiasi valore intero non negativo e non sono soggetti a un limite massimo. Quando viene incrementato un contatore, tutti i contatori alla sua destra vengono azzerati. Pertanto:
@@ -655,26 +759,30 @@ La tabella contiene i seguenti campi:
         \item l'incremento del contatore sinistro azzera sia il contatore centrale sia quello destro.
     \end{itemize}
 
-    Fino a quando non è disponibile un esito conclusivo della revisione, il campo rimane valorizzato a \texttt{-}. L'assegnazione finale della versione avviene all'atto della review:
+    Fino a quando non è disponibile un esito conclusivo della revisione, il campo rimane valorizzato a \texttt{-}. All'atto di una revisione conclusiva (\textit{Approved} o \textit{Changes requested}), la PR deve avere esattamente una tra le label \texttt{patch} (piccole modifiche, ad esempio correzioni), \texttt{minor} (modifiche di media entità, ad esempio nuove sezioni o molte modifiche) e \texttt{major} (modifiche importanti e sostanziali, come cambi al contenuto o alla struttura, oppure completamento di una \textit{milestone}). L'assenza di tutte e tre le label o la presenza contemporanea di più di una comporta un errore bloccante dell'automazione. Se la PR modifica più file \texttt{.tex}, il versionamento di tutti i documenti interessati dipende dalla stessa label applicata alla PR.
+
+    Il calcolo della versione (a partire dall'ultima versione numerica registrata nel documento, escludendo la riga associata alla PR corrente) avviene in base all'esito della revisione:
     \begin{itemize}
-        \item \textbf{Revisione non superata} (\textit{Changes requested}): l'automazione determina la tipologia della modifica sulla base delle label associate alla PR:
+        \item \textbf{Revisione non superata} (\textit{Changes requested}):
         \begin{itemize}
-            \item label \texttt{minor}: incrementa di uno il contatore destro;
-            \item label \texttt{major}: incrementa di uno il contatore centrale e azzera il contatore destro.
+            \item se il documento non ha ancora alcuna versione numerica registrata, viene assegnata la versione iniziale \texttt{0.1.0} (stato di bozza con \texttt{X = 0});
+            \item altrimenti, per ogni modifica successiva in stato di bozza o di revisione non superata, le label \texttt{patch} e \texttt{minor} incrementano di uno il contatore destro (\texttt{Z}), mentre la label \texttt{major} incrementa di uno il contatore centrale (\texttt{Y}) e azzera il contatore destro (\texttt{Z}).
         \end{itemize}
-        Nel caso in cui il documento non abbia ancora alcuna versione registrata nel documento, la label \texttt{major} assegna la versione iniziale \texttt{0.1.0}, mentre la label \texttt{minor} assegna la versione iniziale \texttt{0.0.1}.
-        In caso di revisione non superata, la PR deve contenere esattamente una tra le label \texttt{minor} e \texttt{major}; l'assenza o la presenza contemporanea di entrambe comporta un errore bloccante dell'automazione.
+        In caso di \textit{Changes requested}, la tabella \textit{Informazioni documento} rimane nello stato \texttt{Bozza} con \textbf{Versione} e \textbf{Data} impostati a \texttt{-}.
 
-        \item \textbf{Revisione superata} (\textit{Approved}): l'automazione incrementa di uno il contatore sinistro dell'ultima versione registrata e azzera gli altri due contatori, indipendentemente dalla presenza delle label \texttt{minor} e \texttt{major}. Se si tratta della prima approvazione del documento, la versione assegnata è \texttt{1.0.0}.
+        \item \textbf{Revisione superata} (\textit{Approved}):
+        \begin{itemize}
+            \item se il documento non ha ancora alcuna versione numerica registrata oppure è ancora in stato di bozza (\texttt{X = 0}, ad esempio \texttt{0.1.0} o \texttt{0.1.4}), l'approvazione assegna la versione \texttt{1.0.0} indipendentemente da quale delle tre label valide sia stata applicata;
+            \item se il documento ha già raggiunto almeno la versione \texttt{1.0.0} (\texttt{X} $\ge$ \texttt{1}), la label \texttt{patch} incrementa di uno il contatore destro (\texttt{Z}), la label \texttt{minor} incrementa di uno il contatore centrale (\texttt{Y}) azzerando \texttt{Z}, e la label \texttt{major} incrementa di uno il contatore sinistro (\texttt{X}) azzerando sia \texttt{Y} sia \texttt{Z}.
+        \end{itemize}
+        In caso di \textit{Approved}, la tabella \textit{Informazioni documento} viene aggiornata con la versione calcolata, la data della review e lo stato \texttt{Approvato}.
     \end{itemize}
-
-    Le label \texttt{minor} e \texttt{major} determinano quindi la tipologia della modifica soltanto in caso di revisione non superata, mentre in caso di revisione superata prevale sempre l'incremento del contatore sinistro.
 
     \item \textbf{Data}: indica la data dell'ultimo aggiornamento della PR. Viene aggiornata automaticamente in occasione degli eventi \texttt{opened}, \texttt{reopened} e \texttt{synchronize} della PR, e rimane invariata durante la fase di review.
 
     \item \textbf{Autore}: indica l'autore della PR, identificato tramite l'ID dell'account GitHub mappato al rispettivo nome e cognome. Il valore rimane invariato anche nel caso in cui vengano effettuati commit nella PR da parte di altri collaboratori.
 
-    \item \textbf{Descrizione}: riporta il titolo della PR associata alle modifiche, compilato automaticamente dall'automazione.
+    \item \textbf{Descrizione}: riporta la descrizione scritta manualmente dall'autore nella riga segnaposto (\texttt{- \& - \& - \& Descrizione mancante \& -}) all'interno del \textit{Registro delle modifiche} del file \texttt{.tex}. Il campo supporta direttamente codice LaTeX; lasciare \texttt{Descrizione mancante}, \texttt{-}, una stringa vuota o omettere la riga comporta un errore bloccante dell'automazione. All'apertura della PR l'automazione completa i metadati della riga lasciando intatta la descrizione e aggiunge sopra una nuova riga segnaposto per modifiche future (nascosta temporaneamente durante la compilazione del PDF); ai push successivi della stessa PR eventuali correzioni alla descrizione nella riga associata alla PR vengono preservate senza duplicare la riga segnaposto.
 
     \item \textbf{Verificatore}: indica l'autore dell'ultima revisione conclusiva elaborata dall'automazione (\textit{Approved} o \textit{Changes requested}). Il nominativo viene determinato associando l'ID dell'account GitHub del revisore al rispettivo nome e cognome. Il campo rimane valorizzato a \texttt{-} fino alla sottomissione di una revisione conclusiva.
 \end{itemize}

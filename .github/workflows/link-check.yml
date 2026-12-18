@@ -26,6 +26,7 @@ on:
 
 permissions:
   contents: read
+  statuses: write
 
 jobs:
   link-check:
@@ -57,3 +58,22 @@ jobs:
             ${{ github.event_name == 'pull_request' && '--exclude "docs/pdf/.*\.pdf$"' || '' }}
             "website/index.html"
           fail: true
+
+      - name: Pubblica stato verifica sulla Pull Request
+        if: always() && github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          HEAD_SHA=$(git rev-parse HEAD 2>/dev/null || echo "${{ github.event.workflow_run.head_sha }}")
+          if [ "${{ job.status }}" = "success" ]; then
+            STATE="success"
+            DESC="Controllo link e PDF superato"
+          else
+            STATE="failure"
+            DESC="Errore nel controllo link o PDF"
+          fi
+          gh api "repos/${{ github.repository }}/statuses/$HEAD_SHA" \
+            -f state="$STATE" \
+            -f context="Controllo Link Sito" \
+            -f description="$DESC" \
+            -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

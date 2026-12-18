@@ -1,7 +1,7 @@
 name: Aggiorna registro delle modifiche
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
   pull_request_review:
     types: [submitted]
@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   pull-requests: read
+  statuses: write
 
 concurrency:
   group: change-log-pr-${{ github.event.pull_request.number }}
@@ -16,7 +17,7 @@ concurrency:
 
 jobs:
   update-from-pull-request:
-    if: github.event_name == 'pull_request_target'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Verifica repository del branch
@@ -73,16 +74,33 @@ jobs:
                 R*) echo "$old_path" >> deleted.txt; echo "$new_path" >> changed.txt ;;
               esac
             done
+          if git diff --name-only "${{ github.event.pull_request.base.sha }}" -- ':(glob)docs/diagrams/uc/*.puml' | grep -q .; then
+            if [ -f "docs/tex/rtb/analisi-dei-requisiti.tex" ] && ! grep -qx "docs/tex/rtb/analisi-dei-requisiti.tex" changed.txt; then
+              echo "docs/tex/rtb/analisi-dei-requisiti.tex" >> changed.txt
+            fi
+          fi
           echo "File da compilare:"
           cat changed.txt
           echo "PDF da rimuovere:"
           cat deleted.txt
+      - name: Genera diagrammi PlantUML (PNG)
+        run: |
+          if grep -qx "docs/tex/rtb/analisi-dei-requisiti.tex" changed.txt && ls docs/diagrams/uc/*.puml 1> /dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y plantuml
+            mkdir -p assets/diagrams/uc
+            plantuml -tpng -o "$PWD/assets/diagrams/uc" docs/diagrams/uc/*.puml
+          else
+            echo "Nessun diagramma PlantUML da generare"
+          fi
       - name: Compila i documenti LaTeX
         uses: ./.github/actions/compile-latex
         with:
           changed-files: changed.txt
           deleted-files: deleted.txt
       - name: Commit e push delle righe e dei PDF aggiornati
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet docs/tex/ docs/pdf/; then
             echo "Nessuna modifica a registro o PDF da aggiornare"
@@ -94,6 +112,12 @@ jobs:
           git commit -m "docs: aggiornato registro e PDF PR #${{ github.event.pull_request.number }} [skip ci]"
           git pull --rebase origin "${{ github.event.pull_request.head.ref }}"
           git push origin HEAD:"${{ github.event.pull_request.head.ref }}"
+          NEW_SHA=$(git rev-parse HEAD)
+          gh api "repos/${{ github.repository }}/statuses/$NEW_SHA" \
+            -f state=success \
+            -f context="Registro modifiche e PDF" \
+            -f description="Registro e PDF aggiornati correttamente" \
+            -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
   update-from-review:
     if: github.event_name == 'pull_request_review' && (github.event.review.state == 'approved' || github.event.review.state == 'changes_requested')
@@ -150,10 +174,15 @@ jobs:
           if [[ -n "$KIND" ]]; then
             KIND_ARGS=(--kind "$KIND")
           fi
+          AUTHOR_ARGS=()
+          if python "$RUNNER_TEMP/docs-versioning.py" review --help | grep -q -- '--author-id'; then
+            AUTHOR_ARGS=(--author-id "${{ github.event.pull_request.user.id }}")
+          fi
           CHANGELOG_ROOT="$GITHUB_WORKSPACE" python "$RUNNER_TEMP/docs-versioning.py" review \
             --base-sha "${{ github.event.pull_request.base.sha }}" \
             --head-sha "${{ github.event.pull_request.head.sha }}" \
             --pr-number "${{ github.event.pull_request.number }}" \
+            "${AUTHOR_ARGS[@]}" \
             --reviewer-id "${{ github.event.review.user.id }}" \
             --state "${{ github.event.review.state }}" \
             --date "${{ github.event.review.submitted_at }}" \
@@ -171,16 +200,33 @@ jobs:
                 R*) echo "$old_path" >> deleted.txt; echo "$new_path" >> changed.txt ;;
               esac
             done
+          if git diff --name-only "${{ github.event.pull_request.base.sha }}" -- ':(glob)docs/diagrams/uc/*.puml' | grep -q .; then
+            if [ -f "docs/tex/rtb/analisi-dei-requisiti.tex" ] && ! grep -qx "docs/tex/rtb/analisi-dei-requisiti.tex" changed.txt; then
+              echo "docs/tex/rtb/analisi-dei-requisiti.tex" >> changed.txt
+            fi
+          fi
           echo "File da compilare:"
           cat changed.txt
           echo "PDF da rimuovere:"
           cat deleted.txt
+      - name: Genera diagrammi PlantUML (PNG)
+        run: |
+          if grep -qx "docs/tex/rtb/analisi-dei-requisiti.tex" changed.txt && ls docs/diagrams/uc/*.puml 1> /dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y plantuml
+            mkdir -p assets/diagrams/uc
+            plantuml -tpng -o "$PWD/assets/diagrams/uc" docs/diagrams/uc/*.puml
+          else
+            echo "Nessun diagramma PlantUML da generare"
+          fi
       - name: Compila i documenti LaTeX
         uses: ./.github/actions/compile-latex
         with:
           changed-files: changed.txt
           deleted-files: deleted.txt
       - name: Commit e push della revisione e dei PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet docs/tex/ docs/pdf/; then
             echo "Nessuna modifica a registro o PDF da aggiornare"
@@ -192,3 +238,9 @@ jobs:
           git commit -m "docs: aggiornato registro revisione e PDF PR #${{ github.event.pull_request.number }} [skip ci]"
           git pull --rebase origin "${{ github.event.pull_request.head.ref }}"
           git push origin HEAD:"${{ github.event.pull_request.head.ref }}"
+          NEW_SHA=$(git rev-parse HEAD)
+          gh api "repos/${{ github.repository }}/statuses/$NEW_SHA" \
+            -f state=success \
+            -f context="Registro modifiche e PDF" \
+            -f description="Versione, verificatore e PDF aggiornati correttamente" \
+            -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
