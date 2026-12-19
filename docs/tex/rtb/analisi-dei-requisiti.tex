@@ -20,6 +20,7 @@
 \usepackage[hidelinks]{hyperref}    % Per stile link cliccabili
 \usepackage{xurl}                   % Permette ai link lunghi di non uscire dai margini
 \usepackage{float}                  % Per immagini
+\usepackage{needspace} % Utile per evitare titoli/voci orfane a fine pagina
 \urlstyle{same}                     % Usa lo stesso font del documento
 
 
@@ -66,9 +67,76 @@
 \newcommand{\ucp}[1]{(UC\ref{uc:#1})}
 \newcommand{\ucrefplain}[1]{UC\ref*{uc:#1}}
 
+% --- CATALOGO SCENARI DI ERRORE CONDIVISI (UCE1 -- UCE7) ---
+\newcounter{uce}                           % Contatore per gli scenari di errore condivisi
+
+% \UCE{chiave}{titolo}: procedura condivisa di gestione errore (non è un UC indipendente)
+\newcommand{\UCE}[2]{%
+  \refstepcounter{uce}%
+  \subsubsection*{UCE\theuce{} --- #2}%
+  \addcontentsline{toc}{subsubsection}{UCE\theuce{} --- #2}%
+  \label{uce:#1}}
+
+\newcommand{\uceref}[1]{UCE\ref{uce:#1}}
+
 \usepackage[titles]{tocloft}
 \renewcommand{\cftfigpresnum}{Figura~}
 \addtolength{\cftfignumwidth}{3.5em}
+
+% Stile condiviso (leftmargin leggermente più ampio per ospitare etichette come 1bE1.)
+\SetEnumitemKey{ucindent}{
+  align=left,
+  leftmargin=2.8em,
+  labelindent=0.6em,
+  labelsep=0.4em,
+  itemindent=0pt
+}
+
+% 1. Ambiente generale per la scheda dello Use Case
+\newlist{uc}{itemize}{1}
+\setlist[uc]{label=\textbullet, itemsep=0.3em}
+
+% 2. Ambiente per i sotto-elenchi puntati (attori, pre/Postcondizioni)
+\newlist{uclist}{itemize}{1}
+\setlist[uclist]{label=$\circ$, ucindent}
+
+% 3. Ambiente per lo Scenario Principale (con intestazione integrata)
+\newlist{ucmainlist}{enumerate}{1}
+\setlist[ucmainlist]{label=\arabic*., ref=\arabic*, ucindent}
+
+\newenvironment{ucmain}
+  {\needspace{4\baselineskip}\item \textbf{Scenario principale:}\begin{ucmainlist}}
+  {\end{ucmainlist}}
+
+% 4. Ambiente per gli Scenari Alternativi
+\newlist{ucaltlist}{enumerate}{1}
+\setlist[ucaltlist]{ucindent}
+
+\newenvironment{ucalt}[1]
+  {\begin{ucaltlist}[label=\ref{#1}\alph*., ref=\ref{#1}\alph*]}
+  {\end{ucaltlist}}
+
+% 5. Ambiente per gli Scenari di Errore (es. 1E1., 1bE1.)
+\newcommand{\ucerrprefix}{}
+\newlist{ucerrlist}{enumerate}{1}
+\setlist[ucerrlist]{
+  label=\ucerrprefix E\arabic*.,
+  ref=\ucerrprefix E\arabic*,
+  align=left,
+  labelindent=0.6em,
+  labelsep=0.4em,
+  labelwidth=2.8em,
+  leftmargin=3.8em,
+  itemindent=0pt
+}
+
+\newenvironment{ucerr}[1]
+  {\renewcommand{\ucerrprefix}{\ref{#1}}\begin{ucerrlist}}
+  {\end{ucerrlist}}
+
+% 6. Comandi rapidi per campi singoli e titoli di sezione
+\newcommand{\ucfield}[2]{\item \textbf{#1:} #2}
+\newcommand{\ucsection}[1]{\needspace{4\baselineskip}\item \textbf{#1:}}
 
 \begin{document}
 
@@ -80,9 +148,9 @@
     \vspace*{0.5cm}
 
     % LOGHI
-    \includegraphics[width=0.45\textwidth]{assets/logo_unipd.jpg}
+    % \includegraphics[width=0.45\textwidth]{assets/logo_unipd.jpg}
     \hfill
-    \includegraphics[width=0.45\textwidth]{assets/logo.png}\par
+    % \includegraphics[width=0.45\textwidth]{assets/logo.png}\par
     \vspace{0.5cm}
 
     % NOME DEL GRUPPO
@@ -321,8 +389,8 @@ Ogni caso d'uso è descritto attraverso le seguenti caratteristiche:
 \begin{itemize}
     \item \textbf{Attori primari:} Ruoli assunti dalle entità che interagiscono attivamente con il sistema per raggiungere il proprio obiettivo.
     \item \textbf{Attori secondari:} Eventuali entità esterne coinvolte passivamente nell'interazione per supportare o completare l'esecuzione del caso d'uso.
-    \item \textbf{Pre-condizioni:} Condizioni del sistema che devono essere verificate affinché il caso d'uso possa iniziare.
-    \item \textbf{Post-condizioni:} Condizioni finali garantite dal sistema al termine dell'esecuzione del caso d'uso. Al termine dell'interazione risultano verificate le post-condizioni relative allo scenario (principale o alternativo) effettivamente percorso.
+    \item \textbf{Precondizioni:} Condizioni del sistema che devono essere verificate affinché il caso d'uso possa iniziare.
+    \item \textbf{Postcondizioni:} Condizioni finali garantite dal sistema al termine dell'esecuzione del caso d'uso. Al termine dell'interazione risultano verificate le Postcondizioni relative allo scenario (principale o alternativo) effettivamente percorso.
     \item \textbf{Scenario principale:} Sequenza ordinata di azioni che rappresenta il percorso standard, privo di errori o eccezioni, che porta al completamento del caso d'uso.
     \item \textbf{Scenari alternativi:} Eventuali sequenze di eventi che modellano eccezioni, errori o deviazioni dal flusso standard.
     \item \textbf{Inclusioni:} Riferimenti ad altri casi d'uso che devono obbligatoriamente essere eseguiti per concludere il caso d'uso includente.
@@ -379,996 +447,544 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \arrayrulecolor{black}
 \end{center}
 
-
 \subsection{Elenco dei casi d'uso}
 
-% ------------------------------------------------------------------------------
-% AUTENTICAZIONE E GESTIONE DELLA SESSIONE
-\begingroup
-\setlist{nosep}
-\setlist[itemize]{nosep, leftmargin=*, labelsep=0.5em}
-\setlist[enumerate]{nosep, leftmargin=*, label=\arabic*.}
+% ==============================================================================
+% AREA 4 -- CONTROLLO E COMANDO DEI DISPOSITIVI (SCRITTURA)
+% ==============================================================================
 
-%------------------------------------------------------------
-\UC{autenticazione}{Autenticazione account MyVimar}
+\UC{modifica-stato}{Modifica dello stato di un dispositivo}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{assets/diagrams/uc/uc-autenticazione.png}
-    \caption{Diagramma dei casi d'uso: \ucref{autenticazione}, \ucref{autenticazione-credenziali}, \ucref{autenticazione-permessi}, \ucref{autenticazione-non-riuscita}}
-    \label{fig:uc-autenticazione}
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/modifica-stato.png}
+    \caption{Diagramma dei casi d'uso: \ucref{modifica-stato}}
+    \label{fig:modifica-stato}
 \end{figure}
 
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente non autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Cloud Vimar
-    \item Servizio AI esterno
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente non autenticato possiede un account MyVimar attivo e sta interagendo con il Servizio AI esterno.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'utente è riconosciuto dal sistema e assume il ruolo di Utente autenticato;
-    \item Il sistema dispone dell'autorizzazione necessaria per comunicare con gli impianti associati all'account MyVimar.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente non autenticato chiede al Servizio AI esterno di collegarsi al proprio impianto Vimar;
-    \item Il sistema avvia la procedura di autorizzazione e indirizza l'utente alla pagina di accesso MyVimar;
-    \item L'Utente non autenticato inserisce le proprie credenziali per verificare la propria identità (\ucref{autenticazione-credenziali});
-    \item L'Utente non autenticato autorizza il sistema a operare sugli impianti collegati al proprio account (\ucref{autenticazione-permessi});
-    \item Il sistema completa l'autorizzazione con il Cloud Vimar e conferma all'utente che l'autenticazione è andata a buon fine.
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item L'Utente non autenticato nega i permessi richiesti o interrompe la procedura (\ucref{autenticazione-non-riuscita});
-    \item Il Cloud Vimar restituisce un errore oppure risulta momentaneamente irraggiungibile (\ucref{autenticazione-non-riuscita}).
-  \end{itemize}
-  \item \textbf{Inclusioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{autenticazione-credenziali}
-    \item \ucref{autenticazione-permessi}
-  \end{itemize}
-  \item \textbf{Estensioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{autenticazione-non-riuscita}
-  \end{itemize}
-\end{itemize}
+\begin{uc}
+    \ucfield{Attore primario}{Servizio AI esterno.}
+    \ucfield{Attori secondari}{Cloud Vimar.}
+    \ucsection{Precondizioni}
+    \begin{uclist}
+        \item Il servizio AI esterno dispone di una sessione MCP valida;
+        \item L'utente ha selezionato un impianto.
+    \end{uclist}
+    \ucsection{Postcondizioni}
+    \begin{uclist}
+        \item Il cloud Vimar ha modificato lo stato del dispositivo;
+        \item Il servizio AI esterno ha ricevuto la conferma della modifica dello stato del dispositivo.
+    \end{uclist}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede l'esecuzione di un comando di scrittura su un dispositivo dell'impianto selezionato.}
+    \begin{ucmain}
+        \item \label{modifica-stato:main-1} Il servizio AI esterno invia al sistema i riferimenti all'insieme di funzionalità di interesse e il comando da eseguire;
+        \item \label{modifica-stato:main-2} Il sistema verifica l'esistenza dell'ambiente, dell'insieme di funzionalità e la compatibilità del comando richiesto;
+        \item \label{modifica-stato:main-3} Il sistema invia la richiesta di scrittura al cloud Vimar;
+        \item \label{modifica-stato:main-4} Il cloud Vimar applica il comando sul dispositivo fisico e restituisce al sistema la conferma di avvenuta modifica;
+        \item \label{modifica-stato:main-5} Il sistema restituisce al servizio AI esterno la conferma di avvenuta modifica.
+    \end{ucmain}
+    \ucsection{Scenari di errore}
+    \begin{ucerr}{modifica-stato:main-1}
+        \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante});
+        \item Nessun impianto attivo selezionato (\uceref{errore-impianto-non-disponibile}).
+    \end{ucerr}
+    \begin{ucerr}{modifica-stato:main-2}
+        \item Ambiente indicato non trovato nell'impianto (\uceref{errore-ambiente-non-trovato});
+        \item Funzione o dispositivo non presenti nell'impianto o nell'ambiente indicato (\uceref{errore-dispositivo-non-disponibile});
+        \item Valore o parametro di comando fuori intervallo o non supportato (\uceref{errore-parametro-non-valido}).
+    \end{ucerr}
+    \begin{ucerr}{modifica-stato:main-3}
+        \item Errore di comunicazione o mancata esecuzione sul dispositivo (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+\end{uc}
 
-
-\UCsub{autenticazione-credenziali}{Inserimento credenziali MyVimar}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente non autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Cloud Vimar
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente non autenticato ha avviato la procedura di accesso e visualizza la pagina di login MyVimar.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'identità dell'utente è stata verificata con successo dal Cloud Vimar.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente non autenticato inserisce email e password del proprio account MyVimar nella pagina di login dedicata;
-    \item L'Utente non autenticato conferma e invia le credenziali per procedere con la verifica;
-    \item Il Cloud Vimar controlla la validità delle credenziali e verifica l'identità dell'utente.
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item Le credenziali inserite sono errate: la procedura di accesso MyVimar segnala l'errore all'utente.
-  \end{itemize}
-\end{itemize}
-
-
-\UCsub{autenticazione-permessi}{Concessione permessi di accesso agli impianti}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente non autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Cloud Vimar
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'identità dell'Utente non autenticato è stata verificata con successo e il Cloud Vimar mostra la schermata di autorizzazione.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema riceve dal Cloud Vimar la conferma dei permessi concessi dall'utente.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente non autenticato visualizza il riepilogo dei permessi richiesti dal sistema per accedere e interagire con i propri impianti;
-    \item L'Utente non autenticato conferma e autorizza la concessione dei permessi;
-    \item Il Cloud Vimar registra il consenso e lo comunica al sistema.
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item L'Utente non autenticato nega o annulla la concessione dei permessi: il Cloud Vimar comunica il rifiuto al sistema e la procedura viene interrotta.
-  \end{itemize}
-\end{itemize}
-
-
-%------------------------------------------------------------
-\UC{autenticazione-non-riuscita}{Autenticazione non riuscita}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente non autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Cloud Vimar
-    \item Servizio AI esterno
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente non autenticato ha avviato la procedura di autenticazione (\ucref{autenticazione});
-    \item L'autenticazione non è stata completata perché l'utente ha negato i permessi o interrotto la procedura oppure perché il Cloud Vimar ha restituito un errore o risulta irraggiungibile.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'utente viene informato del fallimento e mantiene il ruolo di Utente non autenticato;
-    \item Il sistema non ottiene l'autorizzazione e non può accedere agli impianti associati all'account.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item Il sistema rileva che la procedura di autenticazione non è stata completata con successo;
-    \item Il sistema notifica l'esito negativo al Servizio AI esterno;
-    \item L'Utente non autenticato visualizza un messaggio di errore che segnala il fallimento dell'autenticazione.
-  \end{enumerate}
-  \item \textbf{Estende:}
-  \begin{itemize}[label=‣]
-    \item \ucref{autenticazione}
-  \end{itemize}
-\end{itemize}
-
-
-%------------------------------------------------------------
-\UC{autenticazione-rinnovo}{Rinnovo automatico della sessione}
+\UC{comando-multiplo}{Esecuzione di un comando multiplo}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{assets/diagrams/uc/uc-rinnovo-sessione.png}
-    \caption{Diagramma dei casi d'uso: \ucref{autenticazione-rinnovo}, \ucref{autenticazione-scaduta}}
-    \label{fig:uc-rinnovo-sessione}
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/comando-multiplo.png}
+    \caption{Diagramma dei casi d'uso: \ucref{comando-multiplo}, \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo-sequenza-eterogenea}}
+    \label{fig:comando-multiplo}
 \end{figure}
 
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Cloud Vimar
-    \item Servizio AI esterno
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione precedentemente avviata (\ucref{autenticazione});
-    \item La sessione è scaduta ma può essere rinnovata.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item La sessione viene rinnovata con successo;
-    \item L'Utente autenticato prosegue senza dover ripetere l'autenticazione.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato richiede un'operazione sull'impianto tramite il Servizio AI esterno;
-    \item Il sistema rileva che la sessione corrente è scaduta;
-    \item Il sistema richiede al Cloud Vimar il rinnovo della sessione;
-    \item Il Cloud Vimar conferma il rinnovo;
-    \item Il sistema prosegue con l'operazione richiesta senza interrompere l'interazione dell'utente.
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item Il rinnovo non è possibile o viene rifiutato dal Cloud Vimar (\ucref{autenticazione-scaduta});
-    \item Il Cloud Vimar restituisce un errore temporaneo o risulta irraggiungibile: la sessione non viene invalidata, la richiesta sull'impianto non viene eseguita e il sistema notifica al Servizio AI esterno il disservizio momentaneo.
-  \end{itemize}
-  \item \textbf{Estensioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{autenticazione-scaduta}
-  \end{itemize}
-\end{itemize}
+\begin{uc}
+    \ucfield{Attore primario}{Servizio AI esterno.}
+    \ucfield{Attori secondari}{Cloud Vimar.}
+    \ucsection{Precondizioni}
+    \begin{uclist}
+        \item Il servizio AI esterno dispone di una sessione MCP valida;
+        \item È stato selezionato un impianto attivo, oppure gli impianti target sono indicati esplicitamente nella richiesta.
+    \end{uclist}
+    \ucsection{Postcondizioni}
+    \begin{uclist}
+        \item I comandi sono stati eseguiti su tutti i dispositivi target;
+        \item Il servizio AI esterno riceve un riepilogo strutturato delle operazioni completate.
+    \end{uclist}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede di modificare contemporaneamente lo stato di più dispositivi appartenenti allo stesso ambiente, all'intero impianto o a più impianti.}
+    \begin{ucmain}
+        \item \label{comando-multiplo:main-1} Il servizio AI esterno invia al sistema una richiesta di comando multiplo (es. tutti i dispositivi di una categoria in un ambiente o nell'intero impianto);
+        \item \label{comando-multiplo:main-2} Il sistema individua l'insieme dei dispositivi e degli attributi coinvolti e valida la richiesta;
+        \item \label{comando-multiplo:main-3} Il sistema invia le operazioni di scrittura al cloud Vimar;
+        \item \label{comando-multiplo:main-4} Il cloud Vimar esegue i comandi e restituisce gli esiti;
+        \item \label{comando-multiplo:main-5} Il sistema aggrega gli esiti e restituisce al servizio AI esterno la conferma completa dell'esecuzione.
+    \end{ucmain}
+    \ucsection{Scenari alternativi}
+    \begin{ucalt}{comando-multiplo:main-1}
+        \item \label{comando-multiplo:alt-1} Il servizio AI esterno richiede l'esecuzione dello stesso comando su più impianti contemporaneamente (\ucref{comando-multiplo-multi-impianto});
+        \item \label{comando-multiplo:alt-2} Il servizio AI esterno richiede l'esecuzione coordinata di una sequenza eterogenea di comandi su dispositivi di tipologie diverse (\ucref{comando-multiplo-sequenza-eterogenea}).
+    \end{ucalt}
+    \ucsection{Scenari di errore}
+    \begin{ucerr}{comando-multiplo:main-1}
+        \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante});
+        \item Impianto non selezionato (\uceref{errore-impianto-non-disponibile}).
+    \end{ucerr}
+    \begin{ucerr}{comando-multiplo:main-2}
+        \item Ambiente specificato non trovato (\uceref{errore-ambiente-non-trovato});
+        \item Nessun dispositivo compatibile trovato per il comando richiesto (\uceref{errore-dispositivo-non-disponibile});
+        \item Parametro non valido in uno dei comandi (\uceref{errore-parametro-non-valido}).
+    \end{ucerr}
+    \begin{ucerr}{comando-multiplo:main-3}
+        \item Errore di comunicazione o fallimento (totale o parziale) nell'esecuzione dei comandi (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+\end{uc}
 
-
-%------------------------------------------------------------
-\UC{autenticazione-scaduta}{Sessione scaduta non rinnovabile}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Cloud Vimar
-    \item Servizio AI esterno
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item La sessione corrente dell'Utente autenticato è scaduta e il rinnovo non è possibile o viene rifiutato dal Cloud Vimar.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item La sessione viene invalidata;
-    \item L'utente perde i permessi di accesso (tornando allo stato di Utente non autenticato) e deve ripetere l'autenticazione (\ucref{autenticazione}) per proseguire.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item Il sistema rileva che il rinnovo della sessione non è possibile;
-    \item Il sistema notifica l'invalidazione della sessione al Servizio AI esterno;
-    \item L'Utente autenticato visualizza un avviso che lo informa della scadenza della sessione e lo invita a effettuare nuovamente l'autenticazione.
-  \end{enumerate}
-  \item \textbf{Estende:}
-  \begin{itemize}[label=‣]
-    \item \ucref{autenticazione-rinnovo}
-  \end{itemize}
-\end{itemize}
-
-
-%------------------------------------------------------------
-\UC{autenticazione-senza-sessione}{Operazione richiesta senza autenticazione}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente non autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Servizio AI esterno
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'utente sta interagendo con il Servizio AI esterno senza avere una sessione attiva.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'operazione richiesta non viene eseguita;
-    \item L'utente rimane Utente non autenticato e viene informato della necessità di autenticarsi.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente non autenticato richiede un'operazione sull'impianto;
-    \item Il sistema rileva l'assenza di una sessione attiva e blocca l'esecuzione della richiesta;
-    \item Il sistema segnala al Servizio AI esterno che è necessaria l'autenticazione;
-    \item L'Utente non autenticato visualizza un messaggio che lo invita ad accedere con il proprio account MyVimar (\ucref{autenticazione}) per procedere.
-  \end{enumerate}
-  \item \textbf{Estende:}
-  \begin{itemize}[label=‣]
-    \item Ogni caso d'uso che richiede una sessione attiva.
-  \end{itemize}
-\end{itemize}
-
-\endgroup
-
-% ------------------------------------------------------------------------------
-% GESTIONE DEGLI IMPIANTI
-\begingroup
-\setlist{nosep}
-\setlist[itemize]{nosep, leftmargin=*, labelsep=0.5em}
-\setlist[enumerate]{nosep, leftmargin=*, label=\arabic*.}
-
-%------------------------------------------------------------
-\UC{elenco-impianti}{Visualizzazione elenco impianti associati all'account}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Cloud Vimar
-    \item Servizio AI esterno
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione attiva.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema mostra l'elenco degli impianti associati all'account.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato invia la richiesta di visualizzazione dell'elenco degli impianti associati al proprio account;
-    \item L'Utente autenticato visualizza l'elenco degli impianti, ciascuno con il proprio nome (\ucref{singolo-impianto}).
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item Nessun impianto è associato all'account (\ucref{nessun-impianto}).
-  \end{itemize}
-  \item \textbf{Inclusioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{singolo-impianto}
-  \end{itemize}
-  \item \textbf{Estensioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{nessun-impianto}
-  \end{itemize}
-\end{itemize}
-
-
-\UCsub{singolo-impianto}{Visualizzazione singolo impianto in elenco}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Servizio AI esterno
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema ha recuperato l'elenco degli impianti associati all'account.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema mostra esclusivamente il nome dell'impianto.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato visualizza il nome dell'impianto.
-  \end{enumerate}
-\end{itemize}
-
-%------------------------------------------------------------
-\UC{nessun-impianto}{Nessun impianto associato all'account}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Cloud Vimar
-    \item Servizio AI esterno
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione attiva;
-    \item Non risulta alcun impianto associato all'account.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema informa l'Utente autenticato dell'assenza di impianti associati all'account.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato invia la richiesta di visualizzazione dell'elenco degli impianti associati al proprio account;
-    \item L'Utente autenticato visualizza l'informazione relativa all'assenza di impianti associati all'account.
-  \end{enumerate}
-  \item \textbf{Estende:}
-  \begin{itemize}[label=‣]
-    \item \ucref{elenco-impianti}
-  \end{itemize}
-\end{itemize}
-
-%------------------------------------------------------------
-\UC{selezione-impianto}{Selezione impianto attivo nella sessione}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Cloud Vimar
-    \item Servizio AI esterno
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione attiva;
-    \item Almeno un impianto è associato all'account dell'Utente autenticato;
-    \item Nessun impianto è attualmente impostato come attivo nella sessione corrente.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'impianto indicato è impostato come impianto attivo per la sessione corrente.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato indica l'impianto che intende utilizzare;
-    \item Il sistema imposta l'impianto indicato come attivo per la sessione corrente.
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item L'impianto indicato non esiste o non è associato all'account (\ucref{selezione-impianto-inesistente}).
-  \end{itemize}
-  \item \textbf{Estensioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{selezione-impianto-inesistente}
-  \end{itemize}
-\end{itemize}
-
-%------------------------------------------------------------
-\UC{selezione-impianto-inesistente}{Impianto richiesto inesistente in fase di selezione}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Cloud Vimar
-    \item Servizio AI esterno
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione attiva;
-    \item Nessun impianto è attualmente impostato come attivo nella sessione corrente;
-    \item L'Utente autenticato ha indicato un impianto non presente tra quelli associati al proprio account.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema informa l'Utente autenticato che l'impianto non esiste e mostra gli impianti disponibili;
-    \item Nessun impianto risulta impostato come attivo nella sessione corrente.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato indica un impianto non associato al proprio account;
-    \item L'Utente autenticato visualizza il messaggio di impianto non trovato;
-    \item L'Utente autenticato visualizza gli impianti disponibili (\ucref{singolo-impianto}).
-  \end{enumerate}
-  \item \textbf{Inclusioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{singolo-impianto}
-  \end{itemize}
-  \item \textbf{Estende:}
-  \begin{itemize}[label=‣]
-    \item \ucref{selezione-impianto}
-  \end{itemize}
-  
-\end{itemize}
-
-%------------------------------------------------------------
-\UC{cambio-impianto}{Cambio impianto attivo nella sessione}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Cloud Vimar
-    \item Servizio AI esterno
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione attiva;
-    \item Almeno un impianto è associato all'account dell'Utente autenticato;
-    \item Un impianto è già impostato come attivo nella sessione corrente.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il nuovo impianto indicato sostituisce il precedente come impianto attivo per la sessione corrente;
-    \item Il sistema informa l'Utente autenticato dell'avvenuto cambio di impianto.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato indica il nuovo impianto su cui intende operare;
-    \item Il sistema sostituisce l'impianto attivo nella sessione corrente con quello indicato;
-    \item L'Utente autenticato visualizza la conferma dell'avvenuto cambio di impianto.
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item L'impianto indicato non esiste o non è associato all'account (\ucref{cambio-impianto-inesistente});
-    \item L'impianto indicato coincide con quello già attivo nella sessione corrente.
-  \end{itemize}
-  \item \textbf{Estensioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{cambio-impianto-inesistente}
-  \end{itemize}
-\end{itemize}
-
-%------------------------------------------------------------
-\UC{cambio-impianto-inesistente}{Impianto richiesto inesistente in fase di cambio}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Cloud Vimar
-    \item Servizio AI esterno
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione attiva;
-    \item Un impianto è già impostato come attivo nella sessione corrente;
-    \item L'Utente autenticato ha indicato un impianto non presente tra quelli associati al proprio account.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema informa l'Utente autenticato che l'impianto non esiste e mostra gli impianti disponibili;
-    \item L'impianto precedentemente attivo rimane selezionato nella sessione corrente.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato indica un impianto non associato al proprio account;
-    \item L'Utente autenticato visualizza il messaggio di impianto non trovato;
-    \item L'Utente autenticato visualizza gli impianti disponibili (\ucref{singolo-impianto}).
-  \end{enumerate}
-   \item \textbf{Inclusioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{singolo-impianto}
-  \end{itemize}
-  \item \textbf{Estende:}
-  \begin{itemize}[label=‣]
-    \item \ucref{cambio-impianto}
-  \end{itemize}
-\end{itemize}
-
-%------------------------------------------------------------
-\UC{dettagli-impianto-attivo}{Visualizzazione dettagli impianto attivo}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Cloud Vimar
-    \item Servizio AI esterno
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione attiva.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema mostra i dettagli dell'impianto attivo nella sessione corrente.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato invia la richiesta di visualizzazione dei dettagli dell'impianto attivo;
-    \item L'Utente autenticato visualizza i dettagli dell'impianto attivo nella sessione corrente (\ucref{singolo-impianto}).
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item Nessun impianto è attualmente impostato come attivo nella sessione corrente (\ucref{nessun-impianto-attivo}).
-  \end{itemize}
-  \item \textbf{Inclusioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{singolo-impianto}
-  \end{itemize}
-  \item \textbf{Estensioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{nessun-impianto-attivo}
-  \end{itemize}
-\end{itemize}
-
-%------------------------------------------------------------
-\UC{nessun-impianto-attivo}{Nessun impianto attivo nella sessione}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-    \item Cloud Vimar
-    \item Servizio AI esterno
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione attiva;
-    \item Nessun impianto è attualmente impostato come attivo nella sessione corrente.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema informa l'Utente autenticato che nessun impianto è attualmente attivo e mostra gli impianti disponibili.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato invia la richiesta di visualizzazione dei dettagli dell'impianto attivo;
-    \item L'Utente autenticato visualizza il messaggio relativo all'assenza di un impianto attivo;
-    \item L'Utente autenticato visualizza gli impianti disponibili (\ucref{singolo-impianto}).
-  \end{enumerate}
-    \item \textbf{Inclusioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{singolo-impianto}
-  \end{itemize}
-  \item \textbf{Estende:}
-  \begin{itemize}[label=‣]
-    \item \ucref{dettagli-impianto-attivo}
-  \end{itemize}
-\end{itemize}
-
-\endgroup
-
-% ------------------------------------------------------------------------------
-% ESPLORAZIONE DELLA TOPOLOGIA E STRUTTURA DELL'IMPIANTO
-\begingroup
-\setlist{nosep}
-\setlist[itemize]{nosep, leftmargin=*, labelsep=0.5em}
-\setlist[enumerate]{nosep, leftmargin=*, label=\arabic*.}
-
-\UC{struttura}{Visualizzazione struttura generale dell'impianto}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:} Cloud Vimar
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione attiva;
-    \item L'Utente autenticato ha selezionato un impianto.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema mostra gli ambienti dell'impianto con le relative funzioni.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato invia la richiesta di visualizzazione della struttura generale dell'impianto;
-    \item L'Utente autenticato visualizza gli ambienti dell'impianto;
-    \item L'Utente autenticato visualizza le funzioni presenti in ciascun ambiente.
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item L'impianto non contiene alcun ambiente.
-  \end{itemize}
-  \item \textbf{Inclusioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{ambiente-in-elenco}
-    \item \ucref{funzioni-ambiente}
-  \end{itemize}
-\end{itemize}
-
-\UC{elenco-ambienti}{Visualizzazione elenco ambienti (Locations)}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:} Cloud Vimar
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione attiva;
-    \item L'Utente autenticato ha selezionato un impianto.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema mostra l'elenco degli ambienti dell'impianto.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato invia la richiesta di visualizzazione dell'elenco degli ambienti dell'impianto;
-    \item L'Utente autenticato visualizza l'elenco degli ambienti, ciascuno con il proprio nome.
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item L'impianto non contiene alcun ambiente.
-  \end{itemize}
-  \item \textbf{Inclusioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{ambiente-in-elenco}
-  \end{itemize}
-\end{itemize}
-
-\UCsub{ambiente-in-elenco}{Visualizzazione singolo ambiente in elenco}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:} Cloud Vimar
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema ha recuperato l'elenco degli ambienti dell'impianto.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema mostra il nome dell'ambiente.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato visualizza il nome dell'ambiente.
-  \end{enumerate}
-\end{itemize}
-
-\UC{dettaglio-ambiente}{Visualizzazione dettaglio singolo ambiente}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:} Cloud Vimar
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione attiva;
-    \item L'Utente autenticato ha selezionato un impianto;
-    \item L'ambiente richiesto esiste nell'impianto selezionato.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema mostra il nome dell'ambiente e le relative funzioni.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato invia la richiesta di visualizzazione del dettaglio di un ambiente;
-    \item L'Utente autenticato visualizza il nome dell'ambiente;
-    \item L'Utente autenticato visualizza le funzioni presenti nell'ambiente.
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item L'ambiente richiesto non esiste.
-  \end{itemize}
-  \item \textbf{Inclusioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{nome-ambiente}
-    \item \ucref{funzioni-ambiente}
-  \end{itemize}
-  \item \textbf{Estensioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{ambiente-inesistente}
-  \end{itemize}
-\end{itemize}
-
-\UCsub{nome-ambiente}{Visualizzazione nome ambiente}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:} Cloud Vimar
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema ha identificato l'ambiente richiesto nell'impianto selezionato.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema mostra il nome dell'ambiente.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato visualizza il nome dell'ambiente.
-  \end{enumerate}
-\end{itemize}
-
-\UCsub{funzioni-ambiente}{Visualizzazione funzioni presenti nell'ambiente}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:} Cloud Vimar
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema ha identificato l'ambiente richiesto nell'impianto selezionato.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema mostra le funzioni associate all'ambiente.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato visualizza l'elenco delle funzioni presenti nell'ambiente, ciascuna con nome, tipologia e stato.
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item L'ambiente non contiene alcuna funzione.
-  \end{itemize}
-  \item \textbf{Inclusioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{funzione-in-elenco}
-  \end{itemize}
-\end{itemize}
-
-\UC{funzione-in-elenco}{Visualizzazione singola funzione in elenco}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:} Cloud Vimar
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema ha recuperato le funzioni dell'ambiente.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema mostra nome, tipologia e stato della funzione.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato visualizza il nome della funzione;
-    \item L'Utente autenticato visualizza la tipologia della funzione;
-    \item L'Utente autenticato visualizza lo stato della funzione.
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item Lo stato della funzione non è disponibile.
-  \end{itemize}
-\end{itemize}
-
-\UC{ambiente-inesistente}{Ambiente richiesto inesistente}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:} Cloud Vimar
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione attiva;
-    \item L'Utente autenticato ha selezionato un impianto;
-    \item L'ambiente indicato non esiste nell'impianto selezionato.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema informa l'Utente autenticato che l'ambiente non esiste e mostra gli ambienti disponibili;
-    \item Il sistema non esegue alcuna operazione di lettura o scrittura sull'impianto.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato indica un ambiente non presente nell'impianto;
-    \item L'Utente autenticato visualizza il messaggio di ambiente non trovato;
-    \item L'Utente autenticato visualizza gli ambienti disponibili.
-  \end{enumerate}
-  \item \textbf{Inclusioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{ambiente-in-elenco}
-  \end{itemize}
-  \item \textbf{Estende:}
-  \begin{itemize}[label=‣]
-    \item \ucref{dettaglio-ambiente}
-    \item \ucref{funzioni-comandabili}
-    \item \ucref{comando-ambiente}
-  \end{itemize}
-\end{itemize}
-
-\UC{funzioni-comandabili}{Visualizzazione funzioni comandabili in un ambiente \textit{(Nice-to-Have)}}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:} Cloud Vimar
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione attiva;
-    \item L'Utente autenticato ha selezionato un impianto;
-    \item L'ambiente richiesto esiste nell'impianto selezionato.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema mostra le funzioni comandabili dell'ambiente e le relative operazioni disponibili.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato invia la richiesta di visualizzazione delle funzioni comandabili di un ambiente;
-    \item L'Utente autenticato visualizza l'elenco delle funzioni comandabili dell'ambiente, ciascuna con le operazioni disponibili.
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item L'ambiente richiesto non esiste;
-    \item L'ambiente non contiene funzioni comandabili.
-  \end{itemize}
-  \item \textbf{Inclusioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{operazioni-funzione}
-  \end{itemize}
-  \item \textbf{Estensioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{ambiente-inesistente}
-  \end{itemize}
-\end{itemize}
-
-\UCsub{operazioni-funzione}{Visualizzazione operazioni disponibili per funzione}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:} Cloud Vimar
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema ha individuato una funzione comandabile nell'ambiente.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema mostra le operazioni supportate dalla funzione, senza eseguirle.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato visualizza le operazioni disponibili per la funzione.
-  \end{enumerate}
-\end{itemize}
-
-\UC{comando-ambiente}{Comando su più dispositivi dello stesso ambiente}
-
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:} Cloud Vimar
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'Utente autenticato dispone di una sessione attiva;
-    \item L'Utente autenticato ha selezionato un impianto;
-    \item L'ambiente indicato esiste nell'impianto selezionato;
-    \item L'ambiente contiene almeno una funzione del tipo indicato.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il sistema esegue il comando su tutte le funzioni del tipo indicato presenti nell'ambiente;
-    \item Il sistema informa l'Utente autenticato dell'esito dell'operazione.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'Utente autenticato indica l'ambiente su cui operare;
-    \item L'Utente autenticato indica il tipo di funzione e l'operazione da eseguire;
-    \item L'Utente autenticato invia il comando;
-    \item L'Utente autenticato visualizza l'esito dell'operazione.
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item L'ambiente indicato non esiste;
-    \item L'ambiente non contiene funzioni del tipo indicato;
-    \item Il comando non riesce su una o più funzioni.
-  \end{itemize}
-  \item \textbf{Estensioni:}
-  \begin{itemize}[label=‣]
-    \item \ucref{ambiente-inesistente}
-  \end{itemize}
-\end{itemize}
-
-\endgroup
-
-% ------------------------------------------------------------------------------
-% LETTURA DELLO STATO DI DISPOSITIVI E SENSORI
-\begingroup
-\setlist{nosep}
-\setlist[itemize]{nosep, leftmargin=*, labelsep=0.5em}
-\setlist[enumerate]{nosep, leftmargin=*, label=\arabic*., ref=\arabic*}
-
-\UC{lettura-datapoint-funzione}{Lettura di una proprietà di un dispositivo}
+\UC{comando-multiplo-multi-impianto}{Esecuzione di un comando multiplo su più impianti}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{assets/diagrams/uc/lettura-datapoint-funzione.png}
-    \caption{Diagramma dei casi d'uso: \ucref{lettura-datapoint-funzione}}
-    \label{fig:lettura-datapoint-funzione}
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/comando-multiplo-multi-impianto.png}
+    \caption{Diagramma dei casi d'uso: \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo}}
+    \label{fig:comando-multiplo-multi-impianto}
 \end{figure}
 
-\begin{itemize}[label=\textbullet]
-  \item \textbf{Attore primario:} Utente autenticato
-  \item \textbf{Attori secondari:}
-  \begin{itemize}[label=‣]
-  \item Servizio AI esterno
-    \item Cloud Vimar 
-  \end{itemize}
-  \item \textbf{Pre-condizioni:}
-  \begin{itemize}[label=‣]
-    \item L'utente dispone di una sessione attiva.
-  \end{itemize}
-  \item \textbf{Post-condizioni:}
-  \begin{itemize}[label=‣]
-    \item Il valore della proprietà è nel contesto del servizio AI esterno.
-  \end{itemize}
-  \item \textbf{Scenario principale:}
-  \begin{enumerate}
-    \item L'utente invia un prompt al servizio AI esterno che richiede la lettura di una proprietà di un dispositivo;
-    \item \label{lettura-datapoint-funzione:individua} Il servizio AI esterno individua univocamente impianto, ambiente, dispositivo e proprietà di interesse;
-    \item Il servizio AI esterno richiede la lettura del valore della proprietà al server MCP;
-    \item \label{lettura-datapoint-funzione:interroga} Il server MCP interroga il cloud Vimar per recuperare il valore della proprietà;
-    \item \label{lettura-datapoint-funzione:cloud} Il cloud Vimar restituisce il valore della proprietà al server MCP;
-    \item Il server MCP restituisce il valore della proprietà al servizio AI esterno;
-    \item \label{lettura-datapoint-funzione:ai} Il servizio AI esterno inserisce nel contesto il valore della proprietà.
-  \end{enumerate}
-  \item \textbf{Scenari alternativi:}
-  \begin{itemize}[label=‣]
-    \item [\ref{lettura-datapoint-funzione:individua}a.] Il servizio AI esterno non riesce a individuare univocamente l'impianto di interesse
-    
-    \textrightarrow \ucref{elenco-impianti}, prosegue dal passo \ref{lettura-datapoint-funzione:individua};
-    
-    \item [\ref{lettura-datapoint-funzione:individua}b.] Il servizio AI esterno non riesce a individuare univocamente l'ambiente di interesse
-    
-    \textrightarrow \ucref{struttura}, prosegue dal passo \ref{lettura-datapoint-funzione:individua};
-    
-    \item [\ref{lettura-datapoint-funzione:individua}c.] Il servizio AI esterno non riesce a individuare univocamente il dispositivo di interesse
-    
-    \textrightarrow \ucref{dettaglio-ambiente}, prosegue dal passo \ref{lettura-datapoint-funzione:individua};
-    
-    \item [\ref{lettura-datapoint-funzione:individua}d.] Il servizio AI esterno non riesce a individuare univocamente la proprietà di interesse
-    
-    \textrightarrow \ucref{dettaglio-ambiente}, prosegue dal passo \ref{lettura-datapoint-funzione:individua};
-    
-    \item [\ref{lettura-datapoint-funzione:interroga}a.] Il cloud Vimar risulta irraggiungibile
-    
-    \textrightarrow UC74, termina con fallimento; % fix
-    
-    \item [\ref{lettura-datapoint-funzione:cloud}a.] Il cloud Vimar restituisce un errore
-    
-    \textrightarrow UC74, termina con fallimento; % fix
-    
-    \item [\ref{lettura-datapoint-funzione:ai}a.] Se il prompt richiede la comunicazione del valore della proprietà, il servizio AI esterno lo comunica all'utente
+\begin{uc}
+    \ucfield{Attore primario}{Servizio AI esterno.}
+    \ucfield{Attori secondari}{Cloud Vimar.}
+    \ucsection{Precondizioni}
+    \begin{uclist}
+        \item Il servizio AI esterno dispone di una sessione MCP valida;
+        \item L'account dispone di più impianti associati.
+    \end{uclist}
+    \ucsection{Postcondizioni}
+    \begin{uclist}
+        \item Il comando è stato applicato su ciascuno degli impianti target validati;
+        \item Il servizio AI esterno riceve il riepilogo degli esiti suddiviso per impianto.
+    \end{uclist}
+    \ucfield{Evento scatenante}{Durante \ucref{comando-multiplo}, il servizio AI esterno specifica esplicitamente più impianti appartenenti all'account dell'utente come target del comando.}
+    \begin{ucmain}
+        \item \label{comando-multiplo-multi-impianto:main-1} Il servizio AI esterno invia al sistema l'elenco degli impianti target e il comando da applicare;
+        \item \label{comando-multiplo-multi-impianto:main-2} Il sistema verifica che tutti gli impianti indicati appartengano all'account autorizzato e individua i dispositivi coinvolti in ciascun impianto;
+        \item \label{comando-multiplo-multi-impianto:main-3} Il sistema invia le operazioni di scrittura al cloud Vimar per ciascun impianto;
+        \item \label{comando-multiplo-multi-impianto:main-4} Il cloud Vimar esegue i comandi e restituisce gli esiti per ogni impianto;
+        \item \label{comando-multiplo-multi-impianto:main-5} Il sistema aggrega i risultati e restituisce al servizio AI esterno il riepilogo strutturato per impianto.
+    \end{ucmain}
+    \ucfield{Scenari alternativi}{Nessuno.}
+    \ucsection{Scenari di errore}
+    \begin{ucerr}{comando-multiplo-multi-impianto:main-1}
+        \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante}).
+    \end{ucerr}
+    \begin{ucerr}{comando-multiplo-multi-impianto:main-2}
+        \item Uno o più impianti indicati non esistono o non sono associati all'account (\uceref{errore-impianto-non-disponibile});
+        \item Nessun dispositivo compatibile trovato (\uceref{errore-dispositivo-non-disponibile});
+        \item Parametro di comando non valido (\uceref{errore-parametro-non-valido}).
+    \end{ucerr}
+    \begin{ucerr}{comando-multiplo-multi-impianto:main-3}
+        \item Errore di comunicazione o fallimento totale/parziale su uno o più impianti (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+\end{uc}
 
-    \textrightarrow termina con successo.
-  \end{itemize}
-\end{itemize}
+\UC{comando-multiplo-sequenza-eterogenea}{Esecuzione di una sequenza eterogenea di comandi}
 
-\endgroup
+\begin{figure}[H]
+    \centering
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/comando-multiplo-sequenza-eterogenea.png}
+    \caption{Diagramma dei casi d'uso: \ucref{comando-multiplo-sequenza-eterogenea}, \ucref{comando-multiplo}}
+    \label{fig:comando-multiplo-sequenza-eterogenea}
+\end{figure}
 
-% ------------------------------------------------------------------------------
-% COMANDO E CONTROLLO DEI DISPOSITIVI
-\begingroup
-\setlist{nosep}
-\setlist[itemize]{nosep, leftmargin=*, labelsep=0.5em}
-\setlist[enumerate]{nosep, leftmargin=*, label=\arabic*.}
+\begin{uc}
+    \ucfield{Attore primario}{Servizio AI esterno.}
+    \ucfield{Attori secondari}{Cloud Vimar.}
+    \ucsection{Precondizioni}
+    \begin{uclist}
+        \item Il servizio AI esterno dispone di una sessione MCP valida;
+        \item È stato selezionato un impianto attivo.
+    \end{uclist}
+    \ucsection{Postcondizioni}
+    \begin{uclist}
+        \item Tutte le azioni eterogenee della sequenza sono state eseguite sui rispettivi dispositivi;
+        \item Il servizio AI esterno riceve il riepilogo complessivo dell'esecuzione.
+    \end{uclist}
+    \ucfield{Evento scatenante}{Durante \ucref{comando-multiplo}, il servizio AI esterno invia un insieme coordinato di azioni su dispositivi di tipologie diverse (es. luci, tapparelle e termostato per realizzare uno scenario composto).}
+    \begin{ucmain}
+        \item \label{comando-multiplo-sequenza-eterogenea:main-1} Il servizio AI esterno invia al sistema la sequenza ordinata di azioni eterogenee specificando per ciascuna il dispositivo target e il relativo comando;
+        \item \label{comando-multiplo-sequenza-eterogenea:main-2} Il sistema valida ogni azione della sequenza verificando ambienti, dispositivi e intervalli ammessi dai rispettivi datapoint;
+        \item \label{comando-multiplo-sequenza-eterogenea:main-3} Il sistema invia le richieste di scrittura al cloud Vimar;
+        \item \label{comando-multiplo-sequenza-eterogenea:main-4} Il cloud Vimar esegue i comandi e restituisce i singoli esiti;
+        \item \label{comando-multiplo-sequenza-eterogenea:main-5} Il sistema compone e restituisce al servizio AI esterno il riepilogo complessivo della sequenza.
+    \end{ucmain}
+    \ucfield{Scenari alternativi}{Nessuno.}
+    \ucsection{Scenari di errore}
+    \begin{ucerr}{comando-multiplo-sequenza-eterogenea:main-2}
+        \item Ambiente indicato in una delle azioni non trovato (\uceref{errore-ambiente-non-trovato});
+        \item Dispositivo o funzione non presenti in una delle azioni (\uceref{errore-dispositivo-non-disponibile});
+        \item Parametro o valore non valido in una delle azioni (\uceref{errore-parametro-non-valido}).
+    \end{ucerr}
+    \begin{ucerr}{comando-multiplo-sequenza-eterogenea:main-3}
+        \item Errore di comunicazione o fallimento totale/parziale durante l'esecuzione della sequenza (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+\end{uc}
 
-% Scrivere qui i casi d'uso
+% ==============================================================================
+% AREA 5 -- ANALISI STORICA DEI DATI (TIMESERIES)
+% ==============================================================================
 
-\endgroup
+\UC{consultazione-storico}{Consultazione dello storico di stati, eventi e misure}
+
+\begin{figure}[H]
+    \centering
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/consultazione-storico.png}
+    \caption{Diagramma dei casi d'uso: \ucref{consultazione-storico}}
+    \label{fig:consultazione-storico}
+\end{figure}
+
+\begin{uc}
+    \ucfield{Attore primario}{Servizio AI esterno.}
+    \ucfield{Attori secondari}{Cloud Vimar.}
+    \ucsection{Precondizioni}
+    \begin{uclist}
+        \item Il servizio AI esterno dispone di una sessione MCP valida;
+        \item È stato selezionato un impianto attivo;
+        \item Il dispositivo dispone di serie storiche.
+    \end{uclist}
+    \ucsection{Postcondizioni}
+    \begin{uclist}
+        \item Il servizio AI esterno dispone della serie cronologica ordinata di stati, eventi o misure relativi al dispositivo e al periodo richiesto.
+    \end{uclist}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede la cronologia dei cambiamenti di stato, degli eventi o delle misure di un dispositivo in un determinato intervallo temporale (orario, giornaliero, settimanale o personalizzato).}
+    \begin{ucmain}
+        \item \label{consultazione-storico:main-1} Il servizio AI esterno richiede al sistema i dati storici specificando dispositivo/funzione e intervallo temporale (e, se applicabile, granularità di campionamento);
+        \item \label{consultazione-storico:main-2} Il sistema valida il dispositivo e l'intervallo temporale richiesti;
+        \item \label{consultazione-storico:main-3} Il sistema interroga il cloud Vimar per recuperare i dati storici pertinenti;
+        \item \label{consultazione-storico:main-4} Il sistema organizza i dati in ordine cronologico e li restituisce in formato strutturato al servizio AI esterno.
+    \end{ucmain}
+    \ucsection{Scenari alternativi}
+    \begin{ucalt}{consultazione-storico:main-3}
+        \item \label{consultazione-storico:alt-1} \textbf{Nessun evento o variazione nel periodo:} se nell'intervallo richiesto non risultano cambiamenti di stato o eventi, il sistema restituisce una serie vuota valida con l'indicazione del periodo interrogato.
+    \end{ucalt}
+    \ucsection{Scenari di errore}
+    \begin{ucerr}{consultazione-storico:main-1}
+        \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante});
+        \item Nessun impianto attivo selezionato (\uceref{errore-impianto-non-disponibile}).
+    \end{ucerr}
+    \begin{ucerr}{consultazione-storico:main-2}
+        \item Ambiente non trovato (\uceref{errore-ambiente-non-trovato});
+        \item Dispositivo non trovato o privo di supporto ai dati storici (\uceref{errore-dispositivo-non-disponibile});
+        \item Intervallo temporale non valido o malformato (\uceref{errore-parametro-non-valido}).
+    \end{ucerr}
+    \begin{ucerr}{consultazione-storico:main-3}
+        \item Errore di comunicazione con il cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+\end{uc}
+
+\UC{aggregazioni-storico}{Calcolo di aggregazioni sullo storico}
+
+\begin{figure}[H]
+    \centering
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/aggregazioni-storico.png}
+    \caption{Diagramma dei casi d'uso: \ucref{aggregazioni-storico}, \ucref{consultazione-storico}}
+    \label{fig:aggregazioni-storico}
+\end{figure}
+
+\begin{uc}
+    \ucfield{Attore primario}{Servizio AI esterno.}
+    \ucfield{Attori secondari}{Cloud Vimar.}
+    \ucsection{Precondizioni}
+    \begin{uclist}
+        \item Il servizio AI esterno dispone di una sessione MCP valida;
+        \item È stato selezionato un impianto attivo;
+        \item Esistono dati storici per la grandezza richiesta.
+    \end{uclist}
+    \ucsection{Postcondizioni}
+    \begin{uclist}
+        \item Il servizio AI esterno dispone del valore aggregato calcolato sui dati storici richiesti.
+    \end{uclist}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede un'operazione aggregata o statistica sui dati storici di un dispositivo (es. media, minimo, massimo, conteggio eventi, anche filtrati su specifiche fasce orarie).}
+    \begin{ucmain}
+        \item \label{aggregazioni-storico:main-1} Il servizio AI esterno specifica dispositivo/grandezza, intervallo temporale, eventuale fascia oraria e tipo di aggregazione da calcolare;
+        \item \label{aggregazioni-storico:main-2} Il sistema recupera i dati storici pertinenti tramite il cloud Vimar (\ucref{consultazione-storico});
+        \item \label{aggregazioni-storico:main-3} Il sistema applica gli eventuali filtri temporali e calcola l'aggregazione richiesta;
+        \item \label{aggregazioni-storico:main-4} Il sistema restituisce al servizio AI esterno il risultato calcolato e i metadati del periodo analizzato.
+    \end{ucmain}
+    \ucfield{Scenari alternativi}{Nessuno.}
+    \ucsection{Scenari di errore}
+    \begin{ucerr}{aggregazioni-storico:main-1}
+        \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante});
+        \item Nessun impianto attivo selezionato (\uceref{errore-impianto-non-disponibile});
+        \item Parametri di intervallo o operazione non validi (\uceref{errore-parametro-non-valido}).
+    \end{ucerr}
+    \begin{ucerr}{aggregazioni-storico:main-2}
+        \item Dispositivo non trovato o dati storici assenti/insufficienti per il calcolo (\uceref{errore-dispositivo-non-disponibile});
+        \item Errore di comunicazione con il cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+\end{uc}
+
+% ==============================================================================
+% AREA 6 -- EVENTI E NOTIFICHE PUSH (SUBSCRIPTION)
+% ==============================================================================
+
+\UC{registrazione-sottoscrizione-eventi}{Registrazione di una sottoscrizione a eventi dell'impianto}
+
+\begin{figure}[H]
+    \centering
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/registrazione-sottoscrizione-eventi.png}
+    \caption{Diagramma dei casi d'uso: \ucref{registrazione-sottoscrizione-eventi}}
+    \label{fig:registrazione-sottoscrizione-eventi}
+\end{figure}
+
+\begin{uc}
+    \ucfield{Attore primario}{Servizio AI esterno.}
+    \ucfield{Attori secondari}{Cloud Vimar.}
+    \ucsection{Precondizioni}
+    \begin{uclist}
+        \item Il servizio AI esterno dispone di una sessione MCP valida;
+        \item È stato selezionato un impianto attivo.
+    \end{uclist}
+    \ucsection{Postcondizioni}
+    \begin{uclist}
+        \item La sottoscrizione in modalità push verso il cloud Vimar è attiva;
+        \item La regola di monitoraggio è registrata nel sistema.
+    \end{uclist}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede l'attivazione di un monitoraggio su un dispositivo/attributo per ricevere una notifica al verificarsi di una determinata condizione o variazione di stato.}
+    \begin{ucmain}
+        \item \label{registrazione-sottoscrizione-eventi:main-1} Il servizio AI esterno invia al sistema la richiesta di monitoraggio specificando dispositivo, attributo e condizione di attivazione;
+        \item \label{registrazione-sottoscrizione-eventi:main-2} Il sistema verifica l'esistenza dell'ambiente e del dispositivo nell'impianto attivo;
+        \item \label{registrazione-sottoscrizione-eventi:main-3} Il sistema registra la sottoscrizione in modalità push verso il cloud Vimar e salva la regola di notifica;
+        \item \label{registrazione-sottoscrizione-eventi:main-4} Il sistema conferma al servizio AI esterno l'avvenuta attivazione della sottoscrizione.
+    \end{ucmain}
+    \ucfield{Scenari alternativi}{Nessuno.}
+    \ucsection{Scenari di errore}
+    \begin{ucerr}{registrazione-sottoscrizione-eventi:main-1}
+        \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante});
+        \item Nessun impianto attivo selezionato (\uceref{errore-impianto-non-disponibile});
+        \item Condizione di trigger non valida per il dispositivo (\uceref{errore-parametro-non-valido}).
+    \end{ucerr}
+    \begin{ucerr}{registrazione-sottoscrizione-eventi:main-2}
+        \item Ambiente non trovato (\uceref{errore-ambiente-non-trovato});
+        \item Dispositivo non trovato (\uceref{errore-dispositivo-non-disponibile}).
+    \end{ucerr}
+    \begin{ucerr}{registrazione-sottoscrizione-eventi:main-3}
+        \item Errore nella registrazione della sottoscrizione verso il cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+\end{uc}
+
+\UC{ricezione-inoltro-notifica-push}{Ricezione e inoltro di una notifica push di evento}
+
+\begin{figure}[H]
+    \centering
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/ricezione-inoltro-notifica-push.png}
+    \caption{Diagramma dei casi d'uso: \ucref{ricezione-inoltro-notifica-push}}
+    \label{fig:ricezione-inoltro-notifica-push}
+\end{figure}
+
+\begin{uc}
+    \ucfield{Attore primario}{Cloud Vimar.}
+    \ucsection{Attori secondari}
+    \begin{uclist}
+        \item Servizio AI esterno;
+        \item Utente.
+    \end{uclist}
+    \ucsection{Precondizioni}
+    \begin{uclist}
+        \item Esiste almeno una sottoscrizione attiva registrata nel sistema per il dispositivo coinvolto.
+    \end{uclist}
+    \ucsection{Postcondizioni}
+    \begin{uclist}
+        \item L'evento viene riconosciuto, correlato alla regola attiva e inoltrato al servizio AI esterno o all'utente destinatario.
+    \end{uclist}
+    \ucfield{Evento scatenante}{Il cloud Vimar invia al sistema una notifica push relativa a una variazione di stato su un dispositivo sottoscritto.}
+    \begin{ucmain}
+        \item \label{ricezione-inoltro-notifica-push:main-1} Il cloud Vimar trasmette al sistema la notifica push di cambio stato di un dispositivo;
+        \item \label{ricezione-inoltro-notifica-push:main-2} Il sistema verifica se l'evento ricevuto soddisfa una o più regole di monitoraggio attive;
+        \item \label{ricezione-inoltro-notifica-push:main-3} Il sistema compone la notifica strutturata con i dettagli dell'evento (impianto, ambiente, dispositivo, nuovo stato, orario) e la inoltra al destinatario configurato.
+    \end{ucmain}
+    \ucfield{Scenari alternativi}{Nessuno.}
+    \ucsection{Scenari di errore}
+    \begin{ucerr}{ricezione-inoltro-notifica-push:main-3}
+        \item Errore nel recapito della notifica al destinatario: il sistema gestisce e registra il mancato recapito (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+\end{uc}
+
+% ==============================================================================
+% AREA 7 -- INTERAZIONE DIRETTA TRAMITE CLIENT MCP DEDICATO
+% ==============================================================================
+
+\UC{interazione-client-mcp-dedicato}{Interazione diretta con l'impianto tramite Client MCP dedicato}
+
+\begin{figure}[H]
+    \centering
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/interazione-client-mcp-dedicato.png}
+    \caption{Diagramma dei casi d'uso: \ucref{interazione-client-mcp-dedicato}, \ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{interazione-client-mcp-cli-tui}, \ucref{interazione-client-mcp-vscode}}
+    \label{fig:interazione-client-mcp-dedicato}
+\end{figure}
+
+\begin{uc}
+    \ucfield{Attore primario}{Utente.}
+    \ucsection{Attori secondari}
+    \begin{uclist}
+        \item Autenticazione MyVimar;
+        \item Cloud Vimar.
+    \end{uclist}
+    \ucsection{Precondizioni}
+    \begin{uclist}
+        \item Il Server MCP del sistema è attivo e raggiungibile dal Client MCP dedicato.
+    \end{uclist}
+    \ucsection{Postcondizioni}
+    \begin{uclist}
+        \item L'utente ha eseguito le operazioni richieste sull'impianto (consultazione struttura/stati o invio comandi) visualizzandone l'esito direttamente tramite il Client MCP dedicato.
+    \end{uclist}
+    \ucfield{Evento scatenante}{L'utente avvia il Client MCP dedicato realizzato dal team per consultare o comandare l'impianto direttamente, senza passare da un servizio AI esterno.}
+    \begin{ucmain}
+        \item \label{interazione-client-mcp-dedicato:main-1} L'utente avvia il Client MCP dedicato e stabilisce la connessione al Server MCP del sistema;
+        \item \label{interazione-client-mcp-dedicato:main-2} Se la sessione non è autenticata, l'utente completa l'autenticazione con il proprio account tramite autenticazione MyVimar;
+        \item \label{interazione-client-mcp-dedicato:main-3} L'utente richiede l'elenco degli impianti e seleziona l'impianto su cui operare;
+        \item \label{interazione-client-mcp-dedicato:main-4} L'utente invoca una delle operazioni disponibili sull'impianto (verifica connessione, struttura, lettura stati, comando singolo o multiplo: \ucref{modifica-stato}, \ucref{comando-multiplo});
+        \item \label{interazione-client-mcp-dedicato:main-5} Il Client MCP dedicato invia la richiesta al Server MCP del sistema, riceve la risposta strutturata e la mostra all'utente.
+    \end{ucmain}
+    \ucsection{Scenari alternativi}
+    \begin{ucalt}{interazione-client-mcp-dedicato:main-4}
+        \item \label{interazione-client-mcp-dedicato:alt-1} L'utente interagisce tramite interfaccia a riga di comando (CLI) o interfaccia testuale interattiva (TUI) (\ucref{interazione-client-mcp-cli-tui});
+        \item \label{interazione-client-mcp-dedicato:alt-2} L'utente interagisce tramite estensione integrata nell'editor VSCode (\ucref{interazione-client-mcp-vscode}).
+    \end{ucalt}
+    \ucsection{Scenari di errore}
+    \begin{ucerr}{interazione-client-mcp-dedicato:main-1}
+        \item Errore di comunicazione con il Server MCP del sistema (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+    \begin{ucerr}{interazione-client-mcp-dedicato:main-2}
+        \item Sessione non autenticata (\uceref{errore-autenticazione-mancante}) o autenticazione fallita (\uceref{errore-autenticazione-fallita}).
+    \end{ucerr}
+    \begin{ucerr}{interazione-client-mcp-dedicato:main-3}
+        \item Impianto non valido o non disponibile (\uceref{errore-impianto-non-disponibile}).
+    \end{ucerr}
+    \begin{ucerr}{interazione-client-mcp-dedicato:main-4}
+        \item Ambiente non trovato (\uceref{errore-ambiente-non-trovato}), dispositivo non disponibile (\uceref{errore-dispositivo-non-disponibile}) o parametro non valido (\uceref{errore-parametro-non-valido});
+        \item Errore di comunicazione con il cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+\end{uc}
+
+\UC{interazione-client-mcp-cli-tui}{Interazione tramite interfaccia CLI o TUI \textit{(Opzionale)}}
+
+\begin{figure}[H]
+    \centering
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/interazione-client-mcp-cli-tui.png}
+    \caption{Diagramma dei casi d'uso: \ucref{interazione-client-mcp-cli-tui}, \ucref{interazione-client-mcp-dedicato}}
+    \label{fig:interazione-client-mcp-cli-tui}
+\end{figure}
+
+\begin{uc}
+    \ucfield{Attore primario}{Utente.}
+    \ucfield{Attori secondari}{Cloud Vimar.}
+    \ucsection{Precondizioni}
+    \begin{uclist}
+        \item Il Server MCP del sistema è attivo e raggiungibile;
+        \item La sessione è autenticata ed è stato selezionato un impianto attivo.
+    \end{uclist}
+    \ucsection{Postcondizioni}
+    \begin{uclist}
+        \item L'operazione invocata da terminale è stata eseguita e l'esito viene visualizzato nell'interfaccia CLI o TUI.
+    \end{uclist}
+    \ucfield{Evento scatenante}{Durante \ucref{interazione-client-mcp-dedicato}, l'utente sceglie di operare tramite comandi da riga di comando (CLI) o tramite interfaccia testuale interattiva (TUI).}
+    \begin{ucmain}
+        \item \label{interazione-client-mcp-cli-tui:main-1} L'utente inserisce un comando da riga di comando o seleziona un'operazione dai menu dell'interfaccia TUI;
+        \item \label{interazione-client-mcp-cli-tui:main-2} Il client CLI/TUI traduce l'input dell'utente nella corrispondente chiamata MCP verso il Server MCP del sistema;
+        \item \label{interazione-client-mcp-cli-tui:main-3} Il client riceve la risposta strutturata dal sistema e la formatta per la visualizzazione su terminale.
+    \end{ucmain}
+    \ucfield{Scenari alternativi}{Nessuno.}
+    \ucsection{Scenari di errore}
+    \begin{ucerr}{interazione-client-mcp-cli-tui:main-1}
+        \item Sintassi del comando o parametri inseriti non validi (\uceref{errore-parametro-non-valido}).
+    \end{ucerr}
+    \begin{ucerr}{interazione-client-mcp-cli-tui:main-2}
+        \item Errore di comunicazione con il Server MCP del sistema (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+\end{uc}
+
+\UC{interazione-client-mcp-vscode}{Interazione tramite estensione VSCode \textit{(Opzionale)}}
+
+\begin{figure}[H]
+    \centering
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/interazione-client-mcp-vscode.png}
+    \caption{Diagramma dei casi d'uso: \ucref{interazione-client-mcp-vscode}, \ucref{interazione-client-mcp-dedicato}}
+    \label{fig:interazione-client-mcp-vscode}
+\end{figure}
+
+\begin{uc}
+    \ucfield{Attore primario}{Utente.}
+    \ucfield{Attori secondari}{Cloud Vimar.}
+    \ucsection{Precondizioni}
+    \begin{uclist}
+        \item L'estensione VSCode dedicata è installata e configurata per comunicare con il Server MCP del sistema;
+        \item La sessione è autenticata ed è stato selezionato un impianto attivo.
+    \end{uclist}
+    \ucsection{Postcondizioni}
+    \begin{uclist}
+        \item L'operazione richiesta è stata eseguita e il risultato è mostrato all'interno dell'editor VSCode.
+    \end{uclist}
+    \ucfield{Evento scatenante}{Durante \ucref{interazione-client-mcp-dedicato}, l'utente invoca un'operazione sull'impianto tramite i comandi o i pannelli integrati nell'estensione VSCode.}
+    \begin{ucmain}
+        \item \label{interazione-client-mcp-vscode:main-1} L'utente richiama un comando dalla Command Palette o dall'interfaccia dell'estensione VSCode;
+        \item \label{interazione-client-mcp-vscode:main-2} L'estensione inoltra la richiesta al Server MCP del sistema;
+        \item \label{interazione-client-mcp-vscode:main-3} L'estensione riceve la risposta strutturata e aggiorna la vista o mostra la notifica nell'editor.
+    \end{ucmain}
+    \ucfield{Scenari alternativi}{Nessuno.}
+    \ucsection{Scenari di errore}
+    \begin{ucerr}{interazione-client-mcp-vscode:main-2}
+        \item Errore di comunicazione con il Server MCP del sistema (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+\end{uc}
+
+% ==============================================================================
+% CATALOGO DEGLI SCENARI DI ERRORE (UCE1 -- UCE7)
+% ==============================================================================
+
+\noindent\textbf{Catalogo degli scenari di errore:} le voci \texttt{UCE1}--\texttt{UCE7} seguenti descrivono in modo centralizzato le modalità di segnalazione e gestione degli errori richiamate negli \emph{Scenari di errore} dei casi d'uso precedenti; non costituiscono casi d'uso indipendenti né estensioni (\texttt{<<extend>>}) nei diagrammi UML.
+
+\UCE{errore-autenticazione-mancante}{Segnalazione autenticazione mancante o scaduta}
+\begin{uc}
+    \ucfield{Gestione}{Il sistema rileva l'assenza o la scadenza del token di autorizzazione, interrompe l'esecuzione dell'operazione richiesta senza modificare lo stato dell'impianto e restituisce al chiamante un errore strutturato con le indicazioni per eseguire nuovamente l'autenticazione tramite MyVimar.}
+\end{uc}
+
+\UCE{errore-autenticazione-fallita}{Segnalazione autenticazione o autorizzazione fallita}
+\begin{uc}
+    \ucfield{Gestione}{A fronte di credenziali errate, permessi negati o errore restituito da MyVimar, il sistema mantiene la sessione nello stato non autenticato e restituisce al chiamante un errore strutturato contenente il motivo del fallimento per consentire un nuovo tentativo.}
+\end{uc}
+
+\UCE{errore-impianto-non-disponibile}{Segnalazione impianto non disponibile o non selezionato}
+\begin{uc}
+    \ucfield{Gestione}{Il sistema rileva l'assenza di un impianto attivo o l'inesistenza dell'impianto richiesto, rifiuta l'operazione senza eseguirla e restituisce al client un errore strutturato allegando, ove disponibili, gli impianti validi associati all'account.}
+\end{uc}
+
+\UCE{errore-ambiente-non-trovato}{Segnalazione ambiente non trovato}
+\begin{uc}
+    \ucfield{Gestione}{Il sistema constata l'assenza dell'ambiente indicato nell'impianto attivo, rifiuta l'operazione senza modificare lo stato dell'impianto e restituisce un errore strutturato contenente l'elenco degli ambienti effettivamente disponibili.}
+\end{uc}
+
+\UCE{errore-dispositivo-non-disponibile}{Segnalazione funzione o dispositivo non disponibile}
+\begin{uc}
+    \ucfield{Gestione}{Il sistema rileva l'assenza o l'incompatibilità della funzione o del dispositivo richiesto (es.\ assenza di supporto alle serie storiche), rifiuta l'operazione senza modificare lo stato dell'impianto e restituisce un errore strutturato con l'elenco delle funzioni disponibili nell'ambiente o nell'impianto.}
+\end{uc}
+
+\UCE{errore-parametro-non-valido}{Segnalazione parametro o valore non valido}
+\begin{uc}
+    \ucfield{Gestione}{Il sistema rileva un valore fuori intervallo, un tipo incompatibile, una condizione di trigger non valida o un intervallo temporale malformato, blocca l'esecuzione dell'operazione e restituisce un errore strutturato specificando il parametro contestato e i vincoli ammessi.}
+\end{uc}
+
+\UCE{errore-comunicazione-esecuzione}{Segnalazione errore di comunicazione o mancata esecuzione}
+\begin{uc}
+    \ucfield{Gestione}{In caso di timeout, irraggiungibilità o errore restituito da un servizio esterno (cloud Vimar, autenticazione MyVimar, Server MCP) o da un dispositivo, il sistema interrompe l'operazione (o registra il fallimento del recapito nel caso di notifiche asincrone) e restituisce al client un errore strutturato con il dettaglio del fallimento e, per i comandi multipli, l'eventuale esito parziale (dispositivi aggiornati e dispositivi falliti).}
+\end{uc}
 
 \newpage
-
 
 % ==============================================================================
 % 4. REQUISITI
