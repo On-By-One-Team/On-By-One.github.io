@@ -350,7 +350,7 @@ AURA si colloca come strato di integrazione tra il servizio AI scelto dall'utent
 \subsection{Funzionalità principali}
 Le funzionalità obbligatorie del sistema sono le seguenti:
 \begin{itemize}
-    \item Autenticazione con account MyVimar tramite \texttt{OAuth2} e selezione dell'impianto, mantenuta per tutta la conversazione.
+    \item Autenticazione con account MyVimar tramite \texttt{OAuth2} e selezione dell'impianto.
     \item Esplorazione di ambienti, funzioni e dispositivi.
     \item Lettura dello stato per dispositivo, ambiente, tipologia di funzione o intero impianto.
     \item Scrittura su dispositivi singoli, multipli o sull'intero impianto.
@@ -468,6 +468,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida.
+        \item Il servizio AI esterno ha identificato l'impianto di interesse.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
@@ -482,10 +483,6 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
         \item \label{modifica-stato:main-4} Il cloud Vimar applica il comando sul dispositivo fisico e restituisce al sistema la conferma di avvenuta modifica;
         \item \label{modifica-stato:main-5} Il sistema restituisce al servizio AI esterno la conferma di avvenuta modifica.
     \end{ucmain}
-    \ucsection{Scenari alternativi}
-    \begin{ucalt}{modifica-stato:main-1}
-        \item \label{modifica-stato:alt-1} Se non è stato selezionato un impianto, il servizio AI esterno ne richiede la selezione (\ucref{selezione-impianto}); una volta impostato l'impianto attivo, il flusso riprende dal passo 2.
-    \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{modifica-stato:main-1}
         \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante});
@@ -493,6 +490,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \begin{ucerr}{modifica-stato:main-2}
         \item Ambiente non trovato nell'impianto (\uceref{errore-ambiente-non-trovato});
         \item Funzionalità non trovata nell'impianto o nell'ambiente (\uceref{errore-dispositivo-non-disponibile});
+        \item Attributo non trovato nella funzionalità richiesta (\uceref{errore-dispositivo-non-disponibile});
         \item Parametro di comando non valido o valore non ammesso (\uceref{errore-parametro-non-valido});
     \end{ucerr}
     \begin{ucerr}{modifica-stato:main-3}
@@ -515,6 +513,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida;
+        \item Il servizio AI esterno ha identificato gli impianti di interesse.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
@@ -533,7 +532,6 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \begin{ucalt}{comando-multiplo:main-1}
         \item \label{comando-multiplo:alt-1} Il servizio AI esterno richiede l'esecuzione dello stesso comando su più impianti contemporaneamente;
         \item \label{comando-multiplo:alt-2} Il servizio AI esterno richiede l'esecuzione coordinata di una sequenza eterogenea di comandi su dispositivi di tipologie diverse;
-        \item \label{comando-multiplo:alt-3} Se la richiesta non specifica gli impianti da coinvolgere e non è stato selezionato alcun impianto, il servizio AI esterno richiede la selezione degli impianti da coinvolgere (\ucref{selezione-impianto}); una volta impostato l'insieme degli impianti attivi, il flusso riprende dal passo 2.
     \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{comando-multiplo:main-1}
@@ -543,6 +541,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
         \item Uno o più impianti coinvolti non esistono o non sono associati all'account (\uceref{errore-impianto-non-disponibile});
         \item Uno o più ambienti non sono trovati negli impianti coinvolti (\uceref{errore-ambiente-non-trovato});
         \item Una o più funzionalità non sono trovate negli impianti o negli ambienti coinvolti (\uceref{errore-dispositivo-non-disponibile});
+        \item Uno o più attributi non sono presenti nelle funzionalità coinvolte (\uceref{errore-dispositivo-non-disponibile});
         \item Uno o più parametri di comando non sono validi o contengono valori non ammessi (\uceref{errore-parametro-non-valido});
     \end{ucerr}
     \begin{ucerr}{comando-multiplo:main-3}
@@ -568,35 +567,33 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucfield{Attori secondari}{Cloud Vimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno dispone di una sessione MCP valida;
-        \item Il dispositivo dispone di serie storiche.
+        \item Il servizio AI esterno dispone di una sessione MCP valida.
+        \item Il servizio AI esterno ha identificato l'impianto di interesse.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno dispone della serie cronologica ordinata di stati, eventi o misure relativi al dispositivo e al periodo richiesto.
+        \item Il servizio AI esterno dispone dello storico di stati, eventi o misure relativi al dispositivo e al periodo richiesto.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede la cronologia dei cambiamenti di stato, degli eventi o delle misure di un dispositivo in un determinato intervallo temporale (orario, giornaliero, settimanale o personalizzato).}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede la cronologia dei cambiamenti di stato, degli eventi o delle misure di un dispositivo in un determinato intervallo temporale.}
     \begin{ucmain}
-        \item \label{consultazione-storico:main-1} Il servizio AI esterno richiede al sistema i dati storici specificando dispositivo/funzione e intervallo temporale (e, se applicabile, granularità di campionamento);
-        \item \label{consultazione-storico:main-2} Il sistema valida il dispositivo e l'intervallo temporale richiesti;
-        \item \label{consultazione-storico:main-3} Il sistema interroga il cloud Vimar per recuperare i dati storici pertinenti;
-        \item \label{consultazione-storico:main-4} Il sistema organizza i dati in ordine cronologico e li restituisce in formato strutturato al servizio AI esterno.
+        \item \label{consultazione-storico:main-1} Il servizio AI esterno richiede al sistema i dati storici inviando i riferimenti all'impianto, all'ambiente, alla funzionalità, all'attributo e all'intervallo temporale di interesse;
+        \item \label{consultazione-storico:main-2} Il sistema verifica l'esistenza dell'impianto, dell'ambiente, della funzionalità e dell'attributo di interesse, oltre alla validità dell'intervallo temporale e al supporto ai dati storici;
+        \item \label{consultazione-storico:main-3} Il sistema interroga il cloud Vimar per recuperare lo storico; % se DB di consultazione nel cloud Vimar
+        \item \label{consultazione-storico:main-4} Il sistema organizza lo storico in ordine cronologico e lo restituisce al servizio AI esterno.
     \end{ucmain}
     \ucsection{Scenari alternativi}
-    \begin{ucalt}{consultazione-storico:main-1}
-        \item \label{consultazione-storico:alt-2} Se non è stato selezionato un impianto attivo, il servizio AI esterno ne richiede la selezione (\ucref{selezione-impianto}); una volta impostato l'impianto attivo, il flusso riprende dal passo 2.
-    \end{ucalt}
     \begin{ucalt}{consultazione-storico:main-3}
-        \item \label{consultazione-storico:alt-1} \textbf{Nessun evento o variazione nel periodo:} se nell'intervallo richiesto non risultano cambiamenti di stato o eventi, il sistema restituisce una serie vuota valida con l'indicazione del periodo interrogato.
+        \item \label{consultazione-storico:alt-1} Se nell'intervallo richiesto non risultano cambiamenti di stato o eventi, il sistema restituisce uno storico vuoto con l'indicazione del periodo interrogato.
     \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{consultazione-storico:main-1}
-        \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante}).
+        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante});
     \end{ucerr}
     \begin{ucerr}{consultazione-storico:main-2}
         \item Ambiente non trovato (\uceref{errore-ambiente-non-trovato});
-        \item Dispositivo non trovato o privo di supporto ai dati storici (\uceref{errore-dispositivo-non-disponibile});
-        \item Intervallo temporale non valido o malformato (\uceref{errore-parametro-non-valido}).
+        \item Funzionalità non trovata nell'impianto o nell'ambiente (\uceref{errore-dispositivo-non-disponibile});
+        \item Attributo non trovato o privo di supporto ai dati storici (\uceref{errore-dispositivo-non-disponibile});
+        \item Intervallo temporale non valido (\uceref{errore-parametro-non-valido});
     \end{ucerr}
     \begin{ucerr}{consultazione-storico:main-3}
         \item Errore di comunicazione con il cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
@@ -618,6 +615,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida;
+        \item Il servizio AI esterno ha identificato l'impianto di interesse;
         \item Esistono dati storici per la grandezza richiesta.
     \end{uclist}
     \ucsection{Postcondizioni}
@@ -631,17 +629,14 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
         \item \label{aggregazioni-storico:main-3} Il sistema applica gli eventuali filtri temporali e calcola l'aggregazione richiesta;
         \item \label{aggregazioni-storico:main-4} Il sistema restituisce al servizio AI esterno il risultato calcolato e i metadati del periodo analizzato.
     \end{ucmain}
-    \ucsection{Scenari alternativi}
-    \begin{ucalt}{aggregazioni-storico:main-1}
-        \item \label{aggregazioni-storico:alt-1} Se non è stato selezionato un impianto attivo, il servizio AI esterno ne richiede la selezione (\ucref{selezione-impianto}); una volta impostato l'impianto attivo, il flusso riprende dal passo 2.
-    \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{aggregazioni-storico:main-1}
         \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante});
         \item Parametri di intervallo o operazione non validi (\uceref{errore-parametro-non-valido}).
     \end{ucerr}
     \begin{ucerr}{aggregazioni-storico:main-2}
-        \item Dispositivo non trovato o dati storici assenti/insufficienti per il calcolo (\uceref{errore-dispositivo-non-disponibile});
+        \item Dispositivo non trovato (\uceref{errore-dispositivo-non-disponibile});
+        \item Attributo non trovato, privo di supporto ai dati storici o con dati insufficienti per il calcolo (\uceref{errore-dispositivo-non-disponibile});
         \item Errore di comunicazione con il cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
@@ -665,6 +660,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida;
+        \item Il servizio AI esterno ha identificato l'impianto di interesse.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
@@ -674,14 +670,10 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucfield{Evento scatenante}{Il servizio AI esterno richiede l'attivazione di un monitoraggio su un dispositivo/attributo per ricevere una notifica al verificarsi di una determinata condizione o variazione di stato.}
     \begin{ucmain}
         \item \label{registrazione-sottoscrizione-eventi:main-1} Il servizio AI esterno invia al sistema la richiesta di monitoraggio specificando dispositivo, attributo e condizione di attivazione;
-        \item \label{registrazione-sottoscrizione-eventi:main-2} Il sistema verifica l'esistenza dell'ambiente e del dispositivo nell'impianto attivo;
+        \item \label{registrazione-sottoscrizione-eventi:main-2} Il sistema verifica l'esistenza dell'ambiente, del dispositivo e dell'attributo nell'impianto identificato dal servizio AI;
         \item \label{registrazione-sottoscrizione-eventi:main-3} Il sistema registra la sottoscrizione in modalità push verso il cloud Vimar e salva la regola di notifica;
         \item \label{registrazione-sottoscrizione-eventi:main-4} Il sistema conferma al servizio AI esterno l'avvenuta attivazione della sottoscrizione.
     \end{ucmain}
-    \ucsection{Scenari alternativi}
-    \begin{ucalt}{registrazione-sottoscrizione-eventi:main-1}
-        \item \label{registrazione-sottoscrizione-eventi:alt-1} Se non è stato selezionato un impianto attivo, il servizio AI esterno ne richiede la selezione (\ucref{selezione-impianto}); una volta impostato l'impianto attivo, il flusso riprende dal passo 2.
-    \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{registrazione-sottoscrizione-eventi:main-1}
         \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante});
@@ -689,7 +681,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \end{ucerr}
     \begin{ucerr}{registrazione-sottoscrizione-eventi:main-2}
         \item Ambiente non trovato (\uceref{errore-ambiente-non-trovato});
-        \item Dispositivo non trovato (\uceref{errore-dispositivo-non-disponibile}).
+        \item Dispositivo o attributo non trovato (\uceref{errore-dispositivo-non-disponibile});
     \end{ucerr}
     \begin{ucerr}{registrazione-sottoscrizione-eventi:main-3}
         \item Errore nella registrazione della sottoscrizione verso il cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
@@ -785,7 +777,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
         \item Impianto non valido o non disponibile (\uceref{errore-impianto-non-disponibile}).
     \end{ucerr}
     \begin{ucerr}{interazione-client-mcp-dedicato:main-4}
-        \item Ambiente non trovato (\uceref{errore-ambiente-non-trovato}), dispositivo non disponibile (\uceref{errore-dispositivo-non-disponibile}) o parametro non valido (\uceref{errore-parametro-non-valido});
+        \item Ambiente non trovato (\uceref{errore-ambiente-non-trovato}), dispositivo o attributo non disponibile (\uceref{errore-dispositivo-non-disponibile}) o parametro non valido (\uceref{errore-parametro-non-valido});
         \item Errore di comunicazione con il cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
@@ -808,22 +800,22 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucfield{Gestione}{A fronte di credenziali errate, permessi negati o errore restituito da MyVimar, il sistema mantiene la sessione nello stato non autenticato e restituisce al chiamante un errore strutturato contenente il motivo del fallimento per consentire un nuovo tentativo.}
 \end{uc}
 
-\UCE{errore-impianto-non-disponibile}{Segnalazione impianto non disponibile o non selezionato}
+\UCE{errore-impianto-non-disponibile}{Segnalazione impianto non disponibile}
 \begin{uc}
     \ucfield{Richiamato da}{\ucref{selezione-impianto}, \ucref{comando-multiplo}, \ucref{interazione-client-mcp-dedicato}.}
-    \ucfield{Gestione}{Il sistema rileva l'assenza di un impianto attivo o l'inesistenza dell'impianto richiesto, rifiuta l'operazione senza eseguirla e restituisce al client un errore strutturato allegando, ove disponibili, gli impianti validi associati all'account.}
+    \ucfield{Gestione}{Il sistema rileva l'inesistenza dell'impianto richiesto o l'assenza di associazione all'account, rifiuta l'operazione senza eseguirla e restituisce al client un errore strutturato allegando, ove disponibili, gli impianti validi associati all'account.}
 \end{uc}
 
 \UCE{errore-ambiente-non-trovato}{Segnalazione ambiente non trovato}
 \begin{uc}
     \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{registrazione-sottoscrizione-eventi}, \ucref{interazione-client-mcp-dedicato}.}
-    \ucfield{Gestione}{Il sistema constata l'assenza dell'ambiente indicato nell'impianto attivo, rifiuta l'operazione senza modificare lo stato dell'impianto e restituisce un errore strutturato contenente l'elenco degli ambienti effettivamente disponibili.}
+    \ucfield{Gestione}{Il sistema constata l'assenza dell'ambiente indicato nell'impianto identificato dal servizio AI, rifiuta l'operazione senza modificare lo stato dell'impianto e restituisce un errore strutturato contenente l'elenco degli ambienti effettivamente disponibili.}
 \end{uc}
 
-\UCE{errore-dispositivo-non-disponibile}{Segnalazione funzione o dispositivo non disponibile}
+\UCE{errore-dispositivo-non-disponibile}{Segnalazione funzione, dispositivo o attributo non disponibile}
 \begin{uc}
     \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}, \ucref{interazione-client-mcp-dedicato}.}
-    \ucfield{Gestione}{Il sistema rileva l'assenza o l'incompatibilità della funzione o del dispositivo richiesto (es.\ assenza di supporto alle serie storiche), rifiuta l'operazione senza modificare lo stato dell'impianto e restituisce un errore strutturato con l'elenco delle funzioni disponibili nell'ambiente o nell'impianto.}
+    \ucfield{Gestione}{Il sistema rileva l'assenza o l'incompatibilità della funzione, del dispositivo o dell'attributo richiesto (es.\ assenza dell'attributo o mancato supporto alle serie storiche da parte dell'attributo), rifiuta l'operazione senza modificare lo stato dell'impianto e restituisce un errore strutturato con l'elenco delle funzioni e degli attributi disponibili nell'ambiente o nell'impianto.}
 \end{uc}
 
 \UCE{errore-parametro-non-valido}{Segnalazione parametro o valore non valido}
