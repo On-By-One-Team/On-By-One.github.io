@@ -228,7 +228,7 @@
         \multicolumn{1}{c|}{\textbf{Descrizione}} & 
         \multicolumn{1}{c|}{\textbf{Verificatore}} \\
         \hline
-        - & - & - & Aggiornamento sezioni introduttive, impostazione \textit{stateless}, perimetro con Client MCP come \textit{test harness} e revisione degli attori, stesura casi d'uso aree 1--3 (\ucref{autenticazione}--\ucref{lettura-filtrata}) ed estensioni \ucref{comando-multiplo-multi-impianto}--\ucref{comando-multiplo-sequenza-eterogenea}, predisposizione struttura rimanente, revisione catalogo errori e predisposizione sezioni requisiti, tracciamento e riepilogo & - \\
+        - & - & - & Aggiornamento sezioni introduttive, impostazione \textit{stateless}, perimetro con Client MCP come \textit{test harness} e revisione degli attori, stesura casi d'uso aree 1--3 (\ucref{autenticazione}--\ucref{lettura-filtrata}) ed estensioni \ucref{comando-multiplo-multi-impianto}--\ucref{comando-multiplo-sequenza-eterogenea} con relativi diagrammi UML, revisione catalogo errori e stesura sezioni requisiti, tracciamento e riepilogo & - \\
         \hline
         3.0.1 & 2026-12-02 & Daniele Nuzzaci & Aggiornamento path immagini & Sara Ballardin \\ % change-log-pr: 150
         \hline
@@ -400,14 +400,21 @@ Il sistema prevede due profili distinti di utenti umani, caratterizzati da ruoli
 
 \subsection{Introduzione ai casi d'uso}
 Un caso d'uso descrive in modo strutturato un insieme di scenari accomunati da un medesimo obiettivo concreto per un attore esterno, adottando una visione \textit{black-box} del sistema e tralasciando i dettagli implementativi.
-\newline \newline
+
+\medskip
 \noindent \textbf{Perimetro del sistema:} Il sistema AURA non prevede un'interfaccia conversazionale diretta rivolta all'utente finale, il quale dialoga in linguaggio naturale con il servizio AI commerciale esterno scelto tramite il client MCP integrato in quest'ultimo. Il Client MCP dedicato previsto dal capitolato svolge invece il ruolo di \textit{test harness} per la verifica automatica dell'integrazione tra Server MCP e \textit{KNX IoT 3rd-party API}: trattandosi di uno strumento tecnico di verifica e non di una funzionalità interattiva rivolta all'utente in esercizio, esso è specificato tramite i requisiti di qualità e di vincolo (\texttt{RQ-O-5}, \texttt{RV-O-7}), mentre eventuali interfacce interattive per tecnici (CLI/TUI o estensione VSCode) rimangono estensioni opzionali (\texttt{RV-P-3}, \texttt{RV-P-4}). Di conseguenza, il confine del sistema nei casi d'uso operativi racchiude il Server MCP realizzato dal gruppo, mentre il servizio AI esterno, il servizio di autenticazione MyVimar e il Cloud Vimar costituiscono entità esterne al sistema.
-\newline Le responsabilità proprie del modello linguistico esterno --- quali la comprensione del linguaggio naturale, l'interpretazione di sinonimi, la disambiguazione conversazionale, la memorizzazione dell'impianto scelto durante la conversazione e la formulazione di richieste di conferma all'utente --- restano quindi al di fuori dei casi d'uso di AURA; il server MCP opera infatti in modalità \textit{stateless} rispetto all'impianto di riferimento, ricevendo esplicitamente l'identificativo dell'impianto (\texttt{Node}) in ciascuna richiesta operativa (e mantenendo in sessione esclusivamente il contesto di autenticazione \texttt{OAuth2}). Il sistema abilita comunque l'interazione conversazionale esponendo funzionalità chiare, relazioni ricostruite dell'impianto e segnalazioni di errore strutturate e informative.
-\newline \newline
+
+\noindent Le responsabilità proprie del modello linguistico esterno --- quali la comprensione del linguaggio naturale, l'interpretazione di sinonimi, la disambiguazione conversazionale, la memorizzazione dell'impianto scelto durante la conversazione e la formulazione di richieste di conferma all'utente --- restano quindi al di fuori dei casi d'uso di AURA; il server MCP opera infatti in modalità \textit{stateless} rispetto all'impianto di riferimento, ricevendo esplicitamente l'identificativo dell'impianto (\texttt{Node}) in ciascuna richiesta operativa (e mantenendo in sessione esclusivamente il contesto di autenticazione \texttt{OAuth2}). Il sistema abilita comunque l'interazione conversazionale esponendo funzionalità chiare, relazioni ricostruite dell'impianto e segnalazioni di errore strutturate e informative.
+
+\medskip
 \noindent \textbf{Gestione trasversale del ciclo di vita della sessione:} Tutti i casi d'uso protetti assumono come precondizione la presenza di una sessione MCP valida (\ucref{autenticazione}). Il rinnovo automatico e trasparente dell'autorizzazione \texttt{OAuth2} scaduta ma rinnovabile presso \textbf{Autenticazione MyVimar} costituisce una responsabilità trasversale del sistema (requisito \texttt{RF-O-4}) non osservabile dall'attore primario; in conformità alla visione \textit{black-box}, tale meccanismo non viene quindi replicato come scenario alternativo nei singoli casi d'uso operativi né comporta l'associazione di \textbf{Autenticazione MyVimar} come attore secondario degli stessi, lasciando le relative scelte realizzative (rinnovo \textit{lazy} su richiesta oppure proattivo prima della scadenza) alla fase di progettazione. Resta invece modellato \textit{inline} lo scenario di errore \uceref{errore-autenticazione-mancante}, poiché una sessione assente o scaduta non rinnovabile produce un esito direttamente osservabile dall'attore richiedente.
-\newline \newline
-\noindent \textbf{Convenzione di numerazione e organizzazione:} I casi d'uso sono organizzati in aree funzionali omogenee e identificati mediante una \textbf{numerazione lineare progressiva} nella forma \texttt{UC[N]} (ad esempio \texttt{UC1}, \texttt{UC2}). Tale scelta, preferita a una codifica gerarchica rigida, migliora la manutenibilità del documento ed evita ambiguità qualora un medesimo caso d'uso venga riutilizzato da più casi d'uso distinti tramite inclusione o estensione. \newline Le procedure condivise di segnalazione e gestione degli errori sono raccolte in un catalogo dedicato con codifica \texttt{UCE[N]}, richiamato negli \textit{Scenari di errore} dei singoli casi d'uso senza costituire casi d'uso indipendenti né estensioni nei diagrammi UML.
-\newline \newline
+
+\medskip
+\noindent \textbf{Convenzione di numerazione e organizzazione:} I casi d'uso sono organizzati in aree funzionali omogenee e identificati mediante una \textbf{numerazione lineare progressiva} nella forma \texttt{UC[N]} (ad esempio \texttt{UC1}, \texttt{UC2}). Tale scelta, preferita a una codifica gerarchica rigida, migliora la manutenibilità del documento ed evita ambiguità qualora un medesimo caso d'uso venga riutilizzato da più casi d'uso distinti tramite inclusione o estensione.
+
+\noindent Le procedure condivise di segnalazione e gestione degli errori sono raccolte in un catalogo dedicato con codifica \texttt{UCE[N]}, richiamato negli \textit{Scenari di errore} dei singoli casi d'uso senza costituire casi d'uso indipendenti né estensioni nei diagrammi UML.
+
+\medskip
 \noindent \textbf{Rappresentazione grafica:} A integrazione della specifica testuale sono predisposti diagrammi dei casi d'uso conformi alla specifica \textbf{UML 2.5.1}, completi di confine del sistema, attori primari, attori secondari e relazioni strutturali tra i casi d'uso.
 
 
@@ -485,6 +492,13 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 
 \UC{autenticazione}{Autenticazione e autorizzazione dell'account MyVimar}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/diagrams/uc/uc-autenticazione.png}
+    \caption[Diagramma del caso d'uso \ucrefplain{autenticazione}]{Diagramma del caso d'uso \ucref{autenticazione}}
+    \label{fig:uc-autenticazione}
+\end{figure}
+
 \begin{uc}
     \ucfield{Attore primario}{Utente.}
     \ucsection{Attori secondari}
@@ -495,7 +509,7 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno è collegato al sistema;
-        \item L'utente dispone di un account MyVimar attivo e non è presente alcuna \textit{sessione} MCP valida corrente.
+        \item L'utente dispone di un account MyVimar attivo e non è presente alcuna sessione MCP valida corrente.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
@@ -503,7 +517,7 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
         \item Il sistema dispone di una sessione autorizzata per operare sugli impianti View Wireless associati all'account MyVimar dell'utente;
         \item Il servizio AI esterno riceve conferma del completamento dell'autorizzazione.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno invia una richiesta che necessita di accesso protetto agli impianti in assenza di una sessione valida, oppure avvia esplicitamente la procedura di accesso all'account MyVimar dell'utente.}
+    \ucfield{Evento scatenante}{L'utente richiede di accedere ai propri impianti View Wireless tramite il servizio AI esterno (oppure il servizio AI esterno inoltra una richiesta protetta in assenza di una sessione valida), avviando la procedura di autorizzazione dell'account MyVimar.}
     \begin{ucmain}
         \item \label{autenticazione:main-1} Il servizio AI esterno avvia presso il sistema la procedura di accesso (oppure invia una richiesta protetta in assenza di una sessione autorizzata attiva);
         \item \label{autenticazione:main-2} Il sistema rileva la mancanza di autorizzazione e trasmette al servizio AI esterno i riferimenti necessari per indirizzare l'utente alla procedura di accesso MyVimar;
@@ -530,6 +544,13 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 
 \UC{consultazione-capacita}{Consultazione delle capacità esposte dal sistema}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.58\textwidth]{assets/diagrams/uc/uc-consultazione-capacita.png}
+    \caption[Diagramma del caso d'uso \ucrefplain{consultazione-capacita}]{Diagramma del caso d'uso \ucref{consultazione-capacita}}
+    \label{fig:uc-consultazione-capacita}
+\end{figure}
+
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
     \ucfield{Attori secondari}{Nessuno.}
@@ -555,6 +576,13 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 \end{uc}
 
 \UC{verifica-connettivita}{Verifica della connettività verso l'infrastruttura Vimar}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/diagrams/uc/uc-verifica-connettivita.png}
+    \caption[Diagramma del caso d'uso \ucrefplain{verifica-connettivita}]{Diagramma del caso d'uso \ucref{verifica-connettivita}}
+    \label{fig:uc-verifica-connettivita}
+\end{figure}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -589,6 +617,13 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 % ==============================================================================
 
 \UC{recupero-impianti}{Recupero degli impianti associati all'account}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/diagrams/uc/uc-recupero-impianti.png}
+    \caption[Diagramma del caso d'uso \ucrefplain{recupero-impianti}]{Diagramma del caso d'uso \ucref{recupero-impianti}}
+    \label{fig:uc-recupero-impianti}
+\end{figure}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -625,6 +660,13 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 
 \UC{recupero-struttura}{Recupero della struttura e delle relazioni dell'impianto}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/diagrams/uc/uc-recupero-struttura.png}
+    \caption[Diagramma del caso d'uso \ucrefplain{recupero-struttura}]{Diagramma del caso d'uso \ucref{recupero-struttura}}
+    \label{fig:uc-recupero-struttura}
+\end{figure}
+
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
     \ucfield{Attori secondari}{Cloud Vimar.}
@@ -647,7 +689,7 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
     \ucsection{Scenari alternativi}
     \begin{ucalt}{recupero-struttura:main-1}
         \item \label{recupero-struttura:alt-1a} \textbf{Richiesta del solo elenco degli ambienti:} il servizio AI esterno richiede esclusivamente la lista degli ambienti dell'impianto indicato; il sistema acquisisce dal Cloud Vimar i soli ambienti configurati e ne restituisce l'elenco strutturato al passo~\ref{recupero-struttura:main-4};
-        \item \label{recupero-struttura:alt-1b} \textbf{Filtro sulle funzioni comandabili di uno specifico ambiente \textit{(Nice-to-Have)}:} il servizio AI esterno specifica un ambiente dell'impianto indicato e richiede unicamente le funzioni su cui è possibile inviare comandi; dopo aver verificato l'ambiente e ricostruito le relazioni (passi~\ref{recupero-struttura:main-2}--\ref{recupero-struttura:main-3}), il sistema filtra i risultati restituendo al passo~\ref{recupero-struttura:main-4} le sole funzioni modificabili dell'ambiente con le operazioni supportate;
+        \item \label{recupero-struttura:alt-1b} \textbf{Filtro sulle funzioni comandabili di un ambiente \textit{(Nice-to-Have)}:} il servizio AI esterno specifica un ambiente dell'impianto indicato e richiede unicamente le funzioni su cui è possibile inviare comandi; dopo aver verificato l'ambiente e ricostruito le relazioni (passi~\ref{recupero-struttura:main-2}--\ref{recupero-struttura:main-3}), il sistema filtra i risultati restituendo al passo~\ref{recupero-struttura:main-4} le sole funzioni modificabili dell'ambiente con le operazioni supportate;
     \end{ucalt}
     \begin{ucalt}{recupero-struttura:main-3}
         \item \label{recupero-struttura:alt-3a} \textbf{Impianto o ambiente privo di funzioni configurate:} l'impianto (o l'ambiente filtrato nello scenario~\ref{recupero-struttura:alt-1b}) risulta valido ma non ospita alcuna funzione configurata; il sistema completa regolarmente il passo~\ref{recupero-struttura:main-4} restituendo la struttura con elenco di funzioni vuoto.
@@ -665,6 +707,13 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 \end{uc}
 
 \UC{lettura-stato-puntuale}{Lettura dello stato di un ambiente o di un singolo dispositivo}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/diagrams/uc/uc-lettura-stato-puntuale.png}
+    \caption[Diagramma del caso d'uso \ucrefplain{lettura-stato-puntuale}]{Diagramma del caso d'uso \ucref{lettura-stato-puntuale}}
+    \label{fig:uc-lettura-stato-puntuale}
+\end{figure}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -704,6 +753,13 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 \end{uc}
 
 \UC{lettura-filtrata}{Lettura filtrata o aggregata dello stato dell'impianto}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/diagrams/uc/uc-lettura-filtrata.png}
+    \caption[Diagramma del caso d'uso \ucrefplain{lettura-filtrata}]{Diagramma del caso d'uso \ucref{lettura-filtrata}}
+    \label{fig:uc-lettura-filtrata}
+\end{figure}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -773,6 +829,13 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 
 \UC{comando-multiplo-multi-impianto}{Esecuzione di un comando multiplo su più impianti \textit{(Nice-to-Have)}}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/diagrams/uc/uc-comando-multiplo-multi-impianto.png}
+    \caption[Diagramma del caso d'uso \ucrefplain{comando-multiplo-multi-impianto} (estensione di \ucrefplain{comando-multiplo})]{Diagramma del caso d'uso \ucref{comando-multiplo-multi-impianto} (estensione di \ucref{comando-multiplo})}
+    \label{fig:uc-comando-multiplo-multi-impianto}
+\end{figure}
+
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
     \ucfield{Attori secondari}{Cloud Vimar.}
@@ -811,6 +874,13 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 \end{uc}
 
 \UC{comando-multiplo-sequenza-eterogenea}{Esecuzione di una sequenza eterogenea di comandi \textit{(Nice-to-Have)}}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/diagrams/uc/uc-comando-multiplo-sequenza-eterogenea.png}
+    \caption[Diagramma del caso d'uso \ucrefplain{comando-multiplo-sequenza-eterogenea} (estensione di \ucrefplain{comando-multiplo})]{Diagramma del caso d'uso \ucref{comando-multiplo-sequenza-eterogenea} (estensione di \ucref{comando-multiplo})}
+    \label{fig:uc-comando-multiplo-sequenza-eterogenea}
+\end{figure}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -914,7 +984,7 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 % ==============================================================================
 
 \vspace{0.5cm}
-\noindent\textbf{Catalogo degli scenari di errore:} le voci \uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-esecuzione} seguenti descrivono in modo centralizzato le modalità di segnalazione e gestione degli errori richiamate negli \emph{Scenari di errore} dei casi d'uso (sia delle aree già completate sia delle aree in corso di definizione); non costituiscono casi d'uso indipendenti né estensioni (\guillemotleft extend\guillemotright) nei diagrammi UML.
+\noindent\textbf{Catalogo degli scenari di errore:} le voci \uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-esecuzione} seguenti descrivono in modo centralizzato le modalità di segnalazione e gestione degli errori richiamate negli \emph{Scenari di errore} dei casi d'uso; non costituiscono casi d'uso indipendenti né estensioni (\guillemotleft extend\guillemotright) nei diagrammi UML.
 
 \UCE{errore-autenticazione-mancante}{Segnalazione autenticazione mancante o scaduta}
 \begin{uc}
@@ -981,7 +1051,7 @@ I requisiti software individuati per il sistema AURA sono identificati univocame
 
 \subsection{Requisiti funzionali}
 \label{subsec:requisiti-funzionali}
-La tabella seguente riporta i requisiti funzionali consolidati per i casi d'uso.
+La tabella seguente riporta i requisiti funzionali individuati a partire dai casi d'uso e dalle fonti normative.
 
 \arrayrulecolor{gray!50}
 \renewcommand{\arraystretch}{1.45}
@@ -1098,7 +1168,7 @@ La tabella seguente riporta i requisiti funzionali consolidati per i casi d'uso.
 \end{center}
 
 \subsection{Requisiti prestazionali}
-Requisiti che descrivono cosa il sistema deve fare (codice identificativo, descrizione e fonte (caso d’uso)).
+Il capitolato d'appalto e gli accordi con la proponente non impongono soglie prestazionali quantitative vincolanti (quali tempi massimi di risposta, \textit{throughput} minimo o limiti di concorrenza); non sono pertanto presenti requisiti prestazionali associati al sistema.
 
 \newpage
 
@@ -1109,7 +1179,7 @@ Requisiti che descrivono cosa il sistema deve fare (codice identificativo, descr
 \section{Tracciamento}
 
 \subsection{Tracciamento fonti -- requisiti}
-La tabella seguente correla le fonti formali ai requisiti attualmente consolidati nel documento, evidenziando le sezioni ancora da integrare al completamento delle Aree 4--6.
+La tabella seguente correla le fonti formali ai requisiti individuati nel documento.
 
 \arrayrulecolor{gray!50}
 \renewcommand{\arraystretch}{1.45}
@@ -1130,19 +1200,15 @@ La tabella seguente correla le fonti formali ai requisiti attualmente consolidat
     \hline
     Verbale esterno \texttt{VE-2026-10-22} & \texttt{RQ-O-5}, \texttt{RV-O-5}, \texttt{RV-O-7}, \texttt{RV-O-8} \\
     \hline
-    Casi d'uso completati (\ucref{autenticazione}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo-sequenza-eterogenea}) & \texttt{RF-O-1}--\texttt{RF-O-14}, \texttt{RF-D-1}--\texttt{RF-D-3} \\
+    Casi d'uso (\ucref{autenticazione}--\ucref{ricezione-inoltro-notifica-push}) & \texttt{RF-O-1}--\texttt{RF-O-14}, \texttt{RF-D-1}--\texttt{RF-D-3} \\
     \hline
     Catalogo scenari di errore (\uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-esecuzione}) & \texttt{RF-O-10}--\texttt{RF-O-14} \\
-    \hline
-    Casi d'uso da completare (\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}--\ucref{ricezione-inoltro-notifica-push}) & - \\
-    \hline
-    Verbali esterni e interni (\texttt{VE-2026-12-09}, \texttt{VI-2026-12-14}) & - \\
     \hline
 \end{longtable}
 \arrayrulecolor{black}
 
 \subsection{Tracciamento casi d'uso -- requisiti}
-La tabella seguente associa ciascun caso d'uso dell'indice ai requisiti funzionali che lo soddisfano. I casi d'uso delle Aree 4--6 sono già predisposti in tabella per garantire la continuità della tracciabilità al momento della loro compilazione.
+La tabella seguente associa ciascun caso d'uso ai requisiti funzionali che lo soddisfano.
 
 \arrayrulecolor{gray!50}
 \renewcommand{\arraystretch}{1.45}
@@ -1193,11 +1259,12 @@ La tabella seguente associa ciascun caso d'uso dell'indice ai requisiti funziona
 \arrayrulecolor{black}
 
 
+\newpage
 % ==============================================================================
 % 6. RIEPILOGO
 % ==============================================================================
 \section{Riepilogo dei requisiti}
-La tabella seguente riassume il conteggio complessivo dei requisiti attualmente consolidati (comprendenti i requisiti funzionali dei casi d'uso completati \ucref{autenticazione}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto} e \ucref{comando-multiplo-sequenza-eterogenea}, i requisiti di qualità e i requisiti di vincolo). I conteggi dei requisiti funzionali verranno aggiornati incrementalmente al completamento dei casi d'uso rimanenti (\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}--\ucref{ricezione-inoltro-notifica-push}).
+La tabella seguente riassume il conteggio complessivo dei requisiti individuati nel documento, suddivisi per tipologia e priorità.
 
 \vspace{0.3cm}
 \begin{center}
