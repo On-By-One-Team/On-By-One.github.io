@@ -228,7 +228,7 @@
         \multicolumn{1}{c|}{\textbf{Descrizione}} & 
         \multicolumn{1}{c|}{\textbf{Verificatore}} \\
         \hline
-        - & - & - & Aggiornamento sezioni introduttive e gerarchia degli attori, stesura casi d'uso aree 1--3 (\ucref{autenticazione}--\ucref{lettura-filtrata}) ed estensioni \ucref{comando-multiplo-multi-impianto}--\ucref{comando-multiplo-sequenza-eterogenea}, predisposizione struttura rimanente, revisione catalogo errori e predisposizione sezioni requisiti, tracciamento e riepilogo & - \\
+        - & - & - & Aggiornamento sezioni introduttive, impostazione \textit{stateless}, perimetro con Client MCP come \textit{test harness} e revisione degli attori, stesura casi d'uso aree 1--3 (\ucref{autenticazione}--\ucref{lettura-filtrata}) ed estensioni \ucref{comando-multiplo-multi-impianto}--\ucref{comando-multiplo-sequenza-eterogenea}, predisposizione struttura rimanente, revisione catalogo errori e predisposizione sezioni requisiti, tracciamento e riepilogo & - \\
         \hline
         3.0.1 & 2026-12-02 & Daniele Nuzzaci & Aggiornamento path immagini & Sara Ballardin \\ % change-log-pr: 150
         \hline
@@ -305,6 +305,18 @@ Di seguito sono elencati i documenti vincolanti di progetto, le regole interne d
     \item Norme di progetto (documento interno del gruppo On-By-One) \\
     \url{https://on-by-one-team.github.io/On-By-One.github.io/docs/pdf/gestionali/norme-di-progetto/norme-di-progetto-documentazione.pdf} \\
     Ultimo accesso: 2026-12-20.
+
+    \item Verbale esterno \texttt{VE-2026-10-22} (incontro Q\&A con Vimar S.p.A.) \\
+    \url{https://on-by-one-team.github.io/On-By-One.github.io/docs/pdf/verbali/esterni/2026-10-22-ve-firmato.pdf} \\
+    Ultimo accesso: 2026-12-20.
+
+    \item Verbale esterno \texttt{VE-2026-12-09} (SAL con Vimar S.p.A.) \\
+    \url{https://on-by-one-team.github.io/On-By-One.github.io/docs/pdf/verbali/esterni/2026-12-09-ve.pdf} \\
+    Ultimo accesso: 2026-12-20.
+
+    \item Verbale interno \texttt{VI-2026-12-14} (allineamento con le indicazioni del Prof.\ Riccardo Cardin) \\
+    \url{https://on-by-one-team.github.io/On-By-One.github.io/docs/pdf/verbali/interni/2026-12-14-vi.pdf} \\
+    Ultimo accesso: 2026-12-20.
 \end{itemize}
 
 \subsubsection{Riferimenti informativi}
@@ -338,44 +350,45 @@ Il progetto consiste nella realizzazione di AURA, un sistema progettato per inte
 \noindent Gli obiettivi principali che il prodotto deve soddisfare sono i seguenti:
 \begin{itemize}
     \item Realizzare un'infrastruttura Cloud-ready containerizzata, definita come \emph{Infrastructure as Code} e compatibile con AWS.
-    \item Sviluppare un server MCP e un client MCP che permettano la lettura e scrittura sui dispositivi, ricostruendo le relazioni tra gli identificatori \texttt{Location}, \texttt{Function} e \texttt{Datapoint}.
+    \item Sviluppare un server MCP che permetta la lettura e scrittura sui dispositivi ricostruendo le relazioni tra gli identificatori \texttt{Location}, \texttt{Function} e \texttt{Datapoint}, corredato da un client MCP dedicato con funzione di \textit{test harness} per la verifica dell'integrazione verso le API KNX IoT.
     \item Garantire un accesso sicuro all'impianto tramite protocollo \texttt{OAuth2} e account MyVimar.
     \item Collegare il server a un servizio AI commerciale noto (Claude, ChatGPT, Copilot, Gemini).
     \item Consegnare software open source, documentato e testato, con copertura minima del 75\% per unità e integrazione e dell'80\% per i test end-to-end.
 \end{itemize}
 
 \subsection{Contesto d'uso e prospettiva del prodotto}
-AURA si colloca come strato di integrazione tra il servizio AI scelto dall'utente e il Cloud Vimar. Il server MCP, ospitato nell'infrastruttura Cloud-ready, fa da adattatore tra le due parti: riceve le richieste del servizio AI tramite client MCP, le traduce in chiamate alle KNX IoT 3rd-party API, autenticate con \texttt{OAuth2}, e restituisce i risultati. A sua volta il Cloud Vimar comanda i dispositivi tramite Gateway BLE e rete Bluetooth Mesh. 
+AURA si colloca come strato di integrazione tra il servizio AI scelto dall'utente e il Cloud Vimar. Il server MCP, ospitato nell'infrastruttura Cloud-ready, fa da adattatore tra le due parti: riceve le richieste del servizio AI tramite il relativo client MCP integrato, le traduce in chiamate alle KNX IoT 3rd-party API, autenticate con \texttt{OAuth2}, e restituisce i risultati. A sua volta il Cloud Vimar comanda i dispositivi tramite Gateway BLE e rete Bluetooth Mesh. 
 
 \noindent Il flusso completo, dalla richiesta dell'utente alla risposta, si articola nei seguenti passaggi:
 \begin{enumerate}
     \item L'utente invia una richiesta al servizio AI esterno.
-    \item Il servizio AI interroga il server MCP tramite client MCP.
+    \item Il servizio AI interroga il server MCP tramite il proprio client MCP integrato.
     \item Il server MCP chiama le KNX IoT 3rd-party API.
     \item Il Cloud Vimar esegue il comando sui dispositivi o ne legge lo stato e il risultato risale lungo la stessa catena.
 \end{enumerate}
 
-\noindent In alternativa al flusso conversazionale mediato dal servizio AI esterno, l'utente tecnico può interagire direttamente con il server MCP mediante il client MCP dedicato (ad esempio per attività di configurazione, diagnostica o test di integrazione), attivando manualmente le funzionalità esposte senza l'intermediazione di un modello linguistico.
+\noindent In aggiunta al flusso conversazionale mediato dal servizio AI esterno, il sistema comprende un \textit{client MCP dedicato}, conforme allo standard MCP e compatibile esclusivamente con il server MCP di AURA, progettato con funzione di \textit{test harness} per eseguire test di integrazione automatici e deterministici verso le KNX IoT 3rd-party API senza l'intermediazione di un modello linguistico (e predisposto, in via opzionale, per il collegamento a interfacce CLI/TUI o a un'estensione VSCode).
 
 \subsection{Funzionalità principali}
 Le funzionalità obbligatorie del sistema sono le seguenti:
 \begin{itemize}
-    \item Autenticazione con account MyVimar tramite \texttt{OAuth2} e gestione della selezione dell'impianto attivo nella sessione.
+    \item Autenticazione con account MyVimar tramite \texttt{OAuth2} e recupero degli impianti (\texttt{Node}) associati all'account, con specificazione esplicita dell'impianto di riferimento in ciascuna operazione (architettura \textit{stateless} lato server rispetto alla selezione dell'impianto).
     \item Esplorazione della struttura dell'impianto con ricostruzione delle relazioni tra \texttt{Location}, \texttt{Function} e \texttt{Datapoint}.
     \item Lettura dello stato per singolo dispositivo, per ambiente, filtrata per tipologia di funzione o in forma aggregata sull'intero impianto.
     \item Scrittura su dispositivi singoli, su più dispositivi dello stesso ambiente o sull'intero impianto.
     \item Esposizione di metadati descrittivi e risposte strutturate a supporto dell'interazione in linguaggio naturale gestita dal servizio AI esterno (risoluzione del contesto dell'impianto, disambiguazione e verifica preventiva sui comandi estesi).
     \item Gestione strutturata degli errori, con indicazione delle alternative effettivamente disponibili sull'impianto.
+    \item Client MCP dedicato conforme allo standard MCP e vincolato al solo server MCP realizzato, con gestione degli errori separata rispetto al server e funzione di \textit{test harness} per la verifica integrata di autenticazione, recupero impianti, lettura e scrittura verso le API KNX IoT.
     \item Avvio con un solo comando (\texttt{docker compose up}) e configurazione tramite file di variabili d'ambiente.
 \end{itemize}
 
-\noindent A queste si aggiungono funzionalità opzionali, che estendono il prodotto senza essere indispensabili: il supporto all'endpoint \texttt{Device} delle KNX IoT 3rd-party API, l'uso del client MCP come estensione VSCode o da CLI/TUI, il rilascio effettivo su AWS e una copertura dei test superiore al 90\%. Infine, le funzionalità \emph{nice-to-have} riguardano richieste su più impianti, storico e operazioni sui dati, azioni condizionate, scenari composti, trigger ed eventi.
+\noindent A queste si aggiungono funzionalità opzionali, che estendono il prodotto senza essere indispensabili: il supporto all'endpoint \texttt{Device} delle KNX IoT 3rd-party API, il collegamento del client MCP dedicato a un'estensione VSCode o il suo utilizzo tramite CLI/TUI, il rilascio effettivo su AWS e una copertura dei test superiore al 90\%. Infine, le funzionalità \emph{nice-to-have} riguardano richieste su più impianti, storico e operazioni sui dati, azioni condizionate, scenari composti, trigger ed eventi.
 
 \subsection{Caratteristiche degli utenti}
-Il sistema prevede due profili di utenti umani legati da una relazione di specializzazione, caratterizzati da ruoli e livelli di competenza differenti.
+Il sistema prevede due profili distinti di utenti umani, caratterizzati da ruoli, obiettivi e livelli di competenza differenti (non legati da una relazione di specializzazione).
 \begin{itemize}
-    \item \textbf{Utente (profilo residenziale):} È il destinatario finale del prodotto. Dispone di uno o più impianti View Wireless e di un account MyVimar e gestisce la propria abitazione in linguaggio naturale tramite il servizio AI esterno che preferisce (intervenendo direttamente verso AURA solo per l'autorizzazione dell'account MyVimar e come destinatario di eventuali notifiche).
-    \item \textbf{Utente tecnico:} Specializza il profilo \textbf{Utente}. Oltre a poter utilizzare AURA tramite il servizio AI esterno al pari di un utente residenziale, possiede le competenze informatiche necessarie per occuparsi del setup iniziale dell'infrastruttura, della configurazione dei parametri di base, dei test di integrazione e della risoluzione di problemi tecnici, potendo inoltre interagire direttamente con il server MCP tramite il Client MCP dedicato (anche mediante interfacce opzionali CLI/TUI o estensione VSCode) senza l'intermediazione di un servizio AI.
+    \item \textbf{Utente (profilo residenziale):} È il destinatario finale del prodotto. Dispone di uno o più impianti View Wireless e di un account MyVimar e gestisce la propria abitazione in linguaggio naturale tramite il servizio AI esterno che preferisce, intervenendo direttamente verso AURA solo per l'autorizzazione \texttt{OAuth2} del proprio account MyVimar e come eventuale destinatario di notifiche asincrone.
+    \item \textbf{Utente tecnico (sviluppatore, verificatore o amministratore di sistema):} Profilo distinto dall'utente residenziale, dotato delle competenze informatiche necessarie per occuparsi del setup iniziale dell'infrastruttura containerizzata (\texttt{docker compose up}), della configurazione dei parametri tramite variabili d'ambiente, della risoluzione di problemi tecnici e dell'esecuzione dei test di integrazione mediante il Client MCP dedicato (\textit{test harness}), oltre all'eventuale impiego delle interfacce opzionali CLI/TUI o estensione VSCode. Poiché tali attività afferiscono all'installazione, alla configurazione e alla verifica del sistema --- e non ai flussi applicativi in esercizio verso l'impianto --- tale profilo è governato tramite i requisiti di qualità e di vincolo e non costituisce un attore dei casi d'uso operativi.
 \end{itemize}
 \newpage
 
@@ -388,11 +401,14 @@ Il sistema prevede due profili di utenti umani legati da una relazione di specia
 \subsection{Introduzione ai casi d'uso}
 Un caso d'uso descrive in modo strutturato un insieme di scenari accomunati da un medesimo obiettivo concreto per un attore esterno, adottando una visione \textit{black-box} del sistema e tralasciando i dettagli implementativi.
 \newline \newline
-\noindent \textbf{Perimetro del sistema:} Il sistema AURA non prevede un'interfaccia conversazionale diretta rivolta all'utente finale, il quale dialoga in linguaggio naturale con il servizio AI commerciale esterno scelto; l'interazione diretta con il server MCP tramite il Client MCP dedicato (senza l'intermediazione di un modello linguistico) è invece riservata all'Utente tecnico per attività di configurazione, diagnostica e test di integrazione. Di conseguenza, il confine del sistema racchiude il server MCP realizzato dal gruppo (unitamente al client MCP dedicato), mentre il servizio AI esterno, il servizio di autenticazione MyVimar e il Cloud Vimar costituiscono entità esterne al sistema. Le responsabilità proprie del modello linguistico esterno --- quali la comprensione del linguaggio naturale, l'interpretazione di sinonimi, la disambiguazione conversazionale e la formulazione di richieste di conferma all'utente --- restano quindi al di fuori dei casi d'uso di AURA; il sistema ne abilita tuttavia l'esecuzione esponendo funzionalità chiare, relazioni ricostruite dell'impianto e segnalazioni di errore strutturate e informative.
+\noindent \textbf{Perimetro del sistema:} Il sistema AURA non prevede un'interfaccia conversazionale diretta rivolta all'utente finale, il quale dialoga in linguaggio naturale con il servizio AI commerciale esterno scelto tramite il client MCP integrato in quest'ultimo. Il Client MCP dedicato previsto dal capitolato svolge invece il ruolo di \textit{test harness} per la verifica automatica dell'integrazione tra Server MCP e \textit{KNX IoT 3rd-party API}: trattandosi di uno strumento tecnico di verifica e non di una funzionalità interattiva rivolta all'utente in esercizio, esso è specificato tramite i requisiti di qualità e di vincolo (\texttt{RQ-O-5}, \texttt{RV-O-7}), mentre eventuali interfacce interattive per tecnici (CLI/TUI o estensione VSCode) rimangono estensioni opzionali (\texttt{RV-P-3}, \texttt{RV-P-4}). Di conseguenza, il confine del sistema nei casi d'uso operativi racchiude il Server MCP realizzato dal gruppo, mentre il servizio AI esterno, il servizio di autenticazione MyVimar e il Cloud Vimar costituiscono entità esterne al sistema.
+\newline Le responsabilità proprie del modello linguistico esterno --- quali la comprensione del linguaggio naturale, l'interpretazione di sinonimi, la disambiguazione conversazionale, la memorizzazione dell'impianto scelto durante la conversazione e la formulazione di richieste di conferma all'utente --- restano quindi al di fuori dei casi d'uso di AURA; il server MCP opera infatti in modalità \textit{stateless} rispetto all'impianto di riferimento, ricevendo esplicitamente l'identificativo dell'impianto (\texttt{Node}) in ciascuna richiesta operativa (e mantenendo in sessione esclusivamente il contesto di autenticazione \texttt{OAuth2}). Il sistema abilita comunque l'interazione conversazionale esponendo funzionalità chiare, relazioni ricostruite dell'impianto e segnalazioni di errore strutturate e informative.
+\newline \newline
+\noindent \textbf{Gestione trasversale del ciclo di vita della sessione:} Tutti i casi d'uso protetti assumono come precondizione la presenza di una sessione MCP valida (\ucref{autenticazione}). Il rinnovo automatico e trasparente dell'autorizzazione \texttt{OAuth2} scaduta ma rinnovabile presso \textbf{Autenticazione MyVimar} costituisce una responsabilità trasversale del sistema (requisito \texttt{RF-O-4}) non osservabile dall'attore primario; in conformità alla visione \textit{black-box}, tale meccanismo non viene quindi replicato come scenario alternativo nei singoli casi d'uso operativi né comporta l'associazione di \textbf{Autenticazione MyVimar} come attore secondario degli stessi, lasciando le relative scelte realizzative (rinnovo \textit{lazy} su richiesta oppure proattivo prima della scadenza) alla fase di progettazione. Resta invece modellato \textit{inline} lo scenario di errore \uceref{errore-autenticazione-mancante}, poiché una sessione assente o scaduta non rinnovabile produce un esito direttamente osservabile dall'attore richiedente.
 \newline \newline
 \noindent \textbf{Convenzione di numerazione e organizzazione:} I casi d'uso sono organizzati in aree funzionali omogenee e identificati mediante una \textbf{numerazione lineare progressiva} nella forma \texttt{UC[N]} (ad esempio \texttt{UC1}, \texttt{UC2}). Tale scelta, preferita a una codifica gerarchica rigida, migliora la manutenibilità del documento ed evita ambiguità qualora un medesimo caso d'uso venga riutilizzato da più casi d'uso distinti tramite inclusione o estensione. \newline Le procedure condivise di segnalazione e gestione degli errori sono raccolte in un catalogo dedicato con codifica \texttt{UCE[N]}, richiamato negli \textit{Scenari di errore} dei singoli casi d'uso senza costituire casi d'uso indipendenti né estensioni nei diagrammi UML.
 \newline \newline
-\noindent \textbf{Rappresentazione grafica:} A integrazione della specifica testuale sono predisposti diagrammi dei casi d'uso conformi alla specifica \textbf{UML 2.5.1}, completi di confine del sistema, attori primari, attori secondari, relazioni di generalizzazione tra attori e relazioni strutturali tra i casi d'uso.
+\noindent \textbf{Rappresentazione grafica:} A integrazione della specifica testuale sono predisposti diagrammi dei casi d'uso conformi alla specifica \textbf{UML 2.5.1}, completi di confine del sistema, attori primari, attori secondari e relazioni strutturali tra i casi d'uso.
 
 
 \subsection{Formato di specifica}
@@ -410,7 +426,7 @@ Ogni caso d'uso è descritto attraverso i seguenti campi:
     \item \textbf{Estende:} Campo presente esclusivamente nei casi d'uso che rappresentano un'estensione (\guillemotleft extend\guillemotright) di un caso d'uso base; indica il caso d'uso esteso e la condizione di attivazione dell'estensione.
 \end{itemize}
 
-
+\newpage
 \subsection{Classificazione degli attori}
 \subsubsection{Attori primari}
 Gli attori primari avviano attivamente le interazioni con il sistema per raggiungere un proprio obiettivo.
@@ -428,8 +444,6 @@ Gli attori primari avviano attivamente le interazioni con il sistema per raggiun
         \textbf{Servizio AI esterno} & Piattaforma di intelligenza artificiale generativa di terze parti (ad esempio Claude, ChatGPT, Copilot, Gemini), dotata di client compatibile con lo standard MCP, che interagisce con l'utente in linguaggio naturale e invoca le funzionalità e le risorse esposte da AURA. \\
         \hline
         \textbf{Utente} & Persona fisica proprietaria o utilizzatrice di uno o più impianti Vimar View Wireless. Interagisce con l'impianto in linguaggio naturale tramite il Servizio AI esterno; verso AURA agisce da attore primario durante la procedura di autenticazione e autorizzazione del proprio account MyVimar (\ucref{autenticazione}). \\
-        \hline
-        \textbf{Utente tecnico} & Figura con competenze informatiche incaricata di configurazione, diagnostica, manutenzione e test di integrazione del sistema. \textbf{Specializza l'attore \textit{Utente}}: ne eredita integralmente le possibilità di interazione (inclusa l'autenticazione MyVimar \ucref{autenticazione}, l'uso tramite Servizio AI esterno e la ricezione di notifiche) e vi aggiunge la facoltà di interagire direttamente con il Server MCP mediante il Client MCP dedicato (\ucref{interazione-client-mcp-dedicato}, anche tramite interfacce opzionali CLI/TUI o estensione VSCode), invocando manualmente gli strumenti esposti senza l'intermediazione di un modello linguistico. \\
         \hline
         \textbf{Cloud Vimar} & Ecosistema cloud esterno di Vimar S.p.A.; agisce da attore primario esclusivamente nei flussi asincroni di notifica (\textit{push}), quando trasmette di propria iniziativa al sistema aggiornamenti relativi a eventi sottoscritti sull'impianto (\ucref{ricezione-inoltro-notifica-push}). \\
         \hline
@@ -452,19 +466,17 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
         \hline
         \textbf{Cloud Vimar} & Infrastruttura esterna di Vimar S.p.A. (\textit{KNX IoT 3rd-party API}) interrogata dal sistema per recuperare la topologia e lo stato dei dispositivi, consultare lo storico, registrare sottoscrizioni e inoltrare i comandi fisici sull'impianto. \\
         \hline
-        \textbf{Autenticazione MyVimar} & Servizio esterno di identità e autorizzazione MyVimar (\texttt{OAuth2}) di Vimar S.p.A., utilizzato per autenticare l'utente, verificare la validità della sessione e rilasciare o rinnovare i permessi di accesso agli impianti. \\
+        \textbf{Autenticazione MyVimar} & Servizio esterno di identità e autorizzazione MyVimar (\texttt{OAuth2}) di Vimar S.p.A., coinvolto direttamente in \ucref{autenticazione} per autenticare l'utente e rilasciare i permessi di accesso agli impianti, nonché utilizzato in modo trasversale dal sistema per il rinnovo automatico della sessione scaduta ma rinnovabile (\texttt{RF-O-4}). \\
         \hline
         \textbf{Servizio AI esterno} & Agisce da attore secondario quando riceve dal sistema l'esito del flusso di autorizzazione completato direttamente dall'utente (\ucref{autenticazione}) oppure le notifiche asincrone relative a eventi dell'impianto (\ucref{ricezione-inoltro-notifica-push}). \\
         \hline
-        \textbf{Utente} & Agisce da attore secondario (includendo, per generalizzazione, anche l'\textbf{Utente tecnico}) quando è destinatario di notifiche asincrone inoltrate dal sistema al verificarsi di eventi monitorati sull'impianto (\ucref{ricezione-inoltro-notifica-push}). \\
+        \textbf{Utente} & Agisce da attore secondario quando è destinatario di notifiche asincrone inoltrate dal sistema al verificarsi di eventi monitorati sull'impianto (\ucref{ricezione-inoltro-notifica-push}). \\
         \hline
     \end{tabularx}
     \arrayrulecolor{black}
 \end{center}
 
-\vspace{0.2cm}
-\noindent \textbf{Gerarchia degli attori (generalizzazione UML):} L'attore \textbf{Utente tecnico} specializza l'attore \textbf{Utente}. Di conseguenza, nei casi d'uso e nei relativi diagrammi UML, ogni associazione definita per \textbf{Utente} (come attore primario in \ucref{autenticazione} e come attore secondario in \ucref{ricezione-inoltro-notifica-push}) viene ereditata automaticamente da \textbf{Utente tecnico}, mentre l'interazione diretta tramite Client MCP dedicato (\ucref{interazione-client-mcp-dedicato}) è prerogativa esclusiva dell'attore \textbf{Utente tecnico}.
-
+\newpage
 \subsection{Elenco dei casi d'uso}
 
 % ==============================================================================
@@ -482,16 +494,16 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
     \end{uclist}
     \ucsection{Precondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno è collegato al sistema, oppure l'Utente tecnico opera direttamente tramite il Client MCP dedicato;
+        \item Il servizio AI esterno è collegato al sistema;
         \item L'utente dispone di un account MyVimar attivo e non è presente alcuna \textit{sessione} MCP valida corrente.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
         \item L'identità dell'utente è stata verificata tramite Autenticazione MyVimar;
         \item Il sistema dispone di una sessione autorizzata per operare sugli impianti View Wireless associati all'account MyVimar dell'utente;
-        \item Il canale richiedente (Servizio AI esterno oppure Client MCP dedicato) riceve conferma del completamento dell'autorizzazione.
+        \item Il servizio AI esterno riceve conferma del completamento dell'autorizzazione.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno (oppure l'Utente tecnico tramite il Client MCP dedicato) invia una richiesta che necessita di accesso protetto agli impianti in assenza di una sessione valida, oppure avvia esplicitamente la procedura di accesso all'account MyVimar dell'utente.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno invia una richiesta che necessita di accesso protetto agli impianti in assenza di una sessione valida, oppure avvia esplicitamente la procedura di accesso all'account MyVimar dell'utente.}
     \begin{ucmain}
         \item \label{autenticazione:main-1} Il servizio AI esterno avvia presso il sistema la procedura di accesso (oppure invia una richiesta protetta in assenza di una sessione autorizzata attiva);
         \item \label{autenticazione:main-2} Il sistema rileva la mancanza di autorizzazione e trasmette al servizio AI esterno i riferimenti necessari per indirizzare l'utente alla procedura di accesso MyVimar;
@@ -501,9 +513,6 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
         \item \label{autenticazione:main-6} Il sistema valida l'autorizzazione ricevuta, attiva la sessione associata all'account dell'utente e conferma al servizio AI esterno l'avvenuta abilitazione.
     \end{ucmain}
     \ucsection{Scenari alternativi}
-    \begin{ucalt}{autenticazione:main-1}
-        \item \label{autenticazione:alt-1a} \textbf{Avvio diretto tramite Client MCP dedicato (\textit{Utente tecnico}):} qualora la procedura venga avviata direttamente dall'Utente tecnico mediante il Client MCP dedicato senza l'intermediazione del servizio AI esterno, il sistema rileva la mancanza di autorizzazione e indirizza direttamente l'Utente tecnico al servizio di Autenticazione MyVimar (omettendo l'inoltro al servizio AI esterno del passo~\ref{autenticazione:main-2}); il flusso prosegue regolarmente dai passi~\ref{autenticazione:main-3}--\ref{autenticazione:main-5} e la conferma finale del passo~\ref{autenticazione:main-6} viene restituita direttamente al Client MCP dedicato;
-    \end{ucalt}
     \begin{ucalt}{autenticazione:main-3}
         \item \label{autenticazione:alt-3a} \textbf{Utente già autenticato sul portale MyVimar:} qualora l'utente possieda già un accesso attivo presso il servizio di Autenticazione MyVimar, l'inserimento delle credenziali viene omesso e il flusso procede direttamente alla concessione dei permessi del passo~\ref{autenticazione:main-4}.
     \end{ucalt}
@@ -545,15 +554,11 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
     \end{ucerr}
 \end{uc}
 
-\UC{verifica-connettivita}{Verifica della connettività verso l'impianto}
+\UC{verifica-connettivita}{Verifica della connettività verso l'infrastruttura Vimar}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucsection{Attori secondari}
-    \begin{uclist}
-        \item Cloud Vimar;
-        \item Autenticazione MyVimar.
-    \end{uclist}
+    \ucfield{Attori secondari}{Cloud Vimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida (\ucref{autenticazione}).
@@ -564,21 +569,18 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
     \end{uclist}
     \ucfield{Evento scatenante}{Il servizio AI esterno richiede una verifica operativa per accertare che il sistema sia attualmente in grado di comunicare con l'infrastruttura Vimar associata all'account dell'utente.}
     \begin{ucmain}
-        \item \label{verifica-connettivita:main-1} Il servizio AI esterno richiede al sistema la verifica dello stato di connettività verso l'impianto;
+        \item \label{verifica-connettivita:main-1} Il servizio AI esterno richiede al sistema la verifica dello stato di connettività verso l'infrastruttura Vimar;
         \item \label{verifica-connettivita:main-2} Il sistema controlla la validità della sessione corrente ed effettua una verifica di raggiungibilità verso il Cloud Vimar;
         \item \label{verifica-connettivita:main-3} Il Cloud Vimar conferma la propria operatività e la validità dell'autorizzazione associata alla sessione;
         \item \label{verifica-connettivita:main-4} Il sistema restituisce al servizio AI esterno l'esito positivo della verifica.
     \end{ucmain}
-    \ucsection{Scenari alternativi}
-    \begin{ucalt}{verifica-connettivita:main-2}
-        \item \label{verifica-connettivita:alt-2a} \textbf{Rinnovo trasparente della sessione scaduta:} il sistema rileva che l'autorizzazione associata alla sessione è scaduta ma risulta rinnovabile; ottiene il rinnovo automatico tramite Autenticazione MyVimar e prosegue regolarmente verso il passo~\ref{verifica-connettivita:main-3}.
-    \end{ucalt}
+    \ucfield{Scenari alternativi}{Nessuno.}
     \ucsection{Scenari di errore}
     \begin{ucerr}{verifica-connettivita:main-2}
         \item Sessione assente o scaduta non rinnovabile (\uceref{errore-autenticazione-mancante});
     \end{ucerr}
     \begin{ucerr}{verifica-connettivita:main-3}
-        \item Cloud Vimar o impianto irraggiungibile (\uceref{errore-comunicazione-esecuzione}).
+        \item Cloud Vimar irraggiungibile o non responsivo (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -590,80 +592,29 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucsection{Attori secondari}
-    \begin{uclist}
-        \item Cloud Vimar;
-        \item Autenticazione MyVimar.
-    \end{uclist}
+    \ucfield{Attori secondari}{Cloud Vimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida (\ucref{autenticazione}).
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno dispone dell'elenco strutturato degli impianti associati all'account, ciascuno corredato da identificativo e nome descrittivo, unitamente all'indicazione dell'eventuale impianto già attivo nella sessione corrente.
+        \item Il servizio AI esterno dispone dell'elenco strutturato degli impianti associati all'account, ciascuno corredato da identificativo (\texttt{Node}) e nome descrittivo, utilizzabile per specificare esplicitamente l'impianto target nelle successive operazioni.
     \end{uclist}
     \ucfield{Evento scatenante}{Il servizio AI esterno richiede l'elenco degli impianti View Wireless (\texttt{Node}) associati all'account MyVimar dell'utente autenticato.}
     \begin{ucmain}
         \item \label{recupero-impianti:main-1} Il servizio AI esterno invia al sistema la richiesta di recupero degli impianti associati all'account;
         \item \label{recupero-impianti:main-2} Il sistema verifica la validità della sessione e interroga il Cloud Vimar per ottenere gli impianti registrati sull'account autorizzato;
         \item \label{recupero-impianti:main-3} Il Cloud Vimar restituisce i dati degli impianti associati all'account;
-        \item \label{recupero-impianti:main-4} Il sistema compone l'elenco strutturato degli impianti, evidenziando l'eventuale impianto già selezionato come attivo nella sessione, e lo restituisce al servizio AI esterno.
+        \item \label{recupero-impianti:main-4} Il sistema compone l'elenco strutturato degli impianti (identificativo e nome descrittivo) e lo restituisce al servizio AI esterno.
     \end{ucmain}
-    \ucsection{Scenari alternativi}
-    \begin{ucalt}{recupero-impianti:main-2}
-        \item \label{recupero-impianti:alt-2a} \textbf{Rinnovo trasparente della sessione scaduta:} il sistema rileva che la sessione è scaduta ma rinnovabile, ottiene automaticamente il rinnovo tramite Autenticazione MyVimar e prosegue con il recupero degli impianti.
-    \end{ucalt}
+    \ucfield{Scenari alternativi}{Nessuno.}
     \ucsection{Scenari di errore}
     \begin{ucerr}{recupero-impianti:main-2}
         \item Sessione non autenticata o autorizzazione scaduta non rinnovabile (\uceref{errore-autenticazione-mancante});
     \end{ucerr}
     \begin{ucerr}{recupero-impianti:main-3}
         \item Nessun impianto associato all'account (\uceref{errore-impianto-non-disponibile});
-        \item Errore di comunicazione con il Cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
-    \end{ucerr}
-\end{uc}
-
-\UC{selezione-cambio-impianto}{Selezione o cambio dell'impianto attivo}
-
-\begin{uc}
-    \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucsection{Attori secondari}
-    \begin{uclist}
-        \item Cloud Vimar;
-        \item Autenticazione MyVimar.
-    \end{uclist}
-    \ucsection{Precondizioni}
-    \begin{uclist}
-        \item Il servizio AI esterno dispone di una sessione MCP valida (\ucref{autenticazione});
-        \item All'account dell'utente è associato almeno un impianto View Wireless.
-    \end{uclist}
-    \ucsection{Postcondizioni}
-    \begin{uclist}
-        \item L'impianto indicato risulta memorizzato nella sessione corrente come impianto attivo di riferimento per le successive operazioni;
-        \item Il servizio AI esterno riceve conferma strutturata dell'impianto attivo selezionato.
-    \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede di impostare per la prima volta oppure di sostituire l'impianto attivo di riferimento nella sessione corrente.}
-    \begin{ucmain}
-        \item \label{selezione-cambio-impianto:main-1} Il servizio AI esterno invia al sistema la richiesta di selezione o cambio specificando l'identificativo o il nome dell'impianto desiderato;
-        \item \label{selezione-cambio-impianto:main-2} Il sistema verifica la validità della sessione e controlla, tramite i dati ottenuti dal Cloud Vimar, che l'impianto indicato esista e appartenga all'account autenticato;
-        \item \label{selezione-cambio-impianto:main-3} Il sistema aggiorna lo stato della sessione corrente impostando l'impianto indicato come impianto attivo, sostituendo l'eventuale selezione precedente;
-        \item \label{selezione-cambio-impianto:main-4} Il sistema restituisce al servizio AI esterno la conferma della selezione con l'identificativo e il nome dell'impianto attivo.
-    \end{ucmain}
-    \ucsection{Scenari alternativi}
-    \begin{ucalt}{selezione-cambio-impianto:main-1}
-        \item \label{selezione-cambio-impianto:alt-1a} \textbf{Selezione automatica in presenza di un unico impianto:} qualora il servizio AI esterno richieda l'impostazione dell'impianto predefinito senza specificarne il nome e all'account risulti associato un solo impianto, il sistema individua automaticamente tale impianto al passo~\ref{selezione-cambio-impianto:main-2} e completa regolarmente i passi~\ref{selezione-cambio-impianto:main-3}--\ref{selezione-cambio-impianto:main-4};
-    \end{ucalt}
-    \begin{ucalt}{selezione-cambio-impianto:main-2}
-        \item \label{selezione-cambio-impianto:alt-2a} \textbf{Rinnovo trasparente della sessione scaduta:} il sistema rileva che la sessione è scaduta ma rinnovabile, ottiene il rinnovo tramite Autenticazione MyVimar e prosegue con la verifica dell'impianto;
-    \end{ucalt}
-    \begin{ucalt}{selezione-cambio-impianto:main-3}
-        \item \label{selezione-cambio-impianto:alt-3a} \textbf{Impianto indicato coincidente con quello già attivo:} se l'impianto richiesto coincide con l'impianto già attivo nella sessione corrente, il sistema mantiene invariata la selezione e restituisce comunque la conferma al passo~\ref{selezione-cambio-impianto:main-4}.
-    \end{ucalt}
-    \ucsection{Scenari di errore}
-    \begin{ucerr}{selezione-cambio-impianto:main-2}
-        \item Sessione non autenticata o autorizzazione scaduta non rinnovabile (\uceref{errore-autenticazione-mancante});
-        \item Impianto richiesto inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
         \item Errore di comunicazione con il Cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
@@ -676,34 +627,27 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucsection{Attori secondari}
-    \begin{uclist}
-        \item Cloud Vimar;
-        \item Autenticazione MyVimar.
-    \end{uclist}
+    \ucfield{Attori secondari}{Cloud Vimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida (\ucref{autenticazione});
-        \item Un impianto attivo è selezionato nella sessione corrente (\ucref{selezione-cambio-impianto}) oppure viene specificato esplicitamente nella richiesta.
+        \item Il servizio AI esterno dispone dell'identificativo dell'impianto (\texttt{Node}) su cui operare (\ucref{recupero-impianti}).
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno dispone della rappresentazione strutturata della topologia richiesta dell'impianto, con le relazioni ricostruite tra ambienti (\texttt{Location}), funzioni (\texttt{Function}) e relativi attributi (\texttt{Datapoint}).
+        \item Il servizio AI esterno dispone della rappresentazione strutturata della topologia richiesta dell'impianto indicato (elenco degli ambienti \texttt{Location} oppure struttura gerarchica con le relazioni ricostruite tra ambienti \texttt{Location}, funzioni \texttt{Function} e relativi attributi \texttt{Datapoint}).
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede la topologia dell'impianto (elenco degli ambienti, panoramica completa di ambienti e dispositivi/funzioni, oppure funzioni comandabili in un ambiente).}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede la topologia di uno specifico impianto (elenco degli ambienti, panoramica completa di ambienti e dispositivi/funzioni, oppure funzioni comandabili in un ambiente).}
     \begin{ucmain}
-        \item \label{recupero-struttura:main-1} Il servizio AI esterno invia al sistema la richiesta di recupero della struttura generale dell'impianto di riferimento;
-        \item \label{recupero-struttura:main-2} Il sistema verifica la validità della sessione e dell'impianto di riferimento e interroga il Cloud Vimar per acquisire gli ambienti (\texttt{Location}), le funzioni (\texttt{Function}) e gli attributi (\texttt{Datapoint}) configurati;
+        \item \label{recupero-struttura:main-1} Il servizio AI esterno invia al sistema la richiesta di recupero della struttura generale specificando l'identificativo dell'impianto di riferimento;
+        \item \label{recupero-struttura:main-2} Il sistema verifica la validità della sessione e dei parametri ricevuti, accerta che l'impianto indicato appartenga all'account autenticato e interroga il Cloud Vimar per acquisire gli ambienti (\texttt{Location}), le funzioni (\texttt{Function}) e gli attributi (\texttt{Datapoint}) configurati;
         \item \label{recupero-struttura:main-3} Il sistema ricostruisce le relazioni gerarchiche tra le entità, associando a ciascun ambiente le funzioni in esso presenti e a ciascuna funzione i relativi attributi e capacità;
         \item \label{recupero-struttura:main-4} Il sistema restituisce la struttura gerarchica dell'impianto al servizio AI esterno.
     \end{ucmain}
     \ucsection{Scenari alternativi}
     \begin{ucalt}{recupero-struttura:main-1}
-        \item \label{recupero-struttura:alt-1a} \textbf{Richiesta del solo elenco degli ambienti:} il servizio AI esterno richiede esclusivamente la lista degli ambienti dell'impianto; il sistema acquisisce dal Cloud Vimar i soli ambienti configurati e ne restituisce l'elenco strutturato al passo~\ref{recupero-struttura:main-4};
-        \item \label{recupero-struttura:alt-1b} \textbf{Filtro sulle funzioni comandabili di uno specifico ambiente \textit{(Nice-to-Have)}:} il servizio AI esterno specifica un ambiente e richiede unicamente le funzioni su cui è possibile inviare comandi; dopo aver verificato l'ambiente e ricostruito le relazioni (passi~\ref{recupero-struttura:main-2}--\ref{recupero-struttura:main-3}), il sistema filtra i risultati restituendo al passo~\ref{recupero-struttura:main-4} le sole funzioni modificabili dell'ambiente con le operazioni supportate;
-    \end{ucalt}
-    \begin{ucalt}{recupero-struttura:main-2}
-        \item \label{recupero-struttura:alt-2a} \textbf{Rinnovo trasparente della sessione scaduta:} il sistema rileva che la sessione è scaduta ma rinnovabile, ottiene il rinnovo tramite Autenticazione MyVimar e prosegue regolarmente;
+        \item \label{recupero-struttura:alt-1a} \textbf{Richiesta del solo elenco degli ambienti:} il servizio AI esterno richiede esclusivamente la lista degli ambienti dell'impianto indicato; il sistema acquisisce dal Cloud Vimar i soli ambienti configurati e ne restituisce l'elenco strutturato al passo~\ref{recupero-struttura:main-4};
+        \item \label{recupero-struttura:alt-1b} \textbf{Filtro sulle funzioni comandabili di uno specifico ambiente \textit{(Nice-to-Have)}:} il servizio AI esterno specifica un ambiente dell'impianto indicato e richiede unicamente le funzioni su cui è possibile inviare comandi; dopo aver verificato l'ambiente e ricostruito le relazioni (passi~\ref{recupero-struttura:main-2}--\ref{recupero-struttura:main-3}), il sistema filtra i risultati restituendo al passo~\ref{recupero-struttura:main-4} le sole funzioni modificabili dell'ambiente con le operazioni supportate;
     \end{ucalt}
     \begin{ucalt}{recupero-struttura:main-3}
         \item \label{recupero-struttura:alt-3a} \textbf{Impianto o ambiente privo di funzioni configurate:} l'impianto (o l'ambiente filtrato nello scenario~\ref{recupero-struttura:alt-1b}) risulta valido ma non ospita alcuna funzione configurata; il sistema completa regolarmente il passo~\ref{recupero-struttura:main-4} restituendo la struttura con elenco di funzioni vuoto.
@@ -711,7 +655,8 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
     \ucsection{Scenari di errore}
     \begin{ucerr}{recupero-struttura:main-2}
         \item Sessione non autenticata o autorizzazione scaduta non rinnovabile (\uceref{errore-autenticazione-mancante});
-        \item Nessun impianto attivo selezionato o impianto non valido (\uceref{errore-impianto-non-disponibile});
+        \item Parametro di richiesta mancante o non valido, incluso l'identificativo dell'impianto (\uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
         \item Errore di comunicazione con il Cloud Vimar (\uceref{errore-comunicazione-esecuzione});
     \end{ucerr}
     \begin{ucerr}{recupero-struttura:alt-1b}
@@ -723,37 +668,33 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucsection{Attori secondari}
-    \begin{uclist}
-        \item Cloud Vimar;
-        \item Autenticazione MyVimar.
-    \end{uclist}
+    \ucfield{Attori secondari}{Cloud Vimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida (\ucref{autenticazione});
-        \item Un impianto attivo è selezionato nella sessione corrente (\ucref{selezione-cambio-impianto}) oppure viene specificato esplicitamente nella richiesta.
+        \item Il servizio AI esterno dispone dell'identificativo dell'impianto (\texttt{Node}) su cui operare (\ucref{recupero-impianti}).
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno riceve i valori aggiornati degli attributi (\texttt{Datapoint}) relativi al dispositivo richiesto o a tutte le funzioni presenti nell'ambiente indicato, corredati dai rispettivi riferimenti contestuali.
+        \item Il servizio AI esterno riceve i valori aggiornati degli attributi (\texttt{Datapoint}) relativi al dispositivo richiesto o a tutte le funzioni presenti nell'ambiente indicato, corredati dai rispettivi riferimenti contestuali dell'impianto.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede i valori aggiornati di stato o misura di uno specifico dispositivo/funzione oppure di tutti i dispositivi presenti in un determinato ambiente.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede i valori aggiornati di stato o misura di uno specifico dispositivo/funzione oppure di tutti i dispositivi presenti in un determinato ambiente di un impianto.}
     \begin{ucmain}
-        \item \label{lettura-stato-puntuale:main-1} Il servizio AI esterno invia al sistema la richiesta di lettura dello stato indicando una singola funzione oppure un intero ambiente dell'impianto;
-        \item \label{lettura-stato-puntuale:main-2} Il sistema verifica la validità della sessione e dell'impianto di riferimento, accerta l'esistenza dell'ambiente e/o della funzione richiesta e individua gli attributi leggibili associati;
+        \item \label{lettura-stato-puntuale:main-1} Il servizio AI esterno invia al sistema la richiesta di lettura dello stato specificando l'identificativo dell'impianto e una singola funzione oppure un intero ambiente;
+        \item \label{lettura-stato-puntuale:main-2} Il sistema verifica la validità della sessione e dei parametri ricevuti, accerta che l'impianto indicato appartenga all'account autenticato, verifica l'esistenza dell'ambiente e/o della funzione richiesta e individua gli attributi leggibili associati;
         \item \label{lettura-stato-puntuale:main-3} Il sistema interroga il Cloud Vimar per leggere i valori correnti degli attributi individuati;
         \item \label{lettura-stato-puntuale:main-4} Il Cloud Vimar restituisce i valori aggiornati rilevati sull'impianto;
-        \item \label{lettura-stato-puntuale:main-5} Il sistema associa ciascun valore alla relativa funzione e ambiente e restituisce il prospetto strutturato al servizio AI esterno.
+        \item \label{lettura-stato-puntuale:main-5} Il sistema associa ciascun valore alla relativa funzione, ambiente e impianto e restituisce il prospetto strutturato al servizio AI esterno.
     \end{ucmain}
     \ucsection{Scenari alternativi}
     \begin{ucalt}{lettura-stato-puntuale:main-2}
-        \item \label{lettura-stato-puntuale:alt-2a} \textbf{Rinnovo trasparente della sessione scaduta:} il sistema rileva che la sessione è scaduta ma rinnovabile, ottiene il rinnovo tramite Autenticazione MyVimar e prosegue regolarmente;
-        \item \label{lettura-stato-puntuale:alt-2b} \textbf{Ambiente valido privo di dispositivi associati:} qualora la richiesta riguardi un ambiente esistente che non contiene alcuna funzione, il sistema omette la lettura dei valori ai passi~\ref{lettura-stato-puntuale:main-3}--\ref{lettura-stato-puntuale:main-4} e restituisce al passo~\ref{lettura-stato-puntuale:main-5} un riepilogo valido dell'ambiente indicante l'assenza di dispositivi installati.
+        \item \label{lettura-stato-puntuale:alt-2a} \textbf{Ambiente valido privo di dispositivi associati:} qualora la richiesta riguardi un ambiente esistente che non contiene alcuna funzione, il sistema omette la lettura dei valori ai passi~\ref{lettura-stato-puntuale:main-3}--\ref{lettura-stato-puntuale:main-4} e restituisce al passo~\ref{lettura-stato-puntuale:main-5} un riepilogo valido dell'ambiente indicante l'assenza di dispositivi installati.
     \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{lettura-stato-puntuale:main-2}
         \item Sessione non autenticata o autorizzazione scaduta non rinnovabile (\uceref{errore-autenticazione-mancante});
-        \item Nessun impianto attivo selezionato o impianto non valido (\uceref{errore-impianto-non-disponibile});
+        \item Parametro di richiesta mancante o non valido, incluso l'identificativo dell'impianto (\uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
         \item Ambiente richiesto non trovato nell'impianto (\uceref{errore-ambiente-non-trovato});
         \item Funzione o dispositivo non disponibile nell'ambiente o nell'impianto (\uceref{errore-dispositivo-non-disponibile});
     \end{ucerr}
@@ -766,39 +707,33 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucsection{Attori secondari}
-    \begin{uclist}
-        \item Cloud Vimar;
-        \item Autenticazione MyVimar.
-    \end{uclist}
+    \ucfield{Attori secondari}{Cloud Vimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida (\ucref{autenticazione});
-        \item Un impianto attivo è selezionato nella sessione corrente (\ucref{selezione-cambio-impianto}) oppure viene specificato esplicitamente nella richiesta.
+        \item Il servizio AI esterno dispone dell'identificativo dell'impianto (\texttt{Node}) su cui operare (\ucref{recupero-impianti}).
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno riceve il prospetto filtrato o aggregato delle funzioni dell'impianto che soddisfano i criteri richiesti, ciascuna corredata da ambiente di appartenenza, tipologia e valore corrente degli attributi.
+        \item Il servizio AI esterno riceve il prospetto filtrato o aggregato delle funzioni dell'impianto indicato che soddisfano i criteri richiesti, ciascuna corredata da impianto, ambiente di appartenenza, tipologia e valore corrente degli attributi.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede una consultazione trasversale sull'impianto filtrata per categoria o tipologia di funzione e/o per condizione di stato, oppure lo stato aggregato complessivo dell'impianto.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede una consultazione trasversale su uno specifico impianto filtrata per categoria o tipologia di funzione e/o per condizione di stato, oppure lo stato aggregato complessivo dell'impianto.}
     \begin{ucmain}
-        \item \label{lettura-filtrata:main-1} Il servizio AI esterno invia al sistema una richiesta di lettura specificando uno o più criteri di filtro (categoria funzionale e/o condizione sullo stato) oppure richiedendo lo stato aggregato dei dispositivi attivi nell'impianto;
-        \item \label{lettura-filtrata:main-2} Il sistema verifica la validità della sessione e dell'impianto di riferimento e individua tutte le funzioni compatibili con la categoria indicata (o tutte le funzioni dell'impianto in assenza di filtro per categoria);
+        \item \label{lettura-filtrata:main-1} Il servizio AI esterno invia al sistema una richiesta di lettura specificando l'identificativo dell'impianto e uno o più criteri di filtro (categoria funzionale e/o condizione sullo stato) oppure richiedendo lo stato aggregato dei dispositivi attivi nell'impianto;
+        \item \label{lettura-filtrata:main-2} Il sistema verifica la validità della sessione e dei parametri ricevuti, accerta che l'impianto indicato appartenga all'account autenticato e individua tutte le funzioni compatibili con la categoria indicata (o tutte le funzioni dell'impianto in assenza di filtro per categoria);
         \item \label{lettura-filtrata:main-3} Il sistema interroga il Cloud Vimar per acquisire i valori correnti degli attributi delle funzioni candidate;
         \item \label{lettura-filtrata:main-4} Il Cloud Vimar restituisce gli stati aggiornati;
-        \item \label{lettura-filtrata:main-5} Il sistema applica i filtri sullo stato e raggruppa i risultati associando ciascuna funzione al relativo ambiente, restituendo il prospetto strutturato al servizio AI esterno.
+        \item \label{lettura-filtrata:main-5} Il sistema applica i filtri sullo stato e raggruppa i risultati associando ciascuna funzione al relativo ambiente e impianto, restituendo il prospetto strutturato al servizio AI esterno.
     \end{ucmain}
     \ucsection{Scenari alternativi}
-    \begin{ucalt}{lettura-filtrata:main-2}
-        \item \label{lettura-filtrata:alt-2a} \textbf{Rinnovo trasparente della sessione scaduta:} il sistema rileva che la sessione è scaduta ma rinnovabile, ottiene il rinnovo tramite Autenticazione MyVimar e prosegue regolarmente;
-    \end{ucalt}
     \begin{ucalt}{lettura-filtrata:main-5}
         \item \label{lettura-filtrata:alt-5a} \textbf{Nessun dispositivo soddisfa la condizione di stato:} esistono nell'impianto funzioni compatibili con la categoria richiesta ma nessuna si trova nello stato filtrato (ad esempio nessuna luce risulta accesa o nessuna tapparella aperta); il sistema restituisce un prospetto strutturato vuoto valido che conferma l'assenza di dispositivi nella condizione richiesta.
     \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{lettura-filtrata:main-2}
         \item Sessione non autenticata o autorizzazione scaduta non rinnovabile (\uceref{errore-autenticazione-mancante});
-        \item Nessun impianto attivo selezionato o impianto non valido (\uceref{errore-impianto-non-disponibile});
+        \item Parametro di richiesta o criterio di filtro mancante o non valido, incluso l'identificativo dell'impianto (\uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
         \item Categoria o tipologia di funzione non presente nell'impianto (\uceref{errore-dispositivo-non-disponibile});
     \end{ucerr}
     \begin{ucerr}{lettura-filtrata:main-3}
@@ -840,15 +775,11 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucsection{Attori secondari}
-    \begin{uclist}
-        \item Cloud Vimar;
-        \item Autenticazione MyVimar.
-    \end{uclist}
+    \ucfield{Attori secondari}{Cloud Vimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida (\ucref{autenticazione});
-        \item All'account dell'utente sono associati almeno due impianti View Wireless;
+        \item Il servizio AI esterno dispone degli identificativi degli impianti (\texttt{Node}) su cui operare (\ucref{recupero-impianti}), con almeno due impianti View Wireless associati all'account dell'utente;
         \item È stata avviata l'esecuzione di un comando multiplo (\ucref{comando-multiplo}).
     \end{uclist}
     \ucsection{Postcondizioni}
@@ -859,22 +790,19 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
     \ucfield{Evento scatenante}{Durante \ucref{comando-multiplo}, il servizio AI esterno specifica esplicitamente più impianti appartenenti all'account dell'utente come target del comando multiplo.}
     \begin{ucmain}
         \item \label{comando-multiplo-multi-impianto:main-1} Il servizio AI esterno invia al sistema l'elenco degli impianti target, il criterio di selezione dei dispositivi e il comando da applicare;
-        \item \label{comando-multiplo-multi-impianto:main-2} Il sistema verifica la validità della sessione, accerta presso il Cloud Vimar che tutti gli impianti indicati appartengano all'account autorizzato, individua i dispositivi e gli attributi coinvolti in ciascun impianto e valida i parametri del comando;
+        \item \label{comando-multiplo-multi-impianto:main-2} Il sistema verifica la validità della sessione e dei parametri ricevuti, accerta presso il Cloud Vimar che tutti gli impianti indicati appartengano all'account autorizzato, individua i dispositivi e gli attributi coinvolti in ciascun impianto e valida i parametri del comando;
         \item \label{comando-multiplo-multi-impianto:main-3} Il sistema invia le operazioni di scrittura al Cloud Vimar per ciascuno degli impianti coinvolti;
         \item \label{comando-multiplo-multi-impianto:main-4} Il Cloud Vimar esegue i comandi sui dispositivi fisici e restituisce gli esiti per ogni impianto;
         \item \label{comando-multiplo-multi-impianto:main-5} Il sistema aggrega i risultati e restituisce al servizio AI esterno il riepilogo strutturato suddiviso per impianto.
     \end{ucmain}
-    \ucsection{Scenari alternativi}
-    \begin{ucalt}{comando-multiplo-multi-impianto:main-2}
-        \item \label{comando-multiplo-multi-impianto:alt-2a} \textbf{Rinnovo trasparente della sessione scaduta:} il sistema rileva che la sessione è scaduta ma rinnovabile, ottiene il rinnovo tramite Autenticazione MyVimar e prosegue regolarmente.
-    \end{ucalt}
+    \ucfield{Scenari alternativi}{Nessuno.}
     \ucsection{Scenari di errore}
     \begin{ucerr}{comando-multiplo-multi-impianto:main-2}
         \item Sessione non autenticata o autorizzazione scaduta non rinnovabile (\uceref{errore-autenticazione-mancante});
+        \item Parametro di richiesta (inclusi gli identificativi degli impianti) o valore di comando mancante o non valido (\uceref{errore-parametro-non-valido});
         \item Uno o più impianti indicati non esistono o non sono associati all'account (\uceref{errore-impianto-non-disponibile});
         \item Ambiente specificato non trovato in uno o più impianti (\uceref{errore-ambiente-non-trovato});
         \item Nessun dispositivo compatibile trovato per il comando richiesto (\uceref{errore-dispositivo-non-disponibile});
-        \item Parametro o valore di comando non valido (\uceref{errore-parametro-non-valido});
     \end{ucerr}
     \begin{ucerr}{comando-multiplo-multi-impianto:main-3}
         \item Errore di comunicazione o fallimento totale o parziale nell'esecuzione su uno o più impianti (\uceref{errore-comunicazione-esecuzione}).
@@ -886,41 +814,34 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucsection{Attori secondari}
-    \begin{uclist}
-        \item Cloud Vimar;
-        \item Autenticazione MyVimar.
-    \end{uclist}
+    \ucfield{Attori secondari}{Cloud Vimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida (\ucref{autenticazione});
-        \item Un impianto attivo è selezionato nella sessione corrente (\ucref{selezione-cambio-impianto}) oppure viene specificato esplicitamente nella richiesta;
+        \item Il servizio AI esterno dispone dell'identificativo dell'impianto (\texttt{Node}) su cui operare (\ucref{recupero-impianti});
         \item È stata avviata l'esecuzione di un comando multiplo (\ucref{comando-multiplo}).
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Tutte le azioni eterogenee della sequenza sono state applicate sui rispettivi dispositivi target, preservando le postcondizioni di \ucref{comando-multiplo};
+        \item Tutte le azioni eterogenee della sequenza sono state applicate sui rispettivi dispositivi target dell'impianto indicato, preservando le postcondizioni di \ucref{comando-multiplo};
         \item Il servizio AI esterno riceve un riepilogo strutturato complessivo dell'esecuzione della sequenza.
     \end{uclist}
     \ucfield{Evento scatenante}{Durante \ucref{comando-multiplo}, il servizio AI esterno invia un insieme coordinato di azioni diverse su dispositivi di tipologie eterogenee.}
     \begin{ucmain}
-        \item \label{comando-multiplo-sequenza-eterogenea:main-1} Il servizio AI esterno invia al sistema la sequenza ordinata di azioni eterogenee specificando, per ciascuna, il dispositivo target e il relativo comando o valore di regolazione;
-        \item \label{comando-multiplo-sequenza-eterogenea:main-2} Il sistema verifica la validità della sessione e dell'impianto di riferimento e valida ogni azione della sequenza accertando l'esistenza di ambienti e dispositivi e la conformità dei parametri rispetto agli intervalli ammessi dai relativi \texttt{Datapoint};
+        \item \label{comando-multiplo-sequenza-eterogenea:main-1} Il servizio AI esterno invia al sistema l'identificativo dell'impianto e la sequenza ordinata di azioni eterogenee specificando, per ciascuna, il dispositivo target e il relativo comando o valore di regolazione;
+        \item \label{comando-multiplo-sequenza-eterogenea:main-2} Il sistema verifica la validità della sessione e dei parametri ricevuti, accerta che l'impianto indicato appartenga all'account autenticato e valida ogni azione della sequenza verificando l'esistenza di ambienti e dispositivi e la conformità dei parametri rispetto agli intervalli ammessi dai relativi \texttt{Datapoint};
         \item \label{comando-multiplo-sequenza-eterogenea:main-3} Il sistema invia le operazioni di scrittura al Cloud Vimar per tutte le azioni validate;
         \item \label{comando-multiplo-sequenza-eterogenea:main-4} Il Cloud Vimar esegue i comandi sui dispositivi fisici e restituisce i singoli esiti;
         \item \label{comando-multiplo-sequenza-eterogenea:main-5} Il sistema aggrega gli esiti e restituisce al servizio AI esterno il riepilogo complessivo della sequenza eseguita.
     \end{ucmain}
-    \ucsection{Scenari alternativi}
-    \begin{ucalt}{comando-multiplo-sequenza-eterogenea:main-2}
-        \item \label{comando-multiplo-sequenza-eterogenea:alt-2a} \textbf{Rinnovo trasparente della sessione scaduta:} il sistema rileva che la sessione è scaduta ma rinnovabile, ottiene il rinnovo tramite Autenticazione MyVimar e prosegue regolarmente.
-    \end{ucalt}
+    \ucfield{Scenari alternativi}{Nessuno.}
     \ucsection{Scenari di errore}
     \begin{ucerr}{comando-multiplo-sequenza-eterogenea:main-2}
         \item Sessione non autenticata o autorizzazione scaduta non rinnovabile (\uceref{errore-autenticazione-mancante});
-        \item Nessun impianto attivo selezionato o impianto non valido (\uceref{errore-impianto-non-disponibile});
+        \item Parametro di richiesta mancante o non valido (incluso l'identificativo dell'impianto) o valore non valido in una o più azioni (\uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
         \item Ambiente indicato in una o più azioni non trovato nell'impianto (\uceref{errore-ambiente-non-trovato});
         \item Funzione o dispositivo non disponibile in una o più azioni (\uceref{errore-dispositivo-non-disponibile});
-        \item Parametro o valore non valido in una o più azioni (\uceref{errore-parametro-non-valido});
     \end{ucerr}
     \begin{ucerr}{comando-multiplo-sequenza-eterogenea:main-3}
         \item Errore di comunicazione o fallimento totale o parziale durante l'esecuzione della sequenza (\uceref{errore-comunicazione-esecuzione}).
@@ -989,23 +910,6 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
 \end{uc}
 
 % ==============================================================================
-% AREA 7 -- INTERAZIONE DIRETTA TRAMITE CLIENT MCP DEDICATO
-% ==============================================================================
-
-\UC{interazione-client-mcp-dedicato}{Interazione diretta con l'impianto tramite Client MCP dedicato}
-
-\begin{uc}
-    \ucfield{Attore primario}{}
-    \ucfield{Attori secondari}{}
-    \ucfield{Precondizioni}{}
-    \ucfield{Postcondizioni}{}
-    \ucfield{Evento scatenante}{}
-    \ucfield{Scenario principale}{}
-    \ucfield{Scenari alternativi}{}
-    \ucfield{Scenari di errore}{}
-\end{uc}
-
-% ==============================================================================
 % CATALOGO DEGLI SCENARI DI ERRORE (UCE1 -- UCE7)
 % ==============================================================================
 
@@ -1022,9 +926,9 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
     \ucfield{Gestione}{A fronte di credenziali errate, permessi negati, procedura annullata dall'utente o rifiuto da parte del servizio di Autenticazione MyVimar, il sistema mantiene la sessione nello stato non autenticato e restituisce al chiamante un errore strutturato contenente il motivo del fallimento per consentire un nuovo tentativo.}
 \end{uc}
 
-\UCE{errore-impianto-non-disponibile}{Segnalazione impianto non disponibile o non selezionato}
+\UCE{errore-impianto-non-disponibile}{Segnalazione impianto non disponibile o non autorizzato}
 \begin{uc}
-    \ucfield{Gestione}{Il sistema rileva l'assenza di impianti associati all'account, la mancanza di un impianto attivo nella sessione oppure l'inesistenza (o mancata autorizzazione) di uno o più impianti richiesti; rifiuta l'operazione senza eseguirla, lascia invariata l'eventuale selezione precedente e restituisce al chiamante un errore strutturato allegando, ove disponibili, gli impianti validi associati all'account.}
+    \ucfield{Gestione}{Il sistema rileva l'assenza di impianti associati all'account oppure l'inesistenza (o mancata autorizzazione) di uno o più impianti indicati nella richiesta; rifiuta l'operazione senza eseguirla e restituisce al chiamante un errore strutturato allegando, ove disponibili, gli impianti validi associati all'account.}
 \end{uc}
 
 \UCE{errore-ambiente-non-trovato}{Segnalazione ambiente non trovato}
@@ -1037,14 +941,14 @@ Gli attori secondari sono sistemi, servizi esterni o destinatari coinvolti dal s
     \ucfield{Gestione}{Il sistema rileva l'assenza o l'incompatibilità della funzione, del dispositivo o della categoria funzionale richiesta (ad esempio funzione non presente nell'ambiente o priva di supporto alle serie storiche), rifiuta l'operazione senza modificare lo stato dell'impianto e restituisce un errore strutturato con l'elenco delle funzioni o categorie effettivamente disponibili nell'ambiente o nell'impianto.}
 \end{uc}
 
-\UCE{errore-parametro-non-valido}{Segnalazione parametro o valore non valido}
+\UCE{errore-parametro-non-valido}{Segnalazione parametro mancante o non valido}
 \begin{uc}
-    \ucfield{Gestione}{Il sistema rileva una richiesta malformata o non conforme, un valore fuori intervallo, un tipo incompatibile, una condizione di trigger non valida o un intervallo temporale malformato; blocca l'esecuzione dell'operazione e restituisce un errore strutturato specificando l'elemento contestato e i vincoli ammessi.}
+    \ucfield{Gestione}{Il sistema rileva una richiesta malformata o non conforme, l'assenza di un parametro obbligatorio (ad esempio l'identificativo dell'impianto di riferimento), un valore fuori intervallo, un tipo incompatibile, una condizione di trigger non valida o un intervallo temporale malformato; blocca l'esecuzione dell'operazione e restituisce un errore strutturato specificando l'elemento contestato e i vincoli ammessi.}
 \end{uc}
 
 \UCE{errore-comunicazione-esecuzione}{Segnalazione errore di comunicazione o mancata esecuzione}
 \begin{uc}
-    \ucfield{Gestione}{In caso di timeout, irraggiungibilità o errore restituito da un servizio esterno (Cloud Vimar, Autenticazione MyVimar), da un dispositivo fisico o nella comunicazione tra Client MCP dedicato e Server MCP, il sistema interrompe l'operazione (o registra il fallimento del recapito nel caso di notifiche asincrone) e restituisce al chiamante un errore strutturato con il dettaglio del fallimento e, per i comandi multipli, l'eventuale esito parziale (dispositivi aggiornati e dispositivi falliti).}
+    \ucfield{Gestione}{In caso di timeout, irraggiungibilità o errore restituito da un servizio esterno (Cloud Vimar, Autenticazione MyVimar) o da un dispositivo fisico, il sistema interrompe l'operazione (o registra il fallimento del recapito nel caso di notifiche asincrone) e restituisce al chiamante un errore strutturato con il dettaglio del fallimento e, per i comandi multipli, l'eventuale esito parziale (dispositivi aggiornati e dispositivi falliti).}
 \end{uc}
 
 \newpage
@@ -1073,7 +977,7 @@ I requisiti software individuati per il sistema AURA sono identificati univocame
     \item \textbf{Progressivo:} numero intero crescente a partire da \texttt{1}, gestito in modo lineare per ciascuna combinazione di tipologia e priorità.
 \end{itemize}
 
-\noindent Le fonti formali di derivazione dei requisiti sono il \textbf{Capitolato} d'appalto AURA, i \textbf{casi d'uso} (\ucref{autenticazione}--\ucref{interazione-client-mcp-dedicato}), il \textbf{catalogo degli scenari di errore} (\uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-esecuzione}) e i \textbf{verbali} esterni e interni.
+\noindent Le fonti formali di derivazione dei requisiti sono il \textbf{Capitolato} d'appalto AURA, i \textbf{casi d'uso} (\ucref{autenticazione}--\ucref{ricezione-inoltro-notifica-push}), il \textbf{catalogo degli scenari di errore} (\uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-esecuzione}) e i \textbf{verbali} esterni e interni.
 
 \subsection{Requisiti funzionali}
 \label{subsec:requisiti-funzionali}
@@ -1100,29 +1004,27 @@ La tabella seguente riporta i requisiti funzionali consolidati per i casi d'uso.
     \hline
     \texttt{RF-O-3} & Il sistema deve consentire la verifica operativa della connettività verso il Cloud Vimar e della validità della sessione autenticata. & \ucref{verifica-connettivita}, Capitolato \\
     \hline
-    \texttt{RF-O-4} & Il sistema deve gestire il rinnovo trasparente della sessione scaduta qualora l'autorizzazione risulti rinnovabile presso Autenticazione MyVimar. & \ucref{verifica-connettivita}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo-sequenza-eterogenea}, Capitolato \\
+    \texttt{RF-O-4} & Il sistema deve gestire il rinnovo trasparente della sessione scaduta qualora l'autorizzazione risulti rinnovabile presso Autenticazione MyVimar. & \ucref{autenticazione}, Capitolato \\
     \hline
-    \texttt{RF-O-5} & Il sistema deve consentire il recupero dell'elenco degli impianti (\texttt{Node}) associati all'account MyVimar autenticato, indicando l'eventuale impianto già attivo nella sessione. & \ucref{recupero-impianti}, Capitolato \\
+    \texttt{RF-O-5} & Il sistema deve consentire il recupero dell'elenco degli impianti (\texttt{Node}) associati all'account MyVimar autenticato, comprensivo di identificativo e nome descrittivo. & \ucref{recupero-impianti}, Capitolato \\
     \hline
-    \texttt{RF-O-6} & Il sistema deve consentire di selezionare o sostituire l'impianto attivo di riferimento mantenendolo memorizzato nella sessione corrente, con selezione automatica in presenza di un unico impianto. & \ucref{selezione-cambio-impianto}, Capitolato \\
+    \texttt{RF-O-6} & Il sistema deve consentire il recupero della struttura dell'impianto indicato ricostruendo le relazioni gerarchiche tra \texttt{Location}, \texttt{Function} e \texttt{Datapoint}. & \ucref{recupero-struttura}, Capitolato \\
     \hline
-    \texttt{RF-O-7} & Il sistema deve consentire il recupero della struttura dell'impianto ricostruendo le relazioni gerarchiche tra \texttt{Location}, \texttt{Function} e \texttt{Datapoint}. & \ucref{recupero-struttura}, Capitolato \\
+    \texttt{RF-O-7} & Il sistema deve consentire il recupero del solo elenco degli ambienti (\texttt{Location}) configurati nell'impianto indicato. & \ucref{recupero-struttura}, Capitolato \\
     \hline
-    \texttt{RF-O-8} & Il sistema deve consentire il recupero del solo elenco degli ambienti (\texttt{Location}) configurati nell'impianto di riferimento. & \ucref{recupero-struttura}, Capitolato \\
+    \texttt{RF-O-8} & Il sistema deve consentire la lettura dello stato corrente di una singola funzione o di tutti i dispositivi presenti in uno specifico ambiente dell'impianto indicato. & \ucref{lettura-stato-puntuale}, Capitolato \\
     \hline
-    \texttt{RF-O-9} & Il sistema deve consentire la lettura dello stato corrente di una singola funzione o di tutti i dispositivi presenti in uno specifico ambiente. & \ucref{lettura-stato-puntuale}, Capitolato \\
+    \texttt{RF-O-9} & Il sistema deve consentire la lettura filtrata per categoria funzionale o condizione di stato e la lettura dello stato aggregato sull'intero impianto indicato. & \ucref{lettura-filtrata}, Capitolato \\
     \hline
-    \texttt{RF-O-10} & Il sistema deve consentire la lettura filtrata per categoria funzionale o condizione di stato e la lettura dello stato aggregato sull'intero impianto. & \ucref{lettura-filtrata}, Capitolato \\
+    \texttt{RF-O-10} & Il sistema deve bloccare le operazioni protette in caso di sessione assente o scaduta non rinnovabile, invalidando l'eventuale sessione residua e restituendo un errore strutturato che richieda l'autenticazione. & \uceref{errore-autenticazione-mancante}, \ucref{verifica-connettivita}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo-sequenza-eterogenea} \\
     \hline
-    \texttt{RF-O-11} & Il sistema deve bloccare le operazioni protette in caso di sessione assente o scaduta non rinnovabile, invalidando l'eventuale sessione residua e restituendo un errore strutturato che richieda l'autenticazione. & \uceref{errore-autenticazione-mancante}, \ucref{verifica-connettivita}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo-sequenza-eterogenea} \\
+    \texttt{RF-O-11} & Il sistema deve gestire credenziali errate, permessi negati o annullamento della procedura di accesso mantenendo la sessione non autenticata e restituendo il motivo del fallimento. & \uceref{errore-autenticazione-fallita}, \ucref{autenticazione} \\
     \hline
-    \texttt{RF-O-12} & Il sistema deve gestire credenziali errate, permessi negati o annullamento della procedura di accesso mantenendo la sessione non autenticata e restituendo il motivo del fallimento. & \uceref{errore-autenticazione-fallita}, \ucref{autenticazione} \\
+    \texttt{RF-O-12} & Il sistema deve gestire l'assenza di impianti sull'account oppure l'inesistenza o mancata autorizzazione dell'impianto richiesto rifiutando l'operazione e allegando gli impianti disponibili. & \uceref{errore-impianto-non-disponibile}, \ucref{recupero-impianti}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo-sequenza-eterogenea} \\
     \hline
-    \texttt{RF-O-13} & Il sistema deve gestire l'assenza di impianti sull'account, la mancanza di selezione attiva o l'inesistenza dell'impianto richiesto senza alterare la sessione, allegando gli impianti disponibili. & \uceref{errore-impianto-non-disponibile}, \ucref{recupero-impianti}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo-sequenza-eterogenea} \\
+    \texttt{RF-O-13} & Il sistema deve gestire la richiesta di ambienti, funzioni o categorie non presenti sull'impianto restituendo un errore strutturato contenente le alternative effettivamente disponibili. & \uceref{errore-ambiente-non-trovato}, \uceref{errore-dispositivo-non-disponibile}, \ucref{recupero-struttura}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo-sequenza-eterogenea} \\
     \hline
-    \texttt{RF-O-14} & Il sistema deve gestire la richiesta di ambienti, funzioni o categorie non presenti sull'impianto restituendo un errore strutturato contenente le alternative effettivamente disponibili. & \uceref{errore-ambiente-non-trovato}, \uceref{errore-dispositivo-non-disponibile}, \ucref{recupero-struttura}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo-sequenza-eterogenea} \\
-    \hline
-    \texttt{RF-O-15} & Il sistema deve segnalare in formato strutturato le richieste o i parametri non validi e gli errori di comunicazione o indisponibilità dei servizi esterni e dei dispositivi (incluso l'eventuale esito parziale nei comandi multipli). & \uceref{errore-parametro-non-valido}, \uceref{errore-comunicazione-esecuzione}, \ucref{autenticazione}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo-sequenza-eterogenea} \\
+    \texttt{RF-O-14} & Il sistema deve segnalare in formato strutturato le richieste malformate, i parametri obbligatori mancanti o non validi (incluso l'identificativo dell'impianto) e gli errori di comunicazione o indisponibilità dei servizi esterni e dei dispositivi (incluso l'eventuale esito parziale nei comandi multipli). & \uceref{errore-parametro-non-valido}, \uceref{errore-comunicazione-esecuzione}, \ucref{autenticazione}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo-sequenza-eterogenea} \\
     \hline
     \texttt{RF-D-1} & Il sistema dovrebbe consentire il recupero filtrato delle sole funzioni comandabili presenti in uno specifico ambiente con le relative operazioni supportate. & \ucref{recupero-struttura}, Capitolato \\
     \hline
@@ -1150,6 +1052,8 @@ La tabella seguente riporta i requisiti funzionali consolidati per i casi d'uso.
         \hline
         \texttt{RQ-O-4} & L'infrastruttura deve essere avviabile e replicabile con un singolo comando (\texttt{docker compose up}) mediante file di variabili d'ambiente chiaramente documentato. & Capitolato \\
         \hline
+        \texttt{RQ-O-5} & Il Client MCP dedicato deve fungere da \textit{test harness} per l'esecuzione automatica e deterministica dei test di integrazione tra il Server MCP e le \textit{KNX IoT 3rd-party API} (coprendo autenticazione, recupero impianti, lettura e scrittura), senza dipendere da servizi AI esterni. & Capitolato, \texttt{VE-2026-10-22} \\
+        \hline
         \texttt{RQ-P-1} & I test di unità, integrazione e sistema possono raggiungere una copertura superiore al 90\%. & Capitolato \\
         \hline
     \end{tabularx}
@@ -1173,24 +1077,28 @@ La tabella seguente riporta i requisiti funzionali consolidati per i casi d'uso.
         \hline
         \texttt{RV-O-4} & L'infrastruttura deve essere containerizzata tramite Docker e \texttt{docker-compose} secondo il principio \textit{Infrastructure as Code} e risultare compatibile con AWS. & Capitolato \\
         \hline
-        \texttt{RV-O-5} & Per gli aggiornamenti di stato dell'impianto deve essere privilegiato il meccanismo di notifiche \textit{push} (\texttt{Subscription}), evitando il \textit{polling} periodico salvo diverso accordo con la proponente. & Capitolato \\
+        \texttt{RV-O-5} & Per gli aggiornamenti asincroni di stato dell'impianto deve essere privilegiato il meccanismo di notifiche \textit{push} (\texttt{Subscription}), evitando il \textit{polling} periodico salvo diverso accordo con la proponente. & Capitolato, \texttt{VE-2026-10-22} \\
         \hline
         \texttt{RV-O-6} & Il codice sorgente deve essere versionato tramite Git in un repository pubblicamente accessibile e rilasciato con licenza open source compatibile con le librerie utilizzate. & Capitolato \\
+        \hline
+        \texttt{RV-O-7} & Il sistema deve comprendere un Client MCP dedicato conforme allo standard MCP, vincolato a interfacciarsi esclusivamente con il Server MCP realizzato e dotato di gestione degli errori distinta rispetto a quella lato server. & Capitolato, \texttt{VE-2026-10-22} \\
+        \hline
+        \texttt{RV-O-8} & Il sistema deve impedire al servizio AI esterno di accedere alle credenziali dell'account MyVimar o ai token di accesso e rinnovo \texttt{OAuth2}. & \texttt{VE-2026-10-22} \\
         \hline
         \texttt{RV-P-1} & Il server MCP può supportare opzionalmente l'endpoint \texttt{Device} delle \textit{KNX IoT 3rd-party API}. & Capitolato \\
         \hline
         \texttt{RV-P-2} & L'infrastruttura containerizzata può essere rilasciata opzionalmente su Amazon Web Services (AWS). & Capitolato \\
         \hline
-        \texttt{RV-P-3} & Il Client MCP dedicato può essere collegato e utilizzato opzionalmente dall'Utente tecnico tramite interfaccia a riga di comando (CLI) o interfaccia testuale interattiva (TUI). & Capitolato \\
+        \texttt{RV-P-3} & Il Client MCP dedicato può essere collegato e utilizzato opzionalmente tramite interfaccia a riga di comando (CLI) o interfaccia testuale interattiva (TUI). & Capitolato \\
         \hline
-        \texttt{RV-P-4} & Il Client MCP dedicato può essere collegato e utilizzato opzionalmente dall'Utente tecnico tramite un'estensione dedicata per l'editor VSCode. & Capitolato \\
+        \texttt{RV-P-4} & Il Client MCP dedicato può essere collegato e utilizzato opzionalmente tramite un'estensione dedicata per l'editor VSCode. & Capitolato \\
         \hline
     \end{tabularx}
     \arrayrulecolor{black}
 \end{center}
 
 \subsection{Requisiti prestazionali}
-Alla data corrente non sono stati definiti vincoli prestazionali quantitativi rigidi nel capitolato d'appalto o nei verbali esterni con la proponente. La presente sezione rimane predisposta per accogliere eventuali requisiti su latenza, throughput o limiti di capacità che emergessero nella fase di validazione del \textit{Proof of Concept} o nei successivi incontri con Vimar S.p.A.
+Requisiti che descrivono cosa il sistema deve fare (codice identificativo, descrizione e fonte (caso d’uso)).
 
 \newpage
 
@@ -1201,7 +1109,7 @@ Alla data corrente non sono stati definiti vincoli prestazionali quantitativi ri
 \section{Tracciamento}
 
 \subsection{Tracciamento fonti -- requisiti}
-La tabella seguente correla le fonti formali ai requisiti attualmente consolidati nel documento, evidenziando le sezioni ancora da integrare al completamento delle Aree 4--7.
+La tabella seguente correla le fonti formali ai requisiti attualmente consolidati nel documento, evidenziando le sezioni ancora da integrare al completamento delle Aree 4--6.
 
 \arrayrulecolor{gray!50}
 \renewcommand{\arraystretch}{1.45}
@@ -1218,21 +1126,23 @@ La tabella seguente correla le fonti formali ai requisiti attualmente consolidat
     \endhead
     \hline
     \endfoot
-    Capitolato d'appalto AURA & \texttt{RF-O-1}--\texttt{RF-O-10}, \texttt{RF-D-1}--\texttt{RF-D-3}, \texttt{RQ-O-1}--\texttt{RQ-O-4}, \texttt{RQ-P-1}, \texttt{RV-O-1}--\texttt{RV-O-6}, \texttt{RV-P-1}--\texttt{RV-P-4} \\
+    Capitolato d'appalto AURA & \texttt{RF-O-1}--\texttt{RF-O-9}, \texttt{RF-D-1}--\texttt{RF-D-3}, \texttt{RQ-O-1}--\texttt{RQ-O-5}, \texttt{RQ-P-1}, \texttt{RV-O-1}--\texttt{RV-O-7}, \texttt{RV-P-1}--\texttt{RV-P-4} \\
     \hline
-    Casi d'uso completati (\ucref{autenticazione}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo-sequenza-eterogenea}) & \texttt{RF-O-1}--\texttt{RF-O-15}, \texttt{RF-D-1}--\texttt{RF-D-3} \\
+    Verbale esterno \texttt{VE-2026-10-22} & \texttt{RQ-O-5}, \texttt{RV-O-5}, \texttt{RV-O-7}, \texttt{RV-O-8} \\
     \hline
-    Catalogo scenari di errore (\uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-esecuzione}) & \texttt{RF-O-11}--\texttt{RF-O-15} \\
+    Casi d'uso completati (\ucref{autenticazione}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo-sequenza-eterogenea}) & \texttt{RF-O-1}--\texttt{RF-O-14}, \texttt{RF-D-1}--\texttt{RF-D-3} \\
     \hline
-    Casi d'uso da completare (\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}--\ucref{interazione-client-mcp-dedicato}) & \textit{Da integrare al completamento della specifica dei relativi casi d'uso.} \\
+    Catalogo scenari di errore (\uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-esecuzione}) & \texttt{RF-O-10}--\texttt{RF-O-14} \\
     \hline
-    Verbali esterni e interni (\texttt{VE-2026-12-09}, \texttt{VI-2026-12-14}) & \textit{Allineamento del perimetro di sistema, degli attori e delle convenzioni UML 2.5.1; eventuali requisiti puntuali aggiuntivi verranno integrati al completamento delle aree rimanenti.} \\
+    Casi d'uso da completare (\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}--\ucref{ricezione-inoltro-notifica-push}) & - \\
+    \hline
+    Verbali esterni e interni (\texttt{VE-2026-12-09}, \texttt{VI-2026-12-14}) & - \\
     \hline
 \end{longtable}
 \arrayrulecolor{black}
 
 \subsection{Tracciamento casi d'uso -- requisiti}
-La tabella seguente associa ciascun caso d'uso dell'indice ai requisiti funzionali che lo soddisfano. I casi d'uso delle Aree 4--7 sono già predisposti in tabella per garantire la continuità della tracciabilità al momento della loro compilazione.
+La tabella seguente associa ciascun caso d'uso dell'indice ai requisiti funzionali che lo soddisfano. I casi d'uso delle Aree 4--6 sono già predisposti in tabella per garantire la continuità della tracciabilità al momento della loro compilazione.
 
 \arrayrulecolor{gray!50}
 \renewcommand{\arraystretch}{1.45}
@@ -1249,39 +1159,35 @@ La tabella seguente associa ciascun caso d'uso dell'indice ai requisiti funziona
     \endhead
     \hline
     \endfoot
-    \ucref{autenticazione} --- Autenticazione account MyVimar & \texttt{RF-O-1}, \texttt{RF-O-12}, \texttt{RF-O-15} \\
+    \ucref{autenticazione} --- Autenticazione account MyVimar & \texttt{RF-O-1}, \texttt{RF-O-4}, \texttt{RF-O-11}, \texttt{RF-O-14} \\
     \hline
-    \ucref{consultazione-capacita} --- Consultazione capacità & \texttt{RF-O-2}, \texttt{RF-O-15} \\
+    \ucref{consultazione-capacita} --- Consultazione capacità & \texttt{RF-O-2}, \texttt{RF-O-14} \\
     \hline
-    \ucref{verifica-connettivita} --- Verifica connettività & \texttt{RF-O-3}, \texttt{RF-O-4}, \texttt{RF-O-11}, \texttt{RF-O-15} \\
+    \ucref{verifica-connettivita} --- Verifica connettività & \texttt{RF-O-3}, \texttt{RF-O-10}, \texttt{RF-O-14} \\
     \hline
-    \ucref{recupero-impianti} --- Recupero impianti & \texttt{RF-O-4}, \texttt{RF-O-5}, \texttt{RF-O-11}, \texttt{RF-O-13}, \texttt{RF-O-15} \\
+    \ucref{recupero-impianti} --- Recupero impianti & \texttt{RF-O-5}, \texttt{RF-O-10}, \texttt{RF-O-12}, \texttt{RF-O-14} \\
     \hline
-    \ucref{selezione-cambio-impianto} --- Selezione/cambio impianto & \texttt{RF-O-4}, \texttt{RF-O-6}, \texttt{RF-O-11}, \texttt{RF-O-13}, \texttt{RF-O-15} \\
+    \ucref{recupero-struttura} --- Recupero struttura & \texttt{RF-O-6}, \texttt{RF-O-7}, \texttt{RF-D-1}, \texttt{RF-O-10}, \texttt{RF-O-12}, \texttt{RF-O-13}, \texttt{RF-O-14} \\
     \hline
-    \ucref{recupero-struttura} --- Recupero struttura & \texttt{RF-O-4}, \texttt{RF-O-7}, \texttt{RF-O-8}, \texttt{RF-D-1}, \texttt{RF-O-11}, \texttt{RF-O-13}, \texttt{RF-O-14}, \texttt{RF-O-15} \\
+    \ucref{lettura-stato-puntuale} --- Lettura stato puntuale & \texttt{RF-O-8}, \texttt{RF-O-10}, \texttt{RF-O-12}, \texttt{RF-O-13}, \texttt{RF-O-14} \\
     \hline
-    \ucref{lettura-stato-puntuale} --- Lettura stato puntuale & \texttt{RF-O-4}, \texttt{RF-O-9}, \texttt{RF-O-11}, \texttt{RF-O-13}, \texttt{RF-O-14}, \texttt{RF-O-15} \\
+    \ucref{lettura-filtrata} --- Lettura filtrata/aggregata & \texttt{RF-O-9}, \texttt{RF-O-10}, \texttt{RF-O-12}, \texttt{RF-O-13}, \texttt{RF-O-14} \\
     \hline
-    \ucref{lettura-filtrata} --- Lettura filtrata/aggregata & \texttt{RF-O-4}, \texttt{RF-O-10}, \texttt{RF-O-11}, \texttt{RF-O-13}, \texttt{RF-O-14}, \texttt{RF-O-15} \\
+    \ucref{modifica-stato} --- Modifica stato dispositivo & - \\
     \hline
-    \ucref{modifica-stato} --- Modifica stato dispositivo & \textit{Da definire al completamento del caso d'uso} \\
+    \ucref{comando-multiplo} --- Comando multiplo & - \\
     \hline
-    \ucref{comando-multiplo} --- Comando multiplo & \textit{Da definire al completamento del caso d'uso} \\
+    \ucref{comando-multiplo-multi-impianto} --- Comando multi-impianto & \texttt{RF-D-2}, \texttt{RF-O-10}, \texttt{RF-O-12}, \texttt{RF-O-13}, \texttt{RF-O-14} \\
     \hline
-    \ucref{comando-multiplo-multi-impianto} --- Comando multi-impianto & \texttt{RF-O-4}, \texttt{RF-D-2}, \texttt{RF-O-11}, \texttt{RF-O-13}, \texttt{RF-O-14}, \texttt{RF-O-15} \\
+    \ucref{comando-multiplo-sequenza-eterogenea} --- Sequenza eterogenea & \texttt{RF-D-3}, \texttt{RF-O-10}, \texttt{RF-O-12}, \texttt{RF-O-13}, \texttt{RF-O-14} \\
     \hline
-    \ucref{comando-multiplo-sequenza-eterogenea} --- Sequenza eterogenea & \texttt{RF-O-4}, \texttt{RF-D-3}, \texttt{RF-O-11}, \texttt{RF-O-13}, \texttt{RF-O-14}, \texttt{RF-O-15} \\
+    \ucref{consultazione-storico} --- Consultazione storico & - \\
     \hline
-    \ucref{consultazione-storico} --- Consultazione storico & \textit{Da definire al completamento del caso d'uso} \\
+    \ucref{aggregazioni-storico} --- Aggregazioni storico & - \\
     \hline
-    \ucref{aggregazioni-storico} --- Aggregazioni storico & \textit{Da definire al completamento del caso d'uso} \\
+    \ucref{registrazione-sottoscrizione-eventi} --- Sottoscrizione eventi & - \\
     \hline
-    \ucref{registrazione-sottoscrizione-eventi} --- Sottoscrizione eventi & \textit{Da definire al completamento del caso d'uso} \\
-    \hline
-    \ucref{ricezione-inoltro-notifica-push} --- Notifica push evento & \textit{Da definire al completamento del caso d'uso} \\
-    \hline
-    \ucref{interazione-client-mcp-dedicato} --- Client MCP dedicato & \textit{Da definire al completamento del caso d'uso} \\
+    \ucref{ricezione-inoltro-notifica-push} --- Notifica push evento & - \\
     \hline
 \end{longtable}
 \arrayrulecolor{black}
@@ -1291,7 +1197,7 @@ La tabella seguente associa ciascun caso d'uso dell'indice ai requisiti funziona
 % 6. RIEPILOGO
 % ==============================================================================
 \section{Riepilogo dei requisiti}
-La tabella seguente riassume il conteggio complessivo dei requisiti attualmente consolidati (comprendenti i requisiti funzionali dei casi d'uso completati \ucref{autenticazione}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto} e \ucref{comando-multiplo-sequenza-eterogenea}, i requisiti di qualità e i requisiti di vincolo). I conteggi dei requisiti funzionali verranno aggiornati incrementalmente al completamento dei casi d'uso rimanenti (\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}--\ucref{interazione-client-mcp-dedicato}).
+La tabella seguente riassume il conteggio complessivo dei requisiti attualmente consolidati (comprendenti i requisiti funzionali dei casi d'uso completati \ucref{autenticazione}--\ucref{lettura-filtrata}, \ucref{comando-multiplo-multi-impianto} e \ucref{comando-multiplo-sequenza-eterogenea}, i requisiti di qualità e i requisiti di vincolo). I conteggi dei requisiti funzionali verranno aggiornati incrementalmente al completamento dei casi d'uso rimanenti (\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}--\ucref{ricezione-inoltro-notifica-push}).
 
 \vspace{0.3cm}
 \begin{center}
@@ -1306,16 +1212,16 @@ La tabella seguente riassume il conteggio complessivo dei requisiti attualmente 
         \multicolumn{1}{c|}{\textbf{Opzionali}} &
         \multicolumn{1}{c|}{\textbf{Totale}} \\
         \hline
-        Funzionali (\texttt{RF}) & 15 & 3 & 0 & 18 \\
+        Funzionali (\texttt{RF}) & 14 & 3 & 0 & 17 \\
         \hline
-        Di qualità (\texttt{RQ}) & 4 & 0 & 1 & 5 \\
+        Di qualità (\texttt{RQ}) & 5 & 0 & 1 & 6 \\
         \hline
-        Di vincolo (\texttt{RV}) & 6 & 0 & 4 & 10 \\
+        Di vincolo (\texttt{RV}) & 8 & 0 & 4 & 12 \\
         \hline
         Prestazionali (\texttt{RP}) & 0 & 0 & 0 & 0 \\
         \hline
         \rowcolor{gray!10}
-        \textbf{Totale} & \textbf{25} & \textbf{3} & \textbf{5} & \textbf{33} \\
+        \textbf{Totale} & \textbf{27} & \textbf{3} & \textbf{5} & \textbf{35} \\
         \hline
     \end{tabularx}
     \arrayrulecolor{black}
