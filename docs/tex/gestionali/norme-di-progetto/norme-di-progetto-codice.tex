@@ -1,0 +1,428 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- PACCHETTI ---
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage[margin=2.5cm]{geometry} % Imposta i margini della pagina
+\usepackage{graphicx}               % Per inserire il logo
+\usepackage{tabularx}               % Per tabelle larghe quanto la pagina
+\usepackage[table]{xcolor}          % Per colorare le celle delle tabelle
+\usepackage{hyperref}               % Per stile link cliccabili
+\hypersetup{
+    colorlinks=true,                % Attiva il colore dei link (rimuove i riquadri)
+    linkcolor=[HTML]{1B6B3A},
+    urlcolor=[HTML]{0000FF},        % Colore dei link web esterni
+}
+\usepackage{lmodern}                % Rende i font scalabili all'infinito
+\usepackage{anyfontsize}            % Permette di usare dimensioni personalizzate
+\usepackage{parskip}                % Rimuove l'indentazione dei paragrafi e aggiunge spazio verticale
+
+\begin{document}
+
+% ==============================================================================
+% FRONTESPIZIO (PAGINA 1)
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.2cm}
+
+    % LOGHI
+    \includegraphics[width=0.45\textwidth]{assets/logo_unipd.jpg}
+    \hfill
+    \includegraphics[width=0.45\textwidth]{assets/logo.png}\par
+    \vspace{0.5cm}
+
+    % NOME DEL GRUPPO
+    {\fontsize{45}{50}\sffamily\selectfont \textbf{On-By-One}\par} 
+    \vspace{0.8cm}
+
+    % TITOLO DEL DOCUMENTO
+    {\huge \bfseries Norme di Progetto \par}
+    \vspace{0.3cm}
+    {\LARGE Codice \par}
+    
+    \vspace{1cm}
+
+    % MEMBRI DEL GRUPPO
+    {\large
+    \textbf{On-By-One}:\par
+    \vspace{0.3cm}
+    \begin{tabular}{l l}
+        Sara Ballardin & 2101048 \\
+        Shuhui Chen & 2138001 \\
+        Simone Giuliano & 2145591 \\
+        Alvise Greggio & 2141004 \\
+        Daniele Nuzzaci & 2139039 \\
+        Federico Temporin & 2146764 \\
+        Tommaso Zorzetto & 2148629 \\
+    \end{tabular}
+    \par}
+
+    \vfill
+
+    % TABELLA INFORMAZIONI DOCUMENTO E DESTINATARI (senza float table)
+    {\arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|c|c|X|}
+        \hline
+        \rowcolor{gray!10} \multicolumn{4}{|c|}{\textbf{Informazioni documento}} \\
+        \hline
+        \rowcolor{gray!10} \textbf{Versione} & \textbf{Data} & \textbf{Stato} & \multicolumn{1}{c|}{\textbf{Destinatari}} \\
+        \hline
+- & - & Bozza & On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin \\
+        \hline
+    \end{tabularx}
+    \arrayrulecolor{black}}
+
+    \vspace{0.4cm}
+
+    % CONTATTI
+    \mbox{\large Contatti: \href{mailto:onbyone.swe@gmail.com}{onbyone.swe@gmail.com}}
+
+\end{titlepage}
+
+\newpage
+
+% ==============================================================================
+% REGISTRO DELLE MODIFICHE (PAGINA 2)
+% ==============================================================================
+\section*{Registro delle modifiche}
+
+\vspace{1cm}
+\begin{center}
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|c|c|X|c|}
+        \hline
+        \rowcolor{gray!10} 
+        \multicolumn{1}{|c|}{\textbf{Versione}} & 
+        \multicolumn{1}{c|}{\textbf{Data}} & 
+        \multicolumn{1}{c|}{\textbf{Autore}} & 
+        \multicolumn{1}{c|}{\textbf{Descrizione}} & 
+        \multicolumn{1}{c|}{\textbf{Verificatore}} \\
+        \hline
+- & - & - & Stesura iniziale del documento \textit{Norme di Progetto} per il codice: abstract, ambito di applicazione, strumenti di lavoro, strategia di branching, linee guida per i commit e monitoraggio delle ore su GitHub Projects & - \\
+        \hline
+\end{tabularx}
+    \arrayrulecolor{black}
+\end{center}
+\vfill
+\newpage
+
+% ==============================================================================
+% INDICE (PAGINA 3)
+% ==============================================================================
+\hypersetup{linkcolor=black}
+\tableofcontents
+\hypersetup{linkcolor=[HTML]{1B6B3A}}
+\newpage
+
+\section{Abstract}
+Questo documento raccoglie le \textit{Norme di Progetto} relative allo sviluppo del codice sorgente, che definiscono le procedure tecniche, le convenzioni di programmazione, le regole di verifica e gli strumenti adottati dal team per garantire qualità, manutenibilità e coerenza del software.
+
+Il documento riporta le regole di lavoro necessarie allo sviluppo del codice (strategia di \textit{branching}, \textit{commit}, revisione, rendicontazione delle ore, \textit{Definition of Done}). Le norme relative alla redazione e alla pubblicazione dei documenti di progetto sono trattate separatamente nelle \href{https://on-by-one-team.github.io/On-By-One.github.io/docs/pdf/gestionali/norme-di-progetto/norme-di-progetto-documentazione.pdf}{\textit{Norme di Progetto -- Documentazione}}.
+
+\section{Ambito di applicazione}
+
+Le norme contenute in questo documento si applicano a tutti i \textit{repository} dedicati al codice sorgente del progetto, sia per il \textit{Proof of Concept} (PoC) sia per le fasi successive di sviluppo del prodotto.
+
+\section{Strumenti di lavoro}
+
+\begin{itemize}
+    \item \textbf{Git}: utilizzato per il controllo di versione del codice.
+    \item \textbf{GitHub}: utilizzato per ospitare i repository, gestire \textit{issue} e \textit{Pull Request} e applicare le regole di protezione dei \textit{branch}.
+    \item \textbf{GitHub Actions}: utilizzato per automatizzare le verifiche di qualità (analisi statica, \textit{build}, test) tramite \textit{workflow} definiti in \texttt{.github/workflows/}.
+    \item \textbf{GitHub Projects}: utilizzato per tracciare l'avanzamento tramite una \textit{board} \textit{Kanban} e per la \hyperref[sec:monitoraggio-ore]{rendicontazione delle ore}.
+    \item \textbf{WhatsApp}, \textbf{Discord}, \textbf{Gmail} e \textbf{Google Calendar}: utilizzati rispettivamente per le comunicazioni rapide, le riunioni vocali, il contatto con soggetti esterni tramite la casella condivisa \href{mailto:onbyone.swe@gmail.com}{\texttt{onbyone.swe@gmail.com}} e il coordinamento delle disponibilità.
+\end{itemize}
+
+
+\section{Strategia di branching}
+\label{sec:branching-codice}
+
+La presente sezione descrive la strategia di branching adottata dal team per gestire lo sviluppo, la correzione e la manutenzione del codice sorgente del progetto.
+
+L'obiettivo è mantenere una cronologia Git leggibile, facilitare la collaborazione, separare il codice in corso di integrazione da quello stabile e garantire che le modifiche siano revisionate e verificate prima di essere integrate.
+
+\subsection{Branch permanenti}
+
+Il repository ha due branch permanenti:
+
+\begin{itemize}
+    \item \texttt{main}: contiene esclusivamente codice stabile, testato e verificato. Viene aggiornato a partire da \texttt{develop} ogni volta che viene completata una nuova funzionalità verificata o una \textit{milestone} di progetto. Ogni stato integrato viene marcato con un \textit{tag} secondo la \hyperref[subsec:rilascio]{procedura di rilascio}.
+    \item \texttt{develop}: è il branch di integrazione. Raccoglie il lavoro quotidiano del team ed è il punto di partenza e di arrivo di tutti i branch di lavoro.
+\end{itemize}
+
+Entrambi i branch sono protetti tramite le \hyperref[subsec:protezione-branch]{regole di protezione dei branch} e non possono essere eliminati.
+
+\subsection{Branch di lavoro}
+\label{subsec:branch-lavoro}
+
+Ogni attività che comporta una modifica al codice deve essere sviluppata su un branch dedicato, creato a partire da \texttt{develop} aggiornato (con l'unica eccezione dei branch \texttt{hotfix/}, descritti nella procedura per le \hyperref[subsec:hotfix]{correzioni urgenti}).
+
+I nomi dei branch devono essere descrittivi, brevi e scritti in minuscolo. Le parole devono essere separate da trattini (\texttt{-}).
+
+Il formato da seguire è:
+\texttt{<tipo>/<numero-issue>-<descrizione>}
+
+I tipi di branch previsti sono:
+
+\begin{center}
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|X|X|}
+        \hline
+        \rowcolor{gray!10} 
+        \multicolumn{1}{|c|}{\textbf{Tipo}} & 
+        \multicolumn{1}{c|}{\textbf{Utilizzo}} & 
+        \multicolumn{1}{c|}{\textbf{Esempio}} \\
+        \hline
+        \texttt{feat/} & Aggiunta di nuove funzionalità & \texttt{feat/12-login-oauth2}\\
+        \hline
+        \texttt{fix/} & Correzione di \textit{bug} o comportamenti anomali & \texttt{fix/18-validazione-dati}\\
+        \hline
+        \texttt{refactor/} & Riorganizzazione del codice senza modificarne il comportamento & \texttt{refactor/21-location}\\
+        \hline
+        \texttt{test/} & Aggiunta o modifica di test & \texttt{test/25-unit-test-mcp}\\
+        \hline
+        \texttt{chore/} & Manutenzione di dipendenze, configurazioni e file di gestione del repository (\texttt{.gitignore}, \texttt{LICENSE}) & \texttt{chore/30-dipendenze}\\
+        \hline
+        \texttt{ci/} & Configurazione o modifica dei workflow CI/CD (\texttt{.github/workflows/}) & \texttt{ci/32-pipeline-test}\\
+        \hline
+        \texttt{docs/} & Aggiornamento della documentazione interna al repository (\texttt{README.md}, \texttt{AGENTS.md}) & \texttt{docs/36-aggiorna-readme}\\
+        \hline
+        \texttt{hotfix/} & Correzione urgente di un problema critico su \texttt{main} & \texttt{hotfix/40-crash-avvio}\\
+        \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{center}
+
+Il numero dell'issue deve essere incluso quando l'attività è associata a un'issue GitHub. Per attività minori non associate a un'issue, il numero può essere omesso.
+
+\textit{Nota: rispetto alle \emph{Norme di Progetto -- Documentazione}, il prefisso \textup{\texttt{admin/}} non viene utilizzato: le modifiche ai workflow GitHub Actions ricadono in \textup{\texttt{ci/}}, mentre configurazioni e attività amministrative del repository ricadono in \textup{\texttt{chore/}}. Resta invariata la label di ruolo \textup{\texttt{administration}} su GitHub Projects, gestita secondo le regole di \hyperref[sec:monitoraggio-ore]{monitoraggio delle ore}.}
+
+\subsection{Flusso di lavoro}
+
+Il flusso di lavoro standard è il seguente:
+\begin{enumerate}
+    \item Identificare un'issue che descriva l'attività.
+    \item Aggiornare il branch locale \texttt{develop}.
+    \item Creare un branch dedicato all'attività, a partire da \texttt{develop}.
+    \item Implementare le modifiche ed eseguire in locale le verifiche pertinenti.
+    \item Registrare le modifiche tramite commit conformi alle \hyperref[sec:commit-codice]{convenzioni del repository}.
+    \item Aprire una Pull Request verso \texttt{develop}.
+    \item Attendere la revisione e il completamento dei controlli automatici.
+    \item Integrare le modifiche dopo aver soddisfatto i requisiti di approvazione.
+    \item Eliminare il branch di lavoro dopo il \textit{merge}, salvo necessità di conservarlo per motivi specifici.
+\end{enumerate}
+
+Il passaggio da \texttt{develop} a \texttt{main} avviene ogni volta che una nuova funzionalità completa (o un insieme coerente di funzionalità) è stata testata e verificata, oltre che in occasione delle milestone e delle consegne di progetto, come descritto nella \hyperref[subsec:rilascio]{procedura di rilascio}.
+
+\subsection{Aggiornamento dei branch}
+
+Durante lo sviluppo, è responsabilità dell'autore verificare che le modifiche rimangano compatibili con gli aggiornamenti del branch \texttt{develop}.
+
+Quando necessario, il branch di lavoro deve essere aggiornato con le modifiche più recenti di \texttt{develop}, utilizzando le modalità concordate dal team.
+
+Eventuali conflitti devono essere risolti e verificati dall'autore prima di richiedere il merge.
+
+Non devono essere integrate modifiche che introducano conflitti irrisolti o compromettano la correttezza e la coerenza del codice e dei materiali presenti nel repository.
+
+\subsection{Pull Request e merge}
+\label{subsec:pull-request-e-merge}
+
+Ogni Pull Request deve:
+\begin{itemize}
+    \item Avere un titolo chiaro e descrittivo.
+    \item Descrivere le modifiche introdotte e la loro motivazione.
+    \item Fare riferimento all'issue associata, se presente.
+    \item Avere come destinazione \texttt{develop} (o \texttt{main}, nei soli casi di rilascio di funzionalità verificate, milestone e \textit{hotfix}).
+    \item Essere sottoposta a revisione secondo la \hyperref[sec:policy-di-revisione]{\textit{policy} di revisione}.
+    \item Superare i controlli automatici richiesti.
+    \item Non presentare conflitti irrisolti con il branch di destinazione.
+\end{itemize}
+
+La strategia di merge adottata è il \textbf{merge commit} (opzione \textit{Create a merge commit} di GitHub), sia per le Pull Request verso \texttt{develop} sia per quelle verso \texttt{main}: tutti i commit della Pull Request vengono replicati sul branch di destinazione e viene creato un ulteriore commit di merge. Questa modalità preserva lo storico dei commit del branch di lavoro e mantiene allineati \texttt{develop} e \texttt{main}.
+
+\subsection{Rilascio, milestone e tag}
+\label{subsec:rilascio}
+
+Il branch \texttt{main} viene aggiornato da \texttt{develop} ogni volta che viene completata, testata e verificata una nuova funzionalità (o un blocco coerente di funzionalità) oppure al raggiungimento di una milestone di progetto. Non è quindi necessario attendere esclusivamente la consegna finale per integrare codice stabile su \texttt{main}.
+
+Per procedere al rilascio si seguono questi passaggi:
+\begin{enumerate}
+    \item Verificare che su \texttt{develop} la funzionalità risulti completa, testata e che tutti i controlli automatici (incluse le verifiche previste per il rilascio nelle \hyperref[sec:cicd]{procedure di integrazione e rilascio continuo}) siano superati.
+    \item Aprire una Pull Request da \texttt{develop} verso \texttt{main}, con titolo che indichi chiaramente la funzionalità rilasciata, la milestone o la consegna.
+    \item Sottoporre la Pull Request a revisione secondo la \hyperref[sec:policy-di-revisione]{policy di revisione}.
+    \item Dopo il merge, creare su \texttt{main} un tag annotato secondo lo schema di versionamento definito di seguito.
+\end{enumerate}
+
+I tag seguono il formato \texttt{v<X>.<Y>.<Z>} (esempio: \texttt{v0.1.0}), dove i tre numeri identificano rispettivamente la versione \textit{major}, \textit{minor} e \textit{patch}:
+\begin{itemize}
+    \item \texttt{X} (major): resta a \texttt{0} durante lo sviluppo iniziale e viene portato a \texttt{1} (\texttt{v1.0.0}) al raggiungimento del prodotto completo; eventuali incrementi successivi indicano nuove versioni principali o modifiche incompatibili.
+    \item \texttt{Y} (minor): viene incrementato al completamento di ogni milestone o rilascio intermedio rilevante (esempio: da \texttt{v0.1.2} a \texttt{v0.2.0}).
+    \item \texttt{Z} (patch): viene incrementato per piccole aggiunte funzionanti, miglioramenti incrementali o correzioni urgenti integrate su \texttt{main} (esempio: da \texttt{v0.1.0} a \texttt{v0.1.1}).
+\end{itemize}
+A ogni incremento di \texttt{X} o \texttt{Y}, i numeri alla sua destra vengono azzerati.
+
+Dopo il rilascio il branch \texttt{develop} non viene eliminato né ricreato: prosegue il normale lavoro di sviluppo.
+
+\subsection{Correzioni urgenti (hotfix)}
+\label{subsec:hotfix}
+
+Se viene individuato un problema che richiede una correzione immediata su \texttt{main}, si crea un branch \texttt{hotfix/} a partire da \texttt{main}, si apre una Pull Request verso \texttt{main} e, dopo il merge, si riporta la stessa correzione su \texttt{develop} tramite una Pull Request dedicata, così da evitare divergenze tra i due branch. Questo flusso è riservato ai soli casi urgenti.
+
+\subsection{Protezione dei branch}
+\label{subsec:protezione-branch}
+
+Sui branch \texttt{main} e \texttt{develop} sono configurate le seguenti regole:
+\begin{itemize}
+    \item Non sono consentiti \textit{push} diretti: ogni modifica passa da una Pull Request.
+    \item È richiesta almeno un'approvazione da parte di un membro del team diverso dall'autore.
+    \item Le approvazioni già ottenute vengono invalidate quando sono aggiunti nuovi commit alla Pull Request.
+    \item I controlli automatici obbligatori previsti dalle \hyperref[sec:cicd]{procedure di integrazione e rilascio continuo} devono essere superati prima del merge.
+    \item Tutte le conversazioni bloccanti devono essere risolte.
+    \item Non sono consentiti \textit{force push} né l'eliminazione dei branch.
+\end{itemize}
+
+\subsection{Eccezioni}
+
+Eventuali eccezioni al flusso standard devono essere motivate e concordate con il team.
+
+Le eccezioni non devono compromettere la tracciabilità delle modifiche o la stabilità del branch \texttt{main}.
+
+\subsection{Modifiche incrementali}
+
+La presente sezione può essere modificata tramite Pull Request quando emergono esigenze organizzative o tecniche che rendono necessario aggiornare il flusso di lavoro.
+
+\section{Linee guida per i commit}
+\label{sec:commit-codice}
+
+Questa sezione raccoglie le convenzioni da seguire nella creazione dei commit, con l'obiettivo di rendere la cronologia delle modifiche chiara, coerente e facilmente consultabile.
+
+\subsection{Struttura del messaggio}
+
+Ogni commit deve avere un messaggio breve e descrittivo, che riassuma la modifica introdotta, con la struttura:
+
+\texttt{<tipo>: <descrizione>}
+
+La descrizione deve essere concisa, specifica e formulata in modo da identificare chiaramente lo scopo della modifica.
+
+\subsection{Tipologie di commit}
+
+Il tipo identifica la natura principale della modifica. Si adottano le seguenti tipologie:
+\begin{itemize}
+    \item \texttt{feat}: introduzione di una nuova funzionalità.
+    \item \texttt{fix}: correzione di un errore o comportamento anomalo.
+    \item \texttt{refactor}: miglioramento strutturale del codice senza modifiche funzionali.
+    \item \texttt{test}: aggiunta o modifica di test automatici.
+    \item \texttt{style}: modifiche formali che non alterano la logica (formattazione, spazi, punti e virgola).
+    \item \texttt{chore}: attività di manutenzione, gestione delle dipendenze o file di configurazione.
+    \item \texttt{ci}: modifiche ai workflow di integrazione e rilascio continuo (CI/CD).
+    \item \texttt{docs}: aggiunta o modifica della documentazione interna al repository.
+\end{itemize}
+
+Quando una modifica coinvolge più ambiti, scegliere il tipo che rappresenta meglio il suo obiettivo principale.
+
+\subsection{Regole di scrittura}
+
+I messaggi dei commit devono rispettare le seguenti convenzioni:
+\begin{itemize}
+    \item Utilizzare l'italiano, salvo termini tecnici comunemente adottati in inglese.
+    \item Iniziare la descrizione con una lettera minuscola.
+    \item Utilizzare una forma verbale coerente e diretta, preferibilmente al participio passato.
+    \item Non terminare il messaggio con un punto.
+    \item Evitare descrizioni generiche come \texttt{aggiornamenti}, \texttt{modifiche varie} o \texttt{fix}.
+    \item Evitare di includere dettagli non necessari o informazioni già ricavabili dal contesto.
+\end{itemize}
+
+È preferibile che ogni commit rappresenti una modifica logicamente coerente e circoscritta.
+
+\subsection{Riferimento alle issue}
+
+Quando il commit è associato a un'issue, si deve includere il riferimento nel messaggio, ad esempio:
+
+\texttt{feat: aggiunto il parser dei messaggi in ingresso (\#24)}
+
+Quando una Pull Request risolve completamente un'issue, è possibile chiuderla automaticamente inserendo nella sua descrizione una \textit{keyword} riconosciuta da GitHub, come \texttt{Closes}, seguita dall'identificativo dell'issue (ad esempio \texttt{Closes \#46}).
+
+\subsection{Esempi}
+
+Esempi di messaggi conformi alle convenzioni:
+\begin{itemize}
+    \item \texttt{feat: aggiunta la validazione dei dati del dispositivo (\#12)}
+    \item \texttt{fix: corretto il calcolo del timeout di connessione (\#18)}
+    \item \texttt{ci: aggiunto il workflow di esecuzione dei test unitari (\#32)}
+\end{itemize}
+
+Esempi di messaggi da evitare:
+\begin{itemize}
+    \item \texttt{aggiornamenti vari}
+    \item \texttt{fix}
+    \item \texttt{Feat: Add parser.}
+\end{itemize}
+
+\subsection{Coerenza con il flusso di lavoro}
+
+I commit devono essere creati sul branch dedicato all'attività, seguendo la \hyperref[sec:branching-codice]{strategia di branching}. Prima di aprire una Pull Request, l'autore deve verificare che i commit siano comprensibili e coerenti con le modifiche proposte; quando necessario, possono essere riorganizzati prima dell'integrazione.
+
+\subsection{Modifiche incrementali}
+
+La presente sezione può essere aggiornata tramite Pull Request in caso di adozione di nuove tipologie di commit.
+
+\section{Convenzioni di denominazione e formati standard}
+\label{sec:convenzioni-denominazione}
+
+\section{Standard di codifica e qualità}
+\label{sec:standard-codifica}
+
+\section{Testing e verifica}
+\label{sec:testing}
+
+\section{Integrazione e rilascio continuo (CI/CD)}
+\label{sec:cicd}
+
+\section{Monitoraggio delle ore}
+\label{sec:monitoraggio-ore}
+
+Le ore di lavoro svolte sul codice vengono rendicontate su GitHub Projects, nella vista dedicata \texttt{Rendicontazione ore}, secondo le stesse convenzioni adottate dal team per le altre attività di progetto. Ogni componente è tenuto a registrare le proprie ore al completamento dell'issue associata.
+
+\subsection{Registrazione dei dati su GitHub Projects}
+
+Ogni issue completata deve avere valorizzati i seguenti campi:
+\begin{itemize}
+    \item \textbf{Assegnatario}: il membro o i membri che hanno svolto l'attività (in presenza di più assegnatari, le ore vengono ripartite equamente).
+    \item \textbf{Sprint}: iterazione di appartenenza sul campo \texttt{Sprint} della board.
+    \item \textbf{Ore produttive}: quantità di ore effettivamente impiegate nello \textit{sprint} indicato.
+    \item \textbf{Stato di completamento}: impostato su \texttt{Done} (oppure issue chiusa).
+\end{itemize}
+
+Ogni issue deve inoltre riportare esattamente una label che identifichi il ruolo ricoperto: \texttt{representative}, \texttt{administration}, \texttt{analysis}, \texttt{design}, \texttt{development} o \texttt{verification}. Per le attività di scrittura del codice si utilizza di norma \texttt{development}; per i test e le revisioni \texttt{verification}. L'assenza o la presenza di più label di ruolo sulla stessa issue compromette la corretta imputazione delle ore.
+
+\subsection{Attività distribuite su più sprint}
+
+Quando un'attività si protrae su più sprint, l'issue su GitHub rimane unica per non frammentare branch, Pull Request e tracciabilità tecnica:
+\begin{itemize}
+    \item Per ciascuno sprint precedente a quello di completamento, le ore svolte vengono registrate creando un'issue in stato \textit{draft} nella vista \texttt{Rendicontazione ore}, indicando nel titolo il riferimento all'issue reale.
+    \item Alla chiusura dell'issue reale vengono indicate su di essa esclusivamente le ore residue dell'ultimo sprint, insieme al campo \texttt{Sprint} e alla label di ruolo.
+\end{itemize}
+
+\subsection{Issue in stato draft e verifiche di Pull Request}
+
+Poiché le draft issue non supportano le label di repository, per le attività registrate in questa forma (sprint intermedi di attività multi-sprint e verifiche di Pull Request) valgono queste regole:
+\begin{itemize}
+    \item Valorizzare \textbf{Assegnatario}, \textbf{Sprint}, \textbf{Ore produttive} e lo stato \texttt{Done}.
+    \item Indicare il ruolo nel titolo, tra parentesi quadre o tonde, con il nome in italiano (\texttt{[Responsabile]}, \texttt{[Amministratore]}, \texttt{[Analista]}, \texttt{[Progettista]}, \texttt{[Programmatore]}, \texttt{[Verificatore]}). Esempi: \texttt{[Programmatore] Issue \#100 Sprint 2}, \texttt{[Verificatore] Verifica PR \#140}.
+\end{itemize}
+
+\subsection{Modifiche incrementali}
+
+La presente sezione deve essere aggiornata quando cambiano i campi tracciati su GitHub Projects o le convenzioni sulle issue in stato draft.
+
+\section{Policy di revisione}
+\label{sec:policy-di-revisione}
+
+\section{Definition of Done per il codice}
+\label{sec:dod-codice}
+
+\end{document}
