@@ -453,7 +453,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 % AREA 4 -- CONTROLLO E COMANDO DEI DISPOSITIVI (SCRITTURA)
 % ==============================================================================
 
-\UC{modifica-stato}{Modifica dello stato di un dispositivo}
+    \UC{modifica-stato}{Modifica dello stato di un dispositivo}
 
 \begin{figure}[H]
     \centering
@@ -467,34 +467,36 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucfield{Attori secondari}{Cloud Vimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno dispone di una sessione MCP valida;
-        \item L'utente ha selezionato un impianto.
+        \item Il servizio AI esterno dispone di una sessione MCP valida.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
         \item Il cloud Vimar ha modificato lo stato del dispositivo;
         \item Il servizio AI esterno ha ricevuto la conferma della modifica dello stato del dispositivo.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede l'esecuzione di un comando di scrittura su un dispositivo dell'impianto selezionato.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede l'esecuzione di un comando di scrittura su un dispositivo di un impianto.}
     \begin{ucmain}
-        \item \label{modifica-stato:main-1} Il servizio AI esterno invia al sistema i riferimenti all'insieme di funzionalità di interesse e il comando da eseguire;
-        \item \label{modifica-stato:main-2} Il sistema verifica l'esistenza dell'ambiente, dell'insieme di funzionalità e la compatibilità del comando richiesto;
-        \item \label{modifica-stato:main-3} Il sistema invia la richiesta di scrittura al cloud Vimar;
+        \item \label{modifica-stato:main-1} Il servizio AI esterno invia al sistema i riferimenti all'impianto, all'ambiente, alla funzionalità e all'attributo di interesse, oltre al comando da eseguire;
+        \item \label{modifica-stato:main-2} Il sistema verifica l'esistenza dell'impianto, dell'ambiente, della funzionalità e dell'attributo di interesse, oltre alla compatibilità del comando da eseguire;
+        \item \label{modifica-stato:main-3} Il sistema invia la richiesta dell'esecuzione del comando al cloud Vimar;
         \item \label{modifica-stato:main-4} Il cloud Vimar applica il comando sul dispositivo fisico e restituisce al sistema la conferma di avvenuta modifica;
         \item \label{modifica-stato:main-5} Il sistema restituisce al servizio AI esterno la conferma di avvenuta modifica.
     \end{ucmain}
+    \ucsection{Scenari alternativi}
+    \begin{ucalt}{modifica-stato:main-1}
+        \item \label{modifica-stato:alt-1} Se non è stato selezionato un impianto, il servizio AI esterno ne richiede la selezione (\ucref{selezione-impianto}); una volta impostato l'impianto attivo, il flusso riprende dal passo 2.
+    \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{modifica-stato:main-1}
-        \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante});
-        \item Nessun impianto attivo selezionato (\uceref{errore-impianto-non-disponibile}).
+        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante});
     \end{ucerr}
     \begin{ucerr}{modifica-stato:main-2}
-        \item Ambiente indicato non trovato nell'impianto (\uceref{errore-ambiente-non-trovato});
-        \item Funzione o dispositivo non presenti nell'impianto o nell'ambiente indicato (\uceref{errore-dispositivo-non-disponibile});
-        \item Valore o parametro di comando fuori intervallo o non supportato (\uceref{errore-parametro-non-valido}).
+        \item Ambiente non trovato nell'impianto (\uceref{errore-ambiente-non-trovato});
+        \item Funzionalità non trovata nell'impianto o nell'ambiente (\uceref{errore-dispositivo-non-disponibile});
+        \item Parametro di comando non valido o valore non ammesso (\uceref{errore-parametro-non-valido});
     \end{ucerr}
     \begin{ucerr}{modifica-stato:main-3}
-        \item Errore di comunicazione o mancata esecuzione sul dispositivo (\uceref{errore-comunicazione-esecuzione}).
+        \item Errore di comunicazione con il cloud Vimar o mancata esecuzione del comando sul dispositivo (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -503,7 +505,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 \begin{figure}[H]
     \centering
     % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/comando-multiplo.png}
-    \caption{Diagramma dei casi d'uso: \ucref{comando-multiplo}, \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo-sequenza-eterogenea}}
+    \caption{Diagramma dei casi d'uso: \ucref{comando-multiplo}}
     \label{fig:comando-multiplo}
 \end{figure}
 
@@ -513,125 +515,38 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida;
-        \item È stato selezionato un impianto attivo, oppure gli impianti target sono indicati esplicitamente nella richiesta.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item I comandi sono stati eseguiti su tutti i dispositivi target;
-        \item Il servizio AI esterno riceve un riepilogo strutturato delle operazioni completate.
+        \item Il cloud Vimar ha modificato lo stato dei dispositivi coinvolti;
+        \item Il servizio AI esterno ha ricevuto la conferma delle modifiche dello stato dei dispositivi coinvolti.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede di modificare contemporaneamente lo stato di più dispositivi appartenenti allo stesso ambiente, all'intero impianto o a più impianti.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede l'esecuzione simultanea di uno o più comandi di scrittura su più dispositivi dello stesso ambiente, dell'intero impianto o di più impianti.}
     \begin{ucmain}
-        \item \label{comando-multiplo:main-1} Il servizio AI esterno invia al sistema una richiesta di comando multiplo (es. tutti i dispositivi di una categoria in un ambiente o nell'intero impianto);
-        \item \label{comando-multiplo:main-2} Il sistema individua l'insieme dei dispositivi e degli attributi coinvolti e valida la richiesta;
-        \item \label{comando-multiplo:main-3} Il sistema invia le operazioni di scrittura al cloud Vimar;
-        \item \label{comando-multiplo:main-4} Il cloud Vimar esegue i comandi e restituisce gli esiti;
-        \item \label{comando-multiplo:main-5} Il sistema aggrega gli esiti e restituisce al servizio AI esterno la conferma completa dell'esecuzione.
+        \item \label{comando-multiplo:main-1} Il servizio AI esterno invia al sistema i riferimenti agli impianti, agli ambienti, agli insiemi di funzionalità e agli attributi di interesse, oltre ai comandi da eseguire;
+        \item \label{comando-multiplo:main-2} Il sistema verifica l'esistenza degli impianti, degli ambienti, degli insiemi di funzionalità e degli attributi di interesse, oltre alla compatibilità dei comandi da eseguire;
+        \item \label{comando-multiplo:main-3} Il sistema invia la richiesta dell'esecuzione dei comandi al cloud Vimar;
+        \item \label{comando-multiplo:main-4} Il cloud Vimar applica i comandi sui dispositivi fisici e restituisce al sistema le conferme delle modifiche avvenute;
+        \item \label{comando-multiplo:main-5} Il sistema aggrega le conferme e restituisce al servizio AI esterno la conferma delle modifiche avvenute.
     \end{ucmain}
     \ucsection{Scenari alternativi}
     \begin{ucalt}{comando-multiplo:main-1}
-        \item \label{comando-multiplo:alt-1} Il servizio AI esterno richiede l'esecuzione dello stesso comando su più impianti contemporaneamente (\ucref{comando-multiplo-multi-impianto});
-        \item \label{comando-multiplo:alt-2} Il servizio AI esterno richiede l'esecuzione coordinata di una sequenza eterogenea di comandi su dispositivi di tipologie diverse (\ucref{comando-multiplo-sequenza-eterogenea}).
+        \item \label{comando-multiplo:alt-1} Il servizio AI esterno richiede l'esecuzione dello stesso comando su più impianti contemporaneamente;
+        \item \label{comando-multiplo:alt-2} Il servizio AI esterno richiede l'esecuzione coordinata di una sequenza eterogenea di comandi su dispositivi di tipologie diverse;
+        \item \label{comando-multiplo:alt-3} Se la richiesta non specifica gli impianti da coinvolgere e non è stato selezionato alcun impianto, il servizio AI esterno richiede la selezione degli impianti da coinvolgere (\ucref{selezione-impianto}); una volta impostato l'insieme degli impianti attivi, il flusso riprende dal passo 2.
     \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{comando-multiplo:main-1}
-        \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante});
-        \item Impianto non selezionato (\uceref{errore-impianto-non-disponibile}).
+        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante}). 
     \end{ucerr}
     \begin{ucerr}{comando-multiplo:main-2}
-        \item Ambiente specificato non trovato (\uceref{errore-ambiente-non-trovato});
-        \item Nessun dispositivo compatibile trovato per il comando richiesto (\uceref{errore-dispositivo-non-disponibile});
-        \item Parametro non valido in uno dei comandi (\uceref{errore-parametro-non-valido}).
+        \item Uno o più impianti coinvolti non esistono o non sono associati all'account (\uceref{errore-impianto-non-disponibile});
+        \item Uno o più ambienti non sono trovati negli impianti coinvolti (\uceref{errore-ambiente-non-trovato});
+        \item Una o più funzionalità non sono trovate negli impianti o negli ambienti coinvolti (\uceref{errore-dispositivo-non-disponibile});
+        \item Uno o più parametri di comando non sono validi o contengono valori non ammessi (\uceref{errore-parametro-non-valido});
     \end{ucerr}
     \begin{ucerr}{comando-multiplo:main-3}
-        \item Errore di comunicazione o fallimento (totale o parziale) nell'esecuzione dei comandi (\uceref{errore-comunicazione-esecuzione}).
-    \end{ucerr}
-\end{uc}
-
-\UC{comando-multiplo-multi-impianto}{Esecuzione di un comando multiplo su più impianti}
-
-\begin{figure}[H]
-    \centering
-    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/comando-multiplo-multi-impianto.png}
-    \caption{Diagramma dei casi d'uso: \ucref{comando-multiplo-multi-impianto}, \ucref{comando-multiplo}}
-    \label{fig:comando-multiplo-multi-impianto}
-\end{figure}
-
-\begin{uc}
-    \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucfield{Attori secondari}{Cloud Vimar.}
-    \ucsection{Precondizioni}
-    \begin{uclist}
-        \item Il servizio AI esterno dispone di una sessione MCP valida;
-        \item L'account dispone di più impianti associati.
-    \end{uclist}
-    \ucsection{Postcondizioni}
-    \begin{uclist}
-        \item Il comando è stato applicato su ciascuno degli impianti target validati;
-        \item Il servizio AI esterno riceve il riepilogo degli esiti suddiviso per impianto.
-    \end{uclist}
-    \ucfield{Evento scatenante}{Durante \ucref{comando-multiplo}, il servizio AI esterno specifica esplicitamente più impianti appartenenti all'account dell'utente come target del comando.}
-    \begin{ucmain}
-        \item \label{comando-multiplo-multi-impianto:main-1} Il servizio AI esterno invia al sistema l'elenco degli impianti target e il comando da applicare;
-        \item \label{comando-multiplo-multi-impianto:main-2} Il sistema verifica che tutti gli impianti indicati appartengano all'account autorizzato e individua i dispositivi coinvolti in ciascun impianto;
-        \item \label{comando-multiplo-multi-impianto:main-3} Il sistema invia le operazioni di scrittura al cloud Vimar per ciascun impianto;
-        \item \label{comando-multiplo-multi-impianto:main-4} Il cloud Vimar esegue i comandi e restituisce gli esiti per ogni impianto;
-        \item \label{comando-multiplo-multi-impianto:main-5} Il sistema aggrega i risultati e restituisce al servizio AI esterno il riepilogo strutturato per impianto.
-    \end{ucmain}
-    \ucfield{Scenari alternativi}{Nessuno.}
-    \ucsection{Scenari di errore}
-    \begin{ucerr}{comando-multiplo-multi-impianto:main-1}
-        \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante}).
-    \end{ucerr}
-    \begin{ucerr}{comando-multiplo-multi-impianto:main-2}
-        \item Uno o più impianti indicati non esistono o non sono associati all'account (\uceref{errore-impianto-non-disponibile});
-        \item Nessun dispositivo compatibile trovato (\uceref{errore-dispositivo-non-disponibile});
-        \item Parametro di comando non valido (\uceref{errore-parametro-non-valido}).
-    \end{ucerr}
-    \begin{ucerr}{comando-multiplo-multi-impianto:main-3}
-        \item Errore di comunicazione o fallimento totale/parziale su uno o più impianti (\uceref{errore-comunicazione-esecuzione}).
-    \end{ucerr}
-\end{uc}
-
-\UC{comando-multiplo-sequenza-eterogenea}{Esecuzione di una sequenza eterogenea di comandi}
-
-\begin{figure}[H]
-    \centering
-    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/comando-multiplo-sequenza-eterogenea.png}
-    \caption{Diagramma dei casi d'uso: \ucref{comando-multiplo-sequenza-eterogenea}, \ucref{comando-multiplo}}
-    \label{fig:comando-multiplo-sequenza-eterogenea}
-\end{figure}
-
-\begin{uc}
-    \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucfield{Attori secondari}{Cloud Vimar.}
-    \ucsection{Precondizioni}
-    \begin{uclist}
-        \item Il servizio AI esterno dispone di una sessione MCP valida;
-        \item È stato selezionato un impianto attivo.
-    \end{uclist}
-    \ucsection{Postcondizioni}
-    \begin{uclist}
-        \item Tutte le azioni eterogenee della sequenza sono state eseguite sui rispettivi dispositivi;
-        \item Il servizio AI esterno riceve il riepilogo complessivo dell'esecuzione.
-    \end{uclist}
-    \ucfield{Evento scatenante}{Durante \ucref{comando-multiplo}, il servizio AI esterno invia un insieme coordinato di azioni su dispositivi di tipologie diverse (es. luci, tapparelle e termostato per realizzare uno scenario composto).}
-    \begin{ucmain}
-        \item \label{comando-multiplo-sequenza-eterogenea:main-1} Il servizio AI esterno invia al sistema la sequenza ordinata di azioni eterogenee specificando per ciascuna il dispositivo target e il relativo comando;
-        \item \label{comando-multiplo-sequenza-eterogenea:main-2} Il sistema valida ogni azione della sequenza verificando ambienti, dispositivi e intervalli ammessi dai rispettivi datapoint;
-        \item \label{comando-multiplo-sequenza-eterogenea:main-3} Il sistema invia le richieste di scrittura al cloud Vimar;
-        \item \label{comando-multiplo-sequenza-eterogenea:main-4} Il cloud Vimar esegue i comandi e restituisce i singoli esiti;
-        \item \label{comando-multiplo-sequenza-eterogenea:main-5} Il sistema compone e restituisce al servizio AI esterno il riepilogo complessivo della sequenza.
-    \end{ucmain}
-    \ucfield{Scenari alternativi}{Nessuno.}
-    \ucsection{Scenari di errore}
-    \begin{ucerr}{comando-multiplo-sequenza-eterogenea:main-2}
-        \item Ambiente indicato in una delle azioni non trovato (\uceref{errore-ambiente-non-trovato});
-        \item Dispositivo o funzione non presenti in una delle azioni (\uceref{errore-dispositivo-non-disponibile});
-        \item Parametro o valore non valido in una delle azioni (\uceref{errore-parametro-non-valido}).
-    \end{ucerr}
-    \begin{ucerr}{comando-multiplo-sequenza-eterogenea:main-3}
-        \item Errore di comunicazione o fallimento totale/parziale durante l'esecuzione della sequenza (\uceref{errore-comunicazione-esecuzione}).
+        \item Errore di comunicazione con il cloud Vimar o mancata esecuzione totale o parziale dei comandi sui dispositivi (\uceref{errore-comunicazione-esecuzione}). 
     \end{ucerr}
 \end{uc}
 
@@ -654,7 +569,6 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida;
-        \item È stato selezionato un impianto attivo;
         \item Il dispositivo dispone di serie storiche.
     \end{uclist}
     \ucsection{Postcondizioni}
@@ -669,13 +583,15 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
         \item \label{consultazione-storico:main-4} Il sistema organizza i dati in ordine cronologico e li restituisce in formato strutturato al servizio AI esterno.
     \end{ucmain}
     \ucsection{Scenari alternativi}
+    \begin{ucalt}{consultazione-storico:main-1}
+        \item \label{consultazione-storico:alt-2} Se non è stato selezionato un impianto attivo, il servizio AI esterno ne richiede la selezione (\ucref{selezione-impianto}); una volta impostato l'impianto attivo, il flusso riprende dal passo 2.
+    \end{ucalt}
     \begin{ucalt}{consultazione-storico:main-3}
         \item \label{consultazione-storico:alt-1} \textbf{Nessun evento o variazione nel periodo:} se nell'intervallo richiesto non risultano cambiamenti di stato o eventi, il sistema restituisce una serie vuota valida con l'indicazione del periodo interrogato.
     \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{consultazione-storico:main-1}
-        \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante});
-        \item Nessun impianto attivo selezionato (\uceref{errore-impianto-non-disponibile}).
+        \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante}).
     \end{ucerr}
     \begin{ucerr}{consultazione-storico:main-2}
         \item Ambiente non trovato (\uceref{errore-ambiente-non-trovato});
@@ -702,7 +618,6 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida;
-        \item È stato selezionato un impianto attivo;
         \item Esistono dati storici per la grandezza richiesta.
     \end{uclist}
     \ucsection{Postcondizioni}
@@ -716,11 +631,13 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
         \item \label{aggregazioni-storico:main-3} Il sistema applica gli eventuali filtri temporali e calcola l'aggregazione richiesta;
         \item \label{aggregazioni-storico:main-4} Il sistema restituisce al servizio AI esterno il risultato calcolato e i metadati del periodo analizzato.
     \end{ucmain}
-    \ucfield{Scenari alternativi}{Nessuno.}
+    \ucsection{Scenari alternativi}
+    \begin{ucalt}{aggregazioni-storico:main-1}
+        \item \label{aggregazioni-storico:alt-1} Se non è stato selezionato un impianto attivo, il servizio AI esterno ne richiede la selezione (\ucref{selezione-impianto}); una volta impostato l'impianto attivo, il flusso riprende dal passo 2.
+    \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{aggregazioni-storico:main-1}
         \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante});
-        \item Nessun impianto attivo selezionato (\uceref{errore-impianto-non-disponibile});
         \item Parametri di intervallo o operazione non validi (\uceref{errore-parametro-non-valido}).
     \end{ucerr}
     \begin{ucerr}{aggregazioni-storico:main-2}
@@ -748,7 +665,6 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida;
-        \item È stato selezionato un impianto attivo.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
@@ -762,11 +678,13 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
         \item \label{registrazione-sottoscrizione-eventi:main-3} Il sistema registra la sottoscrizione in modalità push verso il cloud Vimar e salva la regola di notifica;
         \item \label{registrazione-sottoscrizione-eventi:main-4} Il sistema conferma al servizio AI esterno l'avvenuta attivazione della sottoscrizione.
     \end{ucmain}
-    \ucfield{Scenari alternativi}{Nessuno.}
+    \ucsection{Scenari alternativi}
+    \begin{ucalt}{registrazione-sottoscrizione-eventi:main-1}
+        \item \label{registrazione-sottoscrizione-eventi:alt-1} Se non è stato selezionato un impianto attivo, il servizio AI esterno ne richiede la selezione (\ucref{selezione-impianto}); una volta impostato l'impianto attivo, il flusso riprende dal passo 2.
+    \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{registrazione-sottoscrizione-eventi:main-1}
         \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante});
-        \item Nessun impianto attivo selezionato (\uceref{errore-impianto-non-disponibile});
         \item Condizione di trigger non valida per il dispositivo (\uceref{errore-parametro-non-valido}).
     \end{ucerr}
     \begin{ucerr}{registrazione-sottoscrizione-eventi:main-2}
@@ -824,7 +742,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 \begin{figure}[H]
     \centering
     % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/interazione-client-mcp-dedicato.png}
-    \caption{Diagramma dei casi d'uso: \ucref{interazione-client-mcp-dedicato}, \ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{interazione-client-mcp-cli-tui}, \ucref{interazione-client-mcp-vscode}}
+    \caption{Diagramma dei casi d'uso: \ucref{interazione-client-mcp-dedicato}, \ucref{modifica-stato}, \ucref{comando-multiplo}}
     \label{fig:interazione-client-mcp-dedicato}
 \end{figure}
 
@@ -847,14 +765,14 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \begin{ucmain}
         \item \label{interazione-client-mcp-dedicato:main-1} L'utente avvia il Client MCP dedicato e stabilisce la connessione al Server MCP del sistema;
         \item \label{interazione-client-mcp-dedicato:main-2} Se la sessione non è autenticata, l'utente completa l'autenticazione con il proprio account tramite autenticazione MyVimar;
-        \item \label{interazione-client-mcp-dedicato:main-3} L'utente richiede l'elenco degli impianti e seleziona l'impianto su cui operare;
+        \item \label{interazione-client-mcp-dedicato:main-3} L'utente richiede l'elenco degli impianti e seleziona l'impianto su cui operare (\ucref{selezione-impianto});
         \item \label{interazione-client-mcp-dedicato:main-4} L'utente invoca una delle operazioni disponibili sull'impianto (verifica connessione, struttura, lettura stati, comando singolo o multiplo: \ucref{modifica-stato}, \ucref{comando-multiplo});
         \item \label{interazione-client-mcp-dedicato:main-5} Il Client MCP dedicato invia la richiesta al Server MCP del sistema, riceve la risposta strutturata e la mostra all'utente.
     \end{ucmain}
     \ucsection{Scenari alternativi}
     \begin{ucalt}{interazione-client-mcp-dedicato:main-4}
-        \item \label{interazione-client-mcp-dedicato:alt-1} L'utente interagisce tramite interfaccia a riga di comando (CLI) o interfaccia testuale interattiva (TUI) (\ucref{interazione-client-mcp-cli-tui});
-        \item \label{interazione-client-mcp-dedicato:alt-2} L'utente interagisce tramite estensione integrata nell'editor VSCode (\ucref{interazione-client-mcp-vscode}).
+        \item \label{interazione-client-mcp-dedicato:alt-1} L'utente interagisce tramite harness o esecuzione dei tool da riga di comando (CLI) o interfaccia testuale interattiva (TUI);
+        \item \label{interazione-client-mcp-dedicato:alt-2} L'utente interagisce tramite estensione integrata nell'editor VSCode.
     \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{interazione-client-mcp-dedicato:main-1}
@@ -872,77 +790,6 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \end{ucerr}
 \end{uc}
 
-\UC{interazione-client-mcp-cli-tui}{Interazione tramite interfaccia CLI o TUI \textit{(Opzionale)}}
-
-\begin{figure}[H]
-    \centering
-    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/interazione-client-mcp-cli-tui.png}
-    \caption{Diagramma dei casi d'uso: \ucref{interazione-client-mcp-cli-tui}, \ucref{interazione-client-mcp-dedicato}}
-    \label{fig:interazione-client-mcp-cli-tui}
-\end{figure}
-
-\begin{uc}
-    \ucfield{Attore primario}{Utente.}
-    \ucfield{Attori secondari}{Cloud Vimar.}
-    \ucsection{Precondizioni}
-    \begin{uclist}
-        \item Il Server MCP del sistema è attivo e raggiungibile;
-        \item La sessione è autenticata ed è stato selezionato un impianto attivo.
-    \end{uclist}
-    \ucsection{Postcondizioni}
-    \begin{uclist}
-        \item L'operazione invocata da terminale è stata eseguita e l'esito viene visualizzato nell'interfaccia CLI o TUI.
-    \end{uclist}
-    \ucfield{Evento scatenante}{Durante \ucref{interazione-client-mcp-dedicato}, l'utente sceglie di operare tramite comandi da riga di comando (CLI) o tramite interfaccia testuale interattiva (TUI).}
-    \begin{ucmain}
-        \item \label{interazione-client-mcp-cli-tui:main-1} L'utente inserisce un comando da riga di comando o seleziona un'operazione dai menu dell'interfaccia TUI;
-        \item \label{interazione-client-mcp-cli-tui:main-2} Il client CLI/TUI traduce l'input dell'utente nella corrispondente chiamata MCP verso il Server MCP del sistema;
-        \item \label{interazione-client-mcp-cli-tui:main-3} Il client riceve la risposta strutturata dal sistema e la formatta per la visualizzazione su terminale.
-    \end{ucmain}
-    \ucfield{Scenari alternativi}{Nessuno.}
-    \ucsection{Scenari di errore}
-    \begin{ucerr}{interazione-client-mcp-cli-tui:main-1}
-        \item Sintassi del comando o parametri inseriti non validi (\uceref{errore-parametro-non-valido}).
-    \end{ucerr}
-    \begin{ucerr}{interazione-client-mcp-cli-tui:main-2}
-        \item Errore di comunicazione con il Server MCP del sistema (\uceref{errore-comunicazione-esecuzione}).
-    \end{ucerr}
-\end{uc}
-
-\UC{interazione-client-mcp-vscode}{Interazione tramite estensione VSCode \textit{(Opzionale)}}
-
-\begin{figure}[H]
-    \centering
-    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/interazione-client-mcp-vscode.png}
-    \caption{Diagramma dei casi d'uso: \ucref{interazione-client-mcp-vscode}, \ucref{interazione-client-mcp-dedicato}}
-    \label{fig:interazione-client-mcp-vscode}
-\end{figure}
-
-\begin{uc}
-    \ucfield{Attore primario}{Utente.}
-    \ucfield{Attori secondari}{Cloud Vimar.}
-    \ucsection{Precondizioni}
-    \begin{uclist}
-        \item L'estensione VSCode dedicata è installata e configurata per comunicare con il Server MCP del sistema;
-        \item La sessione è autenticata ed è stato selezionato un impianto attivo.
-    \end{uclist}
-    \ucsection{Postcondizioni}
-    \begin{uclist}
-        \item L'operazione richiesta è stata eseguita e il risultato è mostrato all'interno dell'editor VSCode.
-    \end{uclist}
-    \ucfield{Evento scatenante}{Durante \ucref{interazione-client-mcp-dedicato}, l'utente invoca un'operazione sull'impianto tramite i comandi o i pannelli integrati nell'estensione VSCode.}
-    \begin{ucmain}
-        \item \label{interazione-client-mcp-vscode:main-1} L'utente richiama un comando dalla Command Palette o dall'interfaccia dell'estensione VSCode;
-        \item \label{interazione-client-mcp-vscode:main-2} L'estensione inoltra la richiesta al Server MCP del sistema;
-        \item \label{interazione-client-mcp-vscode:main-3} L'estensione riceve la risposta strutturata e aggiorna la vista o mostra la notifica nell'editor.
-    \end{ucmain}
-    \ucfield{Scenari alternativi}{Nessuno.}
-    \ucsection{Scenari di errore}
-    \begin{ucerr}{interazione-client-mcp-vscode:main-2}
-        \item Errore di comunicazione con il Server MCP del sistema (\uceref{errore-comunicazione-esecuzione}).
-    \end{ucerr}
-\end{uc}
-
 % ==============================================================================
 % CATALOGO DEGLI SCENARI DI ERRORE (UCE1 -- UCE7)
 % ==============================================================================
@@ -951,36 +798,43 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 
 \UCE{errore-autenticazione-mancante}{Segnalazione autenticazione mancante o scaduta}
 \begin{uc}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}, \ucref{interazione-client-mcp-dedicato}.}
     \ucfield{Gestione}{Il sistema rileva l'assenza o la scadenza del token di autorizzazione, interrompe l'esecuzione dell'operazione richiesta senza modificare lo stato dell'impianto e restituisce al chiamante un errore strutturato con le indicazioni per eseguire nuovamente l'autenticazione tramite MyVimar.}
 \end{uc}
 
 \UCE{errore-autenticazione-fallita}{Segnalazione autenticazione o autorizzazione fallita}
 \begin{uc}
+    \ucfield{Richiamato da}{\ucref{interazione-client-mcp-dedicato}.}
     \ucfield{Gestione}{A fronte di credenziali errate, permessi negati o errore restituito da MyVimar, il sistema mantiene la sessione nello stato non autenticato e restituisce al chiamante un errore strutturato contenente il motivo del fallimento per consentire un nuovo tentativo.}
 \end{uc}
 
 \UCE{errore-impianto-non-disponibile}{Segnalazione impianto non disponibile o non selezionato}
 \begin{uc}
+    \ucfield{Richiamato da}{\ucref{selezione-impianto}, \ucref{comando-multiplo}, \ucref{interazione-client-mcp-dedicato}.}
     \ucfield{Gestione}{Il sistema rileva l'assenza di un impianto attivo o l'inesistenza dell'impianto richiesto, rifiuta l'operazione senza eseguirla e restituisce al client un errore strutturato allegando, ove disponibili, gli impianti validi associati all'account.}
 \end{uc}
 
 \UCE{errore-ambiente-non-trovato}{Segnalazione ambiente non trovato}
 \begin{uc}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{registrazione-sottoscrizione-eventi}, \ucref{interazione-client-mcp-dedicato}.}
     \ucfield{Gestione}{Il sistema constata l'assenza dell'ambiente indicato nell'impianto attivo, rifiuta l'operazione senza modificare lo stato dell'impianto e restituisce un errore strutturato contenente l'elenco degli ambienti effettivamente disponibili.}
 \end{uc}
 
 \UCE{errore-dispositivo-non-disponibile}{Segnalazione funzione o dispositivo non disponibile}
 \begin{uc}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}, \ucref{interazione-client-mcp-dedicato}.}
     \ucfield{Gestione}{Il sistema rileva l'assenza o l'incompatibilità della funzione o del dispositivo richiesto (es.\ assenza di supporto alle serie storiche), rifiuta l'operazione senza modificare lo stato dell'impianto e restituisce un errore strutturato con l'elenco delle funzioni disponibili nell'ambiente o nell'impianto.}
 \end{uc}
 
 \UCE{errore-parametro-non-valido}{Segnalazione parametro o valore non valido}
 \begin{uc}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}, \ucref{interazione-client-mcp-dedicato}.}
     \ucfield{Gestione}{Il sistema rileva un valore fuori intervallo, un tipo incompatibile, una condizione di trigger non valida o un intervallo temporale malformato, blocca l'esecuzione dell'operazione e restituisce un errore strutturato specificando il parametro contestato e i vincoli ammessi.}
 \end{uc}
 
 \UCE{errore-comunicazione-esecuzione}{Segnalazione errore di comunicazione o mancata esecuzione}
 \begin{uc}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}, \ucref{ricezione-inoltro-notifica-push}, \ucref{interazione-client-mcp-dedicato}.}
     \ucfield{Gestione}{In caso di timeout, irraggiungibilità o errore restituito da un servizio esterno (cloud Vimar, autenticazione MyVimar, Server MCP) o da un dispositivo, il sistema interrompe l'operazione (o registra il fallimento del recapito nel caso di notifiche asincrone) e restituisce al client un errore strutturato con il dettaglio del fallimento e, per i comandi multipli, l'eventuale esito parziale (dispositivi aggiornati e dispositivi falliti).}
 \end{uc}
 
