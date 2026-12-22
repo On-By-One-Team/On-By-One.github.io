@@ -635,7 +635,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 % AREA 6 -- EVENTI E NOTIFICHE PUSH (SUBSCRIPTION)
 % ==============================================================================
 
-\UC{registrazione-notifica}{Registrazione di una notifica su evento di un impianto}
+\UC{registrazione-notifica}{Registrazione di una notifica su aggiornamento di un attributo}
 
 \begin{figure}[H]
     \centering
@@ -653,26 +653,32 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item La sottoscrizione in modalità push verso il cloud Vimar è attiva;
-        \item La regola di monitoraggio è registrata nel sistema.
+        \item Il sistema conserva una regola che associa l'attributo monitorato alla relativa condizione di notifica;
+        \item Il sistema dispone di un monitoraggio attivo presso il cloud Vimar per ricevere gli aggiornamenti dell'attributo;
+        \item Il servizio AI ha ricevuto la conferma dell'attivazione del monitoraggio.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede l'attivazione di un monitoraggio su un dispositivo/attributo per ricevere una notifica al verificarsi di una determinata condizione o variazione di stato.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede al sistema il monitoraggio di un attributo e l'invio di una notifica su un aggiornamento che soddisfa la condizione di notifica.}
     \begin{ucmain}
-        \item \label{registrazione-notifica:main-1} Il servizio AI esterno invia al sistema il riferimento univoco all'attributo da monitorare e la condizione di attivazione;
-        \item \label{registrazione-notifica:main-2} Il sistema verifica l'esistenza dell'attributo e la validità della condizione di attivazione;
-        \item \label{registrazione-notifica:main-3} Il sistema registra la sottoscrizione in modalità push verso il cloud Vimar e salva la regola di notifica;
-        \item \label{registrazione-notifica:main-4} Il sistema conferma al servizio AI esterno l'avvenuta attivazione della sottoscrizione.
+        \item \label{registrazione-notifica:main-1} Il servizio AI esterno invia al sistema il riferimento univoco all'attributo da monitorare e la condizione di notifica;
+        \item \label{registrazione-notifica:main-2} Il sistema verifica che l'attributo esista e che la condizione di notifica sia valida per tale attributo;
+        \item \label{registrazione-notifica:main-3} Il sistema richiede al cloud Vimar di inviare gli aggiornamenti dell'attributo monitorato;
+        \item \label{registrazione-notifica:main-4} Il cloud Vimar attiva l'invio degli aggiornamenti e comunica l'esito al sistema;
+        \item \label{registrazione-notifica:main-5} Il sistema memorizza l'attributo monitorato e la condizione di notifica associata;
+        \item \label{registrazione-notifica:main-6} Il sistema comunica al servizio AI esterno l'avvenuta attivazione del monitoraggio.
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{registrazione-notifica:main-1}
         \item Sessione non autenticata o autorizzazione scaduta (\uceref{errore-autenticazione-mancante});
-        \item Condizione di trigger non valida per il dispositivo (\uceref{errore-parametro-non-valido}).
     \end{ucerr}
     \begin{ucerr}{registrazione-notifica:main-2}
         \item Attributo non trovato o non disponibile (\uceref{errore-dispositivo-non-disponibile});
+        \item Condizione di notifica non valida (\uceref{errore-parametro-non-valido});
     \end{ucerr}
     \begin{ucerr}{registrazione-notifica:main-3}
-        \item Errore nella registrazione della sottoscrizione verso il cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
+        \item Errore nella richiesta di attivazione del monitoraggio presso il cloud Vimar (\uceref{errore-comunicazione-esecuzione});
+    \end{ucerr}
+    \begin{ucerr}{registrazione-notifica:main-5}
+        \item Errore nella memorizzazione dell'attributo monitorato e della condizione di notifica associata (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -694,15 +700,15 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \end{uclist}
     \ucsection{Precondizioni}
     \begin{uclist}
-        \item Esiste almeno una sottoscrizione attiva registrata nel sistema per il dispositivo coinvolto.
+        \item Il sistema contiene almeno una regola di monitoraggio attiva per l'attributo coinvolto.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
         \item L'evento viene riconosciuto, correlato alla regola attiva e inoltrato al servizio AI esterno o all'utente destinatario.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il cloud Vimar invia al sistema una notifica push relativa a una variazione di stato su un dispositivo sottoscritto.}
+    \ucfield{Evento scatenante}{Il cloud Vimar invia al sistema un aggiornamento relativo a un attributo monitorato.}
     \begin{ucmain}
-        \item \label{ricezione-inoltro-notifica-push:main-1} Il cloud Vimar trasmette al sistema la notifica push di cambio stato di un dispositivo;
+        \item \label{ricezione-inoltro-notifica-push:main-1} Il cloud Vimar trasmette al sistema un aggiornamento dell'attributo monitorato;
         \item \label{ricezione-inoltro-notifica-push:main-2} Il sistema verifica se l'evento ricevuto soddisfa una o più regole di monitoraggio attive;
         \item \label{ricezione-inoltro-notifica-push:main-3} Il sistema compone la notifica strutturata con i dettagli dell'evento (impianto, ambiente, dispositivo, nuovo stato, orario) e la inoltra al destinatario configurato.
     \end{ucmain}
@@ -815,7 +821,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 \UCE{errore-comunicazione-esecuzione}{Segnalazione errore di comunicazione o mancata esecuzione}
 \begin{uc}
     \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}, \ucref{ricezione-inoltro-notifica-push}, \ucref{interazione-client-mcp-dedicato}.}
-    \ucfield{Gestione}{In caso di timeout, irraggiungibilità o errore restituito da un servizio esterno (cloud Vimar, autenticazione MyVimar, Server MCP) o da un dispositivo, il sistema interrompe l'operazione (o registra il fallimento del recapito nel caso di notifiche asincrone) e restituisce al client un errore strutturato con il dettaglio del fallimento e, per i comandi multipli, l'eventuale esito parziale (dispositivi aggiornati e dispositivi falliti).}
+    \ucfield{Gestione}{In caso di timeout, irraggiungibilità o errore restituito da un servizio esterno (cloud Vimar, autenticazione MyVimar, Server MCP), da un dispositivo o durante il salvataggio di dati nel proprio archivio, il sistema interrompe l'operazione (o registra il fallimento del recapito nel caso di notifiche asincrone) e restituisce al client un errore strutturato con il dettaglio del fallimento e, per i comandi multipli, l'eventuale esito parziale (dispositivi aggiornati e dispositivi falliti).}
 \end{uc}
 
 \newpage
