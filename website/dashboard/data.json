@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T14:39:34.950114+00:00",
+  "generated_at": "2026-12-21T17:00:33.005395+00:00",
   "is_mock": false,
-  "project_title": "@On-By-One's Dashboard",
+  "project_title": "On-By-One's dashboard",
   "budget": {
     "project_weeks": 20,
     "project_start_date": "2026-11-09",
@@ -300,6 +300,19 @@
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
       "hours": 0.5
+    },
+    {
+      "title": "[Analista] #185 - 1° sprint",
+      "url": null,
+      "issue_number": null,
+      "member_login": "dan3Nuz",
+      "member_name": "Daniele Nuzzaci",
+      "role": "analysis",
+      "sprint": "Sprint 3",
+      "sprint_number": 3,
+      "sprint_start": "2026-12-14",
+      "sprint_duration_days": 7,
+      "hours": 4.0
     },
     {
       "title": "Modifica all'aggiornamento del workflow del cruscotto",
@@ -913,6 +926,19 @@
       "hours": 0.5
     },
     {
+      "title": "Contributo casi d'uso 2 - sprint 2",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/117",
+      "issue_number": 117,
+      "member_login": "alvisegreggio",
+      "member_name": "Alvise Greggio",
+      "role": "analysis",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 2.0
+    },
+    {
       "title": "Contributo casi d'uso 3 - sprint 2",
       "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/118",
       "issue_number": 118,
@@ -924,6 +950,19 @@
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
       "hours": 2.0
+    },
+    {
+      "title": "Organizzazione base del repository",
+      "url": "https://github.com/On-By-One-Team/AURA-PoC/issues/1",
+      "issue_number": 1,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "administration",
+      "sprint": "Sprint 3",
+      "sprint_number": 3,
+      "sprint_start": "2026-12-14",
+      "sprint_duration_days": 7,
+      "hours": 1.0
     },
     {
       "title": "Adattare i documenti al sistema delle descrizioni",
@@ -1379,6 +1418,19 @@
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
       "hours": 0.5
+    },
+    {
+      "title": "Correzione formato date nei documenti già compilati",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/145",
+      "issue_number": 145,
+      "member_login": "dan3Nuz",
+      "member_name": "Daniele Nuzzaci",
+      "role": "administration",
+      "sprint": "Sprint 2",
+      "sprint_number": 2,
+      "sprint_start": "2026-11-23",
+      "sprint_duration_days": 21,
+      "hours": 0.125
     }
   ]
 }
