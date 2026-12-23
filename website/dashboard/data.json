@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T17:00:33.005395+00:00",
+  "generated_at": "2026-12-23T17:39:04.091423+00:00",
   "is_mock": false,
   "project_title": "On-By-One's dashboard",
   "budget": {
@@ -965,6 +965,19 @@
       "hours": 1.0
     },
     {
+      "title": "Aggiornamento cruscotto per lo sprint 3",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/180",
+      "issue_number": 180,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "administration",
+      "sprint": "Sprint 4",
+      "sprint_number": 4,
+      "sprint_start": "2026-12-21",
+      "sprint_duration_days": 7,
+      "hours": 0.5
+    },
+    {
       "title": "Adattare i documenti al sistema delle descrizioni",
       "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/136",
       "issue_number": 136,
@@ -1431,6 +1444,45 @@
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
       "hours": 0.125
+    },
+    {
+      "title": "[Analista] Contributo casi d'uso 1 - sprint 3",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/194",
+      "issue_number": 194,
+      "member_login": "FedeEdu",
+      "member_name": "Federico Temporin",
+      "role": "analysis",
+      "sprint": "Sprint 3",
+      "sprint_number": 3,
+      "sprint_start": "2026-12-14",
+      "sprint_duration_days": 7,
+      "hours": 4.0
+    },
+    {
+      "title": "[Amministratore] Configurazione ruleset e label repository",
+      "url": null,
+      "issue_number": null,
+      "member_login": "fantasiapic",
+      "member_name": "Tommaso Zorzetto",
+      "role": "administration",
+      "sprint": "Sprint 3",
+      "sprint_number": 3,
+      "sprint_start": "2026-12-14",
+      "sprint_duration_days": 7,
+      "hours": 0.5
+    },
+    {
+      "title": "[Verificatore] Verifica PR #193",
+      "url": null,
+      "issue_number": null,
+      "member_login": "fantasiapic",
+      "member_name": "Tommaso Zorzetto",
+      "role": "verification",
+      "sprint": "Sprint 4",
+      "sprint_number": 4,
+      "sprint_start": "2026-12-21",
+      "sprint_duration_days": 7,
+      "hours": 0.25
     }
   ]
 }
