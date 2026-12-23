@@ -8,16 +8,33 @@
 \usepackage{tabularx}               % Per tabelle larghe quanto la pagina
 \usepackage[table]{xcolor}          % Per colorare le celle delle tabelle
 \usepackage[hidelinks]{hyperref}    % Per stile link cliccabili
-\usepackage{lmodern}      % Rende i font scalabili all'infinito
-\usepackage{anyfontsize}  % Permette di usare dimensioni personalizzate
-\usepackage{pgfgantt}   % Per diagramma Gantt
+\usepackage{lmodern}                % Rende i font scalabili all'infinito
+\usepackage{anyfontsize}            % Permette di usare dimensioni personalizzate
+\usepackage{pgfgantt}               % Per diagramma Gantt
 \usepackage{float}
 \usepackage{array}
+\usepackage{fancyhdr}               % Intestazione e piè di pagina
+\usepackage{lastpage}               % "Pagina x di y"
 
-% MACRO %
-\newcommand{\ds}{\textcolor{red}{da scrivere/aggiungere}} %segnaposto per testo mancante, appunto da scrivere
+% --- NUMERAZIONE E INDICE: fino al livello \paragraph (es. 7.2.3.1) ---
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
 
-%tabella ore
+% --- INTESTAZIONE E PIE' DI PAGINA ---
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{On-By-One}}
+\rhead{Piano di Progetto}
+\cfoot{Pagina \thepage\ di \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% --- MACRO ---
+% segnaposto per testo mancante
+\newcommand{\ds}{\textcolor{red}{da scrivere/aggiungere}}
+
+% tabella ore (nome, ore per ruolo, totale)
 \newcommand{\rigaore}[8]{#1 & #2 & #3 & #4 & #5 & #6 & #7 & #8 \\ \hline}
 \newcommand{\tabellaore}[3]{%
 	\begin{table}[H]
@@ -43,15 +60,28 @@
 	\end{table}
 }
 
-%schema comune di un rischio: codice, nome, descrizione, mitigazione, probabilita', impatto
+% contatori rischi, uno per categoria (T, I, O, C, P)
+\newcounter{riskT}
+\newcounter{riskI}
+\newcounter{riskO}
+\newcounter{riskC}
+\newcounter{riskP}
+
+% codice completo, es. \codicerischio{T} -> RT-1 (dopo lo step del contatore)
+\newcommand{\codicerischio}[1]{R#1-\arabic{risk#1}}
+% rimando automatico a un rischio, es. \riskref{RC-1}
+\newcommand{\riskref}[1]{\hyperref[risk:#1]{#1}}
+
+% schema comune di un rischio: categoria, nome, descrizione, mitigazione, probabilità, impatto
 \newcommand{\rischio}[6]{%
-	\subsubsection{#2}\label{risk:#1}
+	\stepcounter{risk#1}%
+	\subsubsection{#2}\label{risk:\codicerischio{#1}}%
 	\begin{center}
 		\arrayrulecolor{gray!50}\renewcommand{\arraystretch}{1.4}
 		\setlength{\arrayrulewidth}{0.8pt}
 		\begin{tabularx}{\textwidth}{|l|X|}
 			\hline
-			\rowcolor{gray!10} \textbf{Codice}   & #1 \\ \hline
+			\rowcolor{gray!10} \textbf{Codice}   & \codicerischio{#1} \\ \hline
 			\textbf{Nome}                        & #2 \\ \hline
 			\textbf{Descrizione}                 & #3 \\ \hline
 			\textbf{Mitigazione}                 & #4 \\ \hline
@@ -62,7 +92,24 @@
 	\end{center}
 }
 
-%macro per il preventivo a finire (paf)
+% tabelle dei macro-periodi e dei costi per sprint (ruolo, ore, costo parziale)
+\newcommand{\rigamp}[3]{#1 & #2 & #3 \\ \hline}
+\newcommand{\tabellamp}[3]{%
+	\begin{table}[H]
+		\centering
+		\renewcommand{\arraystretch}{1.3}
+		\setlength{\arrayrulewidth}{0.8pt}
+		{\arrayrulecolor{gray!50}
+			\begin{tabular}{|l|c|r|}
+				\hline
+				\rowcolor{gray!10} \textbf{Ruolo} & \textbf{Ore} & \textbf{Costo parziale} \\ \hline
+				#3
+		\end{tabular}}
+		\caption{#1}\label{#2}
+	\end{table}
+}
+
+% preventivo a finire (paf)
 \newcommand{\rigapaf}[7]{#1 & #2 & #3 & #4 & #5 & #6 & #7 \\ \hline}
 \newcommand{\tabellapaf}[3]{%
 	\begin{table}[H]
@@ -86,32 +133,32 @@
 		\caption{#1}\label{#2}
 	\end{table}
 }
-% END MACRO %
+% --- FINE MACRO ---
 
 \begin{document}
-	
+
 	% ==============================================================================
-	% FRONTESPIZIO (PAGINA 1)
+	% FRONTESPIZIO
 	% ==============================================================================
 	\begin{titlepage}
 		\centering
 		\vspace*{0.5cm}
-		
+
 		% LOGHI
 		\includegraphics[width=0.45\textwidth]{assets/logo_unipd.jpg}
 		\hfill
 		\includegraphics[width=0.45\textwidth]{assets/logo.png}\par
 		\vspace{0.5cm}
-		
+
 		% NOME DEL GRUPPO
 		{\fontsize{45}{50}\sffamily\selectfont \textbf{On-By-One}\par}
 		\vspace{1cm}
-		
+
 		% TITOLO DEL DOCUMENTO
 		{\huge \bfseries Piano di progetto \par}
-		
+
 		\vspace{1.5cm}
-		
+
 		% MEMBRI DEL GRUPPO
 		{\large
 			\textbf{On-By-One}:\par
@@ -126,40 +173,40 @@
 				Tommaso Zorzetto  & 2148629 \\
 			\end{tabular}
 			\par}
-		
+
 		\vfill
-		
-		% TABELLA INFORMAZIONI DOCUMENTO E DESTINATARI
+
+		% INFORMAZIONI DOCUMENTO E DESTINATARI
 		\begin{table}[h]
 			\centering
 			\arrayrulecolor{gray!50}
 			\renewcommand{\arraystretch}{1.5}
 			\begin{tabularx}{\textwidth}{|c|c|c|X|}
 				\hline
-				\rowcolor{gray!10} \multicolumn{4}{|c|}{\textbf{Informazioni documento}}                                          \\
+				\rowcolor{gray!10} \multicolumn{4}{|c|}{\textbf{Informazioni documento}} \\
 				\hline
 				\rowcolor{gray!10} \textbf{Versione} & \textbf{Data} & \textbf{Stato} & \multicolumn{1}{c|}{\textbf{Destinatari}} \\
 				\hline
-				1.1.0 & 2026-12-12 & Approvato & On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin \newline Vimar S.p.A. \\
+				2.0.0 & 2026-12-23 & Approvato & On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin \\
 				\hline
 			\end{tabularx}
 			\arrayrulecolor{black}
 		\end{table}
-		
+
 		\vspace{0.5cm}
-		
+
 		% CONTATTI
-		{\large Contatti: \href{mailto:onbyone.swe@gmail.com}{onbyone.swe@gmail.com} }
-		
+		{\large Contatti: \href{mailto:onbyone.swe@gmail.com}{onbyone.swe@gmail.com}}
+
 	\end{titlepage}
-	
+
 	\newpage
-	
+
 	% ==============================================================================
-	% REGISTRO DELLE MODIFICHE (PAGINA 2)
+	% REGISTRO DELLE MODIFICHE
 	% ==============================================================================
 	\section*{Registro delle modifiche}
-	
+
 	\vspace{1cm}
 	\begin{center}
 		\arrayrulecolor{gray!50}
@@ -175,7 +222,7 @@
 			\hline
 			- & - & - & Descrizione mancante & - \\
 			\hline
-			1.1.0 & 2026-12-12 & Daniele Nuzzaci & Aggiornamento modello sprint, rotazione ruoli e rendicontazione oraria & Sara Ballardin \\ % change-log-pr: 169
+			2.0.0 & 2026-12-23 & Shuhui Chen & Aggiunta sezione retrospettiva sprint 3 & Simone Giuliano \\ % change-log-pr: 179
 			\hline
 			1.0.0 & 2026-11-23 & Alvise Greggio & Compilate sezioni su rischi e pianificazione, aggiunto attività sprint 1 & Sara Ballardin \\
 			\hline
@@ -186,178 +233,222 @@
 	\end{center}
 	\vfill
 	\newpage
+
 	% ==============================================================================
-	% INDICE (PAGINA 3)
+	% INDICI
 	% ==============================================================================
 	\tableofcontents
 	\newpage
-	
-	
-	% ==============================================================================
+	\listoftables
+	\newpage
+
+	% % ==============================================================================
 	% 1. INTRODUZIONE
 	% ==============================================================================
 	\section{Introduzione}
-	
-	\subsection{Scopo del documento}
-	Descrivere la finalità del Piano di Progetto: pianificare le attività operative, definire la scansione temporale, ripartire le risorse orarie ed economiche tra i ruoli e monitorare l'avanzamento dei lavori per tutta la durata del progetto.
-	
+
+	\subsection{Obiettivi del documento}
+	Il Piano di Progetto ha lo scopo di definire in modo chiaro e strutturato le attività e i compiti necessari alla realizzazione del progetto, stabilendone risorse, modalità operative e tempistiche di sviluppo. Il documento fornisce una visione complessiva e costantemente aggiornata dell'avanzamento del progetto didattico, consentendo al gruppo di pianificare, assegnare e monitorare i compiti definiti all'interno di ogni \textit{sprint}.
+
+	Un aspetto fondamentale del documento è l'analisi dei rischi attesi, accompagnata dalle relative strategie di mitigazione, con l'obiettivo di ridurre l'incertezza e migliorare la capacità del gruppo di affrontare imprevisti tecnologici, organizzativi e personali. Il documento include inoltre il calendario di massima del progetto, la stima dei costi complessivi e l'impegno orario previsto per ogni ruolo, definiti inizialmente nella Dichiarazione degli impegni.
+
+	Poiché il gruppo adotta un approccio di sviluppo \textit{Agile}, al termine di ogni \textit{sprint} vengono aggiornati il consuntivo di periodo, l'analisi dei rischi effettivamente occorsi, il preventivo a finire e il preventivo dello \textit{sprint} successivo, analizzati durante la \textit{sprint retrospective}. Questo processo consente di rivedere costantemente la pianificazione delle attività, migliorare i processi tramite retrospettive periodiche e mantenere una stima realistica del completamento finale.
+
 	\subsection{Scopo del prodotto}
-	Riassumere in breve gli obiettivi del sistema da realizzare, evidenziando il problema che risolve, i destinatari e il valore atteso per la proponente.
-	
+	Il prodotto richiesto dal capitolato C1 -- AURA (AI for Understanding, Reasoning and Automation) è un server \textit{MCP} che consente a servizi di intelligenza artificiale esterni di interagire con gli impianti domotici di Vimar S.p.A. basati su \textit{KNX IoT}. Tramite il proprio client \textit{MCP}, il servizio scopre e utilizza gli strumenti (\textit{tool}) e le risorse del server, che accede agli impianti mediante le \textit{API KNX IoT 3rd Party} previa autenticazione con \textit{account} \textit{MyVimar}.
+
+	Il sistema offre un'interfaccia standard, evitando di sviluppare un'integrazione dedicata per ciascun servizio di intelligenza artificiale. Per la proponente il valore atteso è un punto di accesso riutilizzabile, attraverso cui servizi diversi possano interrogare e gestire gli impianti in modo controllato.
+
 	\subsection{Glossario}
-	Spiegare la convenzione tipografica adottata per evidenziare i termini tecnici, specialistici o ambigui e rimandare al documento esterno di Glossario.
-	
+	Per evitare ambiguità e facilitare la lettura di termini tecnici, acronimi e parole con un significato specifico nel progetto, il gruppo ha redatto un documento interno dedicato chiamato \textbf{\href{https://on-by-one-team.github.io/On-By-One.github.io/docs/pdf/gestionali/glossario.pdf}{Glossario}}, costantemente aggiornato nel corso del progetto didattico.
+
+	Il documento garantisce una comprensione uniforme della documentazione prodotta ai lettori esterni e costituisce un riferimento condiviso per i membri del gruppo. All'interno del testo, i termini la cui definizione è presente nel Glossario sono indicati in \textit{corsivo}.
+
 	\subsection{Riferimenti}
+	Di seguito sono elencati i documenti vincolanti di progetto, le regole interne del gruppo e le fonti informative consultate per la redazione di questo documento.
+
 	\subsubsection{Riferimenti normativi}
-	Elencare i riferimenti vincolanti: regolamento del progetto didattico, Norme di Progetto, capitolato d'appalto e documento di candidatura (dichiarazione degli impegni).
-	
+	\begin{itemize}
+		\item \textbf{Capitolato d'appalto C1 -- AURA} (Vimar S.p.A.): \\
+		\url{https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C1-AURA.pdf} \\
+		Ultimo accesso: 2026-11-23.
+
+		\item \textbf{Dichiarazione degli impegni} v1.0.0 (2026-10-29): ruoli, rotazione, preventivo dei costi e scadenza di consegna.
+
+		\item \textbf{Regolamento del progetto didattico}: \\
+		\url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf} \\
+		Ultimo accesso: 2026-11-23.
+
+		\item \textbf{Norme di progetto} (documento interno del gruppo On-By-One): \\
+		\url{https://on-by-one-team.github.io/On-By-One.github.io/docs/pdf/gestionali/norme-di-progetto/norme-di-progetto-documentazione.pdf} \\
+		Ultimo accesso: 2026-11-23.
+	\end{itemize}
+
 	\subsubsection{Riferimenti informativi}
-	Elencare le fonti consultate per la gestione del progetto: slide del corso, testi su metodologie agili e documentazione tecnica di supporto.
-	
+	\begin{itemize}
+		\item \textbf{Il ciclo di vita del software} (slide del corso di Ingegneria del Software): \\
+		\url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T03.pdf} \\
+		Ultimo accesso: 2026-11-23.
+
+		\item \textbf{Gestione di progetto} (slide del corso di Ingegneria del Software): \\
+		\url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T04.pdf} \\
+		Ultimo accesso: 2026-11-23.
+
+		\item \textbf{Glossario} (documento interno del gruppo On-By-One): \\
+		\url{https://on-by-one-team.github.io/On-By-One.github.io/docs/pdf/gestionali/glossario.pdf} \\
+		Ultimo accesso: 2026-11-23.
+
+		\item Documentazione tecnica fornita da Vimar S.p.A. sulle \textit{API KNX IoT 3rd Party} e sulla specifica \textit{OpenAPI}.
+
+		\item Documentazione ufficiale del \textit{Model Context Protocol} (\textit{MCP}).
+	\end{itemize}
+
+	\subsection{Redazione del documento}
+	Questa sezione descrive le pratiche adottate dal gruppo per la redazione e l'aggiornamento del Piano di Progetto. Il responsabile è la figura incaricata di compilare e aggiornare il documento con cadenza regolare al termine di ogni \textit{sprint}.
+
+	Il \textit{workflow} previsto per ogni \textit{sprint} si articola nei seguenti passaggi:
+	\begin{enumerate}
+		\item durante la \textit{sprint retrospective} del gruppo vengono analizzati i risultati dello \textit{sprint} precedente e pianificate le attività e i compiti futuri;
+		\item il responsabile dello \textit{sprint} compila il consuntivo di periodo e il preventivo a finire sulla base di quanto emerso in riunione, eseguendo le seguenti attività:
+		\begin{itemize}
+			\item descrive i compiti svolti;
+			\item redige la retrospettiva di periodo;
+			\item registra i rischi occorsi analizzandone cause e modalità di gestione;
+			\item aggiorna le risorse impiegate;
+			\item aggiorna ore e \textit{budget} rimanenti.
+		\end{itemize}
+		\item infine, definisce i compiti da svolgere nello \textit{sprint} successivo, individua i rischi attesi e compila il preventivo delle risorse necessarie.
+	\end{enumerate}
+
+	Per rendere più efficiente e meno soggetto a errori questo processo, è stato sviluppato uno \textit{script} in \textit{Go} che, a partire dai campi personalizzati delle \textit{issue} su \textit{GitHub} e dallo \textit{sprint} selezionato, genera automaticamente le tabelle con costi e ore aggiornate. Le parti descrittive e narrative richiedono comunque l'intervento manuale del responsabile. È prassi del gruppo compilare subito dopo la riunione sia il consuntivo e il preventivo a finire dello \textit{sprint} concluso, sia il preventivo dello \textit{sprint} entrante, così da mantenere la pianificazione sempre allineata allo stato reale dei lavori.
+
 	\newpage
-	
+
 	% ==============================================================================
-	% 2. ANALISI DEI RISCHI
+	% 2. ANALISI E MITIGAZIONE DEI RISCHI
 	% ==============================================================================
-	\section{Analisi dei rischi}
-	Per ridurre al minimo ritardi, sforamenti di costo e incomprensioni con la proponente, bisogna saper prevedere cosa potrebbe andare storto, compromettendo il corretto flusso di svolgimento del progetto. Il gruppo gestisce i rischi in quattro semplici passi:
+	\section{Analisi e mitigazione dei rischi}
+	Per ridurre ritardi, sforamenti di costo e incomprensioni con la proponente, il gruppo cerca di prevedere gli eventi che potrebbero compromettere il corretto svolgimento del progetto. I rischi sono gestiti in quattro passi:
 	\begin{enumerate}
 		\item \textbf{Identificazione}: elencazione degli eventi che possono compromettere il progetto;
-		\item \textbf{Analisi}: per ciascuno di questi eventi, stima della probabilità di occorrenza e dell'impatto su tre livelli (bassa/media/alta e basso/medio/alto);
-		\item \textbf{Pianificazione}: fase di determinazione in anticipo delle misure di mitigazione;
-		\item \textbf{Controllo}: indicazione a inizio sprint dei rischi attesi, a fine sprint dei rischi effettivamente occorsi e aggiornamento dell'elenco in retrospettiva.
+		\item \textbf{Analisi}: stima, per ciascun evento, di probabilità di occorrenza e impatto su tre livelli (bassa, media, alta);
+		\item \textbf{Pianificazione}: determinazione anticipata delle misure di mitigazione;
+		\item \textbf{Controllo}: indicazione dei rischi attesi a inizio \textit{sprint}, dei rischi effettivamente occorsi a fine \textit{sprint} e aggiornamento dell'elenco in retrospettiva.
 	\end{enumerate}
-	Ogni rischio è caratterizzato da un codice del tipo \texttt{R<categoria>-<n>}, dove la categoria può essere: \texttt{T} (tecnologico), \texttt{I} (interpersonale), \texttt{O} (organizzativo), \texttt{C} (requisiti e comunicazione) o \texttt{P} (personale). Le stime di probabilità e impatto sono solo una valutazione iniziale e vengono riviste con l'esperienza degli sprint.
-	
+	Ogni rischio ha un codice del tipo \texttt{R<categoria>-<n>}, dove la categoria può essere \texttt{T} (tecnologico), \texttt{I} (interpersonale), \texttt{O} (organizzativo), \texttt{C} (requisiti e comunicazione) o \texttt{P} (personale). Le stime di probabilità e impatto sono una valutazione iniziale e vengono riviste con l'esperienza degli \textit{sprint}.
+
+	Il punto di partenza sono le cinque aree di rischio individuate nella Dichiarazione degli impegni: tecnologie di lavoro e di produzione \textit{software}, rapporti interpersonali, organizzazione del lavoro, requisiti e rapporti con gli \textit{stakeholder}, tempi e costi. Di seguito sono riportati i rischi individuati, con analisi e strategie di mitigazione.
+
 	\subsection{Rischi tecnologici}
-	\rischio{RT-1}{Nuove tecnologie}
-	{Nessun membro ha esperienza con il \textit{Model Context Protocol} (\textit{MCP}) e con le \textit{API KNX IoT 3rd Party}; di conseguenza lo studio può richiedere più tempo del previsto e causare ritardi.}
-	{Lo studio comincia da subito ed è condiviso da tutto il gruppo, con maggior coinvolgimento degli analisti. Chi è più avanti aiuta gli altri e si organizzano formazioni interne per lo studio individuale seguite da una sessione di discussione collettiva dove ciascuno espone ciò che di rilevante ha assorbito dallo studio. Questo serve per suddividere e condividere informazioni che qualche componente potrebbe essersi lasciato sfuggire; se così non fosse sarà comunque un buon motivo di ripasso. Se un blocco dovesse riguardare la maggior parte del gruppo, si chiederanno chiarimenti alla proponente.}
+	\rischio{T}{Nuove tecnologie}
+	{Nessun membro ha esperienza con il \textit{Model Context Protocol} (\textit{MCP}) e con le \textit{API KNX IoT 3rd Party}; lo studio può quindi richiedere più tempo del previsto e causare ritardi.}
+	{Lo studio comincia subito ed è condiviso da tutto il gruppo, con maggior coinvolgimento degli analisti. Ciascun membro studia individualmente e poi espone agli altri, in una sessione di discussione collettiva, ciò che ha ritenuto rilevante, così da condividere informazioni che qualcuno potrebbe aver trascurato. Chi è più avanti aiuta gli altri; se un blocco riguarda la maggior parte del gruppo, si chiedono chiarimenti alla proponente.}
 	{Alta}{Medio}
-	
-	\rischio{RT-2}{Complessità dell'infrastruttura}
-	{Adottare troppo presto servizi \textit{cloud} complicherebbe lo sviluppo iniziale.}
-	{Si parte da \textit{Docker} in locale mentre \textit{AWS} viene preso in considerazione solo nella fase dell'\textit{MVP}.}
-	{Media}{Medio}
-	
-	\rischio{RT-3}{Dipendenza dal kit hardware}
-	{Il kit fisico si trova in una sola sede. Le prove su impianto reale dipendono dalla disponibilità di chi lo custodisce, mentre gli altri usano le \textit{API} con l'account di amministrazione. Non è ammesso fare affidamento sulla dichiarazione d'onore del custode di "disponibilità continua e immediata" in quanto non umanamente possibile.}
-	{Lo sviluppo procede su un server \textit{mock} (\textit{Prism}) generato dalla specifica \textit{OpenAPI}. Quando strettamente necessario le prove sul kit vengono calendarizzate con il custode.}
-	{Media}{Medio}
-	
-	\subsection{Rischi interpersonali}
-	\rischio{RI-1}{Opinioni contrastanti}
-	{Su scelte organizzative (come la struttura dei \textit{repository}) possono emergere posizioni e opinioni diverse che rischiano di mettere in stallo l'avanzamento.}
-	{Confronto aperto e, qualora non si dovesse raggiungere un accordo, la situazione verrà gestita tramite votazione e con la mediazione del responsabile.}
+
+	\rischio{T}{Inesperienza con Git e automazioni}
+	{Scarsa familiarità con \textit{Git} e con le automazioni (\textit{workflow}, \textit{script} del registro modifiche), con possibili \textit{commit} o \textit{pull request} non conformi e blocchi automatici.}
+	{Studio autonomo e affiancamento interno da parte dei membri del gruppo più esperti su \textit{Git}, supportati da strumenti di intelligenza artificiale, consultazione di \textit{workflow} e automazioni esistenti sul web e verifica preventiva delle modifiche prima dell'integrazione.}
 	{Alta}{Basso}
-	
-	\subsection{Rischi organizzativi}
-	\rischio{RO-1}{Stima ore imprecisa}
-	{Le ore necessarie per ruolo e attività possono essere sovrastimate o sottostimate, perché il gruppo non ha esperienza di pianificazione. Avendo stilato il preventivo prima dell'effettivo inizio del lavoro, ci si rende conto già verso la fine del primo sprint di qualche ora assegnata male nel preventivo.}
-	{A ogni sprint si confrontano preventivo e consuntivo e, se serve, si ripianifica in retrospettiva.}
-	{Alta}{Medio}
-	
-	\rischio{RO-2}{Squilibri nel carico di lavoro}
-	{Il lavoro può essere distribuito in modo disomogeneo tra ruoli e persone, con il rischio di superare il limite individuale di 85--90 ore. Banalmente può avvenire anche solo ruotando con leggerezza i ruoli, ad esempio assegnando alla stessa persona consecutivamente il ruolo (o uno dei ruoli) con il carico di lavoro maggiore in un determinato sprint.}
-	{Il responsabile controlla ogni settimana le ore registrate; i ruoli ruotano ragionevolmente.}
+
+	\rischio{T}{Complessità dell'infrastruttura}
+	{Adottare troppo presto servizi \textit{cloud} complicherebbe lo sviluppo iniziale.}
+	{Si parte da \textit{Docker} in locale; \textit{AWS} viene preso in considerazione solo nella fase dell'\textit{MVP}.}
 	{Media}{Medio}
-	
-	\rischio{RO-3}{Ore non registrate in tempo}
-	{Registrazioni tardive o mancanti falserebbero il consuntivo di periodo.}
-	{Le ore si registrano al completamento delle attività e, per quelle multi-\textit{sprint}, alla chiusura di ciascuno \textit{sprint} intermedio; il responsabile verifica periodicamente la completezza dei dati nel cruscotto.}
+
+	\rischio{T}{Dipendenza dal kit hardware}
+	{Il kit fisico si trova in una sola sede e le prove su impianto reale dipendono dalla disponibilità di chi lo custodisce, mentre gli altri membri usano le \textit{API} con l'\textit{account} di amministrazione. Non si può contare su una disponibilità continua e immediata del custode, che non sarebbe realisticamente garantibile.}
+	{Lo sviluppo procede su un server \textit{mock} (\textit{Prism}) generato dalla specifica \textit{OpenAPI}. Quando strettamente necessario, le prove sul kit vengono calendarizzate con il custode.}
 	{Media}{Medio}
-	
-	\subsection{Rischi legati a requisiti e comunicazione}
-	\rischio{RC-1}{Malcomprensione dei requisiti}
-	{Il capitolato può essere interpretato in modo errato o incompleto, ad esempio sul livello di dettaglio atteso dei casi d'uso, ma anche non accorgendosi di possibili requisiti "impliciti" derivanti da determinate situazioni.}
-	{Validazione periodica con Vimar S.p.A. nei \textit{SAL}, raccolta dei dubbi da porre all'incontro successivo e discussione con i docenti (professori Vardanega e Cardin) sulle nostre proposte.}
+
+	\rischio{T}{Dipendenza da LLM commerciali}
+	{Cambi di piano, limiti d'uso, diverso supporto \textit{MCP} tra \textit{client} e non determinismo nei test \textit{e2e} (con relativa instabilità) legati all'uso di \textit{LLM} commerciali (Claude, ChatGPT, Copilot, Gemini).}
+	{Concordare con Vimar S.p.A. i servizi da usare per la dimostrazione, limitarsi a pochi e non basare la validità del lavoro sul comportamento di un singolo servizio. I test automatici usano \textit{client} simulati, riservando i servizi reali alle sole prove di integrazione.}
+	{Alta}{Alto}
+
+	\rischio{T}{Autenticazione \textit{OAuth2} verso \textit{KNX IoT}}
+	{L'accesso tramite \textit{account} \textit{MyVimar} e la gestione e il rinnovo dei \textit{token} sono nuovi per il gruppo e potrebbero risultare più complessi del previsto, rallentando l'accesso all'impianto.}
+	{Anticipare lo studio dell'autenticazione e del funzionamento dell'\textit{account} Vimar, con prove pratiche di accesso prima dell'avvio del \textit{PoC}. Se il blocco riguarda più persone, si chiedono chiarimenti a Vimar S.p.A.}
 	{Media}{Alto}
-	
-	\rischio{RC-2}{Diffusione di materiale riservato}
+
+	\subsection{Rischi interpersonali}
+	\rischio{I}{Opinioni contrastanti}
+	{Su scelte organizzative (come la struttura dei \textit{repository}) possono emergere posizioni diverse che rischiano di bloccare l'avanzamento.}
+	{Confronto aperto e, in assenza di accordo, votazione con la mediazione del responsabile.}
+	{Alta}{Basso}
+
+	\subsection{Rischi organizzativi}
+	\rischio{O}{Stima ore imprecisa}
+	{Le ore necessarie per ruolo e attività possono essere sovrastimate o sottostimate, perché il gruppo non ha esperienza di pianificazione. Il preventivo è stato redatto prima dell'inizio dei lavori, per cui già al termine del primo \textit{sprint} sono emerse ore assegnate in modo non corretto.}
+	{A ogni \textit{sprint} si confrontano preventivo e consuntivo e, se serve, si ripianifica in retrospettiva.}
+	{Alta}{Medio}
+
+	\rischio{O}{Squilibri nel carico di lavoro}
+	{Il lavoro può essere distribuito in modo disomogeneo tra ruoli e persone, con il rischio di superare il limite individuale di 85--90 ore. Può accadere anche ruotando i ruoli senza attenzione, ad esempio assegnando più volte consecutive alla stessa persona il ruolo più oneroso in un determinato \textit{sprint}.}
+	{Il responsabile controlla ogni settimana le ore registrate e i ruoli ruotano in modo ponderato.}
+	{Media}{Medio}
+
+	\rischio{O}{Ore non registrate in tempo}
+	{Registrazioni tardive o mancanti falserebbero il consuntivo di periodo.}
+	{Le ore si registrano entro il giorno dell'incontro fisso (il lunedì); il responsabile verifica ogni settimana che tutti abbiano rendicontato correttamente le proprie ore.}
+	{Media}{Medio}
+
+	\subsection{Rischi legati a requisiti e comunicazione}
+	\rischio{C}{Malcomprensione dei requisiti}
+	{Il capitolato può essere interpretato in modo errato o incompleto, ad esempio sul livello di dettaglio atteso dei casi d'uso, oppure possono sfuggire requisiti impliciti derivanti da particolari situazioni.}
+	{Validazione periodica con Vimar S.p.A. nei \textit{SAL}, raccolta dei dubbi da porre all'incontro successivo e confronto con i docenti (Prof. Vardanega e Prof. Cardin) sulle proposte del gruppo.}
+	{Media}{Alto}
+
+	\rischio{C}{Diffusione di materiale riservato}
 	{Documentazione riservata, credenziali o \textit{token} possono finire per errore nel \textit{repository} o in strumenti di intelligenza artificiale, contro quanto richiesto dal contratto di integrazione.}
 	{Nessun segreto nel \textit{repository}; i contenuti di \textit{account} e piattaforme Vimar non vengono mai forniti a strumenti di \textit{IA}. Il controllo è parte della revisione.}
 	{Bassa}{Alto}
-	
-	\rischio{RC-3}{Richieste troppo frequenti alle API}
-	{Il contratto di integrazione segnala che un uso intensivo (\textit{polling}) può essere dannoso per la piattaforma.}
-	{Ci si attiene alla frequenza massima di \textit{polling} indicata nella documentazione fornita da Vimar e si limitano le richieste nel codice.}
+
+	\rischio{C}{Richieste troppo frequenti alle API}
+	{Il contratto di integrazione segnala che un uso intensivo (\textit{polling}) può danneggiare la piattaforma.}
+	{Ci si attiene alla frequenza massima di \textit{polling} indicata nella documentazione di Vimar S.p.A. e si limitano le richieste nel codice.}
 	{Media}{Medio}
-	
+
 	\subsection{Rischi personali}
-	\rischio{RP-1}{Festività ed esami}
+	\rischio{P}{Festività ed esami}
 	{La sessione d'esami e le festività tra dicembre e gennaio coincidono con la preparazione di \textit{RTB} e \textit{PoC}.}
-	{Anticipare le ore e congelare i documenti una settimana prima della consegna, così da non rischiare problemi all'ultimo minuto e riservare tempo adeguato alla sola revisione e verifica del tutto.}
+	{Anticipare le ore e congelare i documenti una settimana prima della consegna, così da evitare problemi all'ultimo minuto e riservare tempo adeguato alla revisione e alla verifica.}
 	{Alta}{Alto}
-	
-	\rischio{RP-2}{Indisponibilità di un membro}
-	{Un componente può avere impedimenti imprevisti, di qualsiasi natura.}
-	{Ruoli sostituibili grazie alla rotazione e documentazione condivisa.}
+
+	\rischio{P}{Indisponibilità di un membro}
+	{Assenze e indisponibilità di qualsiasi natura possono rallentare le attività e compromettere il rispetto delle scadenze.}
+	{Inserire \textit{buffer} temporali per assorbire possibili ritardi, segnalare tempestivamente ogni variazione di disponibilità e rimodulare compiti e carichi di lavoro in base alle esigenze dei singoli, per garantire la continuità operativa ed evitare slittamenti.}
 	{Media}{Medio}
-	
+
 	\newpage
-	
+
 	% ==============================================================================
-	% 3. PIANIFICAZIONE GENERALE
+	% 3. CALENDARIO DI MASSIMA DEL PROGETTO
 	% ==============================================================================
-	\section{Pianificazione generale}
-	
+	\section{Calendario di massima del progetto}
+
 	\subsection{Modello di sviluppo}
-	Il gruppo adotta un approccio \textit{Agile} ispirato a \textit{Scrum}. Il lavoro è suddiviso inizialmente in due \textit{sprint} estesi (\textit{Sprint} 1 di due settimane fino al 2026-11-22 e \textit{Sprint} 2 di tre settimane fino al 2026-12-13, esteso di una settimana a causa della difficoltà del gruppo nel fissare una riunione di aggiornamento durante ponte dell'Immacolata), dopodiché gli \textit{sprint} assumono cadenza settimanale. La regola base prevede il cambio ruoli ogni due settimane — corrispondente quindi a due \textit{sprint} settimanali consecutivi con lo stesso ruolo (come \textit{Sprint} 3 e \textit{Sprint} 4), oppure a un singolo \textit{sprint} bisettimanale come nello \textit{Sprint} 1 — con l'unica eccezione dello \textit{Sprint} 2, in cui i ruoli sono rimasti invariati per tutte e tre le settimane a seguito della proroga per il ponte dell'Immacolata; la cadenza dei turni resta comunque facilmente configurabile nel cruscotto in base alle decisioni del team. Fino al \textit{PoC} i \textit{SAL} durano 60 minuti ogni due settimane, su \textit{Teams} o in presenza su richiesta; dopo il \textit{PoC} durano 30 minuti ogni settimana.
-	
+	Il gruppo adotta un approccio \textit{Agile} ispirato a \textit{Scrum}. Il lavoro è diviso in \textit{sprint} bisettimanali, allineati ai \textit{SAL} con Vimar S.p.A., per le prime quattro settimane; successivamente gli \textit{sprint} diventano settimanali, con rotazione dei ruoli non obbligatoria. Lo \textit{sprint} 2 è stato esteso a tre settimane per il ponte dell'Immacolata. Fino al \textit{PoC} i \textit{SAL} durano 60 minuti ogni due settimane, su \textit{Teams} o in presenza su richiesta; dopo il \textit{PoC} durano 30 minuti ogni settimana.
+
 	Ogni \textit{sprint} prevede:
 	\begin{itemize}
 		\item \textbf{Pianificazione}: scelta delle attività dal \textit{backlog}, tenuto sulla \textit{board} \textit{GitHub} del progetto;
 		\item \textbf{Esecuzione e verifica}: le attività sono svolte dai membri e verificate da una persona diversa dall'autore;
-		\item \textbf{Consuntivazione}: a fine \textit{sprint} (e settimanalmente in caso di \textit{sprint} estesi) si riportano le ore effettive sul cruscotto e si aggiorna il preventivo a finire;
+		\item \textbf{Consuntivazione}: a ogni settimana (a fine \textit{sprint} se settimanale, a metà se bisettimanale) si riportano le ore effettive e si aggiorna il preventivo a finire;
 		\item \textbf{Retrospettiva}: riunione interna, verbalizzata, su punti di forza, difficoltà e azioni correttive.
 	\end{itemize}
-	Il modello è scelto perché i requisiti vanno chiariti progressivamente, la proponente offre \textit{feedback} frequenti e un gruppo senza esperienza quale siamo deve poter correggere il più presto possibile le proprie stime. I verbali degli incontri esterni sono controllati e firmati su \textit{Round Review}, la piattaforma di Vimar S.p.A..
-	
-	\subsection{Gestione e rotazione dei ruoli}
-	Il regolamento del progetto didattico prevede sei ruoli: responsabile, amministratore, analista, progettista, programmatore e verificatore. Ciascuno ha un costo orario fissato:
-	\begin{center}
-		\arrayrulecolor{gray!50}\renewcommand{\arraystretch}{1.3}
-		\begin{tabular}{|l|c|}
-			\hline
-			\rowcolor{gray!10} \textbf{Ruolo} & \textbf{Costo orario} \\ \hline
-			Responsabile   & 30 \texteuro/h \\ \hline
-			Amministratore & 20 \texteuro/h \\ \hline
-			Analista       & 25 \texteuro/h \\ \hline
-			Progettista    & 25 \texteuro/h \\ \hline
-			Programmatore  & 15 \texteuro/h \\ \hline
-			Verificatore   & 15 \texteuro/h \\ \hline
-		\end{tabular}
-		\arrayrulecolor{black}
-	\end{center}
-	% todo: descrizione sintetica delle responsabilità di ciascun ruolo, ripresa dalla dichiarazione degli impegni o meglio aggiornandola a quella più recente.
-	
-	\paragraph{Organigramma.} I ruoli ricoperti in ogni \textit{sprint} sono riportati nella tabella seguente.
-	\begin{center}
-		\arrayrulecolor{gray!50}\renewcommand{\arraystretch}{1.3}
-		\begin{tabularx}{\textwidth}{|l|X|}
-			\hline
-			\rowcolor{gray!10} \textbf{Ruolo (\textit{sprint} 1)} & \textbf{Componenti} \\ \hline
-			Responsabile   & Alvise Greggio \\ \hline
-			Amministratore & Federico Temporin \\ \hline
-			Analista       & Sara Ballardin, Shuhui Chen, Simone Giuliano \\ \hline
-			Verificatore   & Daniele Nuzzaci, Tommaso Zorzetto \\ \hline
-		\end{tabularx}
-		\arrayrulecolor{black}
-	\end{center}
-	
-	\paragraph{Rapporto analista--verificatore.} Il 2026-11-10 il gruppo ha stabilito che il verificatore non ripete l'indagine dell'analista: accerta la fondatezza logica e metodologica delle sue motivazioni, la coerenza formale del documento e l'assenza di contraddizioni.
-	
-	\paragraph{Conflitti di interesse.} Nessuno verifica il proprio lavoro; il principio è stato deciso all'unanimità.
-	
+	Il modello è scelto perché i requisiti vanno chiariti progressivamente, la proponente offre \textit{feedback} frequenti e un gruppo privo di esperienza deve poter correggere le proprie stime il prima possibile. I verbali degli incontri esterni sono controllati e firmati su \textit{Round Review}, la piattaforma di Vimar S.p.A.
+
 	\subsection{Scadenziario di massima}
 	\begin{itemize}
 		\item \textbf{\textit{RTB}}: consegna prevista il 2027-01-15 (da confermare);
 		\item \textbf{\textit{PB}}: \ds;
-		\item \textbf{Consegna finale}: 2027-03-19.
+		\item \textbf{Consegna finale}: 2027-03-19, entro e non oltre tale data (come da Dichiarazione degli impegni).
 	\end{itemize}
-	Le attività dipendono l'una dall'altra in questa sequenza: accesso alle \textit{API} di Vimar S.p.A., \textit{PoC}, \textit{demo}, \textit{RTB}. Il diagramma di \textit{Gantt} mostra \textit{sprint}, attività principali, pausa festiva e \textit{SAL}.
-	
-	
+	Le attività dipendono l'una dall'altra in questa sequenza: accesso alle \textit{API} di Vimar S.p.A., \textit{PoC}, \textit{demo}, \textit{RTB}.
+
+	\subsection{Diagramma di Gantt}
+	Il diagramma di \textit{Gantt} mostra \textit{sprint}, attività principali, pausa festiva e \textit{SAL}.
+
 	\begin{center}
 		\renewcommand{\pgfcalendarmonthname}[1]{%
 			\ifcase#1\or Gennaio\or Febbraio\or Marzo\or Aprile\or Maggio\or Giugno\or
@@ -376,121 +467,274 @@
 			\ganttbar{\textit{Sprint} 4}{2026-12-21}{2026-12-27} \\
 			\ganttbar{\textit{Sprint} 5}{2026-12-28}{2027-01-03} \\
 			\ganttbar{\textit{Sprint} 6}{2027-01-04}{2027-01-10} \\
-			\ganttbar{\textit{Sprint} 7}{2027-01-11}{2027-01-17} \\
-			%possibili valori da modificare per coerenza
 			\ganttbar{Analisi dei requisiti}{2026-11-09}{2026-12-18} \\
 			\ganttbar{Studio tecnologie e \textit{PoC}}{2026-11-16}{2027-01-03} \\
 			\ganttbar{Documenti per la \textit{RTB}}{2026-12-07}{2027-01-08} \\
 			\ganttbar{Pausa festiva}{2026-12-24}{2027-01-06} \\
 			\ganttmilestone{\textit{SAL}}{2026-11-24} \\
-			
 			\ganttmilestone{Consegna \textit{RTB}}{2027-01-15}
 		\end{ganttchart}
 	\end{center}
-	% todo: SAL successivi (l'8 dicembre è festivo) e cammino critico, gantt dunque da aggiornare un po' volta per volta.
-	
-	\subsection{Pianificazione economica iniziale}
-	Il preventivo della candidatura prevede 620 ore produttive e 12.840 euro. Dividere 620 ore su sette persone dà circa 88,57 ore a testa: quattro membri hanno 89 ore e tre ne hanno 88, dentro il limite individuale di 85--90 ore.
-	
-	
-	\paragraph{Costi per ruolo.}
-	\begin{center}
+
+	\newpage
+
+	% ==============================================================================
+	% 4. IMPEGNO ORARIO PREVISTO
+	% ==============================================================================
+	\section{Impegno orario previsto}
+	Il preventivo della candidatura (Dichiarazione degli impegni) prevede 620 ore produttive complessive per le 20 settimane di progetto. Dividendo 620 ore su sette persone si ottengono circa 89 ore a testa (88,57): quattro membri hanno 89 ore e tre ne hanno 88, dentro il limite individuale di 85--90 ore.
+
+	\subsection{Suddivisione oraria per componente e ruolo}\label{sec:suddivisione}
+	Per formulare un preventivo coerente con l'effettivo andamento del lavoro, la Dichiarazione degli impegni ha suddiviso calendario e \textit{budget} in cinque macro-periodi di quattro settimane. Le ore riflettono l'impegno atteso da ciascun ruolo in un dato periodo. Essendo il gruppo composto da sette membri, in ogni macro-periodo il ruolo più oneroso viene svolto contemporaneamente da più persone.
+
+	\tabellamp{Preventivo iniziale -- settimane [1, 4]}{tab:mp1}{
+		\rigamp{Responsabile}{24}{720,00 \texteuro}
+		\rigamp{Amministratore}{20}{400,00 \texteuro}
+		\rigamp{Analista}{40}{1.000,00 \texteuro}
+		\rigamp{Progettista}{12}{300,00 \texteuro}
+		\rigamp{Programmatore}{8}{120,00 \texteuro}
+		\rigamp{Verificatore}{20}{300,00 \texteuro}
+		\rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{124}}{\textbf{2.840,00 \texteuro}}
+	}
+
+	\tabellamp{Preventivo iniziale -- settimane [5, 8]}{tab:mp2}{
+		\rigamp{Responsabile}{16}{480,00 \texteuro}
+		\rigamp{Amministratore}{16}{320,00 \texteuro}
+		\rigamp{Analista}{28}{700,00 \texteuro}
+		\rigamp{Progettista}{16}{400,00 \texteuro}
+		\rigamp{Programmatore}{20}{300,00 \texteuro}
+		\rigamp{Verificatore}{24}{360,00 \texteuro}
+		\rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{120}}{\textbf{2.560,00 \texteuro}}
+	}
+
+	\tabellamp{Preventivo iniziale -- settimane [9, 12]}{tab:mp3}{
+		\rigamp{Responsabile}{16}{480,00 \texteuro}
+		\rigamp{Amministratore}{12}{240,00 \texteuro}
+		\rigamp{Analista}{16}{400,00 \texteuro}
+		\rigamp{Progettista}{28}{700,00 \texteuro}
+		\rigamp{Programmatore}{32}{480,00 \texteuro}
+		\rigamp{Verificatore}{28}{420,00 \texteuro}
+		\rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{132}}{\textbf{2.720,00 \texteuro}}
+	}
+
+	\tabellamp{Preventivo iniziale -- settimane [13, 16]}{tab:mp4}{
+		\rigamp{Responsabile}{12}{360,00 \texteuro}
+		\rigamp{Amministratore}{8}{160,00 \texteuro}
+		\rigamp{Analista}{8}{200,00 \texteuro}
+		\rigamp{Progettista}{28}{700,00 \texteuro}
+		\rigamp{Programmatore}{36}{540,00 \texteuro}
+		\rigamp{Verificatore}{36}{540,00 \texteuro}
+		\rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{128}}{\textbf{2.500,00 \texteuro}}
+	}
+
+	\tabellamp{Preventivo iniziale -- settimane [17, 20]}{tab:mp5}{
+		\rigamp{Responsabile}{16}{480,00 \texteuro}
+		\rigamp{Amministratore}{8}{160,00 \texteuro}
+		\rigamp{Analista}{4}{100,00 \texteuro}
+		\rigamp{Progettista}{16}{400,00 \texteuro}
+		\rigamp{Programmatore}{32}{480,00 \texteuro}
+		\rigamp{Verificatore}{40}{600,00 \texteuro}
+		\rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{116}}{\textbf{2.220,00 \texteuro}}
+	}
+
+	Tabella con le ore previste per ogni componente e ruolo, e relativo grafico a torta. \ds
+
+	\subsection{Gestione e rotazione dei ruoli}
+	Il regolamento del progetto didattico prevede sei ruoli: responsabile, amministratore, analista, progettista, programmatore e verificatore. Ciascuno ha un costo orario fissato:
+	\begin{table}[H]
+		\centering
 		\arrayrulecolor{gray!50}\renewcommand{\arraystretch}{1.3}
-		\begin{tabular}{|l|c|c|c|}
+		\begin{tabular}{|l|c|}
 			\hline
-			\rowcolor{gray!10} \textbf{Ruolo} & \textbf{Ore} & \textbf{Costo orario} & \textbf{Totale} \\ \hline
-			Responsabile   & 84 & 30 \texteuro/h & 2520 \texteuro \\ \hline
-			Amministratore & 64 & 20 \texteuro/h & 1280 \texteuro  \\ \hline
-			Analista       & 96 & 25 \texteuro/h & 2400 \texteuro  \\ \hline
-			Progettista    & 100 & 25 \texteuro/h & 2500 \texteuro  \\ \hline
-			Programmatore  & 128 & 15 \texteuro/h & 1920 \texteuro  \\ \hline
-			Verificatore   & 148 & 15 \texteuro/h & 2220 \texteuro  \\ \hline
-			\rowcolor{gray!10} \textbf{Totale} & 620 & - & 12.840 \texteuro \\ \hline
+			\rowcolor{gray!10} \textbf{Ruolo} & \textbf{Costo orario} \\ \hline
+			Responsabile   & 30 \texteuro/h \\ \hline
+			Amministratore & 20 \texteuro/h \\ \hline
+			Analista       & 25 \texteuro/h \\ \hline
+			Progettista    & 25 \texteuro/h \\ \hline
+			Programmatore  & 15 \texteuro/h \\ \hline
+			Verificatore   & 15 \texteuro/h \\ \hline
 		\end{tabular}
 		\arrayrulecolor{black}
-	\end{center}
-	I macro-periodi reali (analisi, \textit{RTB} e seguenti) non coincidono con le cinque tabelle da quattro settimane della candidatura. Le ore verranno quindi ridistribuite sui periodi effettivi senza cambiare i totali per ruolo né il costo complessivo; la differenza sarà spiegata qui. \ds
-	
-	\subsection{Meccanismi di controllo e rendicontazione}
-	\paragraph{Registrazione.} Ogni membro scrive le proprie ore nella vista dedicata \texttt{Rendicontazione ore} su \textit{GitHub Projects}, indicando, a partire dall'\textit{issue} collegata, ore produttive, \textit{sprint} di riferimento tramite l'apposito campo \texttt{Sprint} ed etichetta di ruolo. Qualora un'\textit{issue} si estenda su più \textit{sprint}, l'\textit{issue} reale rimane unica: per gli \textit{sprint} precedenti a quello di completamento le ore parziali vengono registrate tramite apposita \textit{issue} in stato \textit{draft} secondo le convenzioni delle \textit{Norme di Progetto}, lasciando sull'\textit{issue} reale alla chiusura le sole ore residue dell'ultimo \textit{sprint}.
-	
-	\paragraph{Controllo.} Il responsabile si assicura ad ogni incontro settimanale e a fine \textit{sprint} che tutti i componenti del gruppo abbiano riempito la tabella di rendicontazione ore adeguatamente, verificando l'andamento rispetto al preventivo maturato sul cruscotto.
-	
-	\paragraph{Consuntivo e preventivo a finire.} A fine \textit{sprint} il consuntivo si ottiene sommando le ore per membro e ruolo e applicando le tariffe. Il preventivo a finire è la differenza tra il preventivo e quanto già speso, per ruolo, in ore e in euro; si verifica che il totale resti entro 620 ore e 12.840 euro.
-	
-	\paragraph{Soglia di allarme.} Se lo scostamento tra consuntivo e preventivo supera il 10\% per un ruolo o per una persona (soglia proposta, da confermare), si ripianifica in retrospettiva. Resta fermo il limite individuale di 85--90 ore.
-	
-	\paragraph{Collegamento con il Piano di Qualifica.} I dati di consuntivo alimentano le metriche \textit{SV} (scostamento dalla schedulazione), \textit{BV} (scostamento dal \textit{budget}) ed \textit{EAC} (stima a finire).
-	
-	\subsection{Pianificazione delle attività per la RTB}
-	Per la \textit{RTB} il gruppo deve fissare i requisiti, motivare le scelte tecnologiche e realizzare un \textit{PoC}. Le attività principali sono:
+		\caption{Costo orario per ruolo}\label{tab:costo-orario}
+	\end{table}
+	Le responsabilità di ciascun ruolo, riprese dalla Dichiarazione degli impegni, sono le seguenti:
 	\begin{itemize}
-		\item \textbf{Analisi dei Requisiti}: individuazione di attori e scenari, definizione dei casi d'uso a partire dal capitolato e, da questi, dei requisiti funzionali, qualitativi e di vincolo. \ds
-		\item \textbf{Piano di Progetto}: scritto e aggiornato a ogni \textit{sprint}, perché rendiconta l'avanzamento; rischi, stime e preventivi si rivedono quando cambiano le informazioni.
-		\item \textbf{Piano di Qualifica}: obiettivi di qualità di processo e di prodotto, metriche con soglie e cruscotto di valutazione. Da stilare quando si ha un po' di retrospettiva e conoscenza sul come stiamo lavorando o come abbiamo lavorato. \ds
-		\item \textbf{Norme di Progetto}: regole e strumenti di lavoro del gruppo, aggiornate durante tutta la durata del progetto. \ds
-		\item \textbf{Glossario}: prima versione redatta in candidatura, poi continuamente aggiornata con i nuovi termini.
-		\item \textbf{Proof of Concept}: server \textit{MCP} minimale che dimostra l'accesso a un impianto, l'elenco degli impianti e la lettura dello stato di una luce. \ds
+		\item \textbf{Responsabile}: coordina le attività del gruppo, gestisce la pianificazione delle risorse e funge da interfaccia diretta con il committente e la proponente; prende le decisioni organizzative finali e valuta i rischi in corso d'opera;
+		\item \textbf{Amministratore}: configura e mantiene gli strumenti informatici e l'ambiente di lavoro del gruppo; interviene per risolvere eventuali problemi infrastrutturali e garantire continuità;
+		\item \textbf{Analista}: studia il dominio del problema per tradurre le necessità aziendali in requisiti; il suo impiego si concentra prima dello sviluppo vero e proprio, esaurendosi prima della consegna;
+		\item \textbf{Progettista}: valuta le tecnologie e definisce l'architettura del sistema; traduce i requisiti in scelte realizzative concrete, guidando la fase di sviluppo;
+		\item \textbf{Programmatore}: scrive e mantiene il codice e realizza il prodotto, lavorando su compiti specifici con limitate deleghe decisionali;
+		\item \textbf{Verificatore}: opera per tutta la durata del progetto per garantire la qualità complessiva; controlla documenti e codice, assicurandosi che il lavoro rispetti le norme di \textit{way of working}.
 	\end{itemize}
-	
+
+	\paragraph*{Rotazione dei ruoli.} Secondo la Dichiarazione degli impegni, nelle fasi iniziali, per compensare la generale inesperienza e consentire a ciascuno di assimilare le responsabilità del proprio ruolo, la rotazione avviene con cadenza bisettimanale. Dalla terza o quarta settimana si prevede di passare a un'alternanza più frequente, in corrispondenza degli \textit{sprint} settimanali (sezione~\ref{sec:suddivisione}), nei quali la rotazione non è obbligatoria ma viene applicata ove serve, così che ognuno possa svolgere ogni ruolo più volte. Lo scopo è anche ripartire equamente il carico di lavoro, evitando che le mansioni più onerose ricadano sempre sugli stessi componenti.
+
+	\paragraph*{Organigramma.} I ruoli ricoperti in ogni \textit{sprint} sono riportati nella tabella seguente.
+	\begin{table}[H]
+		\centering
+		\arrayrulecolor{gray!50}\renewcommand{\arraystretch}{1.3}
+		\begin{tabularx}{\textwidth}{|l|X|X|}
+			\hline
+			\rowcolor{gray!10} \textbf{Ruolo} & \textbf{\textit{Sprint} 1} & \textbf{\textit{Sprint} 2} \\ \hline
+			Responsabile   & Alvise Greggio & Shuhui Chen \\ \hline
+			Amministratore & Federico Temporin & Simone Giuliano, Daniele Nuzzaci \\ \hline
+			Analista       & Sara Ballardin, Shuhui Chen, Simone Giuliano & Alvise Greggio, Federico Temporin, Tommaso Zorzetto \\ \hline
+			Verificatore   & Daniele Nuzzaci, Tommaso Zorzetto & Sara Ballardin \\ \hline
+		\end{tabularx}
+		\arrayrulecolor{black}
+		\caption{Organigramma degli \textit{sprint} 1 e 2}\label{tab:organigramma}
+	\end{table}
+	Nei primi due \textit{sprint} i ruoli di progettista e programmatore non sono stati assegnati.
+
+	\paragraph*{Rapporto analista--verificatore.} Il 2026-11-10 il gruppo ha stabilito che il verificatore non ripete l'indagine dell'analista: accerta la fondatezza logica e metodologica delle sue motivazioni, la coerenza formale del documento e l'assenza di contraddizioni.
+
+	\paragraph*{Conflitti di interesse.} Nessuno verifica il proprio lavoro; il principio è stato deciso all'unanimità.
+
+	\subsection{Meccanismi di controllo e rendicontazione}
+	\paragraph*{Registrazione.} Ogni membro scrive le proprie ore su una vista dedicata, chiamata ``rendicontazione ore'', su \textit{GitHub}, indicando, a partire dall'\textit{issue} collegata, ore produttive e settimana in cui si è svolta l'attività, e aggiungendo le etichette del caso. Si registra al più tardi il lunedì, giorno dell'incontro fisso.
+
+	\paragraph*{Controllo.} A ogni incontro settimanale il responsabile verifica che tutti i componenti abbiano compilato correttamente la tabella di rendicontazione ore.
+
+	\paragraph*{Consuntivo e preventivo a finire.} A fine \textit{sprint} il consuntivo si ottiene sommando le ore per membro e ruolo e applicando le tariffe. Il preventivo a finire è la differenza tra il preventivo e quanto già speso, per ruolo, in ore e in euro; si verifica che il totale resti entro 620 ore e 12.840 \texteuro.
+
+	\paragraph*{Soglia di allarme.} Se lo scostamento tra consuntivo e preventivo supera il 10\% per un ruolo o per una persona (soglia proposta, da confermare), si ripianifica in retrospettiva. Resta fermo il limite individuale di 85--90 ore.
+
+	\paragraph*{Collegamento con il Piano di Qualifica.} I dati di consuntivo alimentano le metriche \textit{SV} (scostamento dalla schedulazione), \textit{BV} (scostamento dal \textit{budget}) ed \textit{EAC} (stima a finire).
+
 	\newpage
-	
+
 	% ==============================================================================
-	% 4. PERIODI DI AVANZAMENTO
+	% 5. STIMA DEI COSTI DI REALIZZAZIONE
 	% ==============================================================================
-	\section{Periodi di avanzamento}
-	Per ogni periodo si riportano attività programmate e svolte, rischi attesi e manifestati, consuntivo, preventivo a finire e retrospettiva.
-	
-	\subsection{Periodo di candidatura}
-	Prima dell'aggiudicazione il gruppo ha organizzato il \textit{repository} e il modo di lavorare, analizzato e valutato tutti i capitolati, scritto la lettera di presentazione, scritto la dichiarazione degli impegni e redatto i verbali. Le ore di questo periodo non sono rendicontate: il conteggio parte dall'aggiudicazione dell'appalto.
-	
-	\paragraph{Rischi manifestati.} Il gruppo, nuovo a \textit{Git}, ha avuto difficoltà con \textit{commit} e \textit{pull request} non conformi alle Norme di Progetto. Le difficoltà sono emerse e sono state corrette in revisione. Queste difficoltà erano dovute anche alla poca abitudine di tutti i componenti a conformarsi a delle regole scritte su un documento, le Norme di Progetto appunto, che devono essere seguite con rigore per evitare incoerenze.
-	
-	\subsection{Sprint 1 [2026-11-09 -- 2026-11-22]}
-	
-	\subsubsection{Attività programmate}
-	Obiettivo: avviare i documenti principali per la \textit{RTB} e iniziare lo studio delle tecnologie.
+	\section{Stima dei costi di realizzazione}
+	Il preventivo della candidatura prevede un costo complessivo di 12.840 \texteuro, calcolato moltiplicando le ore assegnate a ciascun ruolo per il relativo costo orario.
+
+	\subsection{Tabella suddivisione ore e costi per ruolo}
+	\begin{table}[H]
+		\centering
+		\arrayrulecolor{gray!50}\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|l|c|c|r|}
+			\hline
+			\rowcolor{gray!10} \textbf{Ruolo} & \textbf{Ore} & \textbf{Costo orario} & \textbf{Totale} \\ \hline
+			Responsabile   & 84  & 30 \texteuro/h & 2.520,00 \texteuro \\ \hline
+			Amministratore & 64  & 20 \texteuro/h & 1.280,00 \texteuro \\ \hline
+			Analista       & 96  & 25 \texteuro/h & 2.400,00 \texteuro \\ \hline
+			Progettista    & 100 & 25 \texteuro/h & 2.500,00 \texteuro \\ \hline
+			Programmatore  & 128 & 15 \texteuro/h & 1.920,00 \texteuro \\ \hline
+			Verificatore   & 148 & 15 \texteuro/h & 2.220,00 \texteuro \\ \hline
+			\rowcolor{gray!10} \textbf{Totale} & \textbf{620} & - & \textbf{12.840,00 \texteuro} \\ \hline
+		\end{tabular}
+		\arrayrulecolor{black}
+		\caption{Suddivisione ore e costi per ruolo}\label{tab:ore-costi-ruolo}
+	\end{table}
+
+	\subsection{Riepilogo dei costi per macro-periodo}
+	\begin{table}[H]
+		\centering
+		\arrayrulecolor{gray!50}\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|l|c|r|}
+			\hline
+			\rowcolor{gray!10} \textbf{Macro-periodo} & \textbf{Ore} & \textbf{Costo parziale} \\ \hline
+			Settimane [1, 4]   & 124 & 2.840,00 \texteuro \\ \hline
+			Settimane [5, 8]   & 120 & 2.560,00 \texteuro \\ \hline
+			Settimane [9, 12]  & 132 & 2.720,00 \texteuro \\ \hline
+			Settimane [13, 16] & 128 & 2.500,00 \texteuro \\ \hline
+			Settimane [17, 20] & 116 & 2.220,00 \texteuro \\ \hline
+			\rowcolor{gray!10} \textbf{Totale} & \textbf{620} & \textbf{12.840,00 \texteuro} \\ \hline
+		\end{tabular}
+		\arrayrulecolor{black}
+		\caption{Riepilogo del preventivo per macro-periodo}\label{tab:riepilogo-mp}
+	\end{table}
+
+	\subsection{Ridistribuzione sui periodi effettivi}
+	I macro-periodi reali (analisi, \textit{RTB} e seguenti) non coincidono con le cinque tabelle da quattro settimane della Dichiarazione degli impegni (sezione~\ref{sec:suddivisione}). Le ore verranno quindi ridistribuite sui periodi effettivi senza cambiare i totali per ruolo né il costo complessivo; la differenza sarà spiegata qui. \ds
+
+	\newpage
+
+	% ==============================================================================
+	% 6. PIANIFICAZIONE RTB
+	% ==============================================================================
+	\section{Pianificazione RTB}
+	Per la \textit{RTB} il gruppo deve fissare i requisiti, motivare le scelte tecnologiche e realizzare un \textit{PoC}. Di seguito sono descritte le attività principali, una per ogni documento o artefatto da produrre.
+
+	\subsection{Stesura Analisi dei Requisiti}
+	Il documento di Analisi dei Requisiti formalizza le specifiche del \textit{software}, chiarendone funzionalità, vincoli e interazioni, e funge da riferimento principale per verificare la conformità del prodotto alle richieste della proponente.
+
+	La redazione del documento comprende:
 	\begin{itemize}
-		\item studio preliminare delle tecnologie al gruppo sconosciute comparse nel capitolato (tutti);
-		\item \textit{kick-off} con Vimar del 2026-11-12, ritiro del kit e conoscenza dei referenti;
+		\item \textbf{Analisi del capitolato e individuazione degli attori}: lettura del capitolato per individuare gli attori che interagiscono con il server \textit{MCP}. L'attore principale è il servizio di intelligenza artificiale esterno, che tramite il proprio client \textit{MCP} scopre e utilizza gli strumenti (\textit{tool}) e le risorse del server. Gli attori secondari sono i sistemi esterni di cui il server si serve: le \textit{API KNX IoT 3rd Party} e l'\textit{account} \textit{MyVimar} per l'autenticazione;
+		\item \textbf{Definizione degli scenari d'uso}: individuazione degli scenari principali per ogni attore, partendo dagli esempi di interazione base e avanzati indicati nel capitolato, da scomporre poi in casi d'uso più dettagliati;
+		\item \textbf{Definizione dei casi d'uso}: descrizione delle interazioni con diagrammi \textit{UML} e testi dettagliati, con precondizioni, postcondizioni, scenario principale, scenari alternativi e scenari di errore;
+		\item \textbf{Individuazione e classificazione dei requisiti}: estrazione e suddivisione dei requisiti in \textit{funzionali} (funzionalità che il sistema deve offrire), \textit{non funzionali} (attributi di qualità, prestazioni e sicurezza) e \textit{di vincolo} (limitazioni imposte dal capitolato e dal contesto operativo). Seguendo l'impostazione del capitolato, a ciascun requisito è assegnato il relativo grado di priorità: obbligatorio, opzionale o auspicabile.
+	\end{itemize}
+	La redazione coprirà l'intero periodo fino alla \textit{RTB}: partirà dal primo \textit{sprint} e si concluderà con la revisione \textit{RTB}, che attesta la corretta definizione dei requisiti e delle tecnologie scelte.
+
+	\subsection{Stesura Piano di Progetto}
+	Il documento è scritto e aggiornato a ogni \textit{sprint}, perché rendiconta l'avanzamento; rischi, stime e preventivi si rivedono quando cambiano le informazioni.
+
+	\subsection{Stesura Norme di Progetto}
+	Le Norme di Progetto descrivono il \textit{Way of Working} del gruppo: regole, strumenti e procedure da seguire per lavorare in modo uniforme, efficiente ed efficace per tutta la durata del progetto. Il documento è incrementale: viene aggiornato tramite \textit{Pull Request} ogni volta che il gruppo introduce o modifica una regola, con l'obiettivo di raggiungere una versione stabile alla fine della \textit{RTB}.
+
+	Il documento è organizzato per processi. Allo stato attuale (versione 3.2.0) norma esclusivamente il processo di documentazione e i processi che lo accompagnano, che rientrano tra i processi di supporto. Comprende:
+	\begin{itemize}
+		\item \textbf{Strumenti di lavoro}: comunicazione, pianificazione, sviluppo e collaborazione, documentazione;
+		\item \textbf{Gestione della configurazione}: strategia di \textit{branching}, linee guida per i \textit{commit}, convenzioni di denominazione dei file, delle date e dei verbali;
+		\item \textbf{Documentazione}: convenzioni di formattazione, pubblicazione automatica del sito, tracciabilità e versionamento dei documenti tramite \textit{Informazioni documento} e \textit{Registro delle modifiche};
+		\item \textbf{Verifica e qualità}: \textit{policy} di revisione delle \textit{Pull Request} e \textit{Definition of Done};
+		\item \textbf{Monitoraggio}: rendicontazione delle ore su \textit{GitHub Projects} e aggiornamento del cruscotto di progetto.
+	\end{itemize}
+	Nei prossimi \textit{sprint} il documento verrà esteso ai processi primari, come la fornitura e lo sviluppo del prodotto \textit{software}, e ai processi organizzativi, come la formazione.
+
+	\subsection{Stesura Piano di Qualifica}
+	Il Piano di Qualifica definisce gli obiettivi di qualità di processo e di prodotto, le metriche con le relative soglie e il cruscotto di valutazione. Sarà redatto dopo i primi \textit{sprint}, quando il gruppo avrà maturato sufficiente esperienza sul proprio modo di lavorare per fissare metriche realistiche; i dati di consuntivo del Piano di Progetto ne alimentano le metriche (sezione~\ref{sec:suddivisione}).
+
+	\subsection{Stesura Glossario}
+	Prima versione redatta in candidatura, poi continuamente aggiornata con i nuovi termini.
+
+	\subsection{Realizzazione Proof of Concept (PoC)}
+	Il \textit{PoC} è un server \textit{MCP} minimale che dimostra la fattibilità tecnica dell'integrazione: accesso a un impianto tramite autenticazione \textit{OAuth2} con \textit{account} \textit{MyVimar}, elenco degli impianti e lettura dello stato di una luce. Lo sviluppo avviene in ambiente \textit{Docker} locale, su server \textit{mock} (\textit{Prism}) quando il kit fisico non è disponibile.
+
+	\newpage
+
+	% ==============================================================================
+	% 7. PIANIFICAZIONE E ANALISI SPRINT PER RTB
+	% ==============================================================================
+	\section{Pianificazione e analisi sprint per RTB}
+	Questa sezione descrive come il gruppo organizza, monitora e valuta il lavoro svolto in ciascuno \textit{sprint}. Per ogni periodo si riportano compiti da svolgere, rischi attesi, preventivo, compiti svolti, retrospettiva, rischi occorsi, consuntivo di periodo e preventivo a finire.
+
+	\subsection{Periodo di candidatura}
+	Prima dell'aggiudicazione il gruppo ha organizzato il \textit{repository} e il modo di lavorare, analizzato e valutato tutti i capitolati, scritto la lettera di presentazione e la Dichiarazione degli impegni e redatto i verbali. Le ore di questo periodo non sono rendicontate: il conteggio parte dall'aggiudicazione dell'appalto.
+
+	\paragraph*{Rischi occorsi.} Il gruppo, nuovo a \textit{Git}, ha avuto difficoltà con \textit{commit} e \textit{pull request} non conformi alle Norme di Progetto (collegato a \riskref{RT-2}), dovute anche alla scarsa abitudine a seguire con rigore regole scritte in un documento. Le difficoltà sono emerse e sono state corrette in revisione.
+
+	% ------------------------------------------------------------------------------
+	\subsection{Sprint 1}
+	Inizio: 2026-11-09 \\
+	Fine: 2026-11-22
+
+	Obiettivo: avviare i documenti principali per la \textit{RTB} e iniziare lo studio delle tecnologie.
+
+	\subsubsection{Compiti da svolgere}
+	Il gruppo ha individuato i seguenti compiti da svolgere:
+	\begin{itemize}
+		\item studio preliminare delle tecnologie sconosciute al gruppo comparse nel capitolato (tutti);
+		\item \textit{kick-off} con Vimar S.p.A. del 2026-11-12, ritiro del kit e conoscenza dei referenti;
 		\item prima bozza dell'Analisi dei Requisiti (analisti);
 		\item impostazione del Piano di Progetto e del Piano di Qualifica (responsabile);
 		\item organizzazione del \textit{repository}: cartella \textit{RTB}, \textit{milestone} ed etichetta \texttt{sprint-1} (amministratore);
 		\item avvio del sistema di rendicontazione delle ore (amministratore);
-		\item tutte le attività di verifica e stesura di verbali (verificatori).
+		\item attività di verifica e stesura dei verbali (verificatori).
 	\end{itemize}
-	
-	
-	\subsubsection{Attività svolte}
-	\begin{itemize}
-		\item prima bozza strutturata dell'Analisi dei Requisiti, comprensiva dei requisiti ricavabili dal capitolato e introduzione ai casi d'uso;
-		\item avvio del sistema di rendicontazione delle ore per il consuntivo di fine \textit{sprint};
-		\item stesura prima bozza del Piano di Progetto con aggiornamento su sezione rischi, pianificazione e consuntivi di periodo vari;
-		\item creazione dei \textit{workflow} necessari per le procedure ritenute automatizzabili;
-		\item stesi verbali interni/esterni dello \textit{sprint} e verificate tutte le attività svolte dal gruppo.
-	\end{itemize}
-	
-	\subsubsection{Rischi attesi e manifestati}
-	Dal confronto con quanto occorso emergono per ora questi punti:
-	\begin{itemize}
-		\item la granularità dei casi d'uso, inizialmente non chiara per gli analisti (collegato a \hyperref[risk:RC-1]{RC-1});
-		\item l'automazione del registro modifiche ha rallentato alcune \textit{pull request}.
-		\item discussioni durante l'incontro settimanale del gruppo riguardo a scelte implementative contrastanti hanno portato al rallentamento dell'avanzamento più di una volta (collegato a \hyperref[risk:RI-1]{RI-1});
-		\item la prima settimana, dunque la prima metà del primo \textit{sprint}, il sistema di rendicontazione delle ore ancora non era stato avviato, pertanto per la compilazione di quella sezione di ore produttive si è andati a memoria riguardando le \textit{issue} completate (collegato a \hyperref[risk:RO-3]{RO-3}).
-	\end{itemize}
-	Le misure di mitigazione applicate sono state:
-	\begin{itemize}
-		\item confronto diretto e chiarimenti con il professore durante il diario di bordo e in seguito anche in chiamata con Vimar durante il \textit{SAL} per il livello specificità dei requisiti;
-		\item lavoro prioritario da parte dell'amministratore sull'automazione in corso per una risoluzione quanto più rapida possibile del problema; in attesa delle \textit{PR} bloccate, per quanto possibile i ruoli bloccati hanno continuato a lavorare in locale e su compiti che non dipendevano dal \textit{merge} della \textit{PR};
-		\item soluzione per votazione del gruppo con eventuale mediazione del responsabile per la chiusura della discussione in corso;
-		\item nessuna soluzione di mitigazione in particolare, si è andati a ritroso sulle \textit{issue} su cui si è lavorato per ricordare al meglio il tempo speso su ciascuna di esse.
-	\end{itemize}
-	
-	\subsubsection{Consuntivo di periodo}
-	\tabellaore{\textit{Sprint} 1 - ore previste per persona e ruolo}{tab:s1-prev}{
-		\rigaore{Sara Ballardin}{-}{-}{6.7}{-}{-}{-}{6.7}
-		\rigaore{Shuhui Chen}{-}{-}{6.7}{-}{-}{-}{6.7}
-		\rigaore{Simone Giuliano}{-}{-}{6.6}{-}{-}{-}{6.6}
+
+	\subsubsection{Rischi attesi}
+	Il gruppo prevede per lo \textit{sprint} 1 i rischi \riskref{RO-1}, legato alla mancanza di esperienza nella stima delle ore per ruolo in un progetto di ingegneria del \textit{software} (con possibili preventivi poco precisi), e \riskref{RO-2}, collegato al precedente, poiché stime errate possono tradursi in squilibri nel carico di lavoro.
+
+	\subsubsection{Preventivo}
+	\paragraph{Preventivo risorse da utilizzare}
+	\tabellaore{\textit{Sprint} 1 -- preventivo risorse da utilizzare}{tab:s1-prev}{
+		\rigaore{Sara Ballardin}{-}{-}{6,7}{-}{-}{-}{6,7}
+		\rigaore{Shuhui Chen}{-}{-}{6,7}{-}{-}{-}{6,7}
+		\rigaore{Simone Giuliano}{-}{-}{6,6}{-}{-}{-}{6,6}
 		\rigaore{Alvise Greggio}{12}{-}{-}{-}{-}{-}{12}
 		\rigaore{Daniele Nuzzaci}{-}{-}{-}{-}{-}{5}{5}
 		\rigaore{Federico Temporin}{-}{10}{-}{-}{-}{-}{10}
@@ -498,46 +742,181 @@
 		\rigaore{Non assegnati}{-}{-}{-}{6}{4}{-}{10}
 		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{12}{10}{20}{6}{4}{10}{62}
 	}
-	
-	\tabellaore{\textit{Sprint} 1 - ore effettive per persona e ruolo}{tab:s1-eff}{
-		\rigaore{Sara Ballardin}{-}{-}{6.5}{-}{-}{-}{6.5}
+
+	\subsubsection{Compiti svolti}
+	Il gruppo ha svolto i seguenti compiti:
+	\begin{itemize}
+		\item prima bozza strutturata dell'Analisi dei Requisiti, comprensiva dei requisiti ricavabili dal capitolato e di un'introduzione ai casi d'uso;
+		\item avvio del sistema di rendicontazione delle ore per il consuntivo di fine \textit{sprint};
+		\item prima bozza del Piano di Progetto, con aggiornamento di rischi, pianificazione e consuntivi di periodo;
+		\item creazione dei \textit{workflow} per le procedure ritenute automatizzabili;
+		\item stesura dei verbali interni ed esterni dello \textit{sprint} e verifica di tutte le attività svolte dal gruppo.
+	\end{itemize}
+
+	\subsubsection{Retrospettiva}
+	Rispetto al preventivo, i ruoli di progettista (6 ore previste) e programmatore (4 ore previste) non hanno avuto ore effettive: le attività di progettazione e implementazione del \textit{PoC} non erano ancora necessarie, il che evidenzia una stima iniziale non allineata alle reali necessità del periodo (collegato a \riskref{RO-1}). Le ore andranno recuperate lavorando con maggiore intensità negli \textit{sprint} futuri, tenendo sotto controllo il limite individuale di 85--90 ore.
+
+	Dal confronto di fine \textit{sprint} sono emerse alcune indicazioni operative, ovvero consigli di chi ha svolto il ruolo a chi lo svolgerà:
+	\begin{itemize}
+		\item \textbf{Responsabile}: monitorare regolarmente verbali, rischi e pianificazione; curare rendicontazione e aggiornamento continuo del Piano di Progetto, basandosi sui verbali interni e sulle \textit{slide} del \textit{SAL} per la sezione dello \textit{sprint} in corso; usare le tabelle \textit{to-do} per Diario di Bordo e \textit{SAL}; favorire un confronto aperto per evitare fraintendimenti;
+		\item \textbf{Amministratore}: valutare strumenti \textit{AI} con modalità di pianificazione per la gestione dei \textit{workflow} e avvisare tempestivamente il gruppo in caso di modifiche a strumenti o prassi operative;
+		\item \textbf{Analista}: partire da una visione d'insieme e dallo studio delle tecnologie coinvolte prima di redigere i casi d'uso, suddividendo il lavoro in modo equilibrato;
+		\item \textbf{Verificatore}: registrare o annotare con precisione le riunioni e tenere allineati rendicontazione, tabelle delle \textit{PR} verificate e \textit{issue} in stato \textit{draft}, per evitare arretrati.
+	\end{itemize}
+
+	A causa di criticità nello \textit{script} automatico del registro delle modifiche, l'automazione è stata temporaneamente sospesa a favore della compilazione manuale fino alla risoluzione dei problemi.
+
+	\subsubsection{Rischi occorsi}
+	Durante lo \textit{sprint} 1 sono occorsi i seguenti rischi:
+	\begin{itemize}
+		\item \riskref{RC-1}: la granularità dei casi d'uso era inizialmente poco chiara per gli analisti. Mitigazione applicata: confronto con il professore durante il Diario di Bordo e, in seguito, con Vimar S.p.A. durante il \textit{SAL}, per chiarire il livello di specificità dei requisiti;
+		\item \riskref{RT-2}: l'automazione del registro modifiche ha rallentato alcune \textit{pull request}. Mitigazione applicata: lavoro prioritario dell'amministratore sull'automazione; nel frattempo i ruoli bloccati hanno lavorato in locale su compiti non dipendenti dal \textit{merge} della \textit{PR};
+		\item \riskref{RI-1}: scelte implementative contrastanti, emerse durante l'incontro settimanale, hanno rallentato più volte l'avanzamento. Mitigazione applicata: votazione del gruppo, con eventuale mediazione del responsabile per chiudere la discussione;
+		\item \riskref{RO-3}: nella prima settimana il sistema di rendicontazione delle ore non era ancora avviato, perciò le ore produttive sono state ricostruite a memoria rileggendo le \textit{issue} completate. Nessuna mitigazione specifica.
+	\end{itemize}
+
+	\subsubsection{Consuntivo di periodo}
+	\paragraph{Risorse utilizzate}
+	\tabellaore{\textit{Sprint} 1 -- risorse utilizzate}{tab:s1-eff}{
+		\rigaore{Sara Ballardin}{-}{-}{6,5}{-}{-}{-}{6,5}
 		\rigaore{Shuhui Chen}{-}{-}{5}{-}{-}{-}{5}
-		\rigaore{Simone Giuliano}{-}{-}{4.5}{-}{-}{-}{4.5}
+		\rigaore{Simone Giuliano}{-}{-}{4,5}{-}{-}{-}{4,5}
 		\rigaore{Alvise Greggio}{9}{-}{-}{-}{-}{-}{9}
 		\rigaore{Daniele Nuzzaci}{-}{-}{-}{-}{-}{5}{5}
 		\rigaore{Federico Temporin}{-}{10}{-}{-}{-}{-}{10}
 		\rigaore{Tommaso Zorzetto}{-}{-}{-}{-}{-}{4}{4}
 		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{9}{10}{16}{-}{-}{9}{44}
 	}
-	
-	Le 6 ore previste per il ruolo di progettista e le 4 ore per il programmatore non sono state svolte nello \textit{Sprint} 1 perché le attività di progettazione e implementazione del \textit{PoC} non erano ancora necessarie in questo periodo; ciò evidenzia un preventivo iniziale impreciso per lo \textit{sprint}, che richiederà di recuperare queste ore con un maggior carico di lavoro nei periodi successivi.
-	
+	Le ore degli analisti sono quelle rendicontate a fine \textit{sprint}, precedenti alla rettifica descritta nella retrospettiva dello \textit{sprint} 2.
+
 	\subsubsection{Preventivo a finire}
-	\tabellapaf{\textit{Sprint} 1 - preventivo a finire per ruolo}{tab:s1-paf}{
-		\rigapaf{Responsabile}{84}{9}{75}{2.520 \texteuro}{270 \texteuro}{2.250 \texteuro}
-		\rigapaf{Amministratore}{64}{10}{54}{1.280 \texteuro}{200 \texteuro}{1.080 \texteuro}
-		\rigapaf{Analista}{96}{16}{80}{2.400 \texteuro}{400 \texteuro}{2.000 \texteuro}
-		\rigapaf{Progettista}{100}{0}{100}{2.500 \texteuro}{0 \texteuro}{2.500 \texteuro}
-		\rigapaf{Programmatore}{128}{0}{128}{1.920 \texteuro}{0 \texteuro}{1.920 \texteuro}
-		\rigapaf{Verificatore}{148}{9}{139}{2.220 \texteuro}{135 \texteuro}{2.085 \texteuro}
+	\paragraph{Aggiornamento ore rimanenti e costi}
+	\tabellapaf{\textit{Sprint} 1 -- preventivo a finire per ruolo}{tab:s1-paf}{
+		\rigapaf{Responsabile}{84}{9}{75}{2.520,00 \texteuro}{270,00 \texteuro}{2.250,00 \texteuro}
+		\rigapaf{Amministratore}{64}{10}{54}{1.280,00 \texteuro}{200,00 \texteuro}{1.080,00 \texteuro}
+		\rigapaf{Analista}{96}{16}{80}{2.400,00 \texteuro}{400,00 \texteuro}{2.000,00 \texteuro}
+		\rigapaf{Progettista}{100}{0}{100}{2.500,00 \texteuro}{0,00 \texteuro}{2.500,00 \texteuro}
+		\rigapaf{Programmatore}{128}{0}{128}{1.920,00 \texteuro}{0,00 \texteuro}{1.920,00 \texteuro}
+		\rigapaf{Verificatore}{148}{9}{139}{2.220,00 \texteuro}{135,00 \texteuro}{2.085,00 \texteuro}
 		\rowcolor{gray!10}
-		\rigapaf{\textbf{Totale}}{\textbf{620}}{\textbf{44}}{\textbf{576}}{\textbf{12.840 \texteuro}}{\textbf{1.005 \texteuro}}{\textbf{11.835 \texteuro}}
+		\rigapaf{\textbf{Totale}}{\textbf{620}}{\textbf{44}}{\textbf{576}}{\textbf{12.840,00 \texteuro}}{\textbf{1.005,00 \texteuro}}{\textbf{11.835,00 \texteuro}}
 	}
-	
-	Il totale complessivo previsto a finire rimane pari a 620 ore e 12.840 \texteuro, rispettando il vincolo economico prefissato.
-	
-	
-	\subsubsection{Retrospettiva}
-	Rispetto al preventivo dello \textit{sprint} 1, i ruoli di progettista (6 ore previste) e programmatore (4 ore previste) non hanno avuto ore effettive per una stima iniziale non allineata alle reali necessità del periodo (collegato a \hyperref[risk:RO-1]{RO-1}). Queste ore andranno recuperate lavorando con maggiore intensità negli \textit{sprint} futuri, tenendo comunque sotto controllo il limite individuale di 85-90 ore.
-	
-	Dal confronto di fine \textit{sprint} sono emerse inoltre alcune indicazioni operative per i ruoli (consigli utili da chi ha svolto il ruolo a chi lo sta per svolgere):
+	Il totale previsto a finire resta pari a 620 ore e 12.840 \texteuro, rispettando il vincolo economico prefissato.
+
+	% ------------------------------------------------------------------------------
+	\subsection{Sprint 2}
+	Inizio: 2026-11-23 \\
+	Fine: 2026-12-13
+
+	Lo \textit{sprint} è stato esteso rispetto alla scadenza prevista del 2026-12-06 per il ponte dell'Immacolata.
+
+	Obiettivo: proseguire la stesura dell'Analisi dei Requisiti, consolidare gli strumenti di automazione e rendicontazione e approfondire lo studio pratico delle tecnologie (\textit{Docker}, \textit{MCP}, \textit{KNX IoT}) in vista del \textit{PoC}.
+
+	\subsubsection{Compiti da svolgere}
+	Il gruppo ha individuato i seguenti compiti da svolgere:
 	\begin{itemize}
-		\item \textbf{Responsabile:} monitorare regolarmente verbali, rischi e pianificazione, curare la rendicontazione e l'aggiornamento continuo del \textit{Piano di Progetto}, basandosi appunto sui verbali interni e sulle \textit{slide} del \textit{SAL} con Vimar per la sezione dedicata allo \textit{sprint} in corso; utilizzare le tabelle \textit{to-do} per \textit{Diario di Bordo} e \textit{SAL} e favorire un confronto aperto per evitare fraintendimenti;
-		\item \textbf{Amministratore:} valutare strumenti \textit{AI} con modalità di pianificazione per la gestione dei \textit{workflow} e avvisare tempestivamente il gruppo in caso di modifiche a strumenti o prassi operative;
-		\item \textbf{Analista:} partire da una visione d'insieme e dallo studio delle tecnologie coinvolte prima di redigere i casi d'uso, suddividendo il lavoro in modo equilibrato;
-		\item \textbf{Verificatore:} registrare o annotare con precisione le riunioni e tenere allineati rendicontazione, tabelle delle \textit{PR} verificate e \textit{issue} in stato \textit{draft} per evitare arretrati.
+		\item studio approfondito, con prove pratiche sul codice, di \textit{Docker}, \textit{MCP} e \textit{KNX IoT}, suddiviso a coppie e condiviso con una lezione interna il 2026-12-04 (tutti);
+		\item stesura dei casi d'uso dell'Analisi dei Requisiti, con diagrammi \textit{UML} in \textit{PlantUML} (analisti);
+		\item aggiornamento delle Norme di Progetto con la data di cambio convenzione per formato delle date e versionamento (amministratori);
+		\item realizzazione del cruscotto di rendicontazione e dell'automazione del registro delle modifiche (amministratori);
+		\item creazione del \textit{workflow} di compilazione \textit{PlantUML} con relativo \textit{template} \textit{UML} (amministratori);
+		\item aggiornamento del Piano di Progetto con la retrospettiva dello \textit{sprint} (responsabile);
+		\item attività di verifica e stesura dei verbali (verificatore).
 	\end{itemize}
-	
-	Infine, a causa di criticità nello \textit{script} automatico del registro delle modifiche, l'automazione è stata temporaneamente sospesa a favore della compilazione manuale fino alla risoluzione dei problemi.
-	
-	\end{document}
+
+	\subsubsection{Rischi attesi}
+	Per lo \textit{sprint} 2 il gruppo prevede il rischio \riskref{RP-1}: durante il ponte dell'Immacolata alcuni membri non saranno disponibili alla retrospettiva di fine \textit{sprint} e le attività potrebbero rallentare.
+
+	\subsubsection{Preventivo}
+	\paragraph{Preventivo risorse da utilizzare}
+	Lo \textit{sprint} 2 copre le settimane dalla terza alla quinta incluse (dal 2026-11-23 al 2026-12-13). Le ore preventivate derivano dalle tabelle della sezione~\ref{sec:suddivisione}: metà del macro-periodo [1, 4] per le settimane 3 e 4, e un quarto del macro-periodo [5, 8] per la settimana 5.
+
+	\tabellaore{\textit{Sprint} 2 -- preventivo risorse da utilizzare}{tab:s2-prev}{
+		\rigaore{Sara Ballardin}{-}{-}{-}{-}{-}{16}{16}
+		\rigaore{Shuhui Chen}{16}{-}{-}{-}{-}{-}{16}
+		\rigaore{Simone Giuliano}{-}{7}{-}{-}{-}{-}{7}
+		\rigaore{Alvise Greggio}{-}{-}{9}{-}{-}{-}{9}
+		\rigaore{Daniele Nuzzaci}{-}{7}{-}{-}{-}{-}{7}
+		\rigaore{Federico Temporin}{-}{-}{9}{-}{-}{-}{9}
+		\rigaore{Tommaso Zorzetto}{-}{-}{9}{-}{-}{-}{9}
+		\rigaore{Non assegnati}{-}{-}{-}{10}{9}{-}{19}
+		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{16}{14}{27}{10}{9}{16}{92}
+	}
+
+	\tabellamp{\textit{Sprint} 2 -- costo del preventivo per ruolo}{tab:s2-prev-costi}{
+		\rigamp{Responsabile}{16}{480,00 \texteuro}
+		\rigamp{Amministratore}{14}{280,00 \texteuro}
+		\rigamp{Analista}{27}{675,00 \texteuro}
+		\rigamp{Progettista}{10}{250,00 \texteuro}
+		\rigamp{Programmatore}{9}{135,00 \texteuro}
+		\rigamp{Verificatore}{16}{240,00 \texteuro}
+		\rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{92}}{\textbf{2.060,00 \texteuro}}
+	}
+
+	\subsubsection{Compiti svolti}
+	Il gruppo ha svolto i seguenti compiti:
+	\begin{itemize}
+		\item prima stesura dei casi d'uso dell'Analisi dei Requisiti, rivelatasi non conforme al perimetro del sistema: il ricevimento con il Prof. Cardin ha chiarito che l'attore primario è il servizio AI esterno, per cui i casi d'uso vanno riscritti da zero nello \textit{sprint} 3 (vedi \href{https://github.com/On-By-One-Team/On-By-One.github.io/blob/main/docs/pdf/verbali/interni/2026-12-14-vi.pdf}{retrospettiva});
+		\item studio pratico a coppie delle tecnologie e lezione interna del 2026-12-04;
+		\item realizzazione del cruscotto di rendicontazione, integrato nel portale web e collegato al \texttt{README.md}, con aggiornamento automatico alle 02:00 o manuale tramite \textit{GitHub Actions};
+		\item completamento dell'automazione del registro delle modifiche e del \textit{workflow} di compilazione \textit{PlantUML} con \textit{template} \textit{UML};
+		\item aggiornamento delle Norme di Progetto sulle convenzioni modificate e organizzazione della rendicontazione oraria per \textit{sprint};
+		\item prime prove di autenticazione;
+		\item ricevimento con il Prof. Cardin sui casi d'uso, con relativo scambio di \textit{email}, e chiarimento con Vimar S.p.A. sul ruolo del \textit{client} \textit{MCP}.
+	\end{itemize}
+
+	\subsubsection{Retrospettiva}
+	Dal ricevimento con il Prof. Cardin è emerso un cambio di prospettiva: il sistema da realizzare (server \textit{MCP}) non ha un \textit{front-end} per l'utente umano, quindi l'attore primario è il servizio AI esterno e quello secondario è il Cloud Vimar. Tutti i casi d'uso scritti negli \textit{sprint} 1 e 2 sono risultati non conformi e vanno riscritti da zero. Su indicazione del Prof. Vardanega sono state rettificate le ore degli analisti, escludendo il lavoro errato (collegato a \riskref{RC-1}):
+	\begin{itemize}
+		\item \textit{sprint} 1: 1,5 ore per Simone Giuliano (da 4,5), 2,5 per Sara Ballardin (da 6,5) e 1,5 per Shuhui Chen (da 5);
+		\item \textit{sprint} 2: 2 ore ciascuno per Federico Temporin, Alvise Greggio e Tommaso Zorzetto, a fronte di circa 6--8 ore svolte, escludendo studio e riprogettazione concettuale.
+	\end{itemize}
+
+	Il consuntivo evidenzia inoltre che le ore del responsabile direttamente rendicontabili sul Piano di Progetto sono poche (2--5 ore). Il gruppo ha chiesto chiarimenti al Prof. Vardanega e valuterà una riallocazione tra i ruoli, nel rispetto del \textit{budget} complessivo (collegato a \riskref{RO-1}). Il gruppo ha inoltre esteso lo \textit{sprint} fino al 2026-12-13 per il ponte dell'Immacolata, previa verifica con il docente (collegato a \riskref{RP-1}).
+
+	Indicazioni operative per i ruoli:
+	\begin{itemize}
+		\item \textbf{Responsabile}: il Piano di Qualifica compete ai verificatori che devono dialogare con il responsabile; muoversi con almeno due giorni di anticipo nelle richieste al gruppo e usare la CLI \textit{GitHub} (\texttt{gh}) con supporto AI per una panoramica di \textit{Pull Request} e \textit{issue};
+		\item \textbf{Amministratore}: concordare preventivamente con il gruppo le modifiche strutturali, evitare di complicare \textit{workflow} e test, verificare le modifiche in locale prima di aprire la \textit{Pull Request} e supervisionare sempre l'output degli agenti AI con visibilità sull'intero progetto;
+		\item \textbf{Analista}: confrontarsi presto con i docenti sul formato dei casi d'uso, usare terminologia generica e non legata alla tecnologia e non negare le precondizioni negli scenari alternativi;
+		\item \textbf{Verificatore}: confrontare ogni \textit{Pull Request} con la relativa \textit{issue}, verificare direttamente sul \textit{branch} i contenuti non visibili nei \textit{diff} (file binari, grafici nel \texttt{README.md}) e usare l'AI per individuare refusi, controllare l'aderenza alle Norme di Progetto e comprendere il codice dei \textit{workflow}.
+	\end{itemize}
+
+	\subsubsection{Rischi occorsi}
+	Durante lo \textit{sprint} 2 sono occorsi i seguenti rischi:
+	\begin{itemize}
+		\item \riskref{RC-1}: il perimetro del sistema e il ruolo degli attori sono stati fraintesi, con conseguente scarto di tutti i casi d'uso redatti. Mitigazione applicata: confronto con il Prof. Cardin e con Vimar S.p.A., ricalcolo delle ore degli analisti e riscrittura dei casi d'uso nello \textit{sprint} 3;
+		\item \riskref{RO-1}: la stima delle ore per ruolo si è rivelata imprecisa, in particolare per le ore rendicontabili del responsabile e per quelle degli analisti dopo la rettifica. Mitigazione applicata: confronto tra preventivo e consuntivo e richiesta di chiarimenti al Prof. Vardanega, con possibile riallocazione delle ore in retrospettiva;
+		\item \riskref{RT-6}: l'implementazione dell'autenticazione \textit{OAuth2} ha presentato difficoltà. Mitigazione applicata: confronto diretto sul codice e approfondimento di \textit{OAuth2} e della connessione \textit{KNX} da parte di Alvise Greggio;
+		\item \riskref{RP-1}: l'assenza di due membri durante il ponte dell'Immacolata ha richiesto l'estensione dello \textit{sprint}. Mitigazione applicata: estensione fino al 2026-12-13, previa verifica con il docente.
+	\end{itemize}
+
+	\subsubsection{Consuntivo di periodo}
+	\paragraph{Risorse utilizzate}
+	\tabellaore{\textit{Sprint} 2 -- risorse utilizzate}{tab:s2-eff}{
+		\rigaore{Sara Ballardin}{-}{-}{-}{-}{-}{16}{16}
+		\rigaore{Shuhui Chen}{\ds}{-}{-}{-}{-}{-}{\ds}
+		\rigaore{Simone Giuliano}{-}{6,75}{-}{-}{-}{-}{6,75}
+		\rigaore{Alvise Greggio}{-}{-}{2}{-}{-}{-}{2}
+		\rigaore{Daniele Nuzzaci}{-}{11}{-}{-}{-}{-}{11}
+		\rigaore{Federico Temporin}{-}{-}{2}{-}{-}{-}{2}
+		\rigaore{Tommaso Zorzetto}{-}{-}{2}{-}{-}{-}{2}
+		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{\ds}{17,75}{6}{-}{-}{16}{\ds}
+	}
+	Le ore del responsabile (Shuhui Chen) saranno inserite dopo la risposta del Prof. Vardanega sui criteri di rendicontazione. Le ore di progettista e programmatore sono nulle perché, come nello \textit{sprint} 1, le attività di progettazione e sviluppo non erano ancora necessarie; le ore preventivate restano nel preventivo a finire.
+
+	\subsubsection{Preventivo a finire}
+	\paragraph{Aggiornamento ore rimanenti e costi}
+	\tabellapaf{\textit{Sprint} 2 -- preventivo a finire per ruolo}{tab:s2-paf}{
+		\rigapaf{Responsabile}{75}{\ds}{\ds}{2.250,00 \texteuro}{\ds}{\ds}
+		\rigapaf{Amministratore}{54}{17,75}{36,25}{1.080,00 \texteuro}{355,00 \texteuro}{725,00 \texteuro}
+		\rigapaf{Analista}{90,5}{6}{84,5}{2.262,50 \texteuro}{150,00 \texteuro}{2.112,50 \texteuro}
+		\rigapaf{Progettista}{100}{0}{100}{2.500,00 \texteuro}{0,00 \texteuro}{2.500,00 \texteuro}
+		\rigapaf{Programmatore}{128}{0}{128}{1.920,00 \texteuro}{0,00 \texteuro}{1.920,00 \texteuro}
+		\rigapaf{Verificatore}{139}{16}{123}{2.085,00 \texteuro}{240,00 \texteuro}{1.845,00 \texteuro}
+		\rowcolor{gray!10}
+		\rigapaf{\textbf{Totale}}{\textbf{586,5}}{\ds}{\ds}{\textbf{12.097,50 \texteuro}}{\ds}{\ds}
+	}
+	Ore preventivate e \textit{budget} iniziale sono quelli residui a inizio \textit{sprint} 2, già corretti con la rettifica delle ore degli analisti dello \textit{sprint} 1. I valori mancanti si completano appena sono note le ore del responsabile, verificando che il totale resti entro 620 ore e 12.840 \texteuro.
+
+\end{document}
