@@ -1,0 +1,72 @@
+@startuml
+' ====================================================================
+' 1. CONFIGURAZIONE GLOBALE E STILE
+' ====================================================================
+left to right direction
+
+' Imposta l'attore come omino stilizzato
+skinparam actorStyle stick
+
+' Forza tutte le linee e frecce a essere segmenti diritti
+skinparam linetype polyline
+
+' Distanza minima tra nodi (nodesep) e livelli (ranksep)
+skinparam nodesep 45
+skinparam ranksep 65
+
+' Stile grafico del contenitore principale (Confine del sistema)
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor black
+    FontStyle bold
+}
+
+' Stile grafico degli ovali dei Casi d'Uso e delle relative frecce
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+    FontStyle bold
+}
+
+' Stile grafico del riquadro della Condizione / Nota
+skinparam note {
+    BackgroundColor white
+    BorderColor black
+}
+
+' ====================================================================
+' 2. DEFINIZIONE ATTORI
+' ====================================================================
+actor "**Servizio AI esterno**" as ServizioAI
+actor "**Cloud Vimar**" as CloudVimar
+
+' ====================================================================
+' 3. CONFINE DEL SISTEMA
+' ====================================================================
+rectangle "Sistema AURA" {
+    usecase "UC14 - Registrazione di una sottoscrizione\na eventi dell'impianto" as UC14
+    usecase "UC15 - Consultazione delle sottoscrizioni\nattive a eventi dell'impianto" as UC15
+    usecase "UC16 - Cancellazione di una sottoscrizione\na eventi dell'impianto" as UC16
+    usecase "UC17 - Ricezione e inoltro di una\nnotifica push di evento" as UC17
+
+    note bottom of UC17
+      Su UC17 i ruoli si invertono:
+      Attore primario: Cloud Vimar
+      Attore secondario: Servizio AI esterno
+    end note
+}
+
+' ====================================================================
+' 4. RELAZIONI E REGOLE GEOMETRICHE
+' ====================================================================
+ServizioAI -- UC14
+ServizioAI -- UC15
+ServizioAI -- UC16
+ServizioAI -- UC17
+
+UC14 -- CloudVimar
+UC15 -- CloudVimar
+UC16 -- CloudVimar
+UC17 -- CloudVimar
+@enduml

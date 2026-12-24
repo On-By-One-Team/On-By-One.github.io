@@ -1,0 +1,72 @@
+@startuml
+' ====================================================================
+' 1. CONFIGURAZIONE GLOBALE E STILE
+' ====================================================================
+left to right direction
+
+' Imposta l'attore come omino stilizzato
+skinparam actorStyle stick
+
+' Forza tutte le linee e frecce a essere segmenti diritti
+skinparam linetype polyline
+
+' Distanza minima tra nodi (nodesep) e livelli (ranksep)
+skinparam nodesep 45
+skinparam ranksep 65
+
+' Stile grafico del contenitore principale (Confine del sistema)
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor black
+    FontStyle bold
+}
+
+' Stile grafico degli ovali dei Casi d'Uso e delle relative frecce
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+    FontStyle bold
+}
+
+' Stile grafico del riquadro della Condizione
+skinparam note {
+    BackgroundColor white
+    BorderColor black
+}
+
+' ====================================================================
+' 2. DEFINIZIONE ATTORI
+' ====================================================================
+actor "**Servizio AI esterno**" as ServizioAI
+actor "**Cloud Vimar**" as CloudVimar
+
+' ====================================================================
+' 3. CONFINE DEL SISTEMA
+' ====================================================================
+rectangle "Sistema AURA" {
+    usecase "UC3 - Recupero degli ambienti\ndi un impianto" as UC3
+    usecase "UC4 - Recupero della struttura\ncompleta di un impianto" as UC4
+    usecase "UC5 - Lettura delle informazioni\ndi un dispositivo" as UC5
+    usecase "UC6 - Lettura delle informazioni dei\ndispositivi di un ambiente" as UC6
+    usecase "UC7 - Lettura filtrata delle informazioni\ndei dispositivi di un impianto" as UC7
+    usecase "UC8 - Recupero dei dispositivi\nfisici di un impianto" as UC8
+}
+
+' ====================================================================
+' 4. RELAZIONI E REGOLE GEOMETRICHE
+' ====================================================================
+ServizioAI -- UC3
+ServizioAI -- UC4
+ServizioAI -- UC5
+ServizioAI -- UC6
+ServizioAI -- UC7
+ServizioAI -- UC8
+
+UC3 -- CloudVimar
+UC4 -- CloudVimar
+UC5 -- CloudVimar
+UC6 -- CloudVimar
+UC7 -- CloudVimar
+UC8 -- CloudVimar
+@enduml

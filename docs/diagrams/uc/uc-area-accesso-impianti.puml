@@ -1,0 +1,56 @@
+@startuml
+' ====================================================================
+' 1. CONFIGURAZIONE GLOBALE E STILE
+' ====================================================================
+left to right direction
+
+' Imposta l'attore come omino stilizzato
+skinparam actorStyle stick
+
+' Forza tutte le linee e frecce a essere segmenti diritti
+skinparam linetype polyline
+
+' Distanza minima tra nodi (nodesep) e livelli (ranksep)
+skinparam nodesep 45
+skinparam ranksep 65
+
+' Stile grafico del contenitore principale (Confine del sistema)
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor black
+    FontStyle bold
+}
+
+' Stile grafico degli ovali dei Casi d'Uso e delle relative frecce
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+    FontStyle bold
+}
+
+' Stile grafico del riquadro della Condizione
+skinparam note {
+    BackgroundColor white
+    BorderColor black
+}
+
+' ====================================================================
+' 2. DEFINIZIONE ATTORI
+' ====================================================================
+actor "**Servizio AI esterno**" as ServizioAI
+actor "**Cloud Vimar**" as CloudVimar
+
+' ====================================================================
+' 3. CONFINE DEL SISTEMA
+' ====================================================================
+rectangle "Sistema AURA" {
+    usecase "UC2 - Recupero degli impianti\nassociati all'account" as UC2
+}
+
+' ====================================================================
+' 4. RELAZIONI E REGOLE GEOMETRICHE
+' ====================================================================
+ServizioAI -- UC2
+UC2 -- CloudVimar
+@enduml
