@@ -127,7 +127,7 @@
             \hline
             \rowcolor{gray!10} \textbf{Versione} & \textbf{Data} & \textbf{Stato} & \multicolumn{1}{c|}{\textbf{Destinatari}} \\
             \hline
-            2.0.0 & 2026-12-01 & Approvato & On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin \\
+            - & - & Bozza & On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin \\
             \hline
         \end{tabularx}
         \arrayrulecolor{black}
@@ -162,7 +162,7 @@
         \hline
         - & - & - & Descrizione mancante & - \\
         \hline
-        - & - & - & Modifica della struttura del glossario e aggiunti nuovi termini & - \\
+        - & 2026-12-24 & Daniele Nuzzaci & Allineamento del glossario ai casi d'uso (modello \textit{stateless}, distinzione \texttt{Device}/\texttt{Function}) e aggiunta dei termini principali di dominio AURA & - \\ % change-log-pr: 204
         \hline
         2.0.0 & 2026-12-01 & Daniele Nuzzaci & Modifica versionamento e descrizione tabella modifiche & Sara Ballardin \\ % change-log-pr: 140
         \hline
@@ -235,11 +235,19 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 
 \rimando{Attributo}{datapoint}{Datapoint}
 
+\voce[aura]{AURA (AI for Understanding, Reasoning and Automation)}{%
+    Sistema sviluppato dal gruppo \textbf{On-By-One} su proposta di Vimar S.p.A. per collegare gli impianti domotici \textit{View Wireless} ai principali servizi di intelligenza artificiale generativa mediante lo standard \textit{MCP} e le \textit{KNX IoT 3rd-party API}. Comprende un \textit{Server MCP} (che funge da adattatore verso il \textit{Cloud Vimar} e costituisce il confine del sistema nei casi d'uso) e un \textit{Client MCP} dedicato con funzione di \textit{test harness}.%
+}{}
+
 \voce[autore]{Autore}{%
     Membro del \textit{team} che redige o modifica un documento, scrive codice o apre una \textit{Pull Request}. L'autore è responsabile della qualità e della correttezza delle modifiche proposte, del rispetto della \textit{Definition of Done}, dell'applicazione delle \textit{label} richieste, della compilazione manuale della descrizione nella riga segnaposto del \textit{Registro delle modifiche} di ciascun file \texttt{.tex} interessato e della risoluzione delle osservazioni ricevute durante la \textit{code review}.%
 }{}
 
 \lettera{B}
+
+\voce[black-box]{Black-box}{%
+    Approccio descrittivo e di verifica (letteralmente ``scatola nera'') che osserva un sistema esclusivamente dal punto di vista esterno, considerando gli ingressi ricevuti e le risposte o gli effetti prodotti senza esporre né anticipare dettagli della sua implementazione interna. È il punto di vista adottato nella specifica dei casi d'uso dell'\textit{Analisi dei requisiti}.%
+}{}
 
 \voce[bozza]{Bozza}{%
     Valore del campo \textit{Stato} nella tabella \textit{Informazioni documento} che identifica un documento non ancora approvato o sottoposto a modifiche rispetto all'ultima versione approvata. Lo stato rimane impostato su \texttt{Bozza} per tutta la durata della stesura e della fase di revisione, fino all'approvazione finale da parte del \textit{revisore}.%
@@ -275,8 +283,16 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 
 \rimando{Cartella}{directory}{Directory}
 
+\voce[client-mcp]{Client MCP}{%
+    Componente software conforme allo standard \textit{MCP} che si collega a un \textit{Server MCP} per scoprirne e invocarne gli strumenti (\textit{tool}). Nel contesto del progetto \textit{AURA} si distinguono il client MCP integrato nel \textit{servizio AI esterno} (usato durante l'interazione conversazionale con l'utente) e il \textit{client MCP dedicato} sviluppato dal gruppo, vincolato a comunicare esclusivamente con il \textit{Server MCP} di \textit{AURA} e impiegato come \textit{test harness} per i test automatici di integrazione verso le \textit{KNX IoT 3rd-party API}.%
+}{}
+
 \voce[closes]{Closes (keyword)}{%
     Parola chiave (\textit{keyword}) riconosciuta automaticamente da \textit{GitHub} che, se inserita nella descrizione di una \textit{Pull Request} o nel messaggio di un \textit{commit} seguita dal riferimento numerico di una \textit{issue} (ad esempio \texttt{Closes \#46}), provoca la chiusura automatica dell'\textit{issue} stessa non appena la \textit{Pull Request} viene integrata nel \textit{branch} principale.%
+}{}
+
+\voce[cloud-vimar]{Cloud Vimar}{%
+    Infrastruttura cloud esterna di Vimar S.p.A. che gestisce gli impianti domotici \textit{View Wireless} associati agli account \textit{MyVimar} ed espone le \textit{KNX IoT 3rd-party API} protette da \texttt{OAuth2}. Nei casi d'uso di \textit{AURA} interviene come attore secondario interrogato dal \textit{Server MCP} per letture, comandi e gestione delle \textit{sottoscrizioni}, e come attore primario nei soli flussi asincroni di invio delle \textit{notifiche push}.%
 }{}
 
 \voce[code-review]{Code review}{%
@@ -310,7 +326,7 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 }{merge conflict}
 
 \voce[contesto]{Contesto (del servizio AI esterno)}{%
-    Insieme delle informazioni disponibili al \textit{servizio AI esterno} all'interno della propria finestra conversazionale (\textit{context window}) durante l'interazione con l'utente. Comprende la cronologia dei \textit{prompt} inviati e delle risposte generate, le definizioni degli strumenti (\textit{tool}) e delle risorse esposte tramite protocollo \textit{MCP} e i risultati restituiti dalle interrogazioni all'impianto. Permette al modello linguistico di interpretare richieste implicite, ambigue o dipendenti dai turni precedenti, nel rispetto dei vincoli di sicurezza che vietano l'inserimento di credenziali o \textit{token} riservati.%
+    Insieme delle informazioni disponibili al \textit{servizio AI esterno} all'interno della propria finestra conversazionale (\textit{context window}) durante l'interazione con l'utente. Comprende la cronologia dei \textit{prompt} inviati e delle risposte generate, le definizioni degli strumenti (\textit{tool}) e delle risorse esposte tramite protocollo \textit{MCP} e i risultati restituiti dalle interrogazioni all'impianto. Permette al modello linguistico di interpretare richieste implicite, ambigue o dipendenti dai turni precedenti, nonché di ricordare l'impianto scelto dall'utente nel corso della conversazione, nel rispetto dei vincoli di sicurezza che vietano l'inserimento di credenziali o \textit{token} riservati.%
 }{}
 
 \voce[controlli-automatici]{Controlli automatici}{%
@@ -334,7 +350,7 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 \lettera{D}
 
 \voce[datapoint]{Datapoint}{%
-    Elemento atomico del modello informativo delle API \textit{KNX IoT 3rd-party} che rappresenta una singola grandezza rilevata, uno stato operativo o un parametro di controllo associato a una \textit{function} (ad esempio lo stato acceso/spento, la percentuale di luminosità, la temperatura misurata o il \textit{setpoint}). Costituisce l'unità elementare su cui il sistema esegue operazioni di lettura dello stato e scrittura dei comandi, in base al tipo di dato e ai permessi di accesso supportati.%
+    Elemento atomico del modello informativo delle \textit{KNX IoT 3rd-party API} che rappresenta una singola grandezza rilevata, uno stato operativo o un parametro di controllo associato a una \textit{function} (ad esempio lo stato acceso/spento, la percentuale di luminosità, la temperatura misurata o il \textit{setpoint}). Espone il valore attuale, il tipo di dato, i permessi di lettura e scrittura, l'eventuale unità di misura e i vincoli sui valori ammessi (insiemi di valori e intervalli), e costituisce l'unità elementare su cui il sistema esegue letture, scritture e monitoraggi tramite \textit{sottoscrizioni}.%
 }{proprietà, attributo}
 
 \voce[dod]{Definition of Done (DoD)}{%
@@ -345,6 +361,10 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
     Campo della tabella \textit{Informazioni documento} presente nel frontespizio dei documenti formali, gestito automaticamente (tramite le \textit{label} \texttt{client} o \texttt{proposer}, oppure rilevato dal documento) per indicare i soggetti a cui il documento è destinato (il gruppo \textbf{On-By-One}, i docenti del corso prof.\ Tullio Vardanega e prof.\ Riccardo Cardin ed eventualmente l'azienda \textit{proponente}).%
 }{}
 
+\voce[device]{Device}{%
+    Entità opzionale del modello informativo delle \textit{KNX IoT 3rd-party API} (endpoint \texttt{/devices}) che rappresenta un componente hardware fisico installato nell'impianto (ad esempio un attuatore multicanale o un gateway), corredato da informazioni tecniche e identificative quali produttore, numero di serie e versione del firmware. Si distingue dalla \textit{function} (dispositivo logico controllabile o monitorabile): un singolo \textit{device} può esporre più \textit{function} e un \textit{datapoint} può non essere associato ad alcun \textit{device} esposto.%
+}{dispositivo fisico}
+
 \voce[directory]{Directory}{%
     Contenitore logico del \textit{file system} utilizzato per organizzare in modo gerarchico e strutturato i file all'interno del \textit{repository} (ad esempio separando i \textit{template} \textit{LaTeX}, la documentazione e i \textit{workflow} di configurazione).%
 }{cartella}
@@ -354,6 +374,8 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 }{}
 
 \rimando{Dispositivo}{function}{Function}
+
+\rimando{Dispositivo fisico}{device}{Device}
 
 \voce[docs]{Docs (prefisso)}{%
     Prefisso utilizzato nelle convenzioni di \textit{branching} (\texttt{docs/}) e nei messaggi di \textit{commit} (\texttt{docs:}) per identificare tutte le attività che riguardano la stesura, la modifica, la correzione o la rimozione di documentazione.%
@@ -386,7 +408,7 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 }{}
 
 \voce[function]{Function}{%
-    Unità logica o applicativa del modello informativo delle API \textit{KNX IoT 3rd-party} che rappresenta una specifica capacità operativa o un dispositivo controllabile o monitorabile all'interno di un impianto (ad esempio l'accensione o la regolazione di una luce, il controllo di una tapparella, un termostato o un sensore di presenza). È caratterizzata da nome e tipologia, è associata a una \textit{location} e raggruppa uno o più \textit{datapoint} che ne descrivono lo stato e le operazioni eseguibili.%
+    Unità logica o applicativa del modello informativo delle \textit{KNX IoT 3rd-party API} che rappresenta una specifica capacità domotica controllabile o monitorabile all'interno di un impianto (ad esempio l'accensione o la regolazione di una luce, il controllo di una tapparella, un termostato o un sensore di presenza). È caratterizzata da identificativo, nome leggibile e tipologia, è associata a una \textit{location} e raggruppa uno o più \textit{datapoint} che ne descrivono lo stato e le operazioni eseguibili. Nei casi d'uso operativi di lettura e comando il termine \textit{dispositivo} indica la \textit{function}, da distinguere dal \textit{device} (componente hardware fisico).%
 }{funzione, dispositivo}
 
 \rimando{Funzione}{function}{Function}
@@ -419,6 +441,10 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 
 \rimando{Impianto}{node}{Node}
 
+\voce[informazioni-dispositivo]{Informazioni di un dispositivo}{%
+    Insieme strutturato di dati relativi a un dispositivo logico (\textit{function}) restituito dal sistema nei casi d'uso di consultazione. Comprende le specifiche (identificativo, nome leggibile, tipologia e unità di misura), lo stato attuale, le funzioni o operazioni disponibili (permessi di lettura e scrittura) e i vincoli sui valori ammessi (insiemi di valori e intervalli).%
+}{}
+
 \voce[informazioni-documento]{Informazioni documento}{%
     Tabella posizionata nel frontespizio dei documenti soggetti ad approvazione che riassume i metadati relativi all'ultima versione approvata o in lavorazione: \textit{Versione}, \textit{Data}, \textit{Stato} (\texttt{Bozza} o \texttt{Approvato}) e \textit{Destinatari}.%
 }{}
@@ -437,6 +463,10 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
     Parola chiave riservata a cui un sistema informatico attribuisce una funzione specifica, come la parola \texttt{Closes} riconosciuta da \textit{GitHub} nelle descrizioni delle \textit{Pull Request} per automatizzare la chiusura delle \textit{issue} associate.%
 }{parola chiave}
 
+\voce[knx-iot-api]{KNX IoT 3rd-party API}{%
+    Interfaccia applicativa standardizzata (versione \texttt{2.1.0}) esposta dal \textit{Cloud Vimar} per consentire a sistemi esterni autorizzati tramite \texttt{OAuth2} di esplorare, leggere, comandare e monitorare impianti domotici. Organizza le risorse dell'impianto nel modello informativo composto da \textit{node}, \textit{location}, \textit{function}, \textit{datapoint}, eventuali \textit{device} e \textit{sottoscrizioni}.%
+}{}
+
 \lettera{L}
 
 \voce[label]{Label}{%
@@ -452,7 +482,7 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 }{collegamento ipertestuale}
 
 \voce[location]{Location}{%
-    Elemento del modello informativo delle API \textit{KNX IoT 3rd-party} che rappresenta una suddivisione fisica o logica della struttura di un impianto (\textit{node}), come un edificio, un piano, una zona o un singolo locale. Consente di organizzare gerarchicamente gli spazi dell'abitazione e di individuare le \textit{function} in essi collocate per l'esplorazione, il monitoraggio e il comando per ambiente.%
+    Elemento del modello informativo delle \textit{KNX IoT 3rd-party API} che rappresenta una suddivisione fisica o logica della struttura di un impianto (\textit{node}), come un edificio, un piano, una zona o un singolo locale. Consente di organizzare gerarchicamente gli spazi dell'abitazione e di individuare le \textit{function} in essi collocate per l'esplorazione, il monitoraggio e il comando per ambiente.%
 }{posizione, luogo, ambiente, stanza}
 
 \rimando{Luogo}{location}{Location}
@@ -471,6 +501,10 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
     Linguaggio di marcatura leggero (file con estensione \texttt{.md}) progettato per essere facilmente leggibile sia in formato sorgente sia una volta convertito in testo formattato. È utilizzato dal gruppo per la documentazione interna del \textit{repository}, per il file \texttt{README.md} e per le guide sul \textit{Way of Working}.%
 }{}
 
+\voce[mcp]{MCP (Model Context Protocol)}{%
+    Protocollo standard aperto che disciplina la comunicazione tra un \textit{Client MCP} (ad esempio integrato in un \textit{servizio AI esterno}) e un \textit{Server MCP}, consentendo ai modelli linguistici di scoprire e invocare in modo strutturato strumenti (\textit{tool}), risorse e contesti esterni. Nel progetto \textit{AURA} costituisce l'interfaccia tra i servizi AI commerciali e il sistema.%
+}{}
+
 \voce[merge]{Merge}{%
     Operazione di \textit{Git} che conclude il ciclo di vita di una \textit{Pull Request}, unendo le modifiche sviluppate su un \textit{branch dedicato} all'interno del \textit{branch di destinazione} (\texttt{main}), una volta ottenuta l'approvazione del \textit{revisore} e superati i controlli automatici.%
 }{}
@@ -481,6 +515,10 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
     Traguardo intermedio o finale del progetto che segna il completamento e il rilascio di un insieme significativo di attività o documenti. Nel versionamento documentale, le modifiche che portano al completamento di una \textit{milestone} vengono contrassegnate con la \textit{label} \texttt{major}.%
 }{}
 
+\voce[myvimar]{MyVimar}{%
+    Account utente dell'ecosistema digitale Vimar a cui sono associati uno o più impianti domotici \textit{View Wireless}. L'autenticazione e l'autorizzazione tramite account \textit{MyVimar} (mediante protocollo \texttt{OAuth2}) consentono al sistema \textit{AURA} di accedere alle \textit{KNX IoT 3rd-party API} per operare sugli impianti dell'utente.%
+}{}
+
 \lettera{N}
 
 \voce[naming]{Naming}{%
@@ -488,12 +526,20 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 }{convenzioni di denominazione}
 
 \voce[node]{Node}{%
-    Entità di livello superiore che, nel modello delle API \textit{KNX IoT 3rd-party} e nell'ecosistema Vimar View Wireless, identifica un singolo impianto domotico associato a un account MyVimar (o il relativo nodo di accesso). Costituisce il contenitore principale attraverso cui vengono esposti ambienti (\textit{location}), funzioni (\textit{function}) e \textit{datapoint}, e viene selezionato come attivo all'interno di una \textit{sessione} per eseguire operazioni di lettura e comando.%
+    Entità di livello superiore che, nel modello delle \textit{KNX IoT 3rd-party API} e nell'ecosistema \textit{View Wireless}, identifica un singolo impianto domotico associato a un account \textit{MyVimar} (o il relativo nodo di accesso). Costituisce il contenitore principale attraverso cui vengono esposti ambienti (\textit{location}), funzioni (\textit{function}), \textit{datapoint}, eventuali componenti hardware (\textit{device}) e \textit{sottoscrizioni}. Nel modello \textit{stateless} adottato dal \textit{Server MCP} di \textit{AURA}, l'identificativo dell'impianto viene passato esplicitamente a ogni operazione anziché essere mantenuto come impianto attivo in \textit{sessione}.%
 }{nodo, impianto}
 
 \rimando{Nodo}{node}{Node}
 
+\voce[notifica-push]{Notifica push}{%
+    Messaggio inviato in modo asincrono dal \textit{Cloud Vimar} al \textit{Server MCP} di \textit{AURA} --- e da questo inoltrato al \textit{servizio AI esterno} --- al verificarsi di un evento o di un aggiornamento di stato su un elemento dell'impianto coperto da una \textit{sottoscrizione} attiva, senza che sia necessaria un'interrogazione esplicita (\textit{polling}) da parte del chiamante.%
+}{}
+
 \lettera{O}
+
+\voce[oauth2]{OAuth2}{%
+    Protocollo standard aperto di autorizzazione delegata che consente a un'applicazione terza di accedere a risorse protette per conto di un utente senza conoscerne la password, tramite il rilascio di \textit{token} con permessi e durata limitati. Nel progetto \textit{AURA} regola l'accesso autenticato agli impianti associati all'account \textit{MyVimar} attraverso il \textit{Cloud Vimar}.%
+}{}
 
 \voce[on-by-one]{On-By-One}{%
     Nome ufficiale del gruppo di lavoro impegnato nello svolgimento del progetto didattico per il corso di Ingegneria del Software presso l'Università degli Studi di Padova.%
@@ -571,13 +617,27 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
     Termine temporale entro il quale un'\textit{attività} (\textit{task}) assegnata a un membro del gruppo deve essere completata e sottoposta a revisione.%
 }{}
 
-\voce[sessione]{Sessione}{%
-    Intervallo di interazione autenticata e stato operativo associato a un utente riconosciuto dal sistema dopo il completamento dell'autorizzazione \texttt{OAuth2} con il proprio account MyVimar. Durante una sessione attiva, il sistema conserva i permessi necessari per interagire con il Cloud Vimar (gestendone l'eventuale rinnovo automatico alla scadenza, senza esporre \textit{token} o credenziali al \textit{servizio AI esterno}) e mantiene traccia dell'impianto (\textit{node}) impostato come attivo.%
+\voce[server-mcp]{Server MCP}{%
+    Componente applicativo conforme allo standard \textit{MCP} che espone strumenti (\textit{tool}) e risorse invocabili da un \textit{Client MCP}. Nel progetto \textit{AURA} rappresenta l'adattatore centrale (e il confine del sistema nei casi d'uso): riceve le richieste dal \textit{servizio AI esterno}, le traduce in chiamate autenticate verso le \textit{KNX IoT 3rd-party API} del \textit{Cloud Vimar} e restituisce risposte strutturate.%
 }{}
+
+\voce[servizio-ai-esterno]{Servizio AI esterno}{%
+    Piattaforma di intelligenza artificiale generativa di terze parti (ad esempio Claude, ChatGPT, Copilot o Gemini), dotata di un \textit{Client MCP} integrato, con cui l'utente finale dialoga in linguaggio naturale tramite applicazione web, desktop, terminale o editor. Nei casi d'uso di \textit{AURA} è l'attore primario delle operazioni sull'impianto (e attore secondario nella ricezione delle \textit{notifiche push}) e gestisce nel proprio \textit{contesto} la conversazione e la scelta dell'impianto.%
+}{}
+
+\voce[sessione]{Sessione}{%
+    Intervallo di interazione autenticata stabilito tra il \textit{servizio AI esterno} e il \textit{Server MCP} di \textit{AURA} dopo il completamento dell'autorizzazione \texttt{OAuth2} con l'account \textit{MyVimar} dell'utente. Durante una sessione valida il sistema conserva unicamente i permessi necessari per interagire con il \textit{Cloud Vimar} (gestendone l'eventuale rinnovo trasparente alla scadenza, senza esporre \textit{token} o credenziali al \textit{servizio AI esterno}), operando in modalità \textit{stateless} rispetto all'impianto su cui agire.%
+}{sessione MCP}
+
+\rimando{Sessione MCP}{sessione}{Sessione}
 
 \voce[sito-web]{Sito web}{%
     Portale web del gruppo \textbf{On-By-One}, sviluppato in \textit{HTML} e \textit{CSS} all'interno del \textit{repository}, destinato a raccogliere e rendere consultabili in modo ordinato i documenti e i verbali prodotti durante il progetto.%
 }{}
+
+\voce[sottoscrizione]{Sottoscrizione}{%
+    Registrazione attiva presso il \textit{Cloud Vimar} (risorsa \texttt{Subscription} delle \textit{KNX IoT 3rd-party API}) che consente al \textit{Server MCP} di \textit{AURA} di ricevere in modo asincrono \textit{notifiche push} al verificarsi di eventi o variazioni di stato su specifici elementi monitorati di un impianto. È identificata da un proprio codice, ha una validità temporale definita e può essere consultata o cancellata.%
+}{subscription}
 
 \voce[standard-merge]{Standard merge}{%
     Strategia di integrazione adottata dal gruppo per unire le \textit{Pull Request} nel \textit{branch} \texttt{main}. Prevede che tutti i singoli \textit{commit} creati sul \textit{branch di lavoro} vengano mantenuti integralmente nella cronologia e che venga generato un ulteriore \textit{commit} specifico di \textit{merge}, preservando così la tracciabilità storica completa anche dopo la rimozione del \textit{branch} dedicato.%
@@ -585,11 +645,19 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 
 \rimando{Stanza}{location}{Location}
 
+\voce[stateless]{Stateless}{%
+    Modalità operativa (letteralmente ``senza stato'') in cui un componente elabora ciascuna richiesta in modo indipendente dalle richieste precedenti, senza conservare informazioni di contesto tra una chiamata e la successiva. Nel \textit{Server MCP} di \textit{AURA} si applica alla selezione dell'impianto: il server non memorizza un impianto attivo in \textit{sessione}, ma riceve esplicitamente l'identificativo dell'impianto (\textit{node}) in ogni operazione.%
+}{}
+
 \voce[stato]{Stato (di un documento)}{%
     Campo della tabella \textit{Informazioni documento} che indica la fase corrente del ciclo di vita del documento: \texttt{Bozza} (impostato dall'autore durante la stesura e la revisione) oppure \texttt{Approvato} (impostato dal \textit{revisore} al superamento della \textit{code review}).%
 }{}
 
 \rimando{Strategia di branching}{branching}{Branching}
+
+\rimando{Strumento MCP}{tool}{Tool}
+
+\rimando{Subscription}{sottoscrizione}{Sottoscrizione}
 
 \lettera{T}
 
@@ -603,13 +671,21 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
     Modello strutturato predefinito (in particolare i file \textit{LaTeX} presenti nella \textit{directory} \texttt{docs/\allowbreak tex/\allowbreak templates/} del \textit{repository}) che fornisce l'impaginazione, il frontespizio e gli stili standardizzati da utilizzare obbligatoriamente nella redazione dei documenti per garantire uniformità visiva e strutturale.%
 }{}
 
+\voce[test-harness]{Test harness}{%
+    Insieme di strumenti e codice di supporto realizzati per eseguire test automatici e ripetibili su un sistema software, simulando o pilotando le interazioni di ingresso e verificandone gli esiti in modo controllato. Nel progetto \textit{AURA} indica il ruolo tecnico svolto dal \textit{Client MCP} dedicato per i test automatici di integrazione tra il \textit{Server MCP} e le \textit{KNX IoT 3rd-party API}, senza dipendere da un modello linguistico esterno.%
+}{}
+
 \voce[to-do]{To-do}{%
     Tabella riassuntiva posta al termine dei verbali di riunione che elenca i compiti operativi emersi durante l'incontro, specificando per ciascuno l'identificativo dell'\textit{issue} associata, la descrizione del \textit{task}, l'\textit{assegnatario} e la data di scadenza.%
 }{}
 
 \voce[token]{Token}{%
-    Stringa segreta di caratteri utilizzata come credenziale digitale per autenticare utenti, applicazioni o \textit{workflow} automatici verso servizi esterni come \textit{GitHub}, senza dover utilizzare la password personale. Non deve mai essere incluso all'interno dei file salvati nel \textit{repository}.%
+    Stringa segreta di caratteri utilizzata come credenziale digitale per autenticare utenti, applicazioni o \textit{workflow} automatici verso servizi esterni senza esporre la password personale. Nel progetto riguarda sia i \textit{token} di accesso ai servizi di sviluppo (come \textit{GitHub}), che non devono mai essere salvati nel \textit{repository}, sia gli \textit{access token} e i \textit{refresh token} rilasciati tramite \texttt{OAuth2} per interagire con il \textit{Cloud Vimar}, gestiti esclusivamente lato server e mai esposti al \textit{servizio AI esterno}.%
 }{}
+
+\voce[tool]{Tool}{%
+    Operazione strutturata esposta da un \textit{Server MCP} secondo lo standard \textit{MCP}, dotata di nome, descrizione semantica e schema dei parametri di ingresso e uscita, che un \textit{servizio AI esterno} può selezionare e invocare per eseguire azioni o leggere informazioni sull'impianto domotico.%
+}{strumento MCP}
 
 \voce[tracciabilita]{Tracciabilità}{%
     Proprietà fondamentale del flusso di lavoro del gruppo che permette di risalire in modo chiaro e verificabile all'origine, all'autore, alla motivazione e alla revisione di ogni singola modifica, grazie al collegamento sistematico tra decisioni dei verbali, \textit{issue}, \textit{branch}, messaggi di \textit{commit}, \textit{Pull Request} e \textit{Registro delle modifiche}.%
@@ -650,6 +726,10 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
         \item In caso di revisione superata (\textit{Approved}), un documento nuovo o in bozza (\texttt{X = 0}) passa a \texttt{1.0.0}; dalla versione \texttt{1.0.0} in poi, \texttt{patch} incrementa \texttt{Z} (piccole modifiche, ad esempio correzioni), \texttt{minor} incrementa \texttt{Y} e azzera \texttt{Z} (modifiche di media entità, ad esempio nuove sezioni o molte modifiche), e \texttt{major} incrementa \texttt{X} azzerando \texttt{Y} e \texttt{Z} (modifiche importanti e sostanziali, cambi di struttura o completamento di una \textit{milestone}).
         \item I contatori possono assumere qualsiasi valore intero non negativo senza limite superiore.
     \end{itemize}%
+}{}
+
+\voce[view-wireless]{View Wireless}{%
+    Ecosistema domotico connesso di Vimar S.p.A. basato su rete Bluetooth Mesh e Gateway BLE, gestito tramite account \textit{MyVimar} e \textit{Cloud Vimar}, che costituisce la famiglia di impianti integrati dal sistema \textit{AURA}.%
 }{}
 
 \lettera{W}
