@@ -2,15 +2,17 @@
 ' ====================================================================
 ' 1. CONFIGURAZIONE GLOBALE E STILE
 ' ====================================================================
+left to right direction
+
 ' Imposta l'attore come omino stilizzato
 skinparam actorStyle stick
 
 ' Forza tutte le linee e frecce a essere segmenti diritti
 skinparam linetype polyline
 
-' Distanza minima orizzontale (nodesep) e verticale (ranksep)
-skinparam nodesep 50
-skinparam ranksep 50
+' Distanza minima tra nodi (nodesep) e livelli (ranksep)
+skinparam nodesep 45
+skinparam ranksep 65
 
 ' Stile grafico del contenitore principale (Confine del sistema)
 skinparam rectangle {
@@ -44,11 +46,11 @@ actor "**Cloud Vimar**" as CloudVimar
 ' ====================================================================
 rectangle "Sistema AURA" {
     usecase "UC2 - Recupero degli impianti\nassociati all'account" as UC2
-
-    ' ================================================================
-    ' 4. RELAZIONI E REGOLE GEOMETRICHE
-    ' ================================================================
-    ServizioAI -right- UC2
-    UC2 -right- CloudVimar
 }
+
+' ====================================================================
+' 4. RELAZIONI E REGOLE GEOMETRICHE
+' ====================================================================
+ServizioAI -- UC2
+UC2 -- CloudVimar
 @enduml
