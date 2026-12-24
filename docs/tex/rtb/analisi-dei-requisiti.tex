@@ -375,8 +375,8 @@ AURA opera come strato di collegamento tra il servizio AI scelto dall'utente e i
 Le funzionalità obbligatorie del sistema comprendono:
 \begin{itemize}
     \item Accesso sicuro agli impianti associati all'account MyVimar dell'utente e recupero dell'elenco degli impianti disponibili, con indicazione esplicita dell'impianto su cui operare in ogni richiesta (modello \textit{stateless} lato server rispetto all'impianto selezionato).
-    \item Esplorazione degli ambienti e della struttura completa dell'impianto, ricostruendo il legame tra ogni ambiente, le funzioni (dispositivi) presenti, i relativi attributi leggibili o modificabili, i vincoli sui valori ammessi e lo stato attuale.
-    \item Consultazione dello stato attuale per singolo dispositivo, per intero ambiente o tramite filtri per tipologia di funzione e condizione di stato sull'impianto.
+    \item Esplorazione degli ambienti (ed eventuali sotto-ambienti) e della struttura completa dell'impianto, ricostruendo il legame tra ogni ambiente e le funzioni (dispositivi) presenti.
+    \item Consultazione delle informazioni (specifiche, stato attuale, funzioni disponibili e vincoli) per singolo dispositivo, per intero ambiente o tramite filtri per tipologia di dispositivo, condizione di stato, capacità o altri attributi supportati sull'impianto.
     \item Invio di comandi su un singolo dispositivo, su più dispositivi di un ambiente o sull'intero impianto.
     \item Descrizioni chiare delle operazioni esposte e segnalazione comprensibile degli errori, indicando le alternative effettivamente presenti nell'impianto (ambienti o dispositivi disponibili) per agevolare la risposta dell'assistente AI.
     \item Client MCP dedicato vincolato al solo server MCP di AURA, dotato di gestione degli errori distinta rispetto al server e utilizzato come \textit{test harness} per i test di integrazione.
@@ -408,7 +408,7 @@ Un caso d'uso descrive in modo chiaro e strutturato un insieme di scenari che pe
 \noindent Restano affidate al servizio AI esterno tutte le attività tipiche della conversazione in linguaggio naturale: interpretare sinonimi o richieste implicite, chiedere chiarimenti in presenza di comandi ambigui, domandare conferma all'utente prima di operazioni estese e ricordare quale impianto l'utente ha scelto di usare nel corso della chat. Il Server MCP opera infatti in modalità \textit{stateless} rispetto alla selezione dell'impianto: ogni operazione riceve esplicitamente l'identificativo dell'impianto su cui agire, mentre la sessione mantiene unicamente l'autorizzazione associata all'account dell'utente.
 
 \medskip
-\noindent \textbf{Modello delle entità dell'impianto:} In coerenza con il modello esposto dal Cloud Vimar tramite le \emph{KNX IoT 3rd-party API}, ogni impianto (\texttt{Node}) contiene uno o più ambienti (\texttt{Location}, eventualmente organizzati in modo gerarchico in livelli e sotto-ambienti); ciascun ambiente raggruppa le funzioni domotiche (\texttt{Function}), ognuna delle quali espone uno o più attributi di stato o di comando (\texttt{Datapoint}). Ogni entità associa ai propri identificativi nomi e descrizioni leggibili, e ciascun \texttt{Datapoint} espone contestualmente il valore attuale, i permessi di lettura e scrittura, il tipo, gli eventuali valori o intervalli ammessi e l'unità di misura; tali metadati accompagnano quindi direttamente le risposte dei casi d'uso di lettura senza richiedere un caso d'uso separato dedicato alla nomenclatura. Nei casi d'uso operativi di lettura e controllo il termine \emph{dispositivo} indica la funzione domotica controllabile o monitorabile (\texttt{Function}), mentre i componenti hardware installati (\texttt{Device}) costituiscono un'entità distinta e opzionale trattata esclusivamente in \ucref{recupero-dispositivi-fisici}: un singolo componente fisico può infatti esporre più funzioni logiche e un attributo può non essere associato ad alcun \texttt{Device} esposto.
+\noindent \textbf{Modello delle entità dell'impianto:} In coerenza con il modello esposto dal Cloud Vimar tramite le \emph{KNX IoT 3rd-party API}, ogni impianto (\texttt{Node}) contiene uno o più ambienti (\texttt{Location}, eventualmente organizzati in modo gerarchico in livelli e sotto-ambienti); ciascun ambiente raggruppa le funzioni domotiche (\texttt{Function}), ognuna delle quali espone uno o più attributi di stato o di comando (\texttt{Datapoint}). Ogni entità associa ai propri identificativi nomi e descrizioni leggibili, e ciascun \texttt{Datapoint} espone contestualmente il valore attuale, i permessi di lettura e scrittura, il tipo, gli eventuali valori o intervalli ammessi e l'unità di misura. Con l'espressione \emph{informazioni di un dispositivo} si intende, nei casi d'uso di consultazione (\ucref{lettura-stato-dispositivo}--\ucref{lettura-filtrata}), l'insieme composto da specifiche (identificativo, nome leggibile, tipologia e unità di misura), stato attuale, funzioni o operazioni disponibili (permessi di lettura e scrittura) e vincoli sui valori ammessi (insiemi di valori e intervalli); tali informazioni accompagnano direttamente le risposte di lettura senza richiedere un caso d'uso separato dedicato alla nomenclatura. Nei casi d'uso operativi di lettura e controllo il termine \emph{dispositivo} indica la funzione domotica controllabile o monitorabile (\texttt{Function}), mentre i componenti hardware installati (\texttt{Device}) costituiscono un'entità distinta e opzionale trattata esclusivamente in \ucref{recupero-dispositivi-fisici}: un singolo componente fisico può infatti esporre più funzioni logiche e un attributo può non essere associato ad alcun \texttt{Device} esposto.
 
 \medskip
 \noindent \textbf{Gestione trasversale della sessione:} Tutte le operazioni sull'impianto dichiarano come precondizione la disponibilità di una sessione MCP valida (\ucref{autenticazione}). Poiché tale condizione è assunta vera all'avvio del caso d'uso, la verifica della sessione non viene ripetuta negli scenari principali dei singoli casi d'uso. L'eventuale rinnovo automatico di un'autorizzazione in scadenza ma ancora rinnovabile avviene inoltre internamente in modo trasparente, senza effetti visibili per il servizio AI esterno, e non compare come scenario alternativo. Qualora invece la sessione MCP manchi, risulti scaduta o revocata e non più rinnovabile, oppure disponga di permessi insufficienti per l'operazione richiesta, il sistema applica in modo trasversale a tutte le operazioni protette la gestione di errore \uceref{errore-autenticazione-mancante}, che per brevità non viene replicata negli \textit{Scenari di errore} di ogni singola scheda.
@@ -582,7 +582,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucerr}
 \end{uc}
 
-\UC{recupero-struttura}{Recupero della struttura e dello stato completo di un impianto}
+\UC{recupero-struttura}{Recupero della struttura completa di un impianto}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -594,24 +594,24 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno riceve la mappa completa dell'impianto indicato, organizzata per ambienti (ed eventuali sotto-ambienti), con le funzioni (dispositivi) presenti in ciascuno corredate da nomi leggibili, tipologia, attributi, operazioni supportate, vincoli sui valori ammessi (insiemi di valori, intervalli e unità di misura) e valori di stato attuali.
+        \item Il servizio AI esterno riceve la mappa completa dell'impianto indicato, organizzata per ambienti ed eventuali sotto-ambienti, con i dispositivi presenti in ciascuno corredati da identificativo, nome leggibile e tipologia.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede la panoramica completa degli ambienti, dei dispositivi, delle relative capacità e dello stato attuale di uno specifico impianto.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede la panoramica completa degli ambienti, degli eventuali sotto-ambienti e dei dispositivi presenti in uno specifico impianto.}
     \begin{ucmain}
-        \item \label{recupero-struttura:main-1} Il servizio AI esterno richiede al sistema la struttura e lo stato completo specificando l'identificativo dell'impianto;
-        \item \label{recupero-struttura:main-2} Il sistema richiede al Cloud Vimar gli ambienti, le funzioni e i relativi attributi, metadati e valori di stato attuali configurati nell'impianto indicato;
-        \item \label{recupero-struttura:main-3} Il Cloud Vimar restituisce i dati degli ambienti, delle funzioni e dei relativi attributi con i rispettivi metadati e valori aggiornati;
-        \item \label{recupero-struttura:main-4} Il sistema collega ogni funzione al rispettivo ambiente e ai propri attributi (includendo nomi leggibili, tipologia, operazioni supportate, vincoli sui valori ammessi e stato attuale) e restituisce la struttura completa al servizio AI esterno.
+        \item \label{recupero-struttura:main-1} Il servizio AI esterno richiede al sistema la struttura completa specificando l'identificativo dell'impianto;
+        \item \label{recupero-struttura:main-2} Il sistema richiede al Cloud Vimar gli ambienti (con l'eventuale gerarchia di sotto-ambienti) e i dispositivi configurati nell'impianto indicato;
+        \item \label{recupero-struttura:main-3} Il Cloud Vimar restituisce i dati degli ambienti e dei dispositivi dell'impianto;
+        \item \label{recupero-struttura:main-4} Il sistema ricostruisce la gerarchia degli ambienti collegando ciascun dispositivo al rispettivo ambiente (includendo identificativo, nome leggibile e tipologia) e restituisce la struttura completa al servizio AI esterno.
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{recupero-struttura:main-2}
         \item Identificativo dell'impianto mancante o non valido (\uceref{errore-parametro-non-valido});
         \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
-        \item Errore di comunicazione con il Cloud Vimar o stato di uno o più dispositivi non rilevabile (\uceref{errore-comunicazione-esecuzione}).
+        \item Errore di comunicazione con il Cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
-\UC{lettura-stato-dispositivo}{Lettura dello stato di un dispositivo}
+\UC{lettura-stato-dispositivo}{Lettura delle informazioni di un dispositivo}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -623,14 +623,14 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno riceve i valori attuali di stato del dispositivo richiesto, corredati da nomi leggibili, operazioni supportate e vincoli sui valori ammessi (insiemi di valori, intervalli e unità di misura).
+        \item Il servizio AI esterno riceve le informazioni del dispositivo richiesto (specifiche, stato attuale, funzioni disponibili e vincoli).
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede lo stato corrente di un singolo dispositivo di un impianto.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede le informazioni di un singolo dispositivo di un impianto.}
     \begin{ucmain}
-        \item \label{lettura-stato-dispositivo:main-1} Il servizio AI esterno invia al sistema la richiesta di lettura specificando l'impianto e il dispositivo di interesse;
-        \item \label{lettura-stato-dispositivo:main-2} Il sistema richiede al Cloud Vimar gli attributi e i valori attuali del dispositivo nell'impianto indicato;
+        \item \label{lettura-stato-dispositivo:main-1} Il servizio AI esterno invia al sistema la richiesta di lettura delle informazioni specificando l'impianto e il dispositivo di interesse;
+        \item \label{lettura-stato-dispositivo:main-2} Il sistema richiede al Cloud Vimar i dati e i valori attuali degli attributi del dispositivo nell'impianto indicato;
         \item \label{lettura-stato-dispositivo:main-3} Il Cloud Vimar restituisce i dati e i valori aggiornati rilevati sul dispositivo;
-        \item \label{lettura-stato-dispositivo:main-4} Il sistema associa al dispositivo i valori rilevati insieme ai relativi metadati (operazioni supportate, vincoli sui valori e unità di misura) e restituisce il risultato al servizio AI esterno.
+        \item \label{lettura-stato-dispositivo:main-4} Il sistema organizza le informazioni del dispositivo (specifiche, stato attuale, funzioni disponibili e vincoli) e le restituisce al servizio AI esterno.
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{lettura-stato-dispositivo:main-2}
@@ -641,7 +641,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucerr}
 \end{uc}
 
-\UC{lettura-stato-ambiente}{Lettura dello stato dei dispositivi di un ambiente}
+\UC{lettura-stato-ambiente}{Lettura delle informazioni dei dispositivi di un ambiente}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -653,14 +653,14 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno riceve il riepilogo di tutti i dispositivi presenti nell'ambiente richiesto (includendo gli eventuali sotto-ambienti) con i rispettivi nomi leggibili, tipologia, operazioni supportate, vincoli sui valori ammessi e valori di stato attuali.
+        \item Il servizio AI esterno riceve il riepilogo di tutti i dispositivi presenti nell'ambiente richiesto (includendo gli eventuali sotto-ambienti) con le relative informazioni (specifiche, stato attuale, funzioni disponibili e vincoli).
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede lo stato attuale e le funzionalità disponibili dei dispositivi situati in uno specifico ambiente di un impianto.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede le informazioni dei dispositivi situati in uno specifico ambiente di un impianto.}
     \begin{ucmain}
-        \item \label{lettura-stato-ambiente:main-1} Il servizio AI esterno invia al sistema la richiesta di lettura dello stato dei dispositivi specificando l'impianto e l'ambiente di interesse;
-        \item \label{lettura-stato-ambiente:main-2} Il sistema individua i dispositivi collocati nell'ambiente indicato (ed eventuali sotto-ambienti) e ne richiede al Cloud Vimar i metadati e i valori di stato attuali;
+        \item \label{lettura-stato-ambiente:main-1} Il servizio AI esterno invia al sistema la richiesta di lettura delle informazioni dei dispositivi specificando l'impianto e l'ambiente di interesse;
+        \item \label{lettura-stato-ambiente:main-2} Il sistema individua i dispositivi collocati nell'ambiente indicato (ed eventuali sotto-ambienti) e ne richiede al Cloud Vimar i dati e i valori di stato attuali;
         \item \label{lettura-stato-ambiente:main-3} Il Cloud Vimar restituisce i dati e i valori aggiornati dei dispositivi dell'ambiente;
-        \item \label{lettura-stato-ambiente:main-4} Il sistema compone il riepilogo dell'ambiente associando a ogni dispositivo nomi leggibili, tipologia, operazioni supportate, vincoli sui valori ammessi e stato attuale, e lo restituisce al servizio AI esterno.
+        \item \label{lettura-stato-ambiente:main-4} Il sistema compone il riepilogo dell'ambiente associando a ogni dispositivo le relative informazioni (specifiche, stato attuale, funzioni disponibili e vincoli) e lo restituisce al servizio AI esterno.
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{lettura-stato-ambiente:main-2}
@@ -671,7 +671,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucerr}
 \end{uc}
 
-\UC{lettura-filtrata}{Lettura filtrata dello stato dei dispositivi di un impianto}
+\UC{lettura-filtrata}{Lettura filtrata delle informazioni dei dispositivi di un impianto}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -683,14 +683,14 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno riceve l'elenco dei dispositivi dell'impianto che rispettano i criteri richiesti, corredati da ambiente di appartenenza, nomi leggibili, tipologia, operazioni supportate, vincoli sui valori ammessi e valori di stato attuali.
+        \item Il servizio AI esterno riceve l'elenco dei dispositivi dell'impianto che rispettano i criteri richiesti, corredati dall'ambiente di appartenenza e dalle relative informazioni (specifiche, stato attuale, funzioni disponibili e vincoli).
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede una ricerca trasversale sull'impianto filtrata per tipologia di dispositivo, per condizione di stato, oppure combinando entrambi i criteri.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede una ricerca trasversale sull'impianto filtrata per tipologia di dispositivo, condizione di stato, capacità o altri attributi supportati, oppure combinando più criteri.}
     \begin{ucmain}
         \item \label{lettura-filtrata:main-1} Il servizio AI esterno invia al sistema la richiesta indicando l'impianto e uno o più criteri di filtro;
         \item \label{lettura-filtrata:main-2} Il sistema interroga il Cloud Vimar per acquisire i dati e lo stato attuale dei dispositivi dell'impianto pertinenti ai criteri richiesti;
         \item \label{lettura-filtrata:main-3} Il Cloud Vimar restituisce i dati e i valori aggiornati rilevati;
-        \item \label{lettura-filtrata:main-4} Il sistema applica o completa i criteri di filtro richiesti, ricompone le informazioni utili di ciascun dispositivo (ambiente, nomi leggibili, tipologia, operazioni supportate, vincoli sui valori ammessi e stato attuale) e restituisce l'elenco risultante al servizio AI esterno.
+        \item \label{lettura-filtrata:main-4} Il sistema applica o completa i criteri di filtro richiesti, ricompone per ciascun dispositivo l'ambiente di appartenenza e le relative informazioni (specifiche, stato attuale, funzioni disponibili e vincoli) e restituisce l'elenco risultante al servizio AI esterno.
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{lettura-filtrata:main-2}
@@ -699,7 +699,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \item Errore di comunicazione con il Cloud Vimar o stato di uno o più dispositivi non rilevabile (\uceref{errore-comunicazione-esecuzione});
     \end{ucerr}
     \begin{ucerr}{lettura-filtrata:main-4}
-        \item Tipologia di dispositivo richiesta assente nell'impianto indicato, distinta dal caso valido in cui la tipologia è presente ma nessun dispositivo soddisfa la condizione di stato (\uceref{errore-dispositivo-non-disponibile}).
+        \item Tipologia di dispositivo richiesta assente nell'impianto indicato, distinta dal caso valido in cui la tipologia è presente ma nessun dispositivo soddisfa gli altri criteri di filtro (\uceref{errore-dispositivo-non-disponibile}).
     \end{ucerr}
 \end{uc}
 
@@ -715,12 +715,12 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno riceve l'elenco dei componenti hardware fisici installati nell'impianto indicato, corredati dalle relative informazioni tecniche e identificative (quali produttore, modello o codice d'ordine, numero di serie, indirizzo o versione firmware).
+        \item Il servizio AI esterno riceve l'elenco dei componenti hardware fisici installati nell'impianto indicato, corredati dalle relative informazioni tecniche e identificative.
     \end{uclist}
     \ucfield{Evento scatenante}{Il servizio AI esterno richiede l'elenco e le informazioni dei dispositivi fisici installati in uno specifico impianto.}
     \begin{ucmain}
         \item \label{recupero-dispositivi-fisici:main-1} Il servizio AI esterno richiede al sistema i dispositivi fisici specificando l'identificativo dell'impianto;
-        \item \label{recupero-dispositivi-fisici:main-2} Il sistema richiede al Cloud Vimar i dati delle apparecchiature fisiche registrate nell'impianto indicato;
+        \item \label{recupero-dispositivi-fisici:main-2} Il sistema richiede al Cloud Vimar i dati dei dispositivi fisici registrati nell'impianto indicato;
         \item \label{recupero-dispositivi-fisici:main-3} Il Cloud Vimar restituisce le informazioni sui dispositivi fisici dell'impianto;
         \item \label{recupero-dispositivi-fisici:main-4} Il sistema organizza i dati di ciascun dispositivo fisico e restituisce l'elenco al servizio AI esterno.
     \end{ucmain}
@@ -838,6 +838,32 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
 \subsubsection{Eventi e notifiche push}
 
 \UC{registrazione-sottoscrizione-eventi}{Registrazione di una sottoscrizione a eventi dell'impianto \textit{(Nice-to-Have)}}
+
+\begin{uc}
+    \ucfield{Attore primario}{}
+    \ucfield{Attori secondari}{}
+    \ucfield{Precondizioni}{}
+    \ucfield{Postcondizioni}{}
+    \ucfield{Evento scatenante}{}
+    \ucfield{Scenario principale}{}
+    \ucfield{Scenari alternativi}{}
+    \ucfield{Scenari di errore}{}
+\end{uc}
+
+\UC{consultazione-sottoscrizioni-eventi}{Consultazione delle sottoscrizioni attive a eventi dell'impianto \textit{(Nice-to-Have)}}
+
+\begin{uc}
+    \ucfield{Attore primario}{}
+    \ucfield{Attori secondari}{}
+    \ucfield{Precondizioni}{}
+    \ucfield{Postcondizioni}{}
+    \ucfield{Evento scatenante}{}
+    \ucfield{Scenario principale}{}
+    \ucfield{Scenari alternativi}{}
+    \ucfield{Scenari di errore}{}
+\end{uc}
+
+\UC{cancellazione-sottoscrizione-eventi}{Cancellazione di una sottoscrizione a eventi dell'impianto \textit{(Nice-to-Have)}}
 
 \begin{uc}
     \ucfield{Attore primario}{}

@@ -46,10 +46,10 @@ actor "**Cloud Vimar**" as CloudVimar
 ' ====================================================================
 rectangle "Sistema AURA" {
     usecase "UC3 - Recupero degli ambienti\ndi un impianto" as UC3
-    usecase "UC4 - Recupero della struttura e dello\nstato completo di un impianto" as UC4
-    usecase "UC5 - Lettura dello stato\ndi un dispositivo" as UC5
-    usecase "UC6 - Lettura dello stato dei\ndispositivi di un ambiente" as UC6
-    usecase "UC7 - Lettura filtrata dello stato\ndei dispositivi di un impianto" as UC7
+    usecase "UC4 - Recupero della struttura\ncompleta di un impianto" as UC4
+    usecase "UC5 - Lettura delle informazioni\ndi un dispositivo" as UC5
+    usecase "UC6 - Lettura delle informazioni dei\ndispositivi di un ambiente" as UC6
+    usecase "UC7 - Lettura filtrata delle informazioni\ndei dispositivi di un impianto" as UC7
     usecase "UC8 - Recupero dei dispositivi\nfisici di un impianto" as UC8
 }
 
