@@ -540,6 +540,57 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 % ==============================================================================
 % AREA 5 -- ANALISI STORICA DEI DATI (TIMESERIES)
 % ==============================================================================
+\UC{registrazione-storico}{Attivazione della raccolta dello storico di un attributo}
+
+\begin{figure}[H]
+    \centering
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/registrazione-storico.png}
+    \caption{Diagramma dei casi d'uso: \ucref{registrazione-storico}}
+    \label{fig:registrazione-storico}
+\end{figure}
+
+\begin{uc}
+    \ucfield{Attore primario}{Servizio AI esterno.}
+    \ucfield{Attori secondari}{Cloud Vimar.}
+    \ucsection{Precondizioni}
+    \begin{uclist}
+        \item Il servizio AI esterno dispone di una sessione MCP valida.
+    \end{uclist}
+    \ucsection{Postcondizioni}
+    \begin{uclist}
+        \item La raccolta dello storico è attiva per l'attributo richiesto;
+        \item Il sistema registra nel proprio database le scritture riuscite ricevute a partire dall'attivazione; i dati precedenti non sono disponibili se non sono stati raccolti.
+    \end{uclist}
+    \ucfield{Evento scatenante}{Il servizio AI esterno, su richiesta esplicita dell'utente, chiede al sistema di avviare la raccolta dello storico di un attributo.}
+    \begin{ucmain}
+        \item \label{registrazione-storico:main-1} Il servizio AI esterno invia al sistema il riferimento univoco dell'attributo per cui l'utente ha richiesto l'avvio della raccolta dello storico;
+        \item \label{registrazione-storico:main-2} Il sistema verifica che l'attributo esista e supporti la raccolta dello storico;
+        \item \label{registrazione-storico:main-3} Il sistema attiva la raccolta dello storico per l'attributo e attiva o riutilizza la sottoscrizione per riceverne gli aggiornamenti (\ucref{attivazione-aggiornamenti});
+        \item \label{registrazione-storico:main-4} Per ogni scrittura riuscita successiva all'attivazione della raccolta, il cloud Vimar invia al sistema il valore scritto e il timestamp associato alla scrittura, anche se il valore è uguale a quello precedente;
+        \item \label{registrazione-storico:main-5} Il sistema verifica la validità del valore e del timestamp e registra il campione nel proprio database storico.
+    \end{ucmain}
+    \ucsection{Scenari alternativi}
+    \begin{ucalt}{registrazione-storico:main-3}
+        \item \label{registrazione-storico:alt-1} Se la raccolta dello storico è già attiva per l'attributo, il sistema la mantiene attiva senza avviare una raccolta duplicata e comunica l'esito al servizio AI esterno.
+    \end{ucalt}
+    \ucsection{Scenari di errore}
+    \begin{ucerr}{registrazione-storico:main-1}
+        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante}).
+    \end{ucerr}
+    \begin{ucerr}{registrazione-storico:main-2}
+        \item Attributo non trovato o non disponibile per la registrazione dello storico (\uceref{errore-dispositivo-non-disponibile}).
+    \end{ucerr}
+    \begin{ucerr}{registrazione-storico:main-3}
+        \item Errore durante l'attivazione dell'invio degli aggiornamenti (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+    \begin{ucerr}{registrazione-storico:main-4}
+        \item Errore durante la ricezione di una scrittura notificata (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+    \begin{ucerr}{registrazione-storico:main-5}
+        \item Valore o timestamp associato alla scrittura non valido (\uceref{errore-parametro-non-valido});
+        \item Errore durante il salvataggio del dato storico (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+\end{uc}
 
 \UC{consultazione-storico}{Consultazione dello storico di un attributo}
 
@@ -552,25 +603,30 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucfield{Attori secondari}{Cloud Vimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno dispone dello storico dell'attributo di interesse per il periodo richiesto.
+        \item Il servizio AI esterno dispone dei campioni raccolti disponibili per l'attributo e il periodo richiesti, oppure è informato che la raccolta non era attiva o che non sono presenti campioni.
     \end{uclist}
     \ucfield{Evento scatenante}{Il servizio AI esterno richiede lo storico di un attributo in un determinato intervallo temporale.}
     \begin{ucmain}
         \item \label{consultazione-storico:main-1} Il servizio AI esterno richiede al sistema lo storico dell'attributo di interesse, inviando il riferimento univoco all'attributo e indicando l'intervallo temporale;
         \item \label{consultazione-storico:main-2} Il sistema verifica l'esistenza dell'attributo, la validità dell'intervallo temporale e il supporto alla consultazione dello storico;
-        \item \label{consultazione-storico:main-3} Il sistema richiede al cloud Vimar i dati storici associati all'attributo nel periodo richiesto e riceve le voci disponibili;
-        \item \label{consultazione-storico:main-4} Il sistema organizza i dati storici in ordine cronologico e li restituisce al servizio AI esterno.
+        \item \label{consultazione-storico:main-3} Il sistema verifica se la raccolta dello storico è attiva per l'attributo e, in caso affermativo, da quando;
+        \item \label{consultazione-storico:main-4} Se la raccolta è attiva, il sistema recupera dal proprio database i campioni disponibili nell'intervallo richiesto, ciascuno composto dal valore e dal timestamp associato alla scrittura;
+        \item \label{consultazione-storico:main-5} Il sistema organizza i campioni in ordine cronologico, li restituisce al servizio AI esterno e indica da quando è attiva la raccolta, chiarendo che non sono disponibili dati precedenti.
     \end{ucmain}
     \ucsection{Scenari alternativi}
     \begin{ucalt}{consultazione-storico:main-3}
-        \item \label{consultazione-storico:alt-1} Se per il periodo richiesto non sono presenti dati storici per l'attributo, il cloud Vimar restituisce uno storico vuoto e il sistema lo inoltra al servizio AI esterno indicando il periodo.
+        \item \label{consultazione-storico:alt-1} Se la raccolta non è mai stata attivata per l'attributo, il sistema informa il servizio AI esterno che non sono disponibili dati storici perché la raccolta non era attiva e gli chiede di domandare all'utente se desidera avviarla;
+        \item \label{consultazione-storico:alt-2} Se l'utente conferma, il servizio AI esterno richiede l'attivazione della raccolta (\ucref{registrazione-storico}); il sistema chiarisce che la raccolta inizia da quel momento e che non può fornire dati precedenti, quindi restituisce lo storico disponibile per il periodo richiesto;
+        \item \label{consultazione-storico:alt-3} Se l'utente rifiuta, il sistema non attiva la raccolta e comunica che lo storico richiesto non è disponibile perché i dati non sono stati raccolti.
+    \end{ucalt}
+    \begin{ucalt}{consultazione-storico:main-4}
+        \item \label{consultazione-storico:alt-4} Se la raccolta è attiva ma non sono presenti campioni nell'intervallo richiesto, il sistema restituisce uno storico vuoto indicando il periodo.
     \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{consultazione-storico:main-1}
@@ -581,7 +637,10 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
         \item Intervallo temporale non valido (\uceref{errore-parametro-non-valido});
     \end{ucerr}
     \begin{ucerr}{consultazione-storico:main-3}
-        \item Errore durante il recupero dei dati storici (\uceref{errore-comunicazione-esecuzione}).
+        \item Errore durante la verifica dello stato della raccolta dello storico (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+    \begin{ucerr}{consultazione-storico:main-4}
+        \item Errore durante la lettura del database dei dati storici (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -596,14 +655,13 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucfield{Attori secondari}{Cloud Vimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il servizio AI esterno dispone di una sessione MCP valida;
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno dispone del risultato dell'operazione sullo storico richiesto.
+        \item Il servizio AI esterno dispone del risultato dell'operazione sullo storico richiesto oppure è informato che non è possibile calcolarlo per assenza di campioni.
     \end{uclist}
     \ucfield{Evento scatenante}{Il servizio AI esterno richiede un'operazione sullo storico di un attributo.}
     \begin{ucmain}
@@ -611,11 +669,11 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
         \item \label{operazione-storico:main-2} Il sistema recupera i dati storici dell'attributo di interesse (\ucref{consultazione-storico});
         \item \label{operazione-storico:main-3} Il sistema verifica che l'operazione richiesta sia supportata per l'attributo;
         \item \label{operazione-storico:main-4} Il sistema applica l'eventuale filtro per fascia oraria e calcola l'operazione richiesta sui dati recuperati;
-        \item \label{operazione-storico:main-5} Il sistema restituisce al servizio AI esterno il risultato dell'operazione e il periodo analizzato.
+        \item \label{operazione-storico:main-5} Il sistema restituisce al servizio AI esterno il risultato, il periodo analizzato e da quando è attiva la raccolta, chiarendo se l'intervallo include periodi per cui non sono disponibili dati.
     \end{ucmain}
     \ucsection{Scenari alternativi}
     \begin{ucalt}{operazione-storico:main-2}
-        \item \label{operazione-storico:alt-1} Se lo storico recuperato per il periodo richiesto è vuoto, il sistema non esegue l'operazione e restituisce un risultato nullo indicando il periodo analizzato.
+        \item \label{operazione-storico:alt-1} Se non sono disponibili campioni per il periodo richiesto, il sistema non esegue l'operazione e comunica che il risultato non è calcolabile, indicando il periodo e se la raccolta non era ancora attiva oppure non ha registrato scritture nell'intervallo.
     \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{operazione-storico:main-1}
@@ -635,6 +693,53 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 % AREA 6 -- EVENTI E NOTIFICHE PUSH (SUBSCRIPTION)
 % ==============================================================================
 
+\UC{attivazione-aggiornamenti}{Attivazione dell'invio degli aggiornamenti di un attributo}
+
+\begin{figure}[H]
+    \centering
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/attivazione-aggiornamenti.png}
+    \caption{Diagramma dei casi d'uso: \ucref{attivazione-aggiornamenti}}
+    \label{fig:attivazione-aggiornamenti}
+\end{figure}
+
+\begin{uc}
+    \ucfield{Attore primario}{Servizio AI esterno.}
+    \ucfield{Attori secondari}{Cloud Vimar.}
+    \ucsection{Precondizioni}
+    \begin{uclist}
+        \item Il servizio AI esterno dispone di una sessione MCP valida;
+        \item L'attributo richiesto esiste ed è disponibile per il monitoraggio.
+    \end{uclist}
+    \ucsection{Postcondizioni}
+    \begin{uclist}
+        \item Il sistema dispone di una sottoscrizione valida per ricevere gli aggiornamenti dell'attributo richiesto.
+    \end{uclist}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede al sistema di attivare l'invio degli aggiornamenti di un attributo.}
+    \begin{ucmain}
+        \item \label{attivazione-aggiornamenti:main-1} Il sistema verifica se esiste una sottoscrizione valida per l'attributo richiesto;
+        \item \label{attivazione-aggiornamenti:main-2} Se non esiste una sottoscrizione valida, il sistema richiede al cloud Vimar di attivare o rinnovare l'invio degli aggiornamenti dell'attributo;
+        \item \label{attivazione-aggiornamenti:main-3} Il cloud Vimar attiva l'invio degli aggiornamenti e comunica l'esito al sistema;
+        \item \label{attivazione-aggiornamenti:main-4} Il sistema registra la sottoscrizione e la relativa scadenza.
+    \end{ucmain}
+    \ucsection{Scenari alternativi}
+    \begin{ucalt}{attivazione-aggiornamenti:main-1}
+        \item \label{attivazione-aggiornamenti:alt-1} Se esiste già una sottoscrizione valida per l'attributo, il sistema la riutilizza senza richiederne una nuova al cloud Vimar.
+    \end{ucalt}
+    \ucsection{Scenari di errore}
+    \begin{ucerr}{attivazione-aggiornamenti:main-1}
+        \item Attributo non trovato o non disponibile per il monitoraggio (\uceref{errore-dispositivo-non-disponibile}).
+    \end{ucerr}
+    \begin{ucerr}{attivazione-aggiornamenti:main-2}
+        \item Errore nella richiesta di attivazione dell'invio (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+    \begin{ucerr}{attivazione-aggiornamenti:main-3}
+        \item Il cloud Vimar rifiuta l'attivazione o restituisce un errore (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+    \begin{ucerr}{attivazione-aggiornamenti:main-4}
+        \item Errore durante la memorizzazione della sottoscrizione (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+\end{uc}
+
 \UC{registrazione-notifica}{Registrazione di una notifica su aggiornamento di un attributo}
 
 \begin{figure}[H]
@@ -653,18 +758,17 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il sistema conserva una regola che associa l'attributo monitorato alla relativa condizione di notifica;
-        \item Il sistema dispone di un monitoraggio attivo presso il cloud Vimar per ricevere gli aggiornamenti dell'attributo;
-        \item Il servizio AI ha ricevuto la conferma dell'attivazione del monitoraggio.
+        \item Il sistema ha memorizzato l'attributo da monitorare e la condizione di notifica associata;
+        \item Il sistema dispone di una sottoscrizione attiva per ricevere gli aggiornamenti dell'attributo;
+        \item Il servizio AI esterno ha ricevuto la conferma dell'attivazione del monitoraggio.
     \end{uclist}
     \ucfield{Evento scatenante}{Il servizio AI esterno richiede al sistema il monitoraggio di un attributo e l'invio di una notifica su un aggiornamento che soddisfa la condizione di notifica.}
     \begin{ucmain}
         \item \label{registrazione-notifica:main-1} Il servizio AI esterno invia al sistema il riferimento univoco all'attributo da monitorare e la condizione di notifica;
         \item \label{registrazione-notifica:main-2} Il sistema verifica che l'attributo esista e che la condizione di notifica sia valida per tale attributo;
-        \item \label{registrazione-notifica:main-3} Il sistema richiede al cloud Vimar di inviare gli aggiornamenti dell'attributo monitorato;
-        \item \label{registrazione-notifica:main-4} Il cloud Vimar attiva l'invio degli aggiornamenti e comunica l'esito al sistema;
-        \item \label{registrazione-notifica:main-5} Il sistema memorizza l'attributo monitorato e la condizione di notifica associata;
-        \item \label{registrazione-notifica:main-6} Il sistema comunica al servizio AI esterno l'avvenuta attivazione del monitoraggio.
+        \item \label{registrazione-notifica:main-3} Il sistema richiede l'attivazione dell'invio degli aggiornamenti dell'attributo (\ucref{attivazione-aggiornamenti});
+        \item \label{registrazione-notifica:main-4} Il sistema memorizza nel registro delle regole di notifica l'attributo monitorato e la condizione di notifica associata;
+        \item \label{registrazione-notifica:main-5} Il sistema comunica al servizio AI esterno l'avvenuta attivazione del monitoraggio.
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{registrazione-notifica:main-1}
@@ -675,104 +779,54 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
         \item Condizione di notifica non valida (\uceref{errore-parametro-non-valido});
     \end{ucerr}
     \begin{ucerr}{registrazione-notifica:main-3}
-        \item Errore nella richiesta di attivazione del monitoraggio presso il cloud Vimar (\uceref{errore-comunicazione-esecuzione});
+        \item Errore durante l'attivazione dell'invio degli aggiornamenti (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
-    \begin{ucerr}{registrazione-notifica:main-5}
+    \begin{ucerr}{registrazione-notifica:main-4}
         \item Errore nella memorizzazione dell'attributo monitorato e della condizione di notifica associata (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
-\UC{ricezione-inoltro-notifica-push}{Ricezione e inoltro di una notifica push di evento}
+\UC{notifica-evento}{Notifica su evento di un impianto}
 
 \begin{figure}[H]
     \centering
-    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/ricezione-inoltro-notifica-push.png}
-    \caption{Diagramma dei casi d'uso: \ucref{ricezione-inoltro-notifica-push}}
-    \label{fig:ricezione-inoltro-notifica-push}
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/notifica-evento.png}
+    \caption{Diagramma dei casi d'uso: \ucref{notifica-evento}}
+    \label{fig:notifica-evento}
 \end{figure}
 
 \begin{uc}
     \ucfield{Attore primario}{Cloud Vimar.}
-    \ucsection{Attori secondari}
-    \begin{uclist}
-        \item Servizio AI esterno;
-        \item Utente.
-    \end{uclist}
+    \ucfield{Attori secondari}{Servizio AI esterno.}
     \ucsection{Precondizioni}
     \begin{uclist}
-        \item Il sistema contiene almeno una regola di monitoraggio attiva per l'attributo coinvolto.
+        \item Il sistema ha attivato sul cloud Vimar l'invio di aggiornamenti dell'attributo monitorato;
+        \item Il sistema ha memorizzato l'associazione tra attributo monitorato e condizione di notifica.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item L'evento viene riconosciuto, correlato alla regola attiva e inoltrato al servizio AI esterno o all'utente destinatario.
+        \item Il servizio AI esterno ha ricevuto la notifica di un aggiornamento dell'attributo monitorato che soddisfa la condizione di notifica associata.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il cloud Vimar invia al sistema un aggiornamento relativo a un attributo monitorato.}
+    \ucfield{Evento scatenante}{Il cloud Vimar rileva una scrittura sull'attributo monitorato.}
     \begin{ucmain}
-        \item \label{ricezione-inoltro-notifica-push:main-1} Il cloud Vimar trasmette al sistema un aggiornamento dell'attributo monitorato;
-        \item \label{ricezione-inoltro-notifica-push:main-2} Il sistema verifica se l'evento ricevuto soddisfa una o più regole di monitoraggio attive;
-        \item \label{ricezione-inoltro-notifica-push:main-3} Il sistema compone la notifica strutturata con i dettagli dell'evento (impianto, ambiente, dispositivo, nuovo stato, orario) e la inoltra al destinatario configurato.
-    \end{ucmain}
-    \ucfield{Scenari alternativi}{Nessuno.}
-    \ucsection{Scenari di errore}
-    \begin{ucerr}{ricezione-inoltro-notifica-push:main-3}
-        \item Errore nel recapito della notifica al destinatario: il sistema gestisce e registra il mancato recapito (\uceref{errore-comunicazione-esecuzione}).
-    \end{ucerr}
-\end{uc}
-
-% ==============================================================================
-% AREA 7 -- INTERAZIONE DIRETTA TRAMITE CLIENT MCP DEDICATO
-% ==============================================================================
-
-\UC{interazione-client-mcp-dedicato}{Interazione diretta con l'impianto tramite Client MCP dedicato}
-
-\begin{figure}[H]
-    \centering
-    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/interazione-client-mcp-dedicato.png}
-    \caption{Diagramma dei casi d'uso: \ucref{interazione-client-mcp-dedicato}, \ucref{modifica-stato}, \ucref{comando-multiplo}}
-    \label{fig:interazione-client-mcp-dedicato}
-\end{figure}
-
-\begin{uc}
-    \ucfield{Attore primario}{Utente.}
-    \ucsection{Attori secondari}
-    \begin{uclist}
-        \item Autenticazione MyVimar;
-        \item Cloud Vimar.
-    \end{uclist}
-    \ucsection{Precondizioni}
-    \begin{uclist}
-        \item Il Server MCP del sistema è attivo e raggiungibile dal Client MCP dedicato.
-    \end{uclist}
-    \ucsection{Postcondizioni}
-    \begin{uclist}
-        \item L'utente ha eseguito le operazioni richieste sull'impianto (consultazione struttura/stati o invio comandi) visualizzandone l'esito direttamente tramite il Client MCP dedicato.
-    \end{uclist}
-    \ucfield{Evento scatenante}{L'utente avvia il Client MCP dedicato realizzato dal team per consultare o comandare l'impianto direttamente, senza passare da un servizio AI esterno.}
-    \begin{ucmain}
-        \item \label{interazione-client-mcp-dedicato:main-1} L'utente avvia il Client MCP dedicato e stabilisce la connessione al Server MCP del sistema;
-        \item \label{interazione-client-mcp-dedicato:main-2} Se la sessione non è autenticata, l'utente completa l'autenticazione con il proprio account tramite autenticazione MyVimar;
-        \item \label{interazione-client-mcp-dedicato:main-3} L'utente richiede l'elenco degli impianti e seleziona l'impianto su cui operare (\ucref{selezione-impianto});
-        \item \label{interazione-client-mcp-dedicato:main-4} L'utente invoca una delle operazioni disponibili sull'impianto (verifica connessione, struttura, lettura stati, comando singolo o multiplo: \ucref{modifica-stato}, \ucref{comando-multiplo});
-        \item \label{interazione-client-mcp-dedicato:main-5} Il Client MCP dedicato invia la richiesta al Server MCP del sistema, riceve la risposta strutturata e la mostra all'utente.
+        \item \label{notifica-evento:main-1} Il cloud Vimar invia al sistema l'aggiornamento dell'attributo monitorato;
+        \item \label{notifica-evento:main-2} Il sistema consulta il registro delle regole di notifica per recuperare la condizione di notifica associata all'attributo;
+        \item \label{notifica-evento:main-3} Il sistema verifica se l'aggiornamento soddisfa la condizione di notifica individuata;
+        \item \label{notifica-evento:main-4} Se la condizione è soddisfatta, il sistema inoltra la notifica al servizio AI esterno.
     \end{ucmain}
     \ucsection{Scenari alternativi}
-    \begin{ucalt}{interazione-client-mcp-dedicato:main-4}
-        \item \label{interazione-client-mcp-dedicato:alt-1} L'utente interagisce tramite harness o esecuzione dei tool da riga di comando (CLI) o interfaccia testuale interattiva (TUI);
-        \item \label{interazione-client-mcp-dedicato:alt-2} L'utente interagisce tramite estensione integrata nell'editor VSCode.
+    \begin{ucalt}{notifica-evento:main-3}
+        \item \label{notifica-evento:alt-1} Se la condizione di notifica non è soddisfatta, il sistema non inoltra alcuna notifica al servizio AI esterno.
     \end{ucalt}
     \ucsection{Scenari di errore}
-    \begin{ucerr}{interazione-client-mcp-dedicato:main-1}
-        \item Errore di comunicazione con il Server MCP del sistema (\uceref{errore-comunicazione-esecuzione}).
+    \begin{ucerr}{notifica-evento:main-1}
+        \item Errore nell'invio dell'aggiornamento (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
-    \begin{ucerr}{interazione-client-mcp-dedicato:main-2}
-        \item Sessione non autenticata (\uceref{errore-autenticazione-mancante}) o autenticazione fallita (\uceref{errore-autenticazione-fallita}).
+    \begin{ucerr}{notifica-evento:main-2}
+        \item Errore nel recupero della condizione di notifica (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
-    \begin{ucerr}{interazione-client-mcp-dedicato:main-3}
-        \item Impianto non valido o non disponibile (\uceref{errore-impianto-non-disponibile}).
-    \end{ucerr}
-    \begin{ucerr}{interazione-client-mcp-dedicato:main-4}
-        \item Ambiente non trovato (\uceref{errore-ambiente-non-trovato}), dispositivo o attributo non disponibile (\uceref{errore-dispositivo-non-disponibile}) o parametro non valido (\uceref{errore-parametro-non-valido});
-        \item Errore di comunicazione con il cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
+    \begin{ucerr}{notifica-evento:main-4}
+        \item Errore nell'invio della notifica al servizio AI esterno (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -784,44 +838,44 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 
 \UCE{errore-autenticazione-mancante}{Segnalazione autenticazione mancante o scaduta}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}, \ucref{interazione-client-mcp-dedicato}.}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{registrazione-storico}, \ucref{consultazione-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}.}
     \ucfield{Gestione}{Il sistema rileva l'assenza o la scadenza del token di autorizzazione, interrompe l'esecuzione dell'operazione richiesta senza modificare lo stato dell'impianto e restituisce al chiamante un errore strutturato con le indicazioni per eseguire nuovamente l'autenticazione tramite MyVimar.}
 \end{uc}
 
 \UCE{errore-autenticazione-fallita}{Segnalazione autenticazione o autorizzazione fallita}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{interazione-client-mcp-dedicato}.}
+    \ucfield{Richiamato da}{.}
     \ucfield{Gestione}{A fronte di credenziali errate, permessi negati o errore restituito da MyVimar, il sistema mantiene la sessione nello stato non autenticato e restituisce al chiamante un errore strutturato contenente il motivo del fallimento per consentire un nuovo tentativo.}
 \end{uc}
 
 \UCE{errore-impianto-non-disponibile}{Segnalazione impianto non disponibile}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{selezione-impianto}, \ucref{comando-multiplo}, \ucref{interazione-client-mcp-dedicato}.}
+    \ucfield{Richiamato da}{\ucref{comando-multiplo}.}
     \ucfield{Gestione}{Il sistema rileva l'inesistenza dell'impianto richiesto o l'assenza di associazione all'account, rifiuta l'operazione senza eseguirla e restituisce al client un errore strutturato allegando, ove disponibili, gli impianti validi associati all'account.}
 \end{uc}
 
 \UCE{errore-ambiente-non-trovato}{Segnalazione ambiente non trovato}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{registrazione-notifica}, \ucref{interazione-client-mcp-dedicato}.}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{registrazione-notifica}.}
     \ucfield{Gestione}{Il sistema constata l'assenza dell'ambiente indicato nell'impianto identificato dal servizio AI, rifiuta l'operazione senza modificare lo stato dell'impianto e restituisce un errore strutturato contenente l'elenco degli ambienti effettivamente disponibili.}
 \end{uc}
 
 \UCE{errore-dispositivo-non-disponibile}{Segnalazione funzione, dispositivo o attributo non disponibile}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}, \ucref{interazione-client-mcp-dedicato}.}
-    \ucfield{Gestione}{Il sistema rileva l'assenza o l'incompatibilità della funzione, del dispositivo o dell'attributo richiesto (es.\ assenza dell'attributo o mancato supporto alle serie storiche da parte dell'attributo), rifiuta l'operazione senza modificare lo stato dell'impianto e restituisce un errore strutturato con l'elenco delle funzioni e degli attributi disponibili nell'ambiente o nell'impianto.}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{registrazione-storico}, \ucref{consultazione-storico}, \ucref{operazione-storico}, \ucref{attivazione-aggiornamenti}, \ucref{registrazione-notifica}.}
+    \ucfield{Gestione}{Il sistema rileva l'assenza o l'incompatibilità della funzione, del dispositivo o dell'attributo richiesto (es.\ assenza dell'attributo o impossibilità di registrarlo o consultarlo nello storico), rifiuta l'operazione senza modificare lo stato dell'impianto e restituisce un errore strutturato con l'elenco delle funzioni e degli attributi disponibili nell'ambiente o nell'impianto.}
 \end{uc}
 
 \UCE{errore-parametro-non-valido}{Segnalazione parametro o valore non valido}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}, \ucref{interazione-client-mcp-dedicato}.}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{operazione-storico}, \ucref{registrazione-storico}, \ucref{registrazione-notifica}.}
     \ucfield{Gestione}{Il sistema rileva un valore fuori intervallo, un tipo incompatibile, una condizione di trigger non valida o un intervallo temporale malformato, blocca l'esecuzione dell'operazione e restituisce un errore strutturato specificando il parametro contestato e i vincoli ammessi.}
 \end{uc}
 
 \UCE{errore-comunicazione-esecuzione}{Segnalazione errore di comunicazione o mancata esecuzione}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}, \ucref{ricezione-inoltro-notifica-push}, \ucref{interazione-client-mcp-dedicato}.}
-    \ucfield{Gestione}{In caso di timeout, irraggiungibilità o errore restituito da un servizio esterno (cloud Vimar, autenticazione MyVimar, Server MCP), da un dispositivo o durante il salvataggio di dati nel proprio archivio, il sistema interrompe l'operazione (o registra il fallimento del recapito nel caso di notifiche asincrone) e restituisce al client un errore strutturato con il dettaglio del fallimento e, per i comandi multipli, l'eventuale esito parziale (dispositivi aggiornati e dispositivi falliti).}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{registrazione-storico}, \ucref{consultazione-storico}, \ucref{operazione-storico}, \ucref{attivazione-aggiornamenti}, \ucref{registrazione-notifica}, \ucref{notifica-evento}.}
+    \ucfield{Gestione}{In caso di timeout, irraggiungibilità o errore restituito da un servizio esterno (cloud Vimar, autenticazione MyVimar, Server MCP), da un dispositivo o durante la lettura o il salvataggio di dati nel proprio archivio, il sistema interrompe l'operazione (o registra il fallimento dell'elaborazione o del recapito nel caso di notifiche asincrone) e restituisce al chiamante un errore strutturato con il dettaglio del fallimento e, per i comandi multipli, l'eventuale esito parziale (dispositivi aggiornati e dispositivi falliti).}
 \end{uc}
 
 \newpage
