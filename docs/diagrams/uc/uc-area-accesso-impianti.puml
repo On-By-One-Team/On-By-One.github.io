@@ -43,12 +43,12 @@ actor "**Cloud Vimar**" as CloudVimar
 ' 3. CONFINE DEL SISTEMA
 ' ====================================================================
 rectangle "Sistema AURA" {
-    usecase "UC7 - Lettura filtrata o aggregata\ndello stato dell'impianto" as UC7
+    usecase "UC2 - Recupero degli impianti\nassociati all'account" as UC2
 
     ' ================================================================
     ' 4. RELAZIONI E REGOLE GEOMETRICHE
     ' ================================================================
-    ServizioAI -right- UC7
-    UC7 -right- CloudVimar
+    ServizioAI -right- UC2
+    UC2 -right- CloudVimar
 }
 @enduml

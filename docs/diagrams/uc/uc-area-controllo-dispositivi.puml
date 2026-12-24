@@ -2,15 +2,17 @@
 ' ====================================================================
 ' 1. CONFIGURAZIONE GLOBALE E STILE
 ' ====================================================================
+left to right direction
+
 ' Imposta l'attore come omino stilizzato
 skinparam actorStyle stick
 
 ' Forza tutte le linee e frecce a essere segmenti diritti
 skinparam linetype polyline
 
-' Distanza minima orizzontale (nodesep) e verticale (ranksep)
-skinparam nodesep 50
-skinparam ranksep 50
+' Distanza minima tra nodi (nodesep) e livelli (ranksep)
+skinparam nodesep 45
+skinparam ranksep 65
 
 ' Stile grafico del contenitore principale (Confine del sistema)
 skinparam rectangle {
@@ -43,24 +45,19 @@ actor "**Cloud Vimar**" as CloudVimar
 ' 3. CONFINE DEL SISTEMA
 ' ====================================================================
 rectangle "Sistema AURA" {
-    usecase "UC9 - Esecuzione di un\ncomando multiplo" as UC9
-    usecase "UC11 - Esecuzione di una\nsequenza eterogenea di comandi" as UC11
-
-    label "<<extend>>" as J1
-    note as NotaCond1
-      Condizione: il servizio AI esterno invia una
-      sequenza coordinata di comandi eterogenei
-      su dispositivi di tipologie diverse
-    end note
-
-    ' ================================================================
-    ' 4. RELAZIONI E REGOLE GEOMETRICHE
-    ' ================================================================
-    ServizioAI -right- UC9
-    UC9 -right- CloudVimar
-
-    UC11 .down. J1
-    J1 .down.> UC9
-    J1 .right. NotaCond1
+    usecase "UC9 - Modifica dello stato\ndi un dispositivo" as UC9
+    usecase "UC10 - Esecuzione di un\ncomando multiplo" as UC10
+    usecase "UC11 - Esecuzione di un comando\nmultiplo su più impianti" as UC11
 }
+
+' ====================================================================
+' 4. RELAZIONI E REGOLE GEOMETRICHE
+' ====================================================================
+ServizioAI -- UC9
+ServizioAI -- UC10
+ServizioAI -- UC11
+
+UC9 -- CloudVimar
+UC10 -- CloudVimar
+UC11 -- CloudVimar
 @enduml
