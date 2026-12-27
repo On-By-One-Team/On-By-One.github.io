@@ -14,6 +14,13 @@ skinparam linetype polyline
 skinparam nodesep 45
 skinparam ranksep 65
 
+' Stile grafico di associazioni, frecce e attori
+skinparam ArrowColor black
+skinparam actor {
+    BackgroundColor white
+    BorderColor black
+}
+
 ' Stile grafico del contenitore principale (Confine del sistema)
 skinparam rectangle {
     BackgroundColor white
@@ -52,7 +59,7 @@ rectangle "Sistema AURA" {
     usecase "UC16 - Acquisizione e archiviazione\ndi un campione storico" as UC16
 
     note bottom of UC16
-      Su UC16 l'attore è primario:
+      Su UC16 il ruolo si inverte:
       Attore primario: Cloud Vimar
       (nessun attore secondario)
     end note
@@ -65,6 +72,8 @@ ServizioAI -- UC12
 ServizioAI -- UC13
 ServizioAI -- UC14
 ServizioAI -- UC15
+
+UC15 ..> UC14 : <<include>>
 
 UC12 -- CloudVimar
 UC13 -- CloudVimar

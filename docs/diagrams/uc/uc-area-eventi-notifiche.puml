@@ -14,6 +14,13 @@ skinparam linetype polyline
 skinparam nodesep 45
 skinparam ranksep 65
 
+' Stile grafico di associazioni, frecce e attori
+skinparam ArrowColor black
+skinparam actor {
+    BackgroundColor white
+    BorderColor black
+}
+
 ' Stile grafico del contenitore principale (Confine del sistema)
 skinparam rectangle {
     BackgroundColor white
