@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T14:53:59.111427+00:00",
+  "generated_at": "2026-12-27T23:00:26.887661+00:00",
   "is_mock": false,
   "project_title": "On-By-One's dashboard",
   "budget": {
@@ -1496,6 +1496,19 @@
       "sprint_start": "2026-12-21",
       "sprint_duration_days": 7,
       "hours": 0.25
+    },
+    {
+      "title": "[Amministratore] Stesura iniziale delle norme di progetto del codice",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "administration",
+      "sprint": "Sprint 3",
+      "sprint_number": 3,
+      "sprint_start": "2026-12-14",
+      "sprint_duration_days": 7,
+      "hours": 2.0
     }
   ]
 }
