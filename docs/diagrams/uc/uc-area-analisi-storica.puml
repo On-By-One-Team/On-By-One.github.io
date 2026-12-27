@@ -45,12 +45,14 @@ actor "**Cloud Vimar**" as CloudVimar
 ' 3. CONFINE DEL SISTEMA
 ' ====================================================================
 rectangle "Sistema AURA" {
-    usecase "UC12 - Acquisizione e archiviazione\ndi un campione storico" as UC12
-    usecase "UC13 - Consultazione dello storico\ndi stati, eventi e misure" as UC13
-    usecase "UC14 - Calcolo di aggregazioni\nsullo storico" as UC14
+    usecase "UC12 - Attivazione della raccolta\ndello storico di un dispositivo" as UC12
+    usecase "UC13 - Disattivazione della raccolta\ndello storico di un dispositivo" as UC13
+    usecase "UC14 - Consultazione dello storico\ndi stati, eventi e misure" as UC14
+    usecase "UC15 - Calcolo di aggregazioni\nsullo storico" as UC15
+    usecase "UC16 - Acquisizione e archiviazione\ndi un campione storico" as UC16
 
-    note bottom of UC12
-      Su UC12 l'attore è primario:
+    note bottom of UC16
+      Su UC16 l'attore è primario:
       Attore primario: Cloud Vimar
       (nessun attore secondario)
     end note
@@ -59,8 +61,12 @@ rectangle "Sistema AURA" {
 ' ====================================================================
 ' 4. RELAZIONI E REGOLE GEOMETRICHE
 ' ====================================================================
+ServizioAI -- UC12
 ServizioAI -- UC13
 ServizioAI -- UC14
+ServizioAI -- UC15
 
 UC12 -- CloudVimar
+UC13 -- CloudVimar
+UC16 -- CloudVimar
 @enduml

@@ -384,7 +384,7 @@ Le funzionalità obbligatorie del sistema comprendono:
     \item Avvio dell'infrastruttura con un unico comando (\texttt{docker compose up}) e configurazione tramite file di variabili d'ambiente.
 \end{itemize}
 
-\noindent A queste si affiancano funzionalità opzionali --- quali la consultazione dei dispositivi fisici installati nell'impianto (endpoint \texttt{Device}), l'utilizzo del servizio AI collegato ad AURA anche attraverso client AI da terminale (CLI/TUI) o estensioni per editor (come VSCode), il rilascio effettivo su AWS e una copertura dei test superiore al 90\% --- e funzionalità \emph{nice-to-have} dedicate a comandi contemporanei su più impianti, scenari composti che combinano più azioni eterogenee, raccolta automatica, consultazione e calcolo di aggregazioni sullo storico dei dati (gestito internamente da AURA tramite sottoscrizioni) e gestione delle sottoscrizioni con ricezione di notifiche di evento.
+\noindent A queste si affiancano funzionalità opzionali --- quali la consultazione dei dispositivi fisici installati nell'impianto (endpoint \texttt{Device}), l'utilizzo del servizio AI collegato ad AURA anche attraverso client AI da terminale (CLI/TUI) o estensioni per editor (come VSCode), il rilascio effettivo su AWS e una copertura dei test superiore al 90\% --- e funzionalità \emph{nice-to-have} dedicate a comandi contemporanei su più impianti, scenari composti che combinano più azioni eterogenee, raccolta, consultazione e calcolo di aggregazioni sullo storico dei dati (gestito internamente da AURA tramite sottoscrizioni) e gestione delle sottoscrizioni con ricezione di notifiche di evento.
 
 \subsection{Caratteristiche degli utenti}
 Il contesto del progetto coinvolge due profili distinti di utenti umani, con competenze e obiettivi differenti:
@@ -412,7 +412,7 @@ Un caso d'uso descrive in modo chiaro e strutturato un insieme di scenari che pe
 \noindent \textbf{Modello delle entità dell'impianto:} In coerenza con il modello esposto dal Cloud Vimar tramite le \emph{KNX IoT 3rd-party API}, ogni impianto (\texttt{Node}) contiene uno o più ambienti (\texttt{Location}, eventualmente organizzati in modo gerarchico in livelli e sotto-ambienti); ciascun ambiente raggruppa le funzioni domotiche (\texttt{Function}), ognuna delle quali espone uno o più attributi di stato o di comando (\texttt{Datapoint}). Ogni entità associa ai propri identificativi nomi e descrizioni leggibili, e ciascun \texttt{Datapoint} espone contestualmente il valore attuale, i permessi di lettura e scrittura, il tipo, gli eventuali valori o intervalli ammessi e l'unità di misura. Con l'espressione \emph{informazioni di un dispositivo} si intende, nei casi d'uso di consultazione (\ucref{lettura-stato-dispositivo}--\ucref{lettura-filtrata}), l'insieme composto da specifiche (identificativo, nome leggibile, tipologia e unità di misura), stato attuale, funzioni o operazioni disponibili (permessi di lettura e scrittura) e vincoli sui valori ammessi (insiemi di valori e intervalli); tali informazioni accompagnano direttamente le risposte di lettura senza richiedere un caso d'uso separato dedicato alla nomenclatura. Nei casi d'uso operativi di lettura e controllo il termine \emph{dispositivo} indica la funzione domotica controllabile o monitorabile (\texttt{Function}), mentre i componenti hardware installati (\texttt{Device}) costituiscono un'entità distinta e opzionale trattata esclusivamente in \ucref{recupero-dispositivi-fisici}: un singolo componente fisico può infatti esporre più funzioni logiche e un attributo può non essere associato ad alcun \texttt{Device} esposto.
 
 \medskip
-\noindent \textbf{Gestione trasversale della sessione:} Tutte le operazioni autenticate invocate dal servizio AI esterno (\ucref{recupero-impianti}--\ucref{comando-multiplo-multi-impianto}, \ucref{consultazione-storico}--\ucref{cancellazione-sottoscrizione-eventi}) dichiarano come precondizione la disponibilità di una sessione MCP valida (\ucref{autenticazione}); restano esclusi \ucref{autenticazione} (che stabilisce la sessione stessa) e i flussi asincroni \ucref{acquisizione-campione-storico} e \ucref{ricezione-inoltro-notifica-push} (avviati dal Cloud Vimar e validati tramite firma della notifica anziché tramite sessione MCP). Poiché tale condizione è assunta vera all'avvio del caso d'uso, la verifica della sessione non viene ripetuta negli scenari principali dei singoli casi d'uso. L'eventuale rinnovo automatico di un'autorizzazione in scadenza ma ancora rinnovabile avviene inoltre internamente in modo trasparente, senza effetti visibili per il servizio AI esterno, e non compare come scenario alternativo. Qualora invece la sessione MCP manchi, risulti scaduta o revocata e non più rinnovabile, oppure disponga di permessi insufficienti per l'operazione richiesta, il sistema applica in modo trasversale a tutte le operazioni protette (\ucref{recupero-impianti}--\ucref{comando-multiplo-multi-impianto}, \ucref{consultazione-storico}--\ucref{cancellazione-sottoscrizione-eventi}) la gestione di errore \uceref{errore-autenticazione-mancante}, che per brevità non viene replicata negli \textit{Scenari di errore} di ogni singola scheda.
+\noindent \textbf{Gestione trasversale della sessione:} Tutte le operazioni autenticate invocate dal servizio AI esterno (\ucref{recupero-impianti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{cancellazione-sottoscrizione-eventi}) dichiarano come precondizione la disponibilità di una sessione MCP valida (\ucref{autenticazione}); restano esclusi \ucref{autenticazione} (che stabilisce la sessione stessa) e i flussi asincroni \ucref{acquisizione-campione-storico} e \ucref{ricezione-inoltro-notifica-push} (avviati dal Cloud Vimar e validati tramite firma della notifica anziché tramite sessione MCP). Poiché tale condizione è assunta vera all'avvio del caso d'uso, la verifica della sessione non viene ripetuta negli scenari principali dei singoli casi d'uso. L'eventuale rinnovo automatico di un'autorizzazione in scadenza ma ancora rinnovabile avviene inoltre internamente in modo trasparente, senza effetti visibili per il servizio AI esterno, e non compare come scenario alternativo. Qualora invece la sessione MCP manchi, risulti scaduta o revocata e non più rinnovabile, oppure disponga di permessi insufficienti per l'operazione richiesta, il sistema applica in modo trasversale a tutte le operazioni protette (\ucref{recupero-impianti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{cancellazione-sottoscrizione-eventi}) la gestione di errore \uceref{errore-autenticazione-mancante}, che per brevità non viene replicata negli \textit{Scenari di errore} di ogni singola scheda.
 
 \medskip
 \noindent \textbf{Risultati vuoti nei casi d'uso di lettura:} Nei casi d'uso che restituiscono elenchi (impianti, ambienti, dispositivi, risultati filtrati, dispositivi fisici in \ucref{recupero-dispositivi-fisici}, sottoscrizioni attive oppure campioni storici di una raccolta attiva privi di occorrenze nell'intervallo richiesto in \ucref{consultazione-storico}), un elenco privo di elementi --- ad esempio un account senza impianti registrati, un ambiente privo di dispositivi, una ricerca a cui non corrisponde alcun dispositivo nello stato richiesto oppure un impianto privo di sottoscrizioni attive --- rappresenta un esito normale che soddisfa regolarmente le postcondizioni, e non costituisce quindi uno scenario alternativo né un caso di errore. Al contrario, l'assenza di una raccolta storica attiva oppure la mancanza dei campioni necessari al calcolo di aggregazioni (\ucref{aggregazioni-storico}) costituiscono uno scenario di errore gestito tramite \uceref{errore-dati-storici-non-disponibili}.
@@ -810,35 +810,34 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.88\textwidth, height=0.52\textheight, keepaspectratio]{assets/diagrams/uc/uc-area-analisi-storica.png}
-    \caption[Diagramma dei casi d'uso dell'area di analisi storica dei dati]{Diagramma dei casi d'uso dell'area di analisi storica dei dati (\ucref{acquisizione-campione-storico}--\ucref{aggregazioni-storico})}
+    \caption[Diagramma dei casi d'uso dell'area di analisi storica dei dati]{Diagramma dei casi d'uso dell'area di analisi storica dei dati (\ucref{attivazione-raccolta-storico}--\ucref{acquisizione-campione-storico})}
     \label{fig:uc-area-analisi-storica}
 \end{figure}
 
-\UC{acquisizione-campione-storico}{Acquisizione e archiviazione di un campione storico \textit{(Nice-to-Have)}}
+\UC{attivazione-raccolta-storico}{Attivazione della raccolta dello storico di un dispositivo \textit{(Nice-to-Have)}}
 
 \begin{uc}
-    \ucfield{Attore primario}{Cloud Vimar.}
-    \ucsection{Precondizioni}
-    \begin{uclist}
-        \item Il sistema dispone di una sottoscrizione attiva sul Cloud Vimar per ricevere in modo automatico gli aggiornamenti di stato e misura dell'impianto (\ucref{autenticazione}).
-    \end{uclist}
-    \ucsection{Postcondizioni}
-    \begin{uclist}
-        \item Il campione ricevuto dal Cloud Vimar (impianto, attributo, valore e riferimento temporale) è stato archiviato nel sistema AURA ed è disponibile per successive consultazioni e aggregazioni storiche (\ucref{consultazione-storico}, \ucref{aggregazioni-storico}).
-    \end{uclist}
-    \ucfield{Evento scatenante}{Il Cloud Vimar rileva un aggiornamento di stato o misura su un dispositivo dell'impianto e invia la relativa notifica asincrona al sistema.}
-    \begin{ucmain}
-        \item \label{acquisizione-campione-storico:main-1} Il Cloud Vimar invia al sistema la notifica asincrona contenente il riferimento all'attributo aggiornato, il valore rilevato e il relativo riferimento temporale;
-        \item \label{acquisizione-campione-storico:main-2} Il sistema verifica l'autenticità e l'integrità della notifica e controlla che il contenuto sia valido e riconducibile a un impianto con raccolta storica attiva;
-        \item \label{acquisizione-campione-storico:main-3} Il sistema archivia il campione nel proprio archivio storico interno associandolo all'impianto e all'attributo corrispondenti e restituisce conferma di ricezione al Cloud Vimar.
-    \end{ucmain}
-    \ucsection{Scenari di errore}
-    \begin{ucerr}{acquisizione-campione-storico:main-2}
-        \item Notifica priva di firma valida, contenuto malformato o non riconducibile a una raccolta storica attiva (\uceref{errore-notifica-push-non-valida});
-    \end{ucerr}
-    \begin{ucerr}{acquisizione-campione-storico:main-3}
-        \item Errore interno durante il salvataggio del campione nell'archivio storico di AURA (\uceref{errore-comunicazione-esecuzione}).
-    \end{ucerr}
+    \ucfield{Attore primario}{}
+    \ucfield{Attori secondari}{}
+    \ucfield{Precondizioni}{}
+    \ucfield{Postcondizioni}{}
+    \ucfield{Evento scatenante}{}
+    \ucfield{Scenario principale}{}
+    \ucfield{Scenari alternativi}{}
+    \ucfield{Scenari di errore}{}
+\end{uc}
+
+\UC{disattivazione-raccolta-storico}{Disattivazione della raccolta dello storico di un dispositivo \textit{(Nice-to-Have)}}
+
+\begin{uc}
+    \ucfield{Attore primario}{}
+    \ucfield{Attori secondari}{}
+    \ucfield{Precondizioni}{}
+    \ucfield{Postcondizioni}{}
+    \ucfield{Evento scatenante}{}
+    \ucfield{Scenario principale}{}
+    \ucfield{Scenari alternativi}{}
+    \ucfield{Scenari di errore}{}
 \end{uc}
 
 \UC{consultazione-storico}{Consultazione dello storico di stati, eventi e misure \textit{(Nice-to-Have)}}
@@ -855,6 +854,19 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
 \end{uc}
 
 \UC{aggregazioni-storico}{Calcolo di aggregazioni sullo storico \textit{(Nice-to-Have)}}
+
+\begin{uc}
+    \ucfield{Attore primario}{}
+    \ucfield{Attori secondari}{}
+    \ucfield{Precondizioni}{}
+    \ucfield{Postcondizioni}{}
+    \ucfield{Evento scatenante}{}
+    \ucfield{Scenario principale}{}
+    \ucfield{Scenari alternativi}{}
+    \ucfield{Scenari di errore}{}
+\end{uc}
+
+\UC{acquisizione-campione-storico}{Acquisizione e archiviazione di un campione storico \textit{(Nice-to-Have)}}
 
 \begin{uc}
     \ucfield{Attore primario}{}
@@ -975,7 +987,7 @@ Le voci \uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-es
 
 \UCE{errore-autenticazione-mancante}{Segnalazione sessione assente, scaduta o non autorizzata}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{recupero-impianti}--\ucref{comando-multiplo-multi-impianto}, \ucref{consultazione-storico}--\ucref{cancellazione-sottoscrizione-eventi} (applicato trasversalmente a tutte le operazioni autenticate invocate dal servizio AI esterno; esclusi \ucref{autenticazione}, \ucref{acquisizione-campione-storico} e \ucref{ricezione-inoltro-notifica-push}).}
+    \ucfield{Richiamato da}{\ucref{recupero-impianti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{cancellazione-sottoscrizione-eventi} (applicato trasversalmente a tutte le operazioni autenticate invocate dal servizio AI esterno; esclusi \ucref{autenticazione}, \ucref{acquisizione-campione-storico} e \ucref{ricezione-inoltro-notifica-push}).}
     \ucfield{Gestione}{Il sistema rileva l'assenza di una sessione MCP valida, la scadenza o revoca non rinnovabile dell'autorizzazione oppure l'insufficienza dei permessi concessi (ad esempio lettura, scrittura o gestione delle sottoscrizioni) per l'operazione richiesta; interrompe l'operazione senza modificare lo stato dell'impianto e restituisce al servizio AI esterno un errore che richiede una nuova autenticazione o autorizzazione (\ucref{autenticazione}).}
 \end{uc}
 
@@ -987,7 +999,7 @@ Le voci \uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-es
 
 \UCE{errore-impianto-non-disponibile}{Segnalazione impianto non trovato o non autorizzato}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{recupero-ambienti}--\ucref{comando-multiplo-multi-impianto}, \ucref{consultazione-storico}--\ucref{cancellazione-sottoscrizione-eventi}.}
+    \ucfield{Richiamato da}{\ucref{recupero-ambienti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{cancellazione-sottoscrizione-eventi}.}
     \ucfield{Gestione}{Il sistema rileva che l'impianto indicato non esiste o non risulta associato all'account dell'utente --- oppure che nessuno degli impianti indicati esiste o risulta associato all'account nel caso di operazioni multi-impianto (\ucref{comando-multiplo-multi-impianto}) ---; rifiuta l'operazione senza eseguirla e restituisce al servizio AI esterno un errore allegando, se presenti, gli impianti validi associati all'account.}
 \end{uc}
 
@@ -999,20 +1011,20 @@ Le voci \uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-es
 
 \UCE{errore-dispositivo-non-disponibile}{Segnalazione dispositivo o attributo non disponibile}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{lettura-stato-dispositivo}, \ucref{lettura-filtrata}, \ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{comando-multiplo-multi-impianto}, \ucref{consultazione-storico}, \ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}.}
+    \ucfield{Richiamato da}{\ucref{lettura-stato-dispositivo}, \ucref{lettura-filtrata}, \ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{comando-multiplo-multi-impianto}, \ucref{attivazione-raccolta-storico}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}.}
     \ucfield{Gestione}{Il sistema rileva che il dispositivo, l'attributo, la capacità o la tipologia richiesta non è presente nell'ambiente o nell'impianto indicato (oppure in alcuno degli impianti validi nelle operazioni multi-impianto), oppure che non supporta l'operazione richiesta (lettura, scrittura, raccolta o consultazione dello storico, monitoraggio tramite sottoscrizione); interrompe l'esecuzione senza modificare lo stato dell'impianto e restituisce al servizio AI esterno un errore con l'indicazione dei dispositivi, degli attributi o delle operazioni effettivamente disponibili.}
 \end{uc}
 
 \UCE{errore-parametro-non-valido}{Segnalazione dati di richiesta mancanti o non validi}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{autenticazione}, \ucref{recupero-ambienti}--\ucref{comando-multiplo-multi-impianto}, \ucref{consultazione-storico}--\ucref{cancellazione-sottoscrizione-eventi}.}
+    \ucfield{Richiamato da}{\ucref{autenticazione}, \ucref{recupero-ambienti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{cancellazione-sottoscrizione-eventi}.}
     \ucfield{Gestione}{Il sistema rileva una richiesta incompleta o non valida (ad esempio parametri di autenticazione errati, un identificativo mancante, un elenco di impianti incompleto o con duplicati, un criterio di ricerca non riconosciuto, un valore fuori dall'intervallo o dall'insieme consentito per il dispositivo, un intervallo temporale o una fascia oraria malformati, un'operazione di aggregazione incompatibile con il tipo di dato, oppure una condizione di attivazione o una durata di sottoscrizione non valida); blocca l'operazione prima di intervenire sull'impianto e restituisce al servizio AI esterno un errore che specifica il dato non valido e i vincoli o valori ammessi.}
 \end{uc}
 
 \UCE{errore-dati-storici-non-disponibili}{Segnalazione dati storici non disponibili o insufficienti}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{consultazione-storico}, \ucref{aggregazioni-storico}.}
-    \ucfield{Gestione}{Il sistema rileva che per il dispositivo o l'attributo indicato la raccolta dello storico nell'archivio interno di AURA non risulta attiva per il periodo richiesto, oppure che non sono presenti campioni sufficienti nell'intervallo o nella fascia oraria specificati per calcolare l'aggregazione richiesta (ad esempio media, minimo o massimo in assenza di campioni); interrompe l'operazione e restituisce al servizio AI esterno un errore che chiarisce l'assenza di raccolta attiva o di campioni disponibili per il periodo indicato.}
+    \ucfield{Richiamato da}{\ucref{disattivazione-raccolta-storico}--\ucref{aggregazioni-storico}.}
+    \ucfield{Gestione}{Il sistema rileva che per il dispositivo o l'attributo indicato la raccolta dello storico nell'archivio interno di AURA non risulta attiva (rendendo impossibile disattivarla o consultarla per il periodo richiesto), oppure che non sono presenti campioni sufficienti nell'intervallo o nella fascia oraria specificati per calcolare l'aggregazione richiesta (ad esempio media, minimo o massimo in assenza di campioni); interrompe l'operazione e restituisce al servizio AI esterno un errore che chiarisce l'assenza di raccolta attiva o di campioni disponibili per il periodo indicato.}
 \end{uc}
 
 \UCE{errore-sottoscrizione-non-trovata}{Segnalazione sottoscrizione non trovata}
@@ -1023,8 +1035,8 @@ Le voci \uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-es
 
 \UCE{errore-limite-sottoscrizioni}{Segnalazione limite massimo di sottoscrizioni raggiunto}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{registrazione-sottoscrizione-eventi}.}
-    \ucfield{Gestione}{Il sistema rileva che sull'impianto indicato è stato raggiunto il numero massimo di sottoscrizioni attive consentite dal Cloud Vimar, impedendo la registrazione di una nuova sottoscrizione; interrompe l'operazione e restituisce al servizio AI esterno un errore allegando l'elenco delle sottoscrizioni attualmente attive affinché sia possibile cancellarne una (\ucref{cancellazione-sottoscrizione-eventi}) prima di riprovare.}
+    \ucfield{Richiamato da}{\ucref{attivazione-raccolta-storico}, \ucref{registrazione-sottoscrizione-eventi}.}
+    \ucfield{Gestione}{Il sistema rileva che sull'impianto indicato è stato raggiunto il numero massimo di sottoscrizioni attive consentite dal Cloud Vimar, impedendo la registrazione di una nuova sottoscrizione (sia per eventi sia per la raccolta dello storico); interrompe l'operazione e restituisce al servizio AI esterno un errore allegando l'elenco delle sottoscrizioni attualmente attive affinché sia possibile cancellarne una (\ucref{cancellazione-sottoscrizione-eventi}) o disattivare una raccolta storica (\ucref{disattivazione-raccolta-storico}) prima di riprovare.}
 \end{uc}
 
 \UCE{errore-notifica-push-non-valida}{Segnalazione notifica push non autentica, non valida o non associabile}
