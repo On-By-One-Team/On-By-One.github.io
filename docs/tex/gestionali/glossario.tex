@@ -234,7 +234,7 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 \rimando{Attributo}{datapoint}{Datapoint}
 
 \voce[aura]{AURA (AI for Understanding, Reasoning and Automation)}{%
-    Sistema sviluppato dal gruppo \textbf{On-By-One} su proposta di Vimar S.p.A. per collegare gli impianti domotici \textit{View Wireless} ai principali servizi di intelligenza artificiale generativa mediante lo standard \textit{MCP} e le \textit{KNX IoT 3rd-party API}. Comprende un \textit{Server MCP} (che funge da adattatore verso il \textit{Cloud Vimar} e costituisce il confine del sistema nei casi d'uso) e un \textit{Client MCP} dedicato con funzione di \textit{test harness}.%
+    Sistema sviluppato dal gruppo \textbf{On-By-One} su proposta di Vimar S.p.A. per collegare gli impianti domotici \textit{View Wireless} ai principali servizi di intelligenza artificiale generativa mediante lo standard \textit{MCP} e le \textit{KNX IoT 3rd-party API}. Comprende un \textit{Server MCP} (che funge da adattatore verso il \textit{Cloud Vimar} e costituisce il confine del sistema nei casi d'uso) e un \textit{Client MCP} dedicato per i test automatici di integrazione verso le \textit{KNX IoT 3rd-party API}.%
 }{}
 
 \voce[autore]{Autore}{%
@@ -282,7 +282,7 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 \rimando{Cartella}{directory}{Directory}
 
 \voce[client-mcp]{Client MCP}{%
-    Componente software conforme allo standard \textit{MCP} che si collega a un \textit{Server MCP} per scoprirne e invocarne gli strumenti (\textit{tool}). Nel contesto del progetto \textit{AURA} si distinguono il client MCP integrato nel \textit{servizio AI esterno} (usato durante l'interazione conversazionale con l'utente) e il \textit{client MCP dedicato} sviluppato dal gruppo, vincolato a comunicare esclusivamente con il \textit{Server MCP} di \textit{AURA} e impiegato come \textit{test harness} per i test automatici di integrazione verso le \textit{KNX IoT 3rd-party API}.%
+    Componente software conforme allo standard \textit{MCP} che si collega a un \textit{Server MCP} per scoprirne e invocarne gli strumenti (\textit{tool}). Nel contesto del progetto \textit{AURA} si distinguono il client MCP integrato nel \textit{servizio AI esterno} (usato durante l'interazione conversazionale con l'utente) e il \textit{client MCP dedicato} sviluppato dal gruppo, vincolato a comunicare esclusivamente con il \textit{Server MCP} di \textit{AURA} e impiegato per i test automatici di integrazione verso le \textit{KNX IoT 3rd-party API}.%
 }{}
 
 \voce[closes]{Closes (keyword)}{%
@@ -667,10 +667,6 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 
 \voce[template]{Template}{%
     Modello strutturato predefinito (in particolare i file \textit{LaTeX} presenti nella \textit{directory} \texttt{docs/\allowbreak tex/\allowbreak templates/} del \textit{repository}) che fornisce l'impaginazione, il frontespizio e gli stili standardizzati da utilizzare obbligatoriamente nella redazione dei documenti per garantire uniformità visiva e strutturale.%
-}{}
-
-\voce[test-harness]{Test harness}{%
-    Insieme di strumenti e codice di supporto realizzati per eseguire test automatici e ripetibili su un sistema software, simulando o pilotando le interazioni di ingresso e verificandone gli esiti in modo controllato. Nel progetto \textit{AURA} indica il ruolo tecnico svolto dal \textit{Client MCP} dedicato per i test automatici di integrazione tra il \textit{Server MCP} e le \textit{KNX IoT 3rd-party API}, senza dipendere da un modello linguistico esterno.%
 }{}
 
 \voce[to-do]{To-do}{%
