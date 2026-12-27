@@ -226,13 +226,15 @@
         \hline
         - & - & - & Descrizione mancante & - \\
         \hline
+        - & 2026-12-27 & Daniele Nuzzaci & Aggiornamento sezioni introduttive, impostazione \textit{stateless} e revisione degli attori, stesura dei casi d'uso di scoperta impianti e lettura (\ucref{recupero-impianti}--\ucref{recupero-dispositivi-fisici}), del comando multiplo multi-impianto (\ucref{comando-multiplo-multi-impianto}) e di consultazione e cancellazione delle sottoscrizioni (\ucref{consultazione-sottoscrizioni-eventi}--\ucref{cancellazione-sottoscrizione-eventi}) con relativi diagrammi UML e catalogo degli scenari di errore & - \\ % change-log-pr: 189
+        \hline
         3.0.1 & 2026-12-02 & Daniele Nuzzaci & Aggiornamento path immagini & Sara Ballardin \\ % change-log-pr: 150
         \hline
-        3.0.0 & 2026-11-26 & Simone Giuliano & Stesura casi d'uso \ucref{elenco-impianti}, \ucref{singolo-impianto}, \ucref{nessun-impianto}, \ucref{selezione-impianto}, \ucref{selezione-impianto-inesistente}, \ucref{cambio-impianto}, \ucref{cambio-impianto-inesistente}, \ucref{dettagli-impianto-attivo}, \ucref{nessun-impianto-attivo} & Sara Ballardin \\ 
+        3.0.0 & 2026-11-26 & Simone Giuliano & Stesura casi d'uso UC6, UC6.1, UC7, UC8, UC9, UC10, UC11, UC12, UC13 & Sara Ballardin \\ 
         \hline
-        2.0.0 & 2026-11-25 & Shuhui Chen & Stesura casi d'uso relativi alla struttura e agli ambienti dell'impianto \ucref{struttura}, \ucref{elenco-ambienti}, \ucref{dettaglio-ambiente}, \ucref{funzione-in-elenco}, \ucref{ambiente-inesistente}, \ucref{funzioni-comandabili} e \ucref{comando-ambiente} &  Sara Ballardin \\ 
+        2.0.0 & 2026-11-25 & Shuhui Chen & Stesura casi d'uso relativi alla struttura e agli ambienti dell'impianto UC14, UC15, UC16, UC17, UC18, UC19 e UC20 & Sara Ballardin \\ 
         \hline
-        1.0.0 & 2026-11-23 & Sara Ballardin & Stesura casi d'uso per autenticazione e gestione della sessione (\ucref{autenticazione}, \ucref{autenticazione-credenziali}, \ucref{autenticazione-permessi}, \ucref{autenticazione-non-riuscita}, \ucref{autenticazione-rinnovo}, \ucref{autenticazione-scaduta}, \ucref{autenticazione-senza-sessione})  & Federico Temporin \\
+        1.0.0 & 2026-11-23 & Sara Ballardin & Stesura casi d'uso per autenticazione e gestione della sessione (UC1, UC1.1, UC1.2, UC2, UC3, UC4, UC5) & Federico Temporin \\
         \hline
         0.1.4 & 2026-11-18 & Sara Ballardin & Revisione stilistica e aggiunta classificazione degli attori & Daniele Nuzzaci \\ % change-log-pr: 97
         \hline
@@ -453,7 +455,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 % AREA 4 -- CONTROLLO E COMANDO DEI DISPOSITIVI (SCRITTURA)
 % ==============================================================================
 
-\UC{modifica-stato}{Modifica dello stato di un dispositivo}
+\UC{modifica-attributo}{Modifica di un attributo}
 
 \begin{figure}[H]
     \centering
@@ -471,27 +473,27 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il cloud Vimar ha modificato lo stato del dispositivo;
-        \item Il servizio AI esterno ha ricevuto la conferma della modifica dello stato del dispositivo.
+        \item Il cloud Vimar ha modificato l'attributo;
+        \item Il sistema informa il servizio AI esterno della modifica.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede la modifica di un attributo di un dispositivo.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede la modifica di un attributo.}
     \begin{ucmain}
-        \item \label{modifica-stato:main-1} Il servizio AI esterno invia al sistema il riferimento univoco all'attributo di interesse e il valore da assegnargli;
-        \item \label{modifica-stato:main-2} Il sistema verifica che l'attributo esista e sia modificabile e che il valore richiesto sia valido per tale attributo;
-        \item \label{modifica-stato:main-3} Il sistema invia la richiesta di modifica dell'attributo al cloud Vimar;
-        \item \label{modifica-stato:main-4} Il cloud Vimar assegna il valore all'attributo e restituisce al sistema la conferma di avvenuta modifica;
-        \item \label{modifica-stato:main-5} Il sistema restituisce al servizio AI esterno la conferma di avvenuta modifica.
+        \item \label{modifica-stato:main-1} Il servizio AI esterno invia al sistema l'identificativo dell'attributo e il valore da assegnargli;
+        \item \label{modifica-stato:main-2} Il sistema verifica che l'attributo sia disponibile e modificabile e che il valore sia valido per tale attributo;
+        \item \label{modifica-stato:main-3} Il sistema richiede al cloud Vimar la modifica dell'attributo;
+        \item \label{modifica-stato:main-4} Il cloud Vimar assegna il valore all'attributo e informa il sistema della modifica;
+        \item \label{modifica-stato:main-5} Il sistema informa il servizio AI esterno della modifica.
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{modifica-stato:main-1}
-        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante});
+        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante}).
     \end{ucerr}
     \begin{ucerr}{modifica-stato:main-2}
         \item Attributo non disponibile (\uceref{errore-dispositivo-non-disponibile});
-        \item Valore richiesto non valido (\uceref{errore-parametro-non-valido});
+        \item Valore non valido (\uceref{errore-parametro-non-valido}).
     \end{ucerr}
     \begin{ucerr}{modifica-stato:main-3}
-        \item Errore di comunicazione con il cloud Vimar o mancata modifica dell'attributo (\uceref{errore-comunicazione-esecuzione}).
+        \item Errore nella richiesta o mancata modifica (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -514,23 +516,23 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucsection{Postcondizioni}
     \begin{uclist}
         \item Il cloud Vimar ha modificato lo stato dei dispositivi coinvolti;
-        \item Il servizio AI esterno ha ricevuto la conferma delle modifiche dello stato dei dispositivi coinvolti.
+        \item Il sistema comunica al servizio AI esterno la conferma delle modifiche dello stato dei dispositivi coinvolti.
     \end{uclist}
     \ucfield{Evento scatenante}{Il servizio AI esterno richiede la modifica di uno o più attributi di uno o più dispositivi.}
     \begin{ucmain}
         \item \label{comando-multiplo:main-1} Il servizio AI esterno invia al sistema i riferimenti univoci agli attributi di interesse e i valori da assegnargli;
-        \item \label{comando-multiplo:main-2} Il sistema verifica che gli attributi esistano e siano modificabili e che i valore richiesti siano validi per tali attributi;
+        \item \label{comando-multiplo:main-2} Il sistema verifica che gli attributi esistano e siano modificabili e che i valori richiesti siano validi per tali attributi;
         \item \label{comando-multiplo:main-3} Il sistema invia le richieste di modifica degli attributi al cloud Vimar;
         \item \label{comando-multiplo:main-4} Il cloud Vimar assegna i valori agli attributi e restituisce al sistema le conferme di avvenuta modifica;
         \item \label{comando-multiplo:main-5} Il sistema aggrega le conferme e restituisce al servizio AI esterno la conferma delle modifiche avvenute.
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{comando-multiplo:main-1}
-        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante}); 
+        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante}). 
     \end{ucerr}
     \begin{ucerr}{comando-multiplo:main-2}
         \item Uno o più attributi non trovati o non disponibili (\uceref{errore-dispositivo-non-disponibile});
-        \item Uno o più valori richiesti non validi (\uceref{errore-parametro-non-valido});
+        \item Uno o più valori richiesti non validi (\uceref{errore-parametro-non-valido}).
     \end{ucerr}
     \begin{ucerr}{comando-multiplo:main-3}
         \item Errore di comunicazione con il cloud Vimar o mancata modifica di uno o più attributi (\uceref{errore-comunicazione-esecuzione}).
@@ -558,34 +560,37 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item La storicizzazione dell'attributo è abilitata;
+        \item Il sistema ha memorizzato internamente l'abilitazione della storicizzazione dell'attributo;
         \item Il sistema ha abilitato sul cloud Vimar la segnalazione degli aggiornamenti dell'attributo;
-        \item Il servizio AI esterno ha ricevuto la conferma dell'abilitazione alla storicizzazione (i dati precedenti all'abilitazione non sono disponibili).
+        \item Il sistema informa il servizio AI esterno dell'abilitazione della storicizzazione dell'attributo.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno, su richiesta esplicita dell'utente, richiede l'abilitazione alla storicizzazione dell'attributo.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede l'abilitazione della storicizzazione dell'attributo.}
     \begin{ucmain}
-        \item \label{abilitazione-storicizzazione:main-1} Il servizio AI esterno invia al sistema il riferimento univoco all'attributo di interesse;
-        \item \label{abilitazione-storicizzazione:main-2} Il sistema verifica che l'attributo esista e supporti la storicizzazione;
-        \item \label{abilitazione-storicizzazione:main-3} Il sistema abilita sul cloud Vimar la segnalazione degli aggiornamenti dell'attributo, se non già attiva;
-        \item \label{abilitazione-storicizzazione:main-4} Il sistema registra l'abilitazione alla storicizzazione e la relativa data di attivazione per l'attributo;
-        \item \label{abilitazione-storicizzazione:main-5} Il sistema comunica al servizio AI esterno l'avvenuta abilitazione alla storicizzazione.
+        \item \label{abilitazione-storicizzazione:main-1} Il servizio AI esterno invia al sistema l'identificativo dell'attributo;
+        \item \label{abilitazione-storicizzazione:main-2} Il sistema verifica che l'attributo sia disponibile, supporti la storicizzazione e che la storicizzazione non sia già abilitata;
+        \item \label{abilitazione-storicizzazione:main-3} Il sistema abilita sul cloud Vimar la segnalazione degli aggiornamenti dell'attributo;
+        \item \label{abilitazione-storicizzazione:main-4} Il sistema memorizza internamente l'abilitazione della storicizzazione dell'attributo;
+        \item \label{abilitazione-storicizzazione:main-5} Il sistema informa il servizio AI esterno dell'abilitazione della storicizzazione dell'attributo.
     \end{ucmain}
     \ucsection{Scenari alternativi}
     \begin{ucalt}{abilitazione-storicizzazione:main-2}
-        \item \label{abilitazione-storicizzazione:alt-1} Storicizzazione già abilitata: il sistema la mantiene abilitata senza duplicarla e comunica l'esito al servizio AI esterno.
+        \item \label{abilitazione-storicizzazione:alt-1} Storicizzazione già abilitata: il sistema comunica al servizio AI esterno che la storicizzazione dell'attributo è già abilitata. Termina con successo.
+    \end{ucalt}
+    \begin{ucalt}{abilitazione-storicizzazione:main-3}
+        \item \label{abilitazione-storicizzazione:alt-2} Segnalazione degli aggiornamenti già abilitata: riprende dal passo \ref{abilitazione-storicizzazione:main-4}.
     \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{abilitazione-storicizzazione:main-1}
-        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante});
+        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante}).
     \end{ucerr}
     \begin{ucerr}{abilitazione-storicizzazione:main-2}
-        \item Attributo non trovato o non disponibile per la storicizzazione (\uceref{errore-dispositivo-non-disponibile});
+        \item Attributo non disponibile o storicizzazione non supportata (\uceref{errore-dispositivo-non-disponibile}).
     \end{ucerr}
     \begin{ucerr}{abilitazione-storicizzazione:main-3}
-        \item Errore nell'abilitazione della segnalazione degli aggiornamenti (\uceref{errore-comunicazione-esecuzione});
+        \item Errore nell'abilitazione della segnalazione degli aggiornamenti (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
     \begin{ucerr}{abilitazione-storicizzazione:main-4}
-        \item Errore nella registrazione dell'abilitazione alla storicizzazione (\uceref{errore-comunicazione-esecuzione}).
+        \item Errore nella memorizzazione dell'abilitazione della storicizzazione (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -602,41 +607,34 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucfield{Attore primario}{Cloud Vimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
-        \item Il sistema ha abilitato sul cloud Vimar la segnalazione degli aggiornamenti dell'attributo.
+        \item Il sistema ha abilitato sul cloud Vimar la segnalazione degli aggiornamenti dell'attributo;
+        \item Il sistema ha memorizzato internamente l'abilitazione della storicizzazione dell'attributo.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il sistema ha memorizzato l'aggiornamento dell'attributo se la sua storicizzazione è abilitata.
+        \item Il sistema ha registrato internamente l'aggiornamento dell'attributo.
     \end{uclist}
     \ucfield{Evento scatenante}{Il cloud Vimar rileva un aggiornamento dell'attributo.}
     \begin{ucmain}
         \item \label{storicizzazione-attributo:main-1} Il cloud Vimar invia al sistema l'aggiornamento dell'attributo;
-        \item \label{storicizzazione-attributo:main-2} Il sistema verifica che la storicizzazione dell'attributo sia abilitata;
-        \item \label{storicizzazione-attributo:main-3} Il sistema memorizza l'aggiornamento nel proprio registro storico degli attributi.
+        \item \label{storicizzazione-attributo:main-2} Il sistema registra internamente l'aggiornamento dell'attributo.
     \end{ucmain}
-    \ucsection{Scenari alternativi}
-    \begin{ucalt}{storicizzazione-attributo:main-2}
-        \item \label{storicizzazione-attributo:alt-1} Storicizzazione disabilitata: il sistema non memorizza l'aggiornamento.
-    \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{storicizzazione-attributo:main-1}
-        \item Errore nella ricezione dell'aggiornamento (\uceref{errore-comunicazione-esecuzione});
+        \item Errore nella ricezione dell'aggiornamento (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
     \begin{ucerr}{storicizzazione-attributo:main-2}
-        \item Errore nella verifica dell'abilitazione (\uceref{errore-comunicazione-esecuzione});
-    \end{ucerr}
-    \begin{ucerr}{storicizzazione-attributo:main-3}
-        \item Errore nella memorizzazione dell'aggiornamento (\uceref{errore-comunicazione-esecuzione}).
+        \item Errore nella registrazione dell'aggiornamento (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
-\UC{consultazione-storico}{Consultazione dello storico di un attributo}
+\UC{recupero-storico}{Recupero dello storico di un attributo}
 
 \begin{figure}[H]
     \centering
-    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/consultazione-storico.png}
-    \caption{Diagramma dei casi d'uso: \ucref{consultazione-storico}}
-    \label{fig:consultazione-storico}
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/recupero-storico.png}
+    \caption{Diagramma dei casi d'uso: \ucref{recupero-storico}}
+    \label{fig:recupero-storico}
 \end{figure}
 
 \begin{uc}
@@ -647,38 +645,33 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno dispone dei campioni storicizzati disponibili per l'attributo e il periodo richiesti, oppure è informato che la storicizzazione non era abilitata o che non sono presenti campioni.
+        \item Il sistema restituisce al servizio AI esterno lo storico dell'attributo per il periodo richiesto, oppure ne comunica l'indisponibilità se la storicizzazione dell'attributo non è abilitata.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede lo storico di un attributo in un determinato intervallo temporale.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede lo storico dell'attributo in un determinato periodo.}
     \begin{ucmain}
-        \item \label{consultazione-storico:main-1} Il servizio AI esterno richiede al sistema lo storico dell'attributo di interesse, inviando il riferimento univoco all'attributo e indicando l'intervallo temporale;
-        \item \label{consultazione-storico:main-2} Il sistema verifica l'esistenza dell'attributo, la validità dell'intervallo temporale e il supporto alla consultazione dello storico;
-        \item \label{consultazione-storico:main-3} Il sistema verifica se la storicizzazione è abilitata per l'attributo e, in caso affermativo, da quando;
-        \item \label{consultazione-storico:main-4} Se la storicizzazione è abilitata, il sistema recupera dal proprio registro storico degli attributi i campioni disponibili nell'intervallo richiesto;
-        \item \label{consultazione-storico:main-5} Il sistema organizza i campioni in ordine cronologico, li restituisce al servizio AI esterno e indica da quando è abilitata la storicizzazione, chiarendo che non sono disponibili dati precedenti.
+        \item \label{recupero-storico:main-1} Il servizio AI esterno invia l'identificativo dell'attributo e il periodo di interesse;
+        \item \label{recupero-storico:main-2} Il sistema verifica che l'attributo sia disponibile e supporti la storicizzazione e che il periodo sia valido;
+        \item \label{recupero-storico:main-3} Il sistema verifica che la storicizzazione sia abilitata per l'attributo;
+        \item \label{recupero-storico:main-4} Il sistema recupera lo storico dell'attributo per il periodo;
+        \item \label{recupero-storico:main-5} Il sistema restituisce al servizio AI esterno lo storico dell'attributo per il periodo.
     \end{ucmain}
     \ucsection{Scenari alternativi}
-    \begin{ucalt}{consultazione-storico:main-3}
-        \item \label{consultazione-storico:alt-1} Storicizzazione mai abilitata: il sistema informa il servizio AI esterno che non sono disponibili dati storici perché la storicizzazione non era abilitata e gli chiede di domandare all'utente se desidera abilitarla;
-        \item \label{consultazione-storico:alt-2} Conferma dell'utente: il servizio AI esterno richiede l'abilitazione alla storicizzazione (\ucref{abilitazione-storicizzazione}); il sistema chiarisce che la storicizzazione inizia da quel momento e che non può fornire dati precedenti, quindi restituisce lo storico disponibile per il periodo richiesto;
-        \item \label{consultazione-storico:alt-3} Rifiuto dell'utente: il sistema non abilita la storicizzazione e comunica che lo storico richiesto non è disponibile perché i dati non sono stati storicizzati.
-    \end{ucalt}
-    \begin{ucalt}{consultazione-storico:main-4}
-        \item \label{consultazione-storico:alt-4} Nessun campione nell'intervallo richiesto: il sistema restituisce uno storico vuoto indicando il periodo.
+    \begin{ucalt}{recupero-storico:main-3}
+        \item \label{recupero-storico:alt-1} Storicizzazione disabilitata: il sistema informa il servizio AI esterno dell'indisponibilità dello storico. Termina con successo. % e chiede di domandare all'utente se desidera abilitare la storicizzazione dell'attributo
     \end{ucalt}
     \ucsection{Scenari di errore}
-    \begin{ucerr}{consultazione-storico:main-1}
-        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante});
+    \begin{ucerr}{recupero-storico:main-1}
+        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante}).
     \end{ucerr}
-    \begin{ucerr}{consultazione-storico:main-2}
-        \item Attributo non trovato o privo di supporto alla consultazione dello storico (\uceref{errore-dispositivo-non-disponibile});
-        \item Intervallo temporale non valido (\uceref{errore-parametro-non-valido});
+    \begin{ucerr}{recupero-storico:main-2}
+        \item Attributo non disponibile o storicizzazione non supportata (\uceref{errore-dispositivo-non-disponibile});
+        \item Periodo non valido (\uceref{errore-parametro-non-valido}).
     \end{ucerr}
-    \begin{ucerr}{consultazione-storico:main-3}
-        \item Errore nella verifica dell'abilitazione alla storicizzazione (\uceref{errore-comunicazione-esecuzione});
+    \begin{ucerr}{recupero-storico:main-3}
+        \item Errore nella verifica dell'abilitazione della storicizzazione (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
-    \begin{ucerr}{consultazione-storico:main-4}
-        \item Errore nella lettura del registro storico degli attributi (\uceref{errore-comunicazione-esecuzione}).
+    \begin{ucerr}{recupero-storico:main-4}
+        \item Errore nel recupero dello storico (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -687,7 +680,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 \begin{figure}[H]
     \centering
     % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/operazione-storico.png}
-    \caption{Diagramma dei casi d'uso: \ucref{operazione-storico}, \ucref{consultazione-storico}}
+    \caption{Diagramma dei casi d'uso: \ucref{operazione-storico}, \ucref{recupero-storico}}
     \label{fig:operazione-storico}
 \end{figure}
 
@@ -699,31 +692,30 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno dispone del risultato dell'operazione sullo storico richiesto oppure è informato che non è possibile calcolarlo per assenza di campioni.
+        \item Il sistema restituisce al servizio AI esterno il risultato dell'operazione sullo storico dell'attributo, oppure ne comunica l'incalcolabilità se lo storico non è disponibile.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede un'operazione sullo storico di un attributo.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede un'operazione prevista dal sistema sullo storico dell'attributo.}
     \begin{ucmain}
-        \item \label{operazione-storico:main-1} Il servizio AI esterno invia al sistema il riferimento univoco all'attributo di interesse, l'intervallo temporale, l'eventuale fascia oraria e il tipo di operazione richiesta;
-        \item \label{operazione-storico:main-2} Il sistema recupera i dati storici dell'attributo di interesse (\ucref{consultazione-storico});
-        \item \label{operazione-storico:main-3} Il sistema verifica che l'operazione richiesta sia supportata per l'attributo;
-        \item \label{operazione-storico:main-4} Il sistema applica l'eventuale filtro per fascia oraria e calcola l'operazione richiesta sui dati recuperati;
-        \item \label{operazione-storico:main-5} Il sistema restituisce al servizio AI esterno il risultato, il periodo analizzato e da quando è abilitata la storicizzazione, chiarendo se l'intervallo include periodi per cui non sono disponibili dati.
+        \item \label{operazione-storico:main-1} Il servizio AI esterno invia al sistema l'operazione di interesse;
+        \item \label{operazione-storico:main-2} Il sistema verifica che l'operazione sia compresa tra quelle previste;
+        \item \label{operazione-storico:main-3} Il sistema recupera lo storico dell'attributo (\ucref{recupero-storico});
+        \item \label{operazione-storico:main-4} Il sistema verifica che l'operazione sia supportata dallo storico;
+        \item \label{operazione-storico:main-5} Il sistema calcola l'operazione sullo storico;
+        \item \label{operazione-storico:main-6} Il sistema restituisce al servizio AI esterno il risultato dell'operazione sullo storico.
     \end{ucmain}
     \ucsection{Scenari alternativi}
     \begin{ucalt}{operazione-storico:main-2}
-        \item \label{operazione-storico:alt-1} Nessun campione disponibile nel periodo richiesto: il sistema non esegue l'operazione e comunica che il risultato non è calcolabile, indicando il periodo e se la storicizzazione non era ancora abilitata oppure non ha registrato aggiornamenti nell'intervallo.
+        \item \label{operazione-storico:alt-1} Storico non disponibile: il sistema informa il servizio AI esterno dell'incalcolabilità del risultato. Termina con successo.
     \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{operazione-storico:main-1}
-        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante});
-        \item Parametri di intervallo o operazione non validi (\uceref{errore-parametro-non-valido});
+        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante}).
     \end{ucerr}
     \begin{ucerr}{operazione-storico:main-2}
-        \item Attributo non trovato o privo di supporto alla consultazione dello storico (\uceref{errore-dispositivo-non-disponibile});
-        \item Errore nel recupero dei dati storici (\uceref{errore-comunicazione-esecuzione});
+        \item Operazione non valida (\uceref{errore-parametro-non-valido}).
     \end{ucerr}
-    \begin{ucerr}{operazione-storico:main-3}
-        \item Operazione non supportata per l'attributo (\uceref{errore-parametro-non-valido}).
+    \begin{ucerr}{operazione-storico:main-4}
+        \item Operazione non supportata (\uceref{errore-parametro-non-valido}).
     \end{ucerr}
 \end{uc}
 
@@ -731,7 +723,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 % AREA 6 -- EVENTI E NOTIFICHE PUSH (SUBSCRIPTION)
 % ==============================================================================
 
-\UC{registrazione-notifica}{Registrazione di una notifica su aggiornamento di un attributo}
+\UC{registrazione-notifica}{Registrazione di una notifica di aggiornamento di un attributo}
 
 \begin{figure}[H]
     \centering
@@ -749,35 +741,39 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il sistema ha memorizzato l'attributo da monitorare e la condizione di notifica associata;
+        \item Il sistema ha memorizzato internamente la condizione di notifica associata all'attributo;
         \item Il sistema ha abilitato sul cloud Vimar la segnalazione degli aggiornamenti dell'attributo;
-        \item Il servizio AI esterno ha ricevuto la conferma dell'attivazione del monitoraggio.
+        \item Il sistema informa il servizio AI esterno della registrazione della notifica.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede al sistema il monitoraggio di un attributo e l'invio di una notifica su un aggiornamento che soddisfa la condizione di notifica.}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede al sistema l'inoltro condizionato di una notifica di aggiornamento dell'attributo.}
     \begin{ucmain}
-        \item \label{registrazione-notifica:main-1} Il servizio AI esterno invia al sistema il riferimento univoco all'attributo da monitorare e la condizione di notifica;
-        \item \label{registrazione-notifica:main-2} Il sistema verifica che l'attributo esista e che la condizione di notifica sia valida per tale attributo;
-        \item \label{registrazione-notifica:main-3} Il sistema abilita sul cloud Vimar la segnalazione degli aggiornamenti dell'attributo, se non già attiva;
-        \item \label{registrazione-notifica:main-4} Il sistema memorizza nel registro delle regole di notifica l'attributo monitorato e la condizione di notifica associata;
-        \item \label{registrazione-notifica:main-5} Il sistema comunica al servizio AI esterno l'avvenuta attivazione del monitoraggio.
+        \item \label{registrazione-notifica:main-1} Il servizio AI esterno invia al sistema l'identificativo dell'attributo e la condizione di notifica;
+        \item \label{registrazione-notifica:main-2} Il sistema verifica che l'attributo sia disponibile e che la condizione di notifica sia valida per tale attributo;
+        \item \label{registrazione-notifica:main-3} Il sistema abilita sul cloud Vimar la segnalazione degli aggiornamenti dell'attributo;
+        \item \label{registrazione-notifica:main-4} Il sistema memorizza internamente la condizione di notifica associata all'attributo;
+        \item \label{registrazione-notifica:main-5} Il sistema informa il servizio AI esterno della registrazione della notifica.
     \end{ucmain}
+    \ucsection{Scenari alternativi}
+    \begin{ucalt}{registrazione-notifica:main-3}
+        \item \label{registrazione-notifica:alt-1} Segnalazione degli aggiornamenti già abilitata: riprende dal passo \ref{registrazione-notifica:main-4}.
+    \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{registrazione-notifica:main-1}
-        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante});
+        \item Sessione MCP assente o scaduta (\uceref{errore-autenticazione-mancante}).
     \end{ucerr}
     \begin{ucerr}{registrazione-notifica:main-2}
-        \item Attributo non trovato o non disponibile (\uceref{errore-dispositivo-non-disponibile});
-        \item Condizione di notifica non valida (\uceref{errore-parametro-non-valido});
+        \item Attributo non disponibile (\uceref{errore-dispositivo-non-disponibile});
+        \item Condizione di notifica non valida (\uceref{errore-parametro-non-valido}).
     \end{ucerr}
     \begin{ucerr}{registrazione-notifica:main-3}
-        \item Errore nell'abilitazione della segnalazione degli aggiornamenti (\uceref{errore-comunicazione-esecuzione});
+        \item Errore nell'abilitazione della segnalazione degli aggiornamenti (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
     \begin{ucerr}{registrazione-notifica:main-4}
-        \item Errore nella memorizzazione dell'attributo monitorato e della condizione di notifica associata (\uceref{errore-comunicazione-esecuzione}).
+        \item Errore nella memorizzazione della condizione di notifica (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
-\UC{notifica-aggiornamento}{Notifica su aggiornamento di un attributo}
+\UC{notifica-aggiornamento}{Notifica di aggiornamento di un attributo}
 
 \begin{figure}[H]
     \centering
@@ -791,33 +787,33 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucfield{Attori secondari}{Servizio AI esterno.}
     \ucsection{Precondizioni}
     \begin{uclist}
-        \item Il sistema ha abilitato sul cloud Vimar la segnalazione degli aggiornamenti dell'attributo monitorato;
-        \item Il sistema ha memorizzato l'associazione tra attributo monitorato e condizione di notifica.
+        \item Il sistema ha abilitato sul cloud Vimar la segnalazione degli aggiornamenti dell'attributo;
+        \item Il sistema ha memorizzato internamente la condizione di notifica associata all'attributo.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno ha ricevuto la notifica dell'aggiornamento dell'attributo monitorato se la condizione di notifica associata è soddisfatta.
+        \item Il sistema inoltra al servizio AI esterno la notifica di aggiornamento dell'attributo se la condizione di notifica associata è soddisfatta.
     \end{uclist}
-    \ucfield{Evento scatenante}{Il cloud Vimar rileva un aggiornamento dell'attributo monitorato.}
+    \ucfield{Evento scatenante}{Il cloud Vimar rileva un aggiornamento dell'attributo.}
     \begin{ucmain}
-        \item \label{notifica-aggiornamento:main-1} Il cloud Vimar invia al sistema l'aggiornamento dell'attributo monitorato;
-        \item \label{notifica-aggiornamento:main-2} Il sistema consulta il registro delle regole di notifica per recuperare la condizione di notifica associata all'attributo;
-        \item \label{notifica-aggiornamento:main-3} Il sistema verifica se l'aggiornamento soddisfa la condizione di notifica individuata;
-        \item \label{notifica-aggiornamento:main-4} Se la condizione è soddisfatta, il sistema inoltra la notifica al servizio AI esterno.
+        \item \label{notifica-aggiornamento:main-1} Il cloud Vimar invia al sistema l'aggiornamento dell'attributo;
+        \item \label{notifica-aggiornamento:main-2} Il sistema recupera la condizione di notifica associata all'attributo;
+        \item \label{notifica-aggiornamento:main-3} Il sistema verifica che l'aggiornamento soddisfi la condizione di notifica;
+        \item \label{notifica-aggiornamento:main-4} Il sistema inoltra la notifica al servizio AI esterno.
     \end{ucmain}
     \ucsection{Scenari alternativi}
     \begin{ucalt}{notifica-aggiornamento:main-3}
-        \item \label{notifica-aggiornamento:alt-1} Condizione di notifica non soddisfatta: il sistema non inoltra alcuna notifica al servizio AI esterno.
+        \item \label{notifica-aggiornamento:alt-1} Condizione di notifica non soddisfatta: il sistema non inoltra alcuna notifica al servizio AI esterno. Termina con successo.
     \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{notifica-aggiornamento:main-1}
-        \item Errore nella ricezione dell'aggiornamento (\uceref{errore-comunicazione-esecuzione});
+        \item Errore nella ricezione dell'aggiornamento (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
     \begin{ucerr}{notifica-aggiornamento:main-2}
-        \item Errore nel recupero della condizione di notifica (\uceref{errore-comunicazione-esecuzione});
+        \item Errore nel recupero della condizione di notifica (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
     \begin{ucerr}{notifica-aggiornamento:main-4}
-        \item Errore nell'invio della notifica al servizio AI esterno (\uceref{errore-comunicazione-esecuzione}).
+        \item Errore nell'inoltro della notifica (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -829,7 +825,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 
 \UCE{errore-autenticazione-mancante}{Segnalazione autenticazione mancante o scaduta}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{abilitazione-storicizzazione}, \ucref{consultazione-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}.}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{abilitazione-storicizzazione}, \ucref{recupero-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}.}
     \ucfield{Gestione}{Il sistema rileva l'assenza o la scadenza del token di autorizzazione, interrompe l'esecuzione dell'operazione richiesta senza modificare lo stato dell'impianto e restituisce al chiamante un errore strutturato con le indicazioni per eseguire nuovamente l'autenticazione tramite MyVimar.}
 \end{uc}
 
@@ -847,25 +843,25 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 
 \UCE{errore-ambiente-non-trovato}{Segnalazione ambiente non trovato}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{registrazione-notifica}.}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{recupero-storico}, \ucref{registrazione-notifica}.}
     \ucfield{Gestione}{Il sistema constata l'assenza dell'ambiente indicato nell'impianto identificato dal servizio AI, rifiuta l'operazione senza modificare lo stato dell'impianto e restituisce un errore strutturato contenente l'elenco degli ambienti effettivamente disponibili.}
 \end{uc}
 
 \UCE{errore-dispositivo-non-disponibile}{Segnalazione funzione, dispositivo o attributo non disponibile}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{abilitazione-storicizzazione}, \ucref{consultazione-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}.}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{abilitazione-storicizzazione}, \ucref{recupero-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}.}
     \ucfield{Gestione}{Il sistema rileva l'assenza o l'incompatibilità della funzione, del dispositivo o dell'attributo richiesto (es.\ assenza dell'attributo o impossibilità di registrarlo o consultarlo nello storico), rifiuta l'operazione senza modificare lo stato dell'impianto e restituisce un errore strutturato con l'elenco delle funzioni e degli attributi disponibili nell'ambiente o nell'impianto.}
 \end{uc}
 
 \UCE{errore-parametro-non-valido}{Segnalazione parametro o valore non valido}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{consultazione-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}.}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{recupero-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}.}
     \ucfield{Gestione}{Il sistema rileva un valore fuori intervallo, un tipo incompatibile, una condizione di trigger non valida o un intervallo temporale malformato, blocca l'esecuzione dell'operazione e restituisce un errore strutturato specificando il parametro contestato e i vincoli ammessi.}
 \end{uc}
 
 \UCE{errore-comunicazione-esecuzione}{Segnalazione errore di comunicazione o mancata esecuzione}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{abilitazione-storicizzazione}, \ucref{storicizzazione-attributo}, \ucref{consultazione-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}, \ucref{notifica-aggiornamento}.}
+    \ucfield{Richiamato da}{\ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{abilitazione-storicizzazione}, \ucref{storicizzazione-attributo}, \ucref{recupero-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}, \ucref{notifica-aggiornamento}.}
     \ucfield{Gestione}{In caso di timeout, irraggiungibilità o errore restituito da un servizio esterno (cloud Vimar, autenticazione MyVimar, Server MCP), da un dispositivo o durante la lettura o il salvataggio di dati nel proprio archivio, il sistema interrompe l'operazione (o registra il fallimento dell'elaborazione o del recapito nel caso di notifiche asincrone) e restituisce al chiamante un errore strutturato con il dettaglio del fallimento e, per i comandi multipli, l'eventuale esito parziale (dispositivi aggiornati e dispositivi falliti).}
 \end{uc}
 
