@@ -1,0 +1,66 @@
+@startuml
+' ====================================================================
+' 1. CONFIGURAZIONE GLOBALE E STILE
+' ====================================================================
+left to right direction
+
+' Imposta l'attore come omino stilizzato
+skinparam actorStyle stick
+
+' Forza tutte le linee e frecce a essere segmenti diritti
+skinparam linetype polyline
+
+' Distanza minima tra nodi (nodesep) e livelli (ranksep)
+skinparam nodesep 45
+skinparam ranksep 65
+
+' Stile grafico del contenitore principale (Confine del sistema)
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor black
+    FontStyle bold
+}
+
+' Stile grafico degli ovali dei Casi d'Uso e delle relative frecce
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+    FontStyle bold
+}
+
+' Stile grafico del riquadro della Condizione / Nota
+skinparam note {
+    BackgroundColor white
+    BorderColor black
+}
+
+' ====================================================================
+' 2. DEFINIZIONE ATTORI
+' ====================================================================
+actor "**Servizio AI esterno**" as ServizioAI
+actor "**Cloud Vimar**" as CloudVimar
+
+' ====================================================================
+' 3. CONFINE DEL SISTEMA
+' ====================================================================
+rectangle "Sistema AURA" {
+    usecase "UC12 - Acquisizione e archiviazione\ndi un campione storico" as UC12
+    usecase "UC13 - Consultazione dello storico\ndi stati, eventi e misure" as UC13
+    usecase "UC14 - Calcolo di aggregazioni\nsullo storico" as UC14
+
+    note bottom of UC12
+      Su UC12 l'attore è primario:
+      Attore primario: Cloud Vimar
+      (nessun attore secondario)
+    end note
+}
+
+' ====================================================================
+' 4. RELAZIONI E REGOLE GEOMETRICHE
+' ====================================================================
+ServizioAI -- UC13
+ServizioAI -- UC14
+
+UC12 -- CloudVimar
+@enduml

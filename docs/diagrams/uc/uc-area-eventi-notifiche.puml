@@ -45,13 +45,13 @@ actor "**Cloud Vimar**" as CloudVimar
 ' 3. CONFINE DEL SISTEMA
 ' ====================================================================
 rectangle "Sistema AURA" {
-    usecase "UC14 - Registrazione di una sottoscrizione\na eventi dell'impianto" as UC14
-    usecase "UC15 - Consultazione delle sottoscrizioni\nattive a eventi dell'impianto" as UC15
-    usecase "UC16 - Cancellazione di una sottoscrizione\na eventi dell'impianto" as UC16
-    usecase "UC17 - Ricezione e inoltro di una\nnotifica push di evento" as UC17
+    usecase "UC15 - Registrazione di una sottoscrizione\na eventi dell'impianto" as UC15
+    usecase "UC16 - Consultazione delle sottoscrizioni\nattive a eventi dell'impianto" as UC16
+    usecase "UC17 - Cancellazione di una sottoscrizione\na eventi dell'impianto" as UC17
+    usecase "UC18 - Ricezione e inoltro di una\nnotifica push di evento" as UC18
 
-    note bottom of UC17
-      Su UC17 i ruoli si invertono:
+    note bottom of UC18
+      Su UC18 i ruoli si invertono:
       Attore primario: Cloud Vimar
       Attore secondario: Servizio AI esterno
     end note
@@ -60,13 +60,13 @@ rectangle "Sistema AURA" {
 ' ====================================================================
 ' 4. RELAZIONI E REGOLE GEOMETRICHE
 ' ====================================================================
-ServizioAI -- UC14
 ServizioAI -- UC15
 ServizioAI -- UC16
 ServizioAI -- UC17
+ServizioAI -- UC18
 
-UC14 -- CloudVimar
 UC15 -- CloudVimar
 UC16 -- CloudVimar
 UC17 -- CloudVimar
+UC18 -- CloudVimar
 @enduml
