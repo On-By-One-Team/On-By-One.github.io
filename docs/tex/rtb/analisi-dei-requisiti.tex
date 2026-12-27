@@ -435,7 +435,7 @@ Ogni caso d'uso è descritto attraverso i seguenti campi:
     \item \textbf{Postcondizioni:} Il risultato garantito dal sistema al termine con successo del caso d'uso (valido sia per lo scenario principale sia per eventuali scenari alternativi).
     \item \textbf{Evento scatenante:} La richiesta o l'evento esterno che avvia il caso d'uso.
     \item \textbf{Scenario principale:} La sequenza numerata di passi che descrive il normale flusso di successo. L'eventuale inclusione obbligatoria di un altro caso d'uso è indicata nel passo corrispondente tramite \guillemotleft include\guillemotright.
-    \item \textbf{Scenari alternativi:} Varianti del flusso principale che partono da uno specifico passo (ad esempio \texttt{2a.}) e raggiungono comunque le postcondizioni del caso d'uso.
+    \item \textbf{Scenari alternativi:} Varianti del flusso principale che, al verificarsi di condizioni diverse a uno specifico passo (ad esempio \texttt{2a.}), seguono un percorso alternativo e raggiungono comunque le postcondizioni del caso d'uso.
     \item \textbf{Scenari di errore:} Condizioni anomale che interrompono l'operazione impedendo il raggiungimento delle postcondizioni. Sono indicati in corrispondenza del passo in cui si verificano (ad esempio \texttt{2E1.}) con rimando alla relativa voce del catalogo errori.
     \item \textbf{Punti di estensione:} Campo presente nei soli casi d'uso base che possono essere ampliati da altri casi d'uso tramite relazione \guillemotleft extend\guillemotright; identifica i punti del flusso in cui possono innestarsi le estensioni.
 \end{itemize}
