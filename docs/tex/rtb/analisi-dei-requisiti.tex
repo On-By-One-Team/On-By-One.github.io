@@ -412,7 +412,7 @@ Un caso d'uso descrive in modo chiaro e strutturato un insieme di scenari che pe
 \noindent \textbf{Modello delle entità dell'impianto:} In coerenza con il modello esposto dal Cloud Vimar tramite le \emph{KNX IoT 3rd-party API}, ogni impianto (\texttt{Node}) contiene uno o più ambienti (\texttt{Location}, eventualmente organizzati in modo gerarchico in livelli e sotto-ambienti); ciascun ambiente raggruppa le funzioni domotiche (\texttt{Function}), ognuna delle quali espone uno o più attributi di stato o di comando (\texttt{Datapoint}). Ogni entità associa ai propri identificativi nomi e descrizioni leggibili, e ciascun \texttt{Datapoint} espone contestualmente il valore attuale, i permessi di lettura e scrittura, il tipo, gli eventuali valori o intervalli ammessi e l'unità di misura. Con l'espressione \emph{informazioni di un dispositivo} si intende, nei casi d'uso di consultazione (\ucref{lettura-stato-dispositivo}--\ucref{lettura-filtrata}), l'insieme composto da specifiche (identificativo, nome leggibile, tipologia e unità di misura), stato attuale, funzioni o operazioni disponibili (permessi di lettura e scrittura) e vincoli sui valori ammessi (insiemi di valori e intervalli); tali informazioni accompagnano direttamente le risposte di lettura senza richiedere un caso d'uso separato dedicato alla nomenclatura. Nei casi d'uso operativi di lettura e controllo il termine \emph{dispositivo} indica la funzione domotica controllabile o monitorabile (\texttt{Function}), mentre i componenti hardware installati (\texttt{Device}) costituiscono un'entità distinta e opzionale trattata esclusivamente in \ucref{recupero-dispositivi-fisici}: un singolo componente fisico può infatti esporre più funzioni logiche e un attributo può non essere associato ad alcun \texttt{Device} esposto.
 
 \medskip
-\noindent \textbf{Gestione trasversale della sessione:} Tutte le operazioni autenticate invocate dal servizio AI esterno (\ucref{recupero-impianti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{cancellazione-sottoscrizione-eventi}) dichiarano come precondizione la disponibilità di una sessione MCP valida (\ucref{autenticazione}); restano esclusi \ucref{autenticazione} (che stabilisce la sessione stessa) e i flussi asincroni \ucref{acquisizione-campione-storico} e \ucref{ricezione-inoltro-notifica-push} (avviati dal Cloud Vimar e validati tramite firma della notifica anziché tramite sessione MCP). Poiché tale condizione è assunta vera all'avvio del caso d'uso, la verifica della sessione non viene ripetuta negli scenari principali dei singoli casi d'uso. L'eventuale rinnovo automatico di un'autorizzazione in scadenza ma ancora rinnovabile avviene inoltre internamente in modo trasparente, senza effetti visibili per il servizio AI esterno, e non compare come scenario alternativo. Qualora invece la sessione MCP manchi, risulti scaduta o revocata e non più rinnovabile, oppure disponga di permessi insufficienti per l'operazione richiesta, il sistema applica in modo trasversale a tutte le operazioni protette (\ucref{recupero-impianti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{cancellazione-sottoscrizione-eventi}) la gestione di errore \uceref{errore-autenticazione-mancante}, che per brevità non viene replicata negli \textit{Scenari di errore} di ogni singola scheda.
+\noindent \textbf{Gestione della sessione:} Tutte le operazioni autenticate invocate dal servizio AI esterno (\ucref{recupero-impianti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{cancellazione-sottoscrizione-eventi}) dichiarano come precondizione la disponibilità di una sessione MCP valida (\ucref{autenticazione}); restano esclusi \ucref{autenticazione} (che stabilisce la sessione stessa) e i flussi asincroni \ucref{acquisizione-campione-storico} e \ucref{ricezione-inoltro-notifica-push} (avviati dal Cloud Vimar e validati tramite firma della notifica anziché tramite sessione MCP). Poiché la disponibilità della sessione è assunta vera all'avvio del caso d'uso, la sua verifica non viene ripetuta negli scenari principali, e l'eventuale rinnovo automatico di un'autorizzazione in scadenza ma ancora rinnovabile avviene internamente in modo trasparente, senza effetti visibili per il servizio AI esterno e senza costituire uno scenario alternativo. Qualora invece al momento dell'esecuzione la sessione MCP risulti assente, scaduta o revocata in modo non rinnovabile oppure priva dei permessi necessari per l'operazione richiesta, il sistema applica la gestione di errore \uceref{errore-autenticazione-mancante}, richiamata esplicitamente negli \textit{Scenari di errore} dei singoli casi d'uso protetti.
 
 \medskip
 \noindent \textbf{Risultati vuoti nei casi d'uso di lettura:} Nei casi d'uso che restituiscono elenchi (impianti, ambienti, dispositivi, risultati filtrati, dispositivi fisici in \ucref{recupero-dispositivi-fisici}, sottoscrizioni attive oppure campioni storici di una raccolta attiva privi di occorrenze nell'intervallo richiesto in \ucref{consultazione-storico}), un elenco privo di elementi --- ad esempio un account senza impianti registrati, un ambiente privo di dispositivi, una ricerca a cui non corrisponde alcun dispositivo nello stato richiesto oppure un impianto privo di sottoscrizioni attive --- rappresenta un esito normale che soddisfa regolarmente le postcondizioni, e non costituisce quindi uno scenario alternativo né un caso di errore. Al contrario, l'assenza di una raccolta storica attiva oppure la mancanza dei campioni necessari al calcolo di aggregazioni (\ucref{aggregazioni-storico}) costituiscono uno scenario di errore gestito tramite \uceref{errore-dati-storici-non-disponibili}.
@@ -480,7 +480,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \multicolumn{1}{|c|}{\textbf{Attore}} & 
         \multicolumn{1}{c|}{\textbf{Descrizione}} \\
         \hline
-        \textbf{Cloud Vimar} & Infrastruttura esterna di Vimar S.p.A. interrogata dal sistema per leggere l'elenco degli impianti, la struttura degli ambienti, i dispositivi e gli stati attuali, nonché per gestire le sottoscrizioni a eventi ed eseguire comandi sui dispositivi dell'abitazione. \\
+        \textbf{Cloud Vimar} & Infrastruttura esterna di Vimar S.p.A. interrogata dal sistema per leggere l'elenco degli impianti, la struttura degli ambienti, i dispositivi e gli stati attuali, nonché per gestire le sottoscrizioni a eventi e per la raccolta dello storico ed eseguire comandi sui dispositivi dell'abitazione. \\
         \hline
         \textbf{Servizio AI esterno} & Agisce da attore secondario quando riceve dal sistema le notifiche asincrone inoltrate al verificarsi di eventi monitorati sull'impianto (\ucref{ricezione-inoltro-notifica-push}). \\
         \hline
@@ -538,6 +538,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{recupero-impianti:main-2}
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\uceref{errore-autenticazione-mancante});
         \item Errore di comunicazione con il Cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
@@ -577,6 +578,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{recupero-ambienti:main-2}
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\uceref{errore-autenticazione-mancante});
         \item Identificativo dell'impianto mancante o non valido (\uceref{errore-parametro-non-valido});
         \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
         \item Errore di comunicazione con il Cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
@@ -606,6 +608,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{recupero-struttura:main-2}
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\uceref{errore-autenticazione-mancante});
         \item Identificativo dell'impianto mancante o non valido (\uceref{errore-parametro-non-valido});
         \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
         \item Errore di comunicazione con il Cloud Vimar (\uceref{errore-comunicazione-esecuzione}).
@@ -635,6 +638,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{lettura-stato-dispositivo:main-2}
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\uceref{errore-autenticazione-mancante});
         \item Identificativo dell'impianto o riferimento al dispositivo mancante o non valido (\uceref{errore-parametro-non-valido});
         \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
         \item Dispositivo non presente nell'impianto oppure privo di attributi leggibili (\uceref{errore-dispositivo-non-disponibile});
@@ -665,6 +669,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{lettura-stato-ambiente:main-2}
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\uceref{errore-autenticazione-mancante});
         \item Identificativo dell'impianto o dell'ambiente mancante o non valido (\uceref{errore-parametro-non-valido});
         \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
         \item Ambiente indicato non presente nell'impianto (\uceref{errore-ambiente-non-trovato});
@@ -695,6 +700,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{lettura-filtrata:main-2}
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\uceref{errore-autenticazione-mancante});
         \item Identificativo dell'impianto o criterio di filtro mancante o non valido (\uceref{errore-parametro-non-valido});
         \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
         \item Errore di comunicazione con il Cloud Vimar o stato di uno o più dispositivi non rilevabile (\uceref{errore-comunicazione-esecuzione});
@@ -727,6 +733,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{recupero-dispositivi-fisici:main-2}
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\uceref{errore-autenticazione-mancante});
         \item Identificativo dell'impianto mancante o non valido (\uceref{errore-parametro-non-valido});
         \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
         \item Errore di comunicazione con il Cloud Vimar o funzionalità di consultazione dei dispositivi fisici non supportata (\uceref{errore-comunicazione-esecuzione}).
@@ -794,6 +801,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{comando-multiplo-multi-impianto:main-2}
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di scrittura insufficienti (\uceref{errore-autenticazione-mancante});
         \item Elenco degli impianti incompleto (meno di due impianti distinti), identificativo mancante o valore di uno o più comandi non ammesso (\uceref{errore-parametro-non-valido});
         \item Nessuno degli impianti indicati esiste o risulta associato all'account (\uceref{errore-impianto-non-disponibile});
         \item L'eventuale ambiente indicato non è presente in alcuno degli impianti validi (\uceref{errore-ambiente-non-trovato});
@@ -927,6 +935,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{consultazione-sottoscrizioni-eventi:main-2}
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di gestione delle sottoscrizioni insufficienti (\uceref{errore-autenticazione-mancante});
         \item Identificativo dell'impianto mancante o non valido (\uceref{errore-parametro-non-valido});
         \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
         \item Errore di comunicazione con il Cloud Vimar o errore di accesso ai dati locali di monitoraggio (\uceref{errore-comunicazione-esecuzione}).
@@ -956,6 +965,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucmain}
     \ucsection{Scenari di errore}
     \begin{ucerr}{cancellazione-sottoscrizione-eventi:main-2}
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di gestione delle sottoscrizioni insufficienti (\uceref{errore-autenticazione-mancante});
         \item Identificativo dell'impianto o della sottoscrizione mancante o non valido (\uceref{errore-parametro-non-valido});
         \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
         \item Sottoscrizione indicata non presente nell'impianto o già scaduta o cancellata (\uceref{errore-sottoscrizione-non-trovata});
@@ -983,11 +993,11 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
 % 3.5 CATALOGO DEGLI SCENARI DI ERRORE (UCE1 -- UCE11)
 % ==============================================================================
 \subsection{Catalogo degli scenari di errore}
-Le voci \uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-esecuzione} seguenti raccolgono in modo centralizzato i comportamenti di segnalazione degli errori, includendo sia la gestione trasversale della sessione descritta nell'introduzione ai casi d'uso (\uceref{errore-autenticazione-mancante}) sia gli errori richiamati negli \emph{Scenari di errore} dei singoli casi d'uso. Ciascuna voce riporta nel campo \emph{Richiamato da} tutti i casi d'uso interessati, inclusi quelli non ancora dettagliati negli scenari operativi, e non costituisce un caso d'uso indipendente né un'estensione (\guillemotleft extend\guillemotright) nei diagrammi UML.
+Le voci \uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-esecuzione} seguenti raccolgono in modo centralizzato i comportamenti di segnalazione degli errori richiamati negli \emph{Scenari di errore} dei singoli casi d'uso. Ciascuna voce riporta nel campo \emph{Richiamato da} tutti i casi d'uso interessati e non costituisce un caso d'uso indipendente né un'estensione (\guillemotleft extend\guillemotright) nei diagrammi UML.
 
 \UCE{errore-autenticazione-mancante}{Segnalazione sessione assente, scaduta o non autorizzata}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{recupero-impianti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{cancellazione-sottoscrizione-eventi} (applicato trasversalmente a tutte le operazioni autenticate invocate dal servizio AI esterno; esclusi \ucref{autenticazione}, \ucref{acquisizione-campione-storico} e \ucref{ricezione-inoltro-notifica-push}).}
+    \ucfield{Richiamato da}{\ucref{recupero-impianti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{cancellazione-sottoscrizione-eventi}.}
     \ucfield{Gestione}{Il sistema rileva l'assenza di una sessione MCP valida, la scadenza o revoca non rinnovabile dell'autorizzazione oppure l'insufficienza dei permessi concessi (ad esempio lettura, scrittura o gestione delle sottoscrizioni) per l'operazione richiesta; interrompe l'operazione senza modificare lo stato dell'impianto e restituisce al servizio AI esterno un errore che richiede una nuova autenticazione o autorizzazione (\ucref{autenticazione}).}
 \end{uc}
 
