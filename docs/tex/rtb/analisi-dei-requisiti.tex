@@ -356,7 +356,7 @@ Il progetto consiste nella realizzazione di AURA, un sistema progettato per coll
 \noindent Gli obiettivi principali del prodotto sono i seguenti:
 \begin{itemize}
     \item Realizzare un'infrastruttura Cloud-ready containerizzata, definita come \emph{Infrastructure as Code} e compatibile con AWS.
-    \item Sviluppare un server MCP che consenta la lettura dello stato e l'invio di comandi ai dispositivi dell'impianto ricostruendo le relazioni tra ambienti (\texttt{Location}), funzioni (\texttt{Function}) e attributi (\texttt{Datapoint}), affiancato da un client MCP dedicato per i test automatici di integrazione verso le API KNX IoT.
+    \item Sviluppare un server MCP che consenta la lettura dello stato e l'invio di comandi ai dispositivi dell'impianto ricostruendo le relazioni tra ambienti (\texttt{Location}), funzioni (\texttt{Function}) e attributi (\texttt{Datapoint}).
     \item Garantire un accesso sicuro agli impianti associati all'account MyVimar dell'utente tramite protocollo \texttt{OAuth2}.
     \item Collegare il server a un servizio AI commerciale noto (ad esempio Claude, ChatGPT, Copilot, Gemini).
     \item Consegnare software open source, documentato e verificato, con copertura minima dei test del 75\% per unità e integrazione e dell'80\% per i test end-to-end.
@@ -367,13 +367,11 @@ AURA opera come strato di collegamento tra il servizio AI scelto dall'utente e i
 
 \noindent Il flusso completo, dalla richiesta dell'utente alla risposta finale, segue questi passaggi:
 \begin{enumerate}
-    \item L'utente formula una richiesta in linguaggio naturale tramite l'interfaccia messa a disposizione dal servizio AI scelto (applicazione web o desktop, client AI da terminale CLI/TUI come Claude Code CLI o Codex CLI, oppure estensioni per editor come VSCode).
+    \item L'utente formula una richiesta in linguaggio naturale tramite l'interfaccia messa a disposizione dal servizio AI scelto (applicazione web o desktop oppure, in modalità opzionale, client AI da terminale CLI/TUI come Claude Code CLI o Codex CLI ed estensioni per editor come VSCode).
     \item Il servizio AI interpreta l'intento dell'utente e interroga il server MCP di AURA tramite il proprio client MCP integrato.
     \item Il server MCP traduce l'operazione in chiamate verso il Cloud Vimar tramite le KNX IoT 3rd-party API.
     \item Il Cloud Vimar legge lo stato dei dispositivi o applica i comandi richiesti sull'impianto e restituisce l'esito lungo la medesima catena.
 \end{enumerate}
-
-\noindent Accanto al flusso mediato dal servizio AI esterno, il sistema comprende un \textit{client MCP dedicato}, conforme allo standard MCP e vincolato a comunicare esclusivamente con il server MCP di AURA, impiegato per eseguire test di integrazione automatici e ripetibili verso le KNX IoT 3rd-party API senza dipendere da un modello linguistico esterno.
 
 \subsection{Funzionalità principali}
 Le funzionalità obbligatorie del sistema comprendono:
@@ -383,7 +381,6 @@ Le funzionalità obbligatorie del sistema comprendono:
     \item Consultazione delle informazioni (specifiche, stato attuale, funzioni disponibili e vincoli) per singolo dispositivo, per intero ambiente o tramite filtri per tipologia di dispositivo, condizione di stato, capacità o altri attributi supportati sull'impianto.
     \item Invio di comandi su un singolo dispositivo, su più dispositivi di un ambiente o sull'intero impianto.
     \item Descrizioni chiare delle operazioni esposte e segnalazione comprensibile degli errori, indicando le alternative effettivamente presenti nell'impianto (ambienti o dispositivi disponibili) per agevolare la risposta dell'assistente AI.
-    \item Client MCP dedicato vincolato al solo server MCP di AURA, dotato di gestione degli errori distinta rispetto al server e utilizzato per i test di integrazione.
     \item Avvio dell'infrastruttura con un unico comando (\texttt{docker compose up}) e configurazione tramite file di variabili d'ambiente.
 \end{itemize}
 
@@ -393,7 +390,7 @@ Le funzionalità obbligatorie del sistema comprendono:
 Il contesto del progetto coinvolge due profili distinti di utenti umani, con competenze e obiettivi differenti:
 \begin{itemize}
     \item \textbf{Utente (profilo residenziale):} È il destinatario finale della soluzione. Possiede uno o più impianti View Wireless associati al proprio account MyVimar e controlla la propria abitazione in linguaggio naturale attraverso il servizio AI esterno che preferisce, senza interagire direttamente con le interfacce programmatiche del server MCP.
-    \item \textbf{Utente tecnico (sviluppatore, verificatore o amministratore di sistema):} Figura incaricata dell'avvio dell'infrastruttura containerizzata (\texttt{docker compose up}), della configurazione dei parametri tramite file d'ambiente, della diagnostica tecnica e dell'esecuzione dei test automatici di integrazione mediante il Client MCP dedicato. Poiché tali compiti riguardano l'installazione, la configurazione e la verifica del software e non l'impiego operativo dell'impianto, questo profilo non costituisce un attore dei casi d'uso.
+    \item \textbf{Utente tecnico (sviluppatore, verificatore o amministratore di sistema):} Figura incaricata dell'avvio dell'infrastruttura containerizzata (\texttt{docker compose up}), della configurazione dei parametri tramite file d'ambiente, della diagnostica tecnica e dell'esecuzione delle attività di verifica del software. Poiché tali compiti riguardano l'installazione, la configurazione e la verifica del software e non l'impiego operativo dell'impianto, questo profilo non costituisce un attore dei casi d'uso.
 \end{itemize}
 \newpage
 
@@ -407,7 +404,7 @@ Il contesto del progetto coinvolge due profili distinti di utenti umani, con com
 Un caso d'uso descrive in modo chiaro e strutturato un insieme di scenari che permettono a un attore esterno di raggiungere un obiettivo concreto attraverso il sistema, adottando una visione \textit{black-box} (incentrata su ciò che il sistema riceve e restituisce dall'esterno, senza anticipare scelte interne di implementazione).
 
 \medskip
-\noindent \textbf{Perimetro del sistema e ruolo degli attori:} Il sistema AURA non espone un'interfaccia grafica o conversazionale rivolta direttamente all'utente finale. L'utente dialoga sempre con il servizio AI esterno scelto --- tramite applicazione web o desktop, client AI da terminale (CLI/TUI) o estensioni per editor (come VSCode) --- ed è il servizio AI esterno a invocare le operazioni esposte dal Server MCP di AURA. Il Client MCP dedicato realizzato dal gruppo è invece impiegato esclusivamente per le verifiche automatiche di integrazione verso le KNX IoT 3rd-party API e non introduce flussi operativi interattivi. Di conseguenza, nei casi d'uso il confine del sistema coincide con il \textbf{Server MCP di AURA}, mentre l'attore principale delle operazioni sull'impianto è il \textbf{Servizio AI esterno} e il \textbf{Cloud Vimar} interviene come sistema esterno interrogato (o come attore primario nei soli invii asincroni di aggiornamenti storici e notifiche \textit{push}).
+\noindent \textbf{Perimetro del sistema e ruolo degli attori:} Il sistema AURA non espone un'interfaccia grafica o conversazionale rivolta direttamente all'utente finale. L'utente dialoga sempre con il servizio AI esterno scelto --- tramite applicazione web o desktop oppure, in modalità opzionale, tramite client AI da terminale (CLI/TUI, ad esempio Claude Code CLI o Codex CLI) o estensioni per editor (come VSCode) --- ed è il servizio AI esterno, attraverso il proprio client MCP integrato, a invocare le operazioni esposte dal Server MCP di AURA. Di conseguenza, nei casi d'uso il confine del sistema coincide con il \textbf{Server MCP di AURA}, mentre l'attore principale delle operazioni sull'impianto è il \textbf{Servizio AI esterno} e il \textbf{Cloud Vimar} interviene come sistema esterno interrogato (o come attore primario nei soli invii asincroni di aggiornamenti storici e notifiche \textit{push}).
 
 \noindent Restano affidate al servizio AI esterno tutte le attività tipiche della conversazione in linguaggio naturale: interpretare sinonimi o richieste implicite, chiedere chiarimenti in presenza di comandi ambigui, domandare conferma all'utente prima di operazioni estese e ricordare quale impianto l'utente ha scelto di usare nel corso della chat. Il Server MCP opera infatti in modalità \textit{stateless} rispetto alla selezione dell'impianto: ogni operazione riceve esplicitamente l'identificativo dell'impianto su cui agire, mentre la sessione mantiene unicamente l'autorizzazione associata all'account dell'utente.
 
