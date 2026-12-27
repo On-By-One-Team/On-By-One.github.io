@@ -2,15 +2,17 @@
 ' ====================================================================
 ' 1. CONFIGURAZIONE GLOBALE E STILE
 ' ====================================================================
+left to right direction
+
 ' Imposta l'attore come omino stilizzato
 skinparam actorStyle stick
 
 ' Forza tutte le linee e frecce a essere segmenti diritti
 skinparam linetype polyline
 
-' Distanza minima orizzontale (nodesep) e verticale (ranksep)
-skinparam nodesep 50
-skinparam ranksep 50
+' Distanza minima tra nodi (nodesep) e livelli (ranksep; usare 75 con <<include>> orizzontali)
+skinparam nodesep 45
+skinparam ranksep 65
 
 ' Stile grafico di associazioni, frecce e attori
 skinparam ArrowColor black
@@ -52,13 +54,15 @@ actor "**Attore B**" as AttoreDX
 ' ====================================================================
 rectangle "Nome Sistema" {
 
-    ' Caso d'uso principale (centrale) 
+    ' Caso d'uso principale (centrale)
+    ' Se un caso d'uso base ha punti di estensione, usare il formato a scomparti:
+    ' usecase "UCX - Nome Caso\nd'Uso Principale\n--\n<b>extension points</b>\nNome punto di estensione" as UC_Main
     usecase "UCX - Nome Caso\nd'Uso Principale" as UC_Main
     
-    ' Casi d'uso secondari (posizionabili in alto, in basso o a destra)
+    ' Casi d'uso secondari (numerazione lineare UC[N])
     usecase "UCY - Nome Caso\nd'Uso Estensione" as UC_Ext
-    usecase "UCX.1 - Nome Caso\nd'Uso Incluso 1" as UC_Inc1
-    usecase "UCX.2 - Nome Caso\nd'Uso Incluso 2" as UC_Inc2
+    usecase "UCZ - Nome Caso\nd'Uso Incluso 1" as UC_Inc1
+    usecase "UCW - Nome Caso\nd'Uso Incluso 2" as UC_Inc2
 
     ' Nodo di giunzione con etichetta <<extend>> e riquadro condizione (usare SOLO se <<extend>> ha una condizione)
     label "<<extend>>" as J1
@@ -70,19 +74,22 @@ rectangle "Nome Sistema" {
     ' ================================================================
     ' 4. RELAZIONI E REGOLE GEOMETRICHE
     ' ================================================================
-    ' Attori
-    AttoreSX -right- UC_Main
-    UC_Main -right- AttoreDX
+    ' Attori (primari a sinistra, secondari a destra)
+    AttoreSX -- UC_Main
+    UC_Main -- AttoreDX
 
     ' Verso e direzione (usa .up., .down., .left., .right. in base allo spazio libero):
-    ' - <<include>>: parte sempre da UC_Main verso il figlio
+    ' - <<include>>: parte sempre da UC_Main verso il caso incluso (orizzontale a destra come nelle slide di riferimento)
     ' - <<extend>> senza condizione: freccia diretta dall'estensione a UC_Main
     ' - <<extend>> con condizione: passa per J1 e aggancia NotaCond dal lato libero
     UC_Ext .down. J1
     J1 .down.> UC_Main
     NotaCond1 .right. J1
 
-    UC_Main .down.> UC_Inc1 : <<include>>
-    UC_Main .down.> UC_Inc2 : <<include>>
+    UC_Main .right.> UC_Inc1 : <<include>>
+    UC_Main .right.> UC_Inc2 : <<include>>
+
+    ' Mantiene l'attore secondario a destra del confine di sistema anche con <<include>> orizzontali
+    UC_Inc1 -[hidden]right- AttoreDX
 }
 @enduml

@@ -12,7 +12,7 @@ skinparam linetype polyline
 
 ' Distanza minima tra nodi (nodesep) e livelli (ranksep)
 skinparam nodesep 45
-skinparam ranksep 65
+skinparam ranksep 75
 
 ' Stile grafico di associazioni, frecce e attori
 skinparam ArrowColor black
@@ -70,12 +70,15 @@ rectangle "Sistema AURA" {
 ' ====================================================================
 ServizioAI -- UC12
 ServizioAI -- UC13
-ServizioAI -- UC14
 ServizioAI -- UC15
+ServizioAI -- UC14
 
-UC15 ..> UC14 : <<include>>
+UC15 .right.> UC14 : <<include>>
 
 UC12 -- CloudVimar
 UC13 -- CloudVimar
 UC16 -- CloudVimar
+
+' Mantiene Cloud Vimar a destra del confine di sistema anche con <<include>> orizzontale
+UC14 -[hidden]right- CloudVimar
 @enduml

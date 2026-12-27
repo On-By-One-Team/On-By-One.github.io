@@ -335,7 +335,7 @@ Di seguito sono elencati i documenti vincolanti di progetto, le regole interne d
     \url{https://www.math.unipd.it/~rcardin/swea/2022/Diagrammi%20Use%20Case.pdf} \\
     Ultimo accesso: 2026-11-13.
 
-    \item Object Management Group, \textit{OMG Unified Modeling Language (OMG UML)}, versione 2.5.1, documento \texttt{formal/2017-12-05} \\
+    \item Object Management Group, \textit{OMG Unified Modeling Language (OMG UML)}, versione 2.5.1, documento \texttt{formal/17-12-05} \\
     \url{https://www.omg.org/spec/UML/2.5.1/} \\
     Ultimo accesso: 2026-12-20.
 \end{itemize}
@@ -447,7 +447,7 @@ Ogni caso d'uso è descritto attraverso i seguenti campi:
 \subsection{Classificazione degli attori}
 
 \subsubsection{Attori primari}
-Gli attori primari avviano attivamente le interazioni con il sistema per raggiungere un obiettivo operativo.
+Gli attori primari avviano attivamente le interazioni con il sistema per raggiungere un obiettivo concreto.
 
 \vspace{0.3cm}
 \begin{center}
@@ -512,7 +512,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \ucfield{Attori secondari}{Servizio di autenticazione MyVimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno è privo di una sessione MCP valida, oppure dispone di una sessione scaduta, revocata in modo non rinnovabile o priva dei permessi richiesti (\uceref{errore-autenticazione-mancante});
+        \item Il servizio AI esterno è privo di una sessione MCP valida, oppure dispone di una sessione scaduta, revocata in modo non rinnovabile o priva dei permessi richiesti;
         \item L'utente finale dispone di un account MyVimar attivo associato agli impianti da autorizzare.
     \end{uclist}
     \ucsection{Postcondizioni}
