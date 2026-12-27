@@ -236,7 +236,7 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 \rimando{Attributo}{datapoint}{Datapoint}
 
 \voce[aura]{AURA (AI for Understanding, Reasoning and Automation)}{%
-    Sistema sviluppato dal gruppo \textbf{On-By-One} su proposta di Vimar S.p.A. per collegare gli impianti domotici \textit{View Wireless} ai principali servizi di intelligenza artificiale generativa mediante lo standard \textit{MCP} e le \textit{KNX IoT 3rd-party API}. Comprende un \textit{Server MCP} (che funge da adattatore verso il \textit{Cloud Vimar} e costituisce il confine del sistema nei casi d'uso) e un \textit{Client MCP} dedicato per i test automatici di integrazione verso le \textit{KNX IoT 3rd-party API}.%
+    Sistema sviluppato dal gruppo \textbf{On-By-One} su proposta di Vimar S.p.A. per collegare gli impianti domotici \textit{View Wireless} ai principali servizi di intelligenza artificiale generativa mediante lo standard \textit{MCP} e le \textit{KNX IoT 3rd-party API}. Il suo componente centrale è il \textit{Server MCP}, che funge da adattatore verso il \textit{Cloud Vimar} e costituisce il confine del sistema nei casi d'uso.%
 }{}
 
 \voce[autore]{Autore}{%
@@ -284,7 +284,7 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 \rimando{Cartella}{directory}{Directory}
 
 \voce[client-mcp]{Client MCP}{%
-    Componente software conforme allo standard \textit{MCP} che si collega a un \textit{Server MCP} per scoprirne e invocarne gli strumenti (\textit{tool}). Nel contesto del progetto \textit{AURA} si distinguono il client MCP integrato nel \textit{servizio AI esterno} (usato durante l'interazione conversazionale con l'utente) e il \textit{client MCP dedicato} sviluppato dal gruppo, vincolato a comunicare esclusivamente con il \textit{Server MCP} di \textit{AURA} e impiegato per i test automatici di integrazione verso le \textit{KNX IoT 3rd-party API}.%
+    Componente software conforme allo standard \textit{MCP} che si collega a un \textit{Server MCP} per scoprirne e invocarne gli strumenti (\textit{tool}). Nel contesto del progetto \textit{AURA} corrisponde al client MCP integrato nel \textit{servizio AI esterno} (accessibile tramite applicazione web o desktop oppure, in modalità opzionale, tramite client AI da terminale CLI/TUI o estensioni per editor), che invoca le operazioni esposte dal \textit{Server MCP} durante l'interazione conversazionale con l'utente.%
 }{}
 
 \voce[closes]{Closes (keyword)}{%
@@ -292,7 +292,7 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 }{}
 
 \voce[cloud-vimar]{Cloud Vimar}{%
-    Infrastruttura cloud esterna di Vimar S.p.A. che gestisce gli impianti domotici \textit{View Wireless} associati agli account \textit{MyVimar} ed espone le \textit{KNX IoT 3rd-party API} protette da \texttt{OAuth2}. Nei casi d'uso di \textit{AURA} interviene come attore secondario interrogato dal \textit{Server MCP} per letture, comandi e gestione delle \textit{sottoscrizioni}, e come attore primario nei soli flussi asincroni di invio delle \textit{notifiche push}.%
+    Infrastruttura cloud esterna di Vimar S.p.A. che gestisce gli impianti domotici \textit{View Wireless} associati agli account \textit{MyVimar} ed espone le \textit{KNX IoT 3rd-party API} protette da \texttt{OAuth2}. Nei casi d'uso di \textit{AURA} interviene come attore secondario interrogato dal \textit{Server MCP} per letture, comandi e gestione delle \textit{sottoscrizioni}, e come attore primario nei soli flussi asincroni di invio degli aggiornamenti storici e delle \textit{notifiche push}.%
 }{}
 
 \voce[code-review]{Code review}{%
@@ -622,7 +622,7 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 }{}
 
 \voce[servizio-ai-esterno]{Servizio AI esterno}{%
-    Piattaforma di intelligenza artificiale generativa di terze parti (ad esempio Claude, ChatGPT, Copilot o Gemini), dotata di un \textit{Client MCP} integrato, con cui l'utente finale dialoga in linguaggio naturale tramite applicazione web, desktop, terminale o editor. Nei casi d'uso di \textit{AURA} è l'attore primario delle operazioni sull'impianto (e attore secondario nella ricezione delle \textit{notifiche push}) e gestisce nel proprio \textit{contesto} la conversazione e la scelta dell'impianto.%
+    Piattaforma di intelligenza artificiale generativa di terze parti (ad esempio Claude, ChatGPT, Copilot o Gemini), dotata di un \textit{Client MCP} integrato, con cui l'utente finale dialoga in linguaggio naturale tramite applicazione web o desktop oppure, in modalità opzionale, tramite client AI da terminale (CLI/TUI) o estensioni per editor. Nei casi d'uso di \textit{AURA} è l'attore primario delle operazioni sull'impianto (e attore secondario nella ricezione delle \textit{notifiche push}) e gestisce nel proprio \textit{contesto} la conversazione e la scelta dell'impianto.%
 }{}
 
 \voce[sessione]{Sessione}{%
