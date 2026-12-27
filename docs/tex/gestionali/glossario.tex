@@ -292,7 +292,7 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 }{}
 
 \voce[cloud-vimar]{Cloud Vimar}{%
-    Infrastruttura cloud esterna di Vimar S.p.A. che gestisce gli impianti domotici \textit{View Wireless} associati agli account \textit{MyVimar} ed espone le \textit{KNX IoT 3rd-party API} protette da \texttt{OAuth2}. Nei casi d'uso di \textit{AURA} interviene come attore secondario interrogato dal \textit{Server MCP} per letture, comandi e gestione delle \textit{sottoscrizioni}, e come attore primario nei soli flussi asincroni di invio degli aggiornamenti storici e delle \textit{notifiche push}.%
+    Infrastruttura cloud esterna di Vimar S.p.A. (\textit{Resource Server}, distinto sul piano logico dal \textit{servizio di autenticazione MyVimar}) che gestisce gli impianti domotici \textit{View Wireless} associati agli account \textit{MyVimar} ed espone le \textit{KNX IoT 3rd-party API} protette da \texttt{OAuth2}. Nei casi d'uso di \textit{AURA} interviene come attore secondario interrogato dal \textit{Server MCP} per letture, comandi e gestione delle \textit{sottoscrizioni}, e come attore primario nei soli flussi asincroni di invio degli aggiornamenti storici e delle \textit{notifiche push}.%
 }{}
 
 \voce[code-review]{Code review}{%
@@ -516,7 +516,7 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 }{}
 
 \voce[myvimar]{MyVimar}{%
-    Account utente dell'ecosistema digitale Vimar a cui sono associati uno o più impianti domotici \textit{View Wireless}. L'autenticazione e l'autorizzazione tramite account \textit{MyVimar} (mediante protocollo \texttt{OAuth2}) consentono al sistema \textit{AURA} di accedere alle \textit{KNX IoT 3rd-party API} per operare sugli impianti dell'utente.%
+    Account utente dell'ecosistema digitale Vimar a cui sono associati uno o più impianti domotici \textit{View Wireless}. L'autenticazione e l'autorizzazione dell'account \textit{MyVimar} presso il \textit{servizio di autenticazione MyVimar} (mediante protocollo \texttt{OAuth2}) consentono al sistema \textit{AURA} di accedere alle \textit{KNX IoT 3rd-party API} esposte dal \textit{Cloud Vimar} per operare sugli impianti dell'utente.%
 }{}
 
 \lettera{N}
@@ -538,7 +538,7 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 \lettera{O}
 
 \voce[oauth2]{OAuth2}{%
-    Protocollo standard aperto di autorizzazione delegata che consente a un'applicazione terza di accedere a risorse protette per conto di un utente senza conoscerne la password, tramite il rilascio di \textit{token} con permessi e durata limitati. Nel progetto \textit{AURA} regola l'accesso autenticato agli impianti associati all'account \textit{MyVimar} attraverso il \textit{Cloud Vimar}.%
+    Protocollo standard aperto di autorizzazione delegata che separa il servizio responsabile dell'autenticazione e del rilascio delle autorizzazioni (\textit{Authorization Server}) dal servizio che espone le risorse protette (\textit{Resource Server}), consentendo a un'applicazione terza di operare per conto di un utente senza conoscerne la password tramite il rilascio di \textit{token} con permessi e durata limitati. Nel progetto \textit{AURA} regola l'accesso del \textit{Server MCP} alle \textit{KNX IoT 3rd-party API} del \textit{Cloud Vimar} (\textit{Resource Server}) tramite autorizzazioni emesse dal \textit{servizio di autenticazione MyVimar} (\textit{Authorization Server}), mantenendo isolati lato server sia le credenziali sia i \textit{token} Vimar.%
 }{}
 
 \voce[on-by-one]{On-By-One}{%
@@ -625,8 +625,12 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
     Piattaforma di intelligenza artificiale generativa di terze parti (ad esempio Claude, ChatGPT, Copilot o Gemini), dotata di un \textit{Client MCP} integrato, con cui l'utente finale dialoga in linguaggio naturale tramite applicazione web o desktop oppure, in modalità opzionale, tramite client AI da terminale (CLI/TUI) o estensioni per editor. Nei casi d'uso di \textit{AURA} è l'attore primario delle operazioni sull'impianto (e attore secondario nella ricezione delle \textit{notifiche push}) e gestisce nel proprio \textit{contesto} la conversazione e la scelta dell'impianto.%
 }{}
 
+\voce[servizio-autenticazione-myvimar]{Servizio di autenticazione MyVimar}{%
+    Servizio di autenticazione e autorizzazione \texttt{OAuth2} (\textit{Authorization Server}) di Vimar S.p.A., distinto sul piano logico dal \textit{Cloud Vimar} (\textit{Resource Server}) che espone le \textit{KNX IoT 3rd-party API} operative sugli impianti. Nei casi d'uso di \textit{AURA} interviene come attore secondario nella fase di accesso per verificare l'identità dell'utente tramite account \textit{MyVimar}, raccoglierne il consenso sui permessi richiesti e rilasciare al \textit{Server MCP} le autorizzazioni (\textit{token}) di accesso agli impianti, gestendone inoltre il successivo rinnovo trasparente lato server.%
+}{}
+
 \voce[sessione]{Sessione}{%
-    Intervallo di interazione autenticata stabilito tra il \textit{servizio AI esterno} e il \textit{Server MCP} di \textit{AURA} dopo il completamento dell'autorizzazione \texttt{OAuth2} con l'account \textit{MyVimar} dell'utente. Durante una sessione valida il sistema conserva unicamente i permessi necessari per interagire con il \textit{Cloud Vimar} (gestendone l'eventuale rinnovo trasparente alla scadenza, senza esporre \textit{token} o credenziali al \textit{servizio AI esterno}), operando in modalità \textit{stateless} rispetto all'impianto su cui agire.%
+    Intervallo di interazione autenticata stabilito tra il \textit{servizio AI esterno} e il \textit{Server MCP} di \textit{AURA} dopo il completamento dell'autorizzazione \texttt{OAuth2} presso il \textit{servizio di autenticazione MyVimar}. Durante una sessione valida il sistema conserva in modo isolato lato server l'autorizzazione e i \textit{token} necessari per interagire con il \textit{Cloud Vimar} (gestendone l'eventuale rinnovo trasparente presso il \textit{servizio di autenticazione MyVimar}, senza esporre credenziali o \textit{token} Vimar al \textit{servizio AI esterno}), operando in modalità \textit{stateless} rispetto all'impianto su cui agire.%
 }{sessione MCP}
 
 \rimando{Sessione MCP}{sessione}{Sessione}
@@ -676,7 +680,7 @@ In conformità con le convenzioni di formattazione adottate dal gruppo:
 }{}
 
 \voce[token]{Token}{%
-    Stringa segreta di caratteri utilizzata come credenziale digitale per autenticare utenti, applicazioni o \textit{workflow} automatici verso servizi esterni senza esporre la password personale. Nel progetto riguarda sia i \textit{token} di accesso ai servizi di sviluppo (come \textit{GitHub}), che non devono mai essere salvati nel \textit{repository}, sia gli \textit{access token} e i \textit{refresh token} rilasciati tramite \texttt{OAuth2} per interagire con il \textit{Cloud Vimar}, gestiti esclusivamente lato server e mai esposti al \textit{servizio AI esterno}.%
+    Stringa segreta di caratteri utilizzata come credenziale digitale per autenticare utenti, applicazioni o \textit{workflow} automatici verso servizi esterni senza esporre la password personale. Nel progetto riguarda sia i \textit{token} di accesso ai servizi di sviluppo (come \textit{GitHub}), che non devono mai essere salvati nel \textit{repository}, sia gli \textit{access token} e i \textit{refresh token} rilasciati tramite \texttt{OAuth2} dal \textit{servizio di autenticazione MyVimar} per accedere al \textit{Cloud Vimar}, che restano isolati esclusivamente lato server e non vengono mai esposti al \textit{servizio AI esterno}.%
 }{}
 
 \voce[tool]{Tool}{%
