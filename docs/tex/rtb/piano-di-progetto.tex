@@ -15,6 +15,8 @@
 \usepackage{array}
 \usepackage{fancyhdr}               % Intestazione e piè di pagina
 \usepackage{lastpage}               % "Pagina x di y"
+\usepackage{pgf-pie}
+\usepackage{amssymb}
 
 % --- NUMERAZIONE E INDICE: fino al livello \paragraph (es. 7.2.3.1) ---
 \setcounter{secnumdepth}{4}
@@ -220,7 +222,7 @@
 			\multicolumn{1}{c|}{\textbf{Descrizione}} &
 			\multicolumn{1}{c|}{\textbf{Verificatore}} \\
 			\hline
-			- & - & - & Descrizione mancante & - \\
+			- & - & - & Aggiunta sezione sprint 3 & - \\
 			\hline
 			2.0.0 & 2026-12-23 & Shuhui Chen & Aggiunta sezione retrospettiva sprint 3 & Simone Giuliano \\ % change-log-pr: 179
 			\hline
@@ -241,6 +243,8 @@
 	\newpage
 	\listoftables
 	\newpage
+    \listoffigures
+    \newpage
 
 	% % ==============================================================================
 	% 1. INTRODUZIONE
@@ -440,11 +444,35 @@
 
 	\subsection{Scadenziario di massima}
 	\begin{itemize}
-		\item \textbf{\textit{RTB}}: consegna prevista il 2027-01-15 (da confermare);
+		\item \textbf{\textit{RTB}}: consegna prevista entro il 2027-01-23;
 		\item \textbf{\textit{PB}}: \ds;
 		\item \textbf{Consegna finale}: 2027-03-19, entro e non oltre tale data (come da Dichiarazione degli impegni).
 	\end{itemize}
 	Le attività dipendono l'una dall'altra in questa sequenza: accesso alle \textit{API} di Vimar S.p.A., \textit{PoC}, \textit{demo}, \textit{RTB}.
+
+    \subsection{Gestione delle vacanze di Natale e della sessione invernale}
+    \label{sec:vacanze_natale}
+
+In vista delle vacanze natalizie e della sessione invernale di esami, il gruppo ha previsto una riduzione della propria capacità produttiva a causa delle festività e dell'impegno richiesto per la preparazione degli esami scritti. Per pianificare al meglio il lavoro, è stato somministrato un sondaggio interno volto a raccogliere, per ciascuna settimana, la stima delle ore disponibili e gli eventuali giorni di indisponibilità.
+
+A eccezione di brevi assenze individuali, è emersa una sospensione completa delle attività esclusivamente nei giorni festivi e prefestivi (2026-12-24, 2026-12-25, 2026-12-31, 2027-01-01). Di conseguenza, il gruppo ha stabilito di mantenere le riunioni interne a cadenza settimanale, consentendo di spostarne giorno e orario in base alle necessità contingenti.
+
+
+I risultati del sondaggio hanno evidenziato un picco di disponibilità nel periodo compreso tra la fine delle festività e l'inizio della sessione, seguito da un calo fisiologico nella settimana precedente agli esami e in quella degli esami stessi. Nonostante queste oscillazioni, il gruppo ha scelto di mantenere la cadenza settimanale degli \textit{sprint} per evitare continui cambi organizzativi.
+
+Tale decisione introduce tuttavia un nuovo rischio operativo: la possibilità che, nell'arco di una singola settimana, la produttività non sia sufficiente a completare le attività e la relativa verifica entro la scadenza prevista.
+
+Per mitigare questo rischio e fissare obiettivi chiari, il gruppo ha stabilito di effettuare la consegna della \textit{Requirements and Technology Baseline} (RTB) nella settimana tra il 18 e il 23 gennaio, definendo le seguenti \textit{milestone} intermedie:
+\begin{itemize}
+	\item \textbf{2026-12-28:} completamento dei casi d'uso;
+	\item \textbf{2027-01-04:} completamento dell'Analisi dei Requisiti;
+	\item \textbf{2027-01-11:} completamento del \textit{Proof of Concept} (PoC).
+    \item \textbf{2027-01-18:} completamenti di Piano di Qualifica e Piano di Progetto relativi al RTB.
+\end{itemize}
+
+Nel periodo successivo alla consegna, fino al 2027-02-01, è previsto l'intervento di correzione di eventuali errori segnalati nei documenti dell'RTB e l'avvio della preparazione dei \textit{repository} destinati al \textit{Minimum Viable Product} (MVP).
+
+In base alle decisioni prese durante questa riunione riguardo alle \textit{milestone}, il diagramma di Gantt è stato opportunamente aggiornato.
 
 	\subsection{Diagramma di Gantt}
 	Il diagramma di \textit{Gantt} mostra \textit{sprint}, attività principali, pausa festiva e \textit{SAL}.
@@ -459,7 +487,7 @@
 			x unit=0.16cm, y unit chart=0.55cm,
 			hgrid, vgrid={*{6}{draw=none}, dotted},
 			bar/.append style={fill=gray!40}
-			]{2026-11-09}{2027-01-17}
+			]{2026-11-09}{2027-01-24}
 			\gantttitlecalendar{year, month=name} \\
 			\ganttbar{\textit{Sprint} 1}{2026-11-09}{2026-11-22} \\
 			\ganttbar{\textit{Sprint} 2}{2026-11-23}{2026-12-13} \\
@@ -467,12 +495,17 @@
 			\ganttbar{\textit{Sprint} 4}{2026-12-21}{2026-12-27} \\
 			\ganttbar{\textit{Sprint} 5}{2026-12-28}{2027-01-03} \\
 			\ganttbar{\textit{Sprint} 6}{2027-01-04}{2027-01-10} \\
-			\ganttbar{Analisi dei requisiti}{2026-11-09}{2026-12-18} \\
-			\ganttbar{Studio tecnologie e \textit{PoC}}{2026-11-16}{2027-01-03} \\
-			\ganttbar{Documenti per la \textit{RTB}}{2026-12-07}{2027-01-08} \\
+            \ganttbar{\textit{Sprint} 7}{2027-01-11}{2027-01-17} \\
+            \ganttbar{\textit{Sprint} 8}{2027-01-18}{2027-01-24} \\
+			\ganttbar{Analisi dei requisiti}{2026-11-09}{2027-01-03} \\
+			\ganttbar{Studio tecnologie e \textit{PoC}}{2026-11-16}{2027-01-10} \\
+			\ganttbar{Documenti per \textit{RTB}}{2026-12-07}{2027-01-17} \\
 			\ganttbar{Pausa festiva}{2026-12-24}{2027-01-06} \\
-			\ganttmilestone{\textit{SAL}}{2026-11-24} \\
-			\ganttmilestone{Consegna \textit{RTB}}{2027-01-15}
+			\ganttmilestone{SAL}{2026-11-24}
+            \ganttmilestone{}{2026-12-09}
+            \ganttmilestone{}{2026-12-22} \\
+            
+			\ganttmilestone{Consegna \textit{RTB}}{2027-01-23}
 		\end{ganttchart}
 	\end{center}
 
@@ -486,58 +519,237 @@
 
 	\subsection{Suddivisione oraria per componente e ruolo}\label{sec:suddivisione}
 	Per formulare un preventivo coerente con l'effettivo andamento del lavoro, la Dichiarazione degli impegni ha suddiviso calendario e \textit{budget} in cinque macro-periodi di quattro settimane. Le ore riflettono l'impegno atteso da ciascun ruolo in un dato periodo. Essendo il gruppo composto da sette membri, in ogni macro-periodo il ruolo più oneroso viene svolto contemporaneamente da più persone.
+% ======================= SETTIMANE [1-4] ===================
+\begin{figure}[H]
+    \centering
+    % --- 1. LA TUA TABELLA ORIGINALE (52% della larghezza, evita che "[1, 4]" vada a capo) ---
+    \begin{minipage}[c]{0.52\textwidth}
+        \centering
+        \tabellamp{Preventivo iniziale -- settimane [1, 4]}{tab:mp1}{
+            \rigamp{Responsabile}{24}{720,00 \texteuro}
+            \rigamp{Amministratore}{20}{400,00 \texteuro}
+            \rigamp{Analista}{40}{1.000,00 \texteuro}
+            \rigamp{Progettista}{12}{300,00 \texteuro}
+            \rigamp{Programmatore}{8}{120,00 \texteuro}
+            \rigamp{Verificatore}{20}{300,00 \texteuro}
+            \rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{124}}{\textbf{2.840,00 \texteuro}}
+        }
+    \end{minipage}
+    \hfill
+    % --- 2. GRAFICO A TORTA ORE (42% della larghezza, spostato a destra) ---
+    \begin{minipage}[c]{0.42\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9, transform shape]
+            \pie[
+                sum=124,
+                radius=2.1,
+                color={blue!60, teal!60, orange!70, purple!60, red!60, yellow!70}
+            ]{
+                24/, 20/, 40/, 12/, 8/, 20/
+            }
+        \end{tikzpicture}\\[0.5em]
+        {\small Ripartizione \textbf{Ore} (tot. 124 h)}
+    \end{minipage}
 
-	\tabellamp{Preventivo iniziale -- settimane [1, 4]}{tab:mp1}{
-		\rigamp{Responsabile}{24}{720,00 \texteuro}
-		\rigamp{Amministratore}{20}{400,00 \texteuro}
-		\rigamp{Analista}{40}{1.000,00 \texteuro}
-		\rigamp{Progettista}{12}{300,00 \texteuro}
-		\rigamp{Programmatore}{8}{120,00 \texteuro}
-		\rigamp{Verificatore}{20}{300,00 \texteuro}
-		\rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{124}}{\textbf{2.840,00 \texteuro}}
-	}
+    \vspace{1em}
+   \vspace{1em}
+    \noindent\resizebox{\textwidth}{!}{%
+    \small
+    \textcolor{blue!60}{\rule{0.8em}{0.8em}} Responsabile \hspace{1em}
+    \textcolor{teal!60}{\rule{0.8em}{0.8em}} Amministratore \hspace{1em}
+    \textcolor{orange!70}{\rule{0.8em}{0.8em}} Analista \hspace{1em}
+    \textcolor{purple!60}{\rule{0.8em}{0.8em}} Progettista \hspace{1em}
+    \textcolor{red!60}{\rule{0.8em}{0.8em}} Programmatore \hspace{1em}
+    \textcolor{yellow!70}{\rule{0.8em}{0.8em}} Verificatore
+    }
 
-	\tabellamp{Preventivo iniziale -- settimane [5, 8]}{tab:mp2}{
-		\rigamp{Responsabile}{16}{480,00 \texteuro}
-		\rigamp{Amministratore}{16}{320,00 \texteuro}
-		\rigamp{Analista}{28}{700,00 \texteuro}
-		\rigamp{Progettista}{16}{400,00 \texteuro}
-		\rigamp{Programmatore}{20}{300,00 \texteuro}
-		\rigamp{Verificatore}{24}{360,00 \texteuro}
-		\rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{120}}{\textbf{2.560,00 \texteuro}}
-	}
+    \caption{Ripartizione delle ore del preventivo iniziale -- settimane [1, 4].}
+    \label{fig:mp1_ore}
+\end{figure}
+	
+% ==================== SETTIMANE [5, 8] ====================
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{0.52\textwidth}
+        \centering
+        \tabellamp{Preventivo iniziale -- settimane [5, 8]}{tab:mp2}{
+            \rigamp{Responsabile}{16}{480,00 \texteuro}
+            \rigamp{Amministratore}{16}{320,00 \texteuro}
+            \rigamp{Analista}{28}{700,00 \texteuro}
+            \rigamp{Progettista}{16}{400,00 \texteuro}
+            \rigamp{Programmatore}{20}{300,00 \texteuro}
+            \rigamp{Verificatore}{24}{360,00 \texteuro}
+            \rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{120}}{\textbf{2.560,00 \texteuro}}
+        }
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.42\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9, transform shape]
+            \pie[
+                sum=120,
+                radius=2.1,
+                color={blue!60, teal!60, orange!70, purple!60, red!60, yellow!70}
+            ]{
+                16/, 16/, 28/, 16/, 20/, 24/
+            }
+        \end{tikzpicture}\\[0.5em]
+        {\small Ripartizione \textbf{Ore} (tot. 120 h)}
+    \end{minipage}
 
-	\tabellamp{Preventivo iniziale -- settimane [9, 12]}{tab:mp3}{
-		\rigamp{Responsabile}{16}{480,00 \texteuro}
-		\rigamp{Amministratore}{12}{240,00 \texteuro}
-		\rigamp{Analista}{16}{400,00 \texteuro}
-		\rigamp{Progettista}{28}{700,00 \texteuro}
-		\rigamp{Programmatore}{32}{480,00 \texteuro}
-		\rigamp{Verificatore}{28}{420,00 \texteuro}
-		\rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{132}}{\textbf{2.720,00 \texteuro}}
-	}
+    \vspace{1em}
+    \noindent\resizebox{\textwidth}{!}{%
+    \small
+    \textcolor{blue!60}{\rule{0.8em}{0.8em}} Responsabile \hspace{1em}
+    \textcolor{teal!60}{\rule{0.8em}{0.8em}} Amministratore \hspace{1em}
+    \textcolor{orange!70}{\rule{0.8em}{0.8em}} Analista \hspace{1em}
+    \textcolor{purple!60}{\rule{0.8em}{0.8em}} Progettista \hspace{1em}
+    \textcolor{red!60}{\rule{0.8em}{0.8em}} Programmatore \hspace{1em}
+    \textcolor{yellow!70}{\rule{0.8em}{0.8em}} Verificatore
+    }
 
-	\tabellamp{Preventivo iniziale -- settimane [13, 16]}{tab:mp4}{
-		\rigamp{Responsabile}{12}{360,00 \texteuro}
-		\rigamp{Amministratore}{8}{160,00 \texteuro}
-		\rigamp{Analista}{8}{200,00 \texteuro}
-		\rigamp{Progettista}{28}{700,00 \texteuro}
-		\rigamp{Programmatore}{36}{540,00 \texteuro}
-		\rigamp{Verificatore}{36}{540,00 \texteuro}
-		\rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{128}}{\textbf{2.500,00 \texteuro}}
-	}
+    \caption{Ripartizione delle ore del preventivo iniziale -- settimane [5, 8].}
+    \label{fig:mp2_ore}
+\end{figure}
 
-	\tabellamp{Preventivo iniziale -- settimane [17, 20]}{tab:mp5}{
-		\rigamp{Responsabile}{16}{480,00 \texteuro}
-		\rigamp{Amministratore}{8}{160,00 \texteuro}
-		\rigamp{Analista}{4}{100,00 \texteuro}
-		\rigamp{Progettista}{16}{400,00 \texteuro}
-		\rigamp{Programmatore}{32}{480,00 \texteuro}
-		\rigamp{Verificatore}{40}{600,00 \texteuro}
-		\rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{116}}{\textbf{2.220,00 \texteuro}}
-	}
+% ==================== SETTIMANE [9, 12] ====================
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{0.52\textwidth}
+        \centering
+        \tabellamp{Preventivo iniziale -- settimane [9, 12]}{tab:mp3}{
+            \rigamp{Responsabile}{16}{480,00 \texteuro}
+            \rigamp{Amministratore}{12}{240,00 \texteuro}
+            \rigamp{Analista}{16}{400,00 \texteuro}
+            \rigamp{Progettista}{28}{700,00 \texteuro}
+            \rigamp{Programmatore}{32}{480,00 \texteuro}
+            \rigamp{Verificatore}{28}{420,00 \texteuro}
+            \rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{132}}{\textbf{2.720,00 \texteuro}}
+        }
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.42\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9, transform shape]
+            \pie[
+                sum=132,
+                radius=2.1,
+                color={blue!60, teal!60, orange!70, purple!60, red!60, yellow!70}
+            ]{
+                16/, 12/, 16/, 28/, 32/, 28/
+            }
+        \end{tikzpicture}\\[0.5em]
+        {\small Ripartizione \textbf{Ore} (tot. 132 h)}
+    \end{minipage}
 
-	Tabella con le ore previste per ogni componente e ruolo, e relativo grafico a torta. \ds
+    \vspace{1em}
+    \noindent\resizebox{\textwidth}{!}{%
+    \small
+    \textcolor{blue!60}{\rule{0.8em}{0.8em}} Responsabile \hspace{1em}
+    \textcolor{teal!60}{\rule{0.8em}{0.8em}} Amministratore \hspace{1em}
+    \textcolor{orange!70}{\rule{0.8em}{0.8em}} Analista \hspace{1em}
+    \textcolor{purple!60}{\rule{0.8em}{0.8em}} Progettista \hspace{1em}
+    \textcolor{red!60}{\rule{0.8em}{0.8em}} Programmatore \hspace{1em}
+    \textcolor{yellow!70}{\rule{0.8em}{0.8em}} Verificatore
+    }
+
+    \caption{Ripartizione delle ore del preventivo iniziale -- settimane [9, 12].}
+    \label{fig:mp3_ore}
+\end{figure}
+
+% ==================== SETTIMANE [13, 16] ====================
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{0.52\textwidth}
+        \centering
+        \tabellamp{Preventivo iniziale -- settimane [13, 16]}{tab:mp4}{
+            \rigamp{Responsabile}{12}{360,00 \texteuro}
+            \rigamp{Amministratore}{8}{160,00 \texteuro}
+            \rigamp{Analista}{8}{200,00 \texteuro}
+            \rigamp{Progettista}{28}{700,00 \texteuro}
+            \rigamp{Programmatore}{36}{540,00 \texteuro}
+            \rigamp{Verificatore}{36}{540,00 \texteuro}
+            \rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{128}}{\textbf{2.500,00 \texteuro}}
+        }
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.42\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9, transform shape]
+            \pie[
+                sum=128,
+                radius=2.1,
+                color={blue!60, teal!60, orange!70, purple!60, red!60, yellow!70}
+            ]{
+                12/, 8/, 8/, 28/, 36/, 36/
+            }
+        \end{tikzpicture}\\[0.5em]
+        {\small Ripartizione \textbf{Ore} (tot. 128 h)}
+    \end{minipage}
+
+    \vspace{1em}
+    \noindent\resizebox{\textwidth}{!}{%
+    \small
+    \textcolor{blue!60}{\rule{0.8em}{0.8em}} Responsabile \hspace{1em}
+    \textcolor{teal!60}{\rule{0.8em}{0.8em}} Amministratore \hspace{1em}
+    \textcolor{orange!70}{\rule{0.8em}{0.8em}} Analista \hspace{1em}
+    \textcolor{purple!60}{\rule{0.8em}{0.8em}} Progettista \hspace{1em}
+    \textcolor{red!60}{\rule{0.8em}{0.8em}} Programmatore \hspace{1em}
+    \textcolor{yellow!70}{\rule{0.8em}{0.8em}} Verificatore
+    }
+
+    \caption{Ripartizione delle ore del preventivo iniziale -- settimane [13, 16].}
+    \label{fig:mp4_ore}
+\end{figure}
+
+% ==================== SETTIMANE [17, 20] ====================
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{0.52\textwidth}
+        \centering
+        \tabellamp{Preventivo iniziale -- settimane [17, 20]}{tab:mp5}{
+            \rigamp{Responsabile}{16}{480,00 \texteuro}
+            \rigamp{Amministratore}{8}{160,00 \texteuro}
+            \rigamp{Analista}{4}{100,00 \texteuro}
+            \rigamp{Progettista}{16}{400,00 \texteuro}
+            \rigamp{Programmatore}{32}{480,00 \texteuro}
+            \rigamp{Verificatore}{40}{600,00 \texteuro}
+            \rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{116}}{\textbf{2.220,00 \texteuro}}
+        }
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.42\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9, transform shape]
+            \pie[
+                sum=116,
+                radius=2.1,
+                color={blue!60, teal!60, orange!70, purple!60, red!60, yellow!70}
+            ]{
+                16/, 8/, 4/, 16/, 32/, 40/
+            }
+        \end{tikzpicture}\\[0.5em]
+        {\small Ripartizione \textbf{Ore} (tot. 116 h)}
+    \end{minipage}
+
+    \vspace{1em}
+    \noindent\resizebox{\textwidth}{!}{%
+    \small
+    \textcolor{blue!60}{\rule{0.8em}{0.8em}} Responsabile \hspace{1em}
+    \textcolor{teal!60}{\rule{0.8em}{0.8em}} Amministratore \hspace{1em}
+    \textcolor{orange!70}{\rule{0.8em}{0.8em}} Analista \hspace{1em}
+    \textcolor{purple!60}{\rule{0.8em}{0.8em}} Progettista \hspace{1em}
+    \textcolor{red!60}{\rule{0.8em}{0.8em}} Programmatore \hspace{1em}
+    \textcolor{yellow!70}{\rule{0.8em}{0.8em}} Verificatore
+    }
+
+    \caption{Ripartizione delle ore del preventivo iniziale -- settimane [17, 20].}
+    \label{fig:mp5_ore}
+\end{figure}
+
+
+
+	Tabella con le ore previste per ogni componente e ruolo, e relativo grafico a torta.
 
 	\subsection{Gestione e rotazione dei ruoli}
 	Il regolamento del progetto didattico prevede sei ruoli: responsabile, amministratore, analista, progettista, programmatore e verificatore. Ciascuno ha un costo orario fissato:
@@ -789,6 +1001,13 @@
 	}
 	Le ore degli analisti sono quelle rendicontate a fine \textit{sprint}, precedenti alla rettifica descritta nella retrospettiva dello \textit{sprint} 2.
 
+    \subsubsection{Cruscotto dello sprint:}
+    \begin{figure}[H]
+	\centering
+    \includegraphics[width=1\textwidth]{assets/piano-di-progetto/cruscotto-sprint-1.png}
+	\label{fig:cruscotto-sprint-1}
+    \caption{Cruscotto sprint 1}
+    \end{figure}
 	\subsubsection{Preventivo a finire}
 	\paragraph{Aggiornamento ore rimanenti e costi}
 	\tabellapaf{\textit{Sprint} 1 -- preventivo a finire per ruolo}{tab:s1-paf}{
@@ -895,28 +1114,135 @@
 	\paragraph{Risorse utilizzate}
 	\tabellaore{\textit{Sprint} 2 -- risorse utilizzate}{tab:s2-eff}{
 		\rigaore{Sara Ballardin}{-}{-}{-}{-}{-}{16}{16}
-		\rigaore{Shuhui Chen}{\ds}{-}{-}{-}{-}{-}{\ds}
+		\rigaore{Shuhui Chen}{5}{-}{-}{-}{-}{-}{5}
 		\rigaore{Simone Giuliano}{-}{6,75}{-}{-}{-}{-}{6,75}
 		\rigaore{Alvise Greggio}{-}{-}{2}{-}{-}{-}{2}
 		\rigaore{Daniele Nuzzaci}{-}{11}{-}{-}{-}{-}{11}
 		\rigaore{Federico Temporin}{-}{-}{2}{-}{-}{-}{2}
 		\rigaore{Tommaso Zorzetto}{-}{-}{2}{-}{-}{-}{2}
-		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{\ds}{17,75}{6}{-}{-}{16}{\ds}
+		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{5}{17,75}{6}{-}{-}{16}{44,75}
 	}
 	Le ore del responsabile (Shuhui Chen) saranno inserite dopo la risposta del Prof. Vardanega sui criteri di rendicontazione. Le ore di progettista e programmatore sono nulle perché, come nello \textit{sprint} 1, le attività di progettazione e sviluppo non erano ancora necessarie; le ore preventivate restano nel preventivo a finire.
+
+    \subsubsection{Cruscotto dello sprint:}
+    \begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{assets/piano-di-progetto/cruscotto-sprint-2.png}
+	\label{fig:cruscotto-sprint-2}
+    \caption{Cruscotto sprint 2}
+    \end{figure}
 
 	\subsubsection{Preventivo a finire}
 	\paragraph{Aggiornamento ore rimanenti e costi}
 	\tabellapaf{\textit{Sprint} 2 -- preventivo a finire per ruolo}{tab:s2-paf}{
-		\rigapaf{Responsabile}{75}{\ds}{\ds}{2.250,00 \texteuro}{\ds}{\ds}
+		\rigapaf{Responsabile}{75}{5}{70}{2.250,00 \texteuro}{150,00 \texteuro}{2100,00 \texteuro}
 		\rigapaf{Amministratore}{54}{17,75}{36,25}{1.080,00 \texteuro}{355,00 \texteuro}{725,00 \texteuro}
 		\rigapaf{Analista}{90,5}{6}{84,5}{2.262,50 \texteuro}{150,00 \texteuro}{2.112,50 \texteuro}
 		\rigapaf{Progettista}{100}{0}{100}{2.500,00 \texteuro}{0,00 \texteuro}{2.500,00 \texteuro}
 		\rigapaf{Programmatore}{128}{0}{128}{1.920,00 \texteuro}{0,00 \texteuro}{1.920,00 \texteuro}
 		\rigapaf{Verificatore}{139}{16}{123}{2.085,00 \texteuro}{240,00 \texteuro}{1.845,00 \texteuro}
 		\rowcolor{gray!10}
-		\rigapaf{\textbf{Totale}}{\textbf{586,5}}{\ds}{\ds}{\textbf{12.097,50 \texteuro}}{\ds}{\ds}
+		\rigapaf{\textbf{Totale}}{\textbf{586,5}}{\textbf{44,75}}{\textbf{541,75}}{\textbf{12.097,50 \texteuro}}{\textbf{895,00 \texteuro}}{\textbf{11.202,50\texteuro}}
 	}
 	Ore preventivate e \textit{budget} iniziale sono quelli residui a inizio \textit{sprint} 2, già corretti con la rettifica delle ore degli analisti dello \textit{sprint} 1. I valori mancanti si completano appena sono note le ore del responsabile, verificando che il totale resti entro 620 ore e 12.840 \texteuro.
+	%------------------------------------------------------------------------------
+\subsection{Sprint 3}
+\textbf{Inizio:} 2026-12-14 \\
+\textbf{Fine:} 2026-12-20
 
+Lo \textit{sprint} 3 è il primo con cadenza settimanale.
+
+\textbf{Obiettivo:} riprendere da zero la stesura dei casi d'uso nell'Analisi dei Requisiti, predisporre il \textit{repository} dedicato al \textit{Proof of Concept} (PoC) e avviare lo sviluppo del codice. 
+	
+	\subsubsection{Compiti da svolgere}
+Il gruppo ha individuato i seguenti compiti da svolgere:
+\begin{itemize}
+	\item ripresa da zero della stesura dei casi d'uso nell'Analisi dei Requisiti (analisti);
+	\item avvio dello sviluppo del \textit{Proof of Concept} (programmatore);
+	\item aggiornamento del Piano di Progetto (rappresentante);
+	\item creazione del \textit{repository} dedicato al PoC, predisposizione dei file di base e definizione della strategia di \textit{branching} (amministratori);
+	\item attività di verifica (verificatore).
+	\item pianificazione delle disponibilità per le vacanze di Natale e la sessione invernale, con definizione delle relative \textit{milestone} (tutti).
+\end{itemize}
+
+\subsubsection{Rischi attesi}
+Per questo \textit{sprint} il gruppo prevede il rischio di non riuscire a rispettare le scadenze per la rendicontazione delle ore \riskref{RO-3}, trattandosi del primo \textit{sprint} settimanale, oltre a possibili difficoltà tecniche nell'adozione delle nuove tecnologie per il PoC (\riskref{RT-1}), in particolare per l'autenticazione (\riskref{RT-6})
+che rappresenta un requisito necessario e una delle prime funzionalità da implementare.
+
+Per quanto riguarda invece il rischio legato al calo di produttività durante le festività natalizie (\riskref{RP-1}) e la sessione invernale di esami, la riunione di pianificazione svolta dal gruppo ha rappresentato una misura di mitigazione mirata, permettendo di mappare preventivamente le disponibilità e ridefinire le scadenze.
+
+	\subsubsection{Preventivo}
+	\paragraph{Preventivo risorse da utilizzare}
+	Lo \textit{sprint} 3 corrisponde alla sesta settimana di progetto (dal 2026-12-14 al 2026-12-20). Le ore preventivate corrispondono ad un quarto di quelle segnate nella  tabella della sezione~\ref{sec:suddivisione}: durante il macro-periodo [5, 8].
+
+	\tabellaore{\textit{Sprint} 3 -- preventivo risorse da utilizzare}{tab:s2-prev}{
+		\rigaore{Sara Ballardin}{-}{2}{-}{-}{-}{-}{2}
+		\rigaore{Shuhui Chen}{-}{-}{-}{-}{-}{6}{6}
+		\rigaore{Simone Giuliano}{4}{-}{-}{-}{-}{-}{4}
+		\rigaore{Alvise Greggio}{-}{-}{-}{-}{5}{-}{5}
+		\rigaore{Daniele Nuzzaci}{-}{-}{3,5}{-}{-}{-}{3,5}
+		\rigaore{Federico Temporin}{-}{-}{3,5}{-}{-}{-}{3,5}
+		\rigaore{Tommaso Zorzetto}{-}{2}{-}{-}{-}{-}{2}
+		\rigaore{Non assegnati}{-}{-}{-}{4}{-}{-}{4}
+		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{4}{4}{7}{4}{5}{6}{30}	}
+
+	\tabellamp{\textit{Sprint} 3 -- costo del preventivo per ruolo}{tab:s2-prev-costi}{
+		\rigamp{Responsabile}{4}{120,00 \texteuro}
+		\rigamp{Amministratore}{4}{80,00 \texteuro}
+		\rigamp{Analista}{7}{175,00 \texteuro}
+		\rigamp{Progettista}{4}{100,00 \texteuro}
+		\rigamp{Programmatore}{5}{75,00 \texteuro}
+		\rigamp{Verificatore}{6}{90,00 \texteuro}
+		\rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{30}}{\textbf{640,00 \texteuro}}
+	}
+
+	\subsubsection{Compiti svolti}
+	Il gruppo ha svolto i seguenti compiti:
+	\begin{itemize}
+		\item ripresa da zero della stesura dell'Analisi dei Requisiti a seguito del ricevimento con il Prof. Cardin, ristrutturando il documento secondo le indicazioni ricevute;
+		\item avvio dello sviluppo del \textit{Proof of Concept} (PoC), con esplorazione e test iniziali delle tecnologie previste;
+		\item aggiornamento del Piano di Progetto per mantenerlo allineato allo stato di avanzamento dei lavori;
+		\item creazione del \textit{repository} dedicato al PoC, predisposizione dei file di base (tra cui \texttt{config.env.example}, \texttt{.gitignore} e \texttt{AGENT.md}) e definizione della strategia di \textit{branching} insieme alle relative regole di protezione;
+		\item attività di verifica sui documenti prodotti e sulle \textit{Pull Request} aperte (verificatore);
+		\item partecipazione alla riunione del 2026-12-18 per la pianificazione delle disponibilità individuali in vista delle vacanze di Natale e della sessione invernale, con definizione delle relative \textit{milestone}. Le decisioni prese durante la riunione son descritte nella sezione \ref{sec:vacanze_natale}
+	\end{itemize}
+
+\subsubsection{Retrospettiva}
+La retrospettiva di questo \textit{sprint} si è focalizzata principalmente sulla valutazione della nuova cadenza settimanale, dedicando un tempo più contenuto al confronto operativo tra i ruoli, in quanto i componenti manterranno le attuali assegnazioni anche per la settimana successiva.
+
+
+Sebbene resti confermata la rotazione bisettimanale dei ruoli (pari a due \textit{sprint}) per evitare continui passaggi di consegne che potrebbero rallentare la produttività, il gruppo ha deciso di introdurre la possibilità di effettuare spostamenti mirati in base alle necessità. Nello specifico, data l'elevata mole di attività amministrative appena conclusa e il previsto aumento dei compiti di verifica per il prossimo \textit{sprint}, un componente è stato spostato dal ruolo di amministratore a quello di verificatore. Questa scelta permette di garantire \textit{sprint} con carichi di lavoro bilanciati senza dover ricorrere a un ricambio settimanale completo di tutti i membri.
+
+
+Sul piano dell'avanzamento, trattandosi dello \textit{sprint} di avvio per attività complesse come il \textit{Proof of Concept} (PoC), alcuni ruoli hanno impiegato la maggior parte del tempo in attività di studio e formazione tecnica, riducendo la quota di ore effettivamente rendicontate. Sotto questo aspetto, la durata settimanale non ha favorito il raggiungimento di un rilascio intermedio; tuttavia, la conferma degli stessi ruoli per due \textit{sprint} consecutivi garantisce continuità operativa e permette di completare il lavoro avviato senza trasferire attività parziali ad altri membri. Resta comunque prioritario l'obiettivo di produrre un avanzamento verificabile al termine di ciascuno \textit{sprint}.
+	\subsubsection{Rischi occorsi}
+	Durante lo \textit{sprint} 3 sono occorsi i rischi:
+	\begin{itemize}
+		\item \riskref{RT-6}: sono emersi dubbi e incertezze nell'integrazione dell'autenticazione all'interno del PoC. Mitigazione applicata: analisi preliminare della soluzione e preparazione di quesiti specifici da discutere al prossimo SAL;
+		\item \riskref{RO-3}: l'avanzamento concreto sul \textit{repository} è risultato molto limitato a causa dell'elevata quota di ore dedicate alla formazione, pur trattandosi di un aspetto meno critico in questa settimana grazie all'assenza del cambio ruoli (ma destinato a pesare maggiormente negli \textit{sprint} di rotazione). Mitigazione applicata: revisione della pianificazione delle \textit{issue} a inizio \textit{sprint}, calibrandone dimensione e granularità per garantire un rilascio concreto ogni settimana anche con la cadenza settimanale;
+	\end{itemize}
+
+	\subsubsection{Consuntivo di periodo}
+	\tabellaore{\textit{Sprint} 3 -- risorse utilizzate}{tab:s2-eff}{
+		\rigaore{Sara Ballardin}{-}{1}{-}{-}{-}{-}{1}
+		\rigaore{Shuhui Chen}{-}{-}{-}{-}{-}{3}{3}
+		\rigaore{Simone Giuliano}{3}{-}{-}{-}{-}{-}{3}
+		\rigaore{Alvise Greggio}{-}{-}{-}{-}{4}{-}{4}
+		\rigaore{Daniele Nuzzaci}{-}{-}{4}{-}{-}{-}{4}
+		\rigaore{Federico Temporin}{-}{-}{4}{-}{-}{-}{4}
+		\rigaore{Tommaso Zorzetto}{-}{0,5}{-}{-}{-}{-}{0,5}
+		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{3}{1,5}{8}{-}{4}{3}{19,5}
+	}
+
+	\subsubsection{Preventivo a finire}
+	\tabellapaf{\textit{Sprint} 3 -- preventivo a finire per ruolo}{tab:s2-paf}{
+		\rigapaf{Responsabile}{70}{3}{67}{2.100,00 \texteuro}{90,00\texteuro}{2.010,00\texteuro}
+		\rigapaf{Amministratore}{36,25}{1,5}{34,75}{725,00 \texteuro}{22,50 \texteuro}{702,50 \texteuro}
+		\rigapaf{Analista}{84,5}{8}{76,5}{2.112,50 \texteuro}{200,00 \texteuro}{1.912,50 \texteuro}
+		\rigapaf{Progettista}{100}{0}{100}{2.500,00 \texteuro}{0,00 \texteuro}{2.500,00 \texteuro}
+		\rigapaf{Programmatore}{128}{4}{124}{1.920,00 \texteuro}{60,00 \texteuro}{1.860,00 \texteuro}
+		\rigapaf{Verificatore}{123}{3}{120}{1.845,00  \texteuro}{45,00 \texteuro}{1.800,00 \texteuro}
+		\rowcolor{gray!10}
+		\rigapaf{\textbf{Totale}}{\textbf{541,75}}{\textbf{19,5}}{\textbf{522,5}}{\textbf{10.785,00 \texteuro}}{\textbf{417,50\texteuro}}{\textbf{11.418\texteuro}}
+	}
 \end{document}
