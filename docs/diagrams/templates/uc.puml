@@ -79,17 +79,17 @@ rectangle "Nome Sistema" {
     UC_Main -- AttoreDX
 
     ' Verso e direzione (usa .up., .down., .left., .right. in base allo spazio libero):
-    ' - <<include>>: parte sempre da UC_Main verso il caso incluso (orizzontale a destra come nelle slide di riferimento)
+    ' - <<include>>: parte sempre da UC_Main verso il caso incluso (usare ..> in left to right direction, non .right.>)
     ' - <<extend>> senza condizione: freccia diretta dall'estensione a UC_Main
     ' - <<extend>> con condizione: passa per J1 e aggancia NotaCond dal lato libero
     UC_Ext .down. J1
     J1 .down.> UC_Main
     NotaCond1 .right. J1
 
-    UC_Main .right.> UC_Inc1 : <<include>>
-    UC_Main .right.> UC_Inc2 : <<include>>
+    UC_Main ..> UC_Inc1 : <<include>>
+    UC_Main ..> UC_Inc2 : <<include>>
 
     ' Mantiene l'attore secondario a destra del confine di sistema anche con <<include>> orizzontali
-    UC_Inc1 -[hidden]right- AttoreDX
+    UC_Inc1 -[hidden]-> AttoreDX
 }
 @enduml
