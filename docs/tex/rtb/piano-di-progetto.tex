@@ -222,11 +222,11 @@
 			\multicolumn{1}{c|}{\textbf{Descrizione}} &
 			\multicolumn{1}{c|}{\textbf{Verificatore}} \\
 			\hline
-			- & - & - & Descrizione mancante & - \\
+			- & - & - & Aggiunta sezione sprint 4  & - \\
 			\hline
 			- & 2026-12-27 & Simone Giuliano & Aggiunta sezione sprint 3 & - \\ % change-log-pr: 207
 			\hline
-			2.0.0 & 2026-12-23 & Shuhui Chen & Aggiunta sezione retrospettiva sprint 3 & Simone Giuliano \\ % change-log-pr: 179
+			2.0.0 & 2026-12-23 & Shuhui Chen & Aggiunta sezione retrospettiva sprint 2 & Simone Giuliano \\ % change-log-pr: 179
 			\hline
 			1.0.0 & 2026-11-23 & Alvise Greggio & Compilate sezioni su rischi e pianificazione, aggiunto attività sprint 1 & Sara Ballardin \\
 			\hline
@@ -397,6 +397,12 @@
 	{Registrazioni tardive o mancanti falserebbero il consuntivo di periodo.}
 	{Le ore si registrano entro il giorno dell'incontro fisso (il lunedì); il responsabile verifica ogni settimana che tutti abbiano rendicontato correttamente le proprie ore.}
 	{Media}{Medio}
+
+    \rischio{O}{Consegne e PR tardive}
+	{Il lavoro può essere caricato sul \textit{repository} solo negli ultimi giorni dello \textit{sprint}, impedendo al verificatore di controllare tutto in tempo. È già emersa la necessità di evitare accumuli dell'ultimo minuto per garantire una verifica efficace entro la chiusura dello \textit{sprint}.}
+	{Appena una parte è definitiva si esegue il \textit{push} e si apre la PR. Altrimenti si inserisce nella PR tutto ciò che è pronto almeno due giorni prima della scadenza; il resto può essere caricato negli ultimi giorni ma verrà verificato nello \textit{sprint} successivo.}
+	{Alta}{Medio}
+
 
 	\subsection{Rischi legati a requisiti e comunicazione}
 	\rischio{C}{Malcomprensione dei requisiti}
@@ -783,22 +789,73 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 
 	\paragraph*{Rotazione dei ruoli.} Secondo la Dichiarazione degli impegni, nelle fasi iniziali, per compensare la generale inesperienza e consentire a ciascuno di assimilare le responsabilità del proprio ruolo, la rotazione avviene con cadenza bisettimanale. Dalla terza o quarta settimana si prevede di passare a un'alternanza più frequente, in corrispondenza degli \textit{sprint} settimanali (sezione~\ref{sec:suddivisione}), nei quali la rotazione non è obbligatoria ma viene applicata ove serve, così che ognuno possa svolgere ogni ruolo più volte. Lo scopo è anche ripartire equamente il carico di lavoro, evitando che le mansioni più onerose ricadano sempre sugli stessi componenti.
 
-	\paragraph*{Organigramma.} I ruoli ricoperti in ogni \textit{sprint} sono riportati nella tabella seguente.
-	\begin{table}[H]
-		\centering
-		\arrayrulecolor{gray!50}\renewcommand{\arraystretch}{1.3}
-		\begin{tabularx}{\textwidth}{|l|X|X|}
-			\hline
-			\rowcolor{gray!10} \textbf{Ruolo} & \textbf{\textit{Sprint} 1} & \textbf{\textit{Sprint} 2} \\ \hline
-			Responsabile   & Alvise Greggio & Shuhui Chen \\ \hline
-			Amministratore & Federico Temporin & Simone Giuliano, Daniele Nuzzaci \\ \hline
-			Analista       & Sara Ballardin, Shuhui Chen, Simone Giuliano & Alvise Greggio, Federico Temporin, Tommaso Zorzetto \\ \hline
-			Verificatore   & Daniele Nuzzaci, Tommaso Zorzetto & Sara Ballardin \\ \hline
-		\end{tabularx}
-		\arrayrulecolor{black}
-		\caption{Organigramma degli \textit{sprint} 1 e 2}\label{tab:organigramma}
-	\end{table}
-	Nei primi due \textit{sprint} i ruoli di progettista e programmatore non sono stati assegnati.
+	\paragraph*{Organigramma.} I ruoli ricoperti in ogni \textit{sprint} sono riportati nelle tabelle seguenti.
+	% ==================== SPRINT 1 ====================
+\begin{table}[H]
+	\centering
+	\arrayrulecolor{gray!50}\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|l|X|}
+		\hline
+		\rowcolor{gray!10} \textbf{Ruolo} & \textbf{\textit{Sprint} 1} \\ \hline
+		Responsabile   & Alvise Greggio \\ \hline
+		Amministratore & Federico Temporin \\ \hline
+		Analista       & Sara Ballardin, Shuhui Chen, Simone Giuliano \\ \hline
+		Verificatore   & Daniele Nuzzaci, Tommaso Zorzetto \\ \hline
+	\end{tabularx}
+	\arrayrulecolor{black}
+	\caption{Organigramma dello \textit{sprint} 1}\label{tab:organigramma_s1}
+\end{table}
+
+% ==================== SPRINT 2 ====================
+\begin{table}[H]
+	\centering
+	\arrayrulecolor{gray!50}\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|l|X|}
+		\hline
+		\rowcolor{gray!10} \textbf{Ruolo} & \textbf{\textit{Sprint} 2} \\ \hline
+		Responsabile   & Shuhui Chen \\ \hline
+		Amministratore & Simone Giuliano, Daniele Nuzzaci \\ \hline
+		Analista       & Alvise Greggio, Federico Temporin, Tommaso Zorzetto \\ \hline
+		Verificatore   & Sara Ballardin \\ \hline
+	\end{tabularx}
+	\arrayrulecolor{black}
+	\caption{Organigramma dello \textit{sprint} 2}\label{tab:organigramma_s2}
+\end{table}
+
+% ==================== SPRINT 3 ====================
+\begin{table}[H]
+	\centering
+	\arrayrulecolor{gray!50}\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|l|X|}
+		\hline
+		\rowcolor{gray!10} \textbf{Ruolo} & \textbf{\textit{Sprint} 3} \\ \hline
+		Responsabile   & Simone Giuliano \\ \hline
+		Amministratore & Sara Ballardin, Tommaso Zorzetto \\ \hline
+		Analista       & Daniele Nuzzaci, Federico Temporin \\ \hline
+		Programmatore  & Alvise Greggio \\ \hline
+		Verificatore   & Shuhui Chen \\ \hline
+	\end{tabularx}
+	\arrayrulecolor{black}
+	\caption{Organigramma dello \textit{sprint} 3}\label{tab:organigramma_s3}
+\end{table}
+
+% ==================== SPRINT 4 ====================
+\begin{table}[H]
+	\centering
+	\arrayrulecolor{gray!50}\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{|l|X|}
+		\hline
+		\rowcolor{gray!10} \textbf{Ruolo} & \textbf{\textit{Sprint} 4} \\ \hline
+		Responsabile   & Simone Giuliano \\ \hline
+		Amministratore & Sara Ballardin \\ \hline
+		Analista       & Daniele Nuzzaci, Federico Temporin \\ \hline
+		Programmatore  & Alvise Greggio \\ \hline
+		Verificatore   & Shuhui Chen, Tommaso Zorzetto \\ \hline
+	\end{tabularx}
+	\arrayrulecolor{black}
+	\caption{Organigramma dello \textit{sprint} 4}\label{tab:organigramma_s4}
+\end{table}
+	Nei primi due \textit{sprint} il ruolo di programmatore non è stato assegnato, mentre quello di progettista non è stato assegnato nei primi quattro \textit{sprint}.
 
 	\paragraph*{Rapporto analista--verificatore.} Il 2026-11-10 il gruppo ha stabilito che il verificatore non ripete l'indagine dell'analista: accerta la fondatezza logica e metodologica delle sue motivazioni, la coerenza formale del documento e l'assenza di contraddizioni.
 
@@ -1116,13 +1173,13 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 	\paragraph{Risorse utilizzate}
 	\tabellaore{\textit{Sprint} 2 -- risorse utilizzate}{tab:s2-eff}{
 		\rigaore{Sara Ballardin}{-}{-}{-}{-}{-}{16}{16}
-		\rigaore{Shuhui Chen}{5}{-}{-}{-}{-}{-}{5}
+		\rigaore{Shuhui Chen}{6}{-}{-}{-}{-}{-}{6}
 		\rigaore{Simone Giuliano}{-}{6,75}{-}{-}{-}{-}{6,75}
 		\rigaore{Alvise Greggio}{-}{-}{2}{-}{-}{-}{2}
 		\rigaore{Daniele Nuzzaci}{-}{11}{-}{-}{-}{-}{11}
 		\rigaore{Federico Temporin}{-}{-}{2}{-}{-}{-}{2}
 		\rigaore{Tommaso Zorzetto}{-}{-}{2}{-}{-}{-}{2}
-		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{5}{17,75}{6}{-}{-}{16}{44,75}
+		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{6}{17,75}{6}{-}{-}{16}{45,75}
 	}
 	Le ore del responsabile (Shuhui Chen) saranno inserite dopo la risposta del Prof. Vardanega sui criteri di rendicontazione. Le ore di progettista e programmatore sono nulle perché, come nello \textit{sprint} 1, le attività di progettazione e sviluppo non erano ancora necessarie; le ore preventivate restano nel preventivo a finire.
 
@@ -1137,14 +1194,14 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 	\subsubsection{Preventivo a finire}
 	\paragraph{Aggiornamento ore rimanenti e costi}
 	\tabellapaf{\textit{Sprint} 2 -- preventivo a finire per ruolo}{tab:s2-paf}{
-		\rigapaf{Responsabile}{75}{5}{70}{2.250,00 \texteuro}{150,00 \texteuro}{2100,00 \texteuro}
+		\rigapaf{Responsabile}{75}{6}{69}{2.250,00 \texteuro}{180,00 \texteuro}{2070,00 \texteuro}
 		\rigapaf{Amministratore}{54}{17,75}{36,25}{1.080,00 \texteuro}{355,00 \texteuro}{725,00 \texteuro}
 		\rigapaf{Analista}{90,5}{6}{84,5}{2.262,50 \texteuro}{150,00 \texteuro}{2.112,50 \texteuro}
 		\rigapaf{Progettista}{100}{0}{100}{2.500,00 \texteuro}{0,00 \texteuro}{2.500,00 \texteuro}
 		\rigapaf{Programmatore}{128}{0}{128}{1.920,00 \texteuro}{0,00 \texteuro}{1.920,00 \texteuro}
 		\rigapaf{Verificatore}{139}{16}{123}{2.085,00 \texteuro}{240,00 \texteuro}{1.845,00 \texteuro}
 		\rowcolor{gray!10}
-		\rigapaf{\textbf{Totale}}{\textbf{586,5}}{\textbf{44,75}}{\textbf{541,75}}{\textbf{12.097,50 \texteuro}}{\textbf{895,00 \texteuro}}{\textbf{11.202,50\texteuro}}
+		\rigapaf{\textbf{Totale}}{\textbf{586,5}}{\textbf{45,75}}{\textbf{540,75}}{\textbf{12.097,50 \texteuro}}{\textbf{925,00 \texteuro}}{\textbf{11.172,50\texteuro}}
 	}
 	Ore preventivate e \textit{budget} iniziale sono quelli residui a inizio \textit{sprint} 2, già corretti con la rettifica delle ore degli analisti dello \textit{sprint} 1. I valori mancanti si completano appena sono note le ore del responsabile, verificando che il totale resti entro 620 ore e 12.840 \texteuro.
 	%------------------------------------------------------------------------------
@@ -1177,7 +1234,7 @@ Per quanto riguarda invece il rischio legato al calo di produttività durante le
 	\paragraph{Preventivo risorse da utilizzare}
 	Lo \textit{sprint} 3 corrisponde alla sesta settimana di progetto (dal 2026-12-14 al 2026-12-20). Le ore preventivate corrispondono ad un quarto di quelle segnate nella  tabella della sezione~\ref{sec:suddivisione}: durante il macro-periodo [5, 8].
 
-	\tabellaore{\textit{Sprint} 3 -- preventivo risorse da utilizzare}{tab:s2-prev}{
+	\tabellaore{\textit{Sprint} 3 -- preventivo risorse da utilizzare}{tab:s3-prev}{
 		\rigaore{Sara Ballardin}{-}{2}{-}{-}{-}{-}{2}
 		\rigaore{Shuhui Chen}{-}{-}{-}{-}{-}{6}{6}
 		\rigaore{Simone Giuliano}{4}{-}{-}{-}{-}{-}{4}
@@ -1188,7 +1245,7 @@ Per quanto riguarda invece il rischio legato al calo di produttività durante le
 		\rigaore{Non assegnati}{-}{-}{-}{4}{-}{-}{4}
 		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{4}{4}{7}{4}{5}{6}{30}	}
 
-	\tabellamp{\textit{Sprint} 3 -- costo del preventivo per ruolo}{tab:s2-prev-costi}{
+	\tabellamp{\textit{Sprint} 3 -- costo del preventivo per ruolo}{tab:s3-prev-costi}{
 		\rigamp{Responsabile}{4}{120,00 \texteuro}
 		\rigamp{Amministratore}{4}{80,00 \texteuro}
 		\rigamp{Analista}{7}{175,00 \texteuro}
@@ -1238,13 +1295,114 @@ Sul piano dell'avanzamento, trattandosi dello \textit{sprint} di avvio per attiv
 
 	\subsubsection{Preventivo a finire}
 	\tabellapaf{\textit{Sprint} 3 -- preventivo a finire per ruolo}{tab:s2-paf}{
-		\rigapaf{Responsabile}{70}{3}{67}{2.100,00 \texteuro}{90,00\texteuro}{2.010,00\texteuro}
-		\rigapaf{Amministratore}{36,25}{1,5}{34,75}{725,00 \texteuro}{22,50 \texteuro}{702,50 \texteuro}
+		\rigapaf{Responsabile}{69}{3}{66}{2.070,00 \texteuro}{90,00\texteuro}{1980,00\texteuro}
+		\rigapaf{Amministratore}{36,25}{1,5}{34,75}{725,00 \texteuro}{30,00 \texteuro}{695,00 \texteuro}
 		\rigapaf{Analista}{84,5}{8}{76,5}{2.112,50 \texteuro}{200,00 \texteuro}{1.912,50 \texteuro}
 		\rigapaf{Progettista}{100}{0}{100}{2.500,00 \texteuro}{0,00 \texteuro}{2.500,00 \texteuro}
 		\rigapaf{Programmatore}{128}{4}{124}{1.920,00 \texteuro}{60,00 \texteuro}{1.860,00 \texteuro}
 		\rigapaf{Verificatore}{123}{3}{120}{1.845,00  \texteuro}{45,00 \texteuro}{1.800,00 \texteuro}
 		\rowcolor{gray!10}
-		\rigapaf{\textbf{Totale}}{\textbf{541,75}}{\textbf{19,5}}{\textbf{522,5}}{\textbf{10.785,00 \texteuro}}{\textbf{417,50\texteuro}}{\textbf{11.418\texteuro}}
+		\rigapaf{\textbf{Totale}}{\textbf{540,75}}{\textbf{19,5}}{\textbf{521,25}}{\textbf{11.172,50 \texteuro}}{\textbf{425,00\texteuro}}{\textbf{10.747,50\texteuro}}
+	}
+
+
+	%------------------------------------------------------------------------------
+\subsection{Sprint 4}
+\textbf{Inizio:} 2026-12-21 \\
+\textbf{Fine:} 2026-12-27
+
+Lo \textit{sprint} 4 comprende le festività natalizie, con una conseguente riduzione della disponibilità oraria del gruppo.
+
+\textbf{Obiettivo:}concludere la stesura dei casi d'uso nell'Analisi dei Requisiti, proseguire con lo sviluppo del PoC e completare la configurazione del \textit{repository} con tutti i \textit{workflow}.
+	
+	\subsubsection{Compiti da svolgere}
+Il gruppo ha individuato i seguenti compiti da svolgere:
+\begin{itemize}
+	\item conclusione della stesura dei casi d'uso nell'Analisi dei Requisiti (analisti);
+	\item proseguimento dello sviluppo del \textit{Proof of Concept}, con l'obiettivo di completare l'autenticazione (programmatore);
+	\item aggiornamento del Piano di Progetto (responsabile);
+	\item completamento della configurazione del \textit{repository} dedicato al PoC con tutti i \textit{workflow} e aggiornamento delle Norme di Progetto relative (amministratore);
+    \item attività di verifica (verificatori).
+\end{itemize}
+
+\subsubsection{Rischi attesi}
+Per questo \textit{sprint} si prevede il rischio legato al calo di produttività durante le festività natalizie (\riskref{RP-1}),per via delle vacanze. Per cercare di sopperire alla ridotta disponibilità di tempo, il gruppo ha deciso di assegnare compiti più contenuti e ragionevolmente completabili in breve tempo, affiancandoli alla mappatura preventiva delle disponibilità e alla ridefinizione delle scadenze già avviate nella riunione di pianificazione.
+
+	\subsubsection{Preventivo}
+	\paragraph{Preventivo risorse da utilizzare}
+	Lo \textit{sprint} 4 corrisponde alla sesta settimana di progetto (dal 2026-12-21 al 2026-12-27). Le ore preventivate corrispondono ad un quarto di quelle segnate nella  tabella della sezione~\ref{sec:suddivisione}: durante il macro-periodo [5, 8].
+
+	\tabellaore{\textit{Sprint} 4 -- preventivo risorse da utilizzare}{tab:s4-prev}{
+		\rigaore{Sara Ballardin}{-}{2}{-}{-}{-}{-}{2}
+		\rigaore{Shuhui Chen}{-}{-}{-}{-}{-}{6}{6}
+		\rigaore{Simone Giuliano}{4}{-}{-}{-}{-}{-}{4}
+		\rigaore{Alvise Greggio}{-}{-}{-}{-}{5}{-}{5}
+		\rigaore{Daniele Nuzzaci}{-}{-}{3,5}{-}{-}{-}{3,5}
+		\rigaore{Federico Temporin}{-}{-}{3,5}{-}{-}{-}{3,5}
+		\rigaore{Tommaso Zorzetto}{-}{2}{-}{-}{-}{-}{2}
+		\rigaore{Non assegnati}{-}{-}{-}{4}{-}{-}{4}
+		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{4}{4}{7}{4}{5}{6}{30}	}
+
+	\tabellamp{\textit{Sprint} 4 -- costo del preventivo per ruolo}{tab:s4-prev-costi}{
+		\rigamp{Responsabile}{4}{120,00 \texteuro}
+		\rigamp{Amministratore}{4}{80,00 \texteuro}
+		\rigamp{Analista}{7}{175,00 \texteuro}
+		\rigamp{Progettista}{4}{100,00 \texteuro}
+		\rigamp{Programmatore}{5}{75,00 \texteuro}
+		\rigamp{Verificatore}{6}{90,00 \texteuro}
+		\rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{30}}{\textbf{640,00 \texteuro}}
+	}
+
+\subsubsection{Compiti svolti}
+	Il gruppo ha svolto i seguenti compiti:
+	\begin{itemize}
+		\item completamento della norma di progetto relativa al codice e organizzazione del \textit{repository} \textit{Aura PoC};
+		\item stesura dei casi d'uso relativi alla modifica degli attributi, all'analisi e gestione dello storico e alle notifiche di aggiornamento nell'Analisi dei Requisiti;
+		\item sviluppo della prima versione del codice del \textit{Proof of Concept} (PoC), con accesso al flusso di autenticazione e creazione del connettore su desktop;
+		\item aggiornamento del Piano di Progetto e coordinamento delle disponibilità del gruppo in vista delle festività natalizie tramite \textit{form};
+		\item attività di verifica sulle \textit{Pull Request} aperte;
+	\end{itemize}
+
+\subsubsection{Retrospettiva}
+Rispetto alle ore preventivate a inizio \textit{sprint}, i ruoli di programmatore, analisti e verificatori hanno sforato di circa 2 ore. Per rendere la pianificazione più aderente alla realtà, il gruppo ha proposto di affiancare al preventivo originale un preventivo aggiornato su base mensile. 
+Dal confronto di fine \textit{sprint} sono emerse alcune indicazioni operative, ovvero consigli di chi ha svolto il ruolo a chi lo svolgerà:
+\begin{itemize}
+	\item \textbf{Responsabile}: preparare in anticipo i punti da discutere per iscritto e confrontarsi preventivamente con il team per ottimizzare i tempi delle riunioni; continuare a utilizzare il \textit{form} per la raccolta delle disponibilità, risultato efficace per il coordinamento delle festività;
+	\item \textbf{Amministratore}: adottare un approccio \textit{top-down} (dal generale al particolare), definendo prima una visione d'insieme prima di scendere nei dettagli operativi;
+	\item \textbf{Analista}: non sottovalutare la mole di lavoro iniziale legata alla poca dimestichezza con il dominio; definire una struttura uniforme per i casi d'uso basandosi su quelli già redatti e allineare gli stili tra i vari autori, con l'obiettivo di chiudere l'analisi entro il 2026-01-04;
+	\item \textbf{Programmatore}: tenere conto delle frequenti modifiche al codice tipiche della fase iniziale di sviluppo, mantenendo una stima aggiornata del contributo per il \textit{PoC} (atteso entro i prossimi due \textit{sprint});
+	\item \textbf{Verificatore}: evitare l'accumulo delle verifiche nell'ultimo giorno di \textit{sprint} richiedendo \textit{push} preliminari o \textit{PR} in stato \textit{draft}, tenendo presente il rischio di verificare parti di codice soggette a successive modifiche.
+\end{itemize}
+
+A seguito delle criticità emerse sulla tempistica delle verifiche, il gruppo ha proposto di aprire le \textit{PR} preferibilmente entro venerdì (lasciando il weekend ai verificatori) o di effettuare \textit{push} quotidiani per mantenere una comunicazione costante sull'avanzamento; in caso di transizione tra \textit{sprint}, eventuali \textit{PR} aperte nel weekend passano in carico ai verificatori dello \textit{sprint} successivo.
+
+\subsubsection{Rischi occorsi}
+Durante lo \textit{sprint} 4 è occorso principalmente un unico nuovo rischio:
+\begin{itemize}
+	\item \riskref{RO-4}: a causa delle lezioni e delle riunioni concentrate nei primi due giorni dello \textit{sprint}, seguite dalle festività della Vigilia e di Natale, il gruppo ha lavorato effettivamente soltanto negli ultimi 1--2 giorni, impedendo ai verificatori di controllare in modo opportuno il lavoro svolto. La criticità è risultata ancora più evidente considerando che a inizio \textit{sprint} era stato deciso di aggiungere un secondo verificatore proprio per seguire più agevolmente l'avanzamento di tutto il team: quest'ultimo ha comunque svolto la propria attività, ma non è riuscito a concluderla nei tempi previsti, alternando numerosi tempi morti a 1--2 giorni eccessivamente intensi.
+\end{itemize}
+
+	\subsubsection{Consuntivo di periodo}
+	\tabellaore{\textit{Sprint} 4 -- risorse utilizzate}{tab:s4-eff}{
+		\rigaore{Sara Ballardin}{-}{6}{-}{-}{-}{-}{6}
+		\rigaore{Shuhui Chen}{-}{-}{-}{-}{-}{7}{7}
+		\rigaore{Simone Giuliano}{2}{-}{-}{-}{-}{-}{2}
+		\rigaore{Alvise Greggio}{-}{-}{-}{-}{6}{-}{6}
+		\rigaore{Daniele Nuzzaci}{-}{-}{6}{-}{-}{-}{6}
+		\rigaore{Federico Temporin}{-}{-}{6}{-}{-}{-}{6}
+		\rigaore{Tommaso Zorzetto}{-}{-}{-}{-}{-}{6}{6}
+		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{2}{6}{12}{-}{6}{13}{39}
+	}
+
+	\subsubsection{Preventivo a finire}
+	\tabellapaf{\textit{Sprint} 4 -- preventivo a finire per ruolo}{tab:s4-paf}{
+		\rigapaf{Responsabile}{66}{2}{64}{1980,00\texteuro}{60,00\texteuro}{1920,00\texteuro}
+		\rigapaf{Amministratore}{34,75}{6}{28,75}{695,00\texteuro}{120,00\texteuro}{ 575,00\texteuro}
+		\rigapaf{Analista}{76,5}{12}{64,5}{1.912,50\texteuro}{300,00\texteuro}{ 1612,50\texteuro}
+		\rigapaf{Progettista}{100}{0}{100}{2.500,00\texteuro}{0,00\texteuro}{2.500,00 \texteuro}
+		\rigapaf{Programmatore}{124}{6}{118}{1.860,00\texteuro}{90,00\texteuro}{ 1770,00\texteuro}
+		\rigapaf{Verificatore}{120}{13}{107}{1.800,00\texteuro}{195,00 \texteuro}{ 1605,00\texteuro}
+		\rowcolor{gray!10}
+		\rigapaf{\textbf{Totale}}{\textbf{521,25}}{\textbf{39}}{\textbf{482,25}}{\textbf{10.747,50 \texteuro}}{\textbf{765,00\texteuro}}{\textbf{9.982,50\texteuro}}
 	}
 \end{document}
