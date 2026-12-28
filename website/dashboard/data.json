@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T17:40:52.920227+00:00",
+  "generated_at": "2026-12-28T17:49:59.417236+00:00",
   "is_mock": false,
   "project_title": "On-By-One's dashboard",
   "budget": {
@@ -289,6 +289,45 @@
       "hours": 6.0
     },
     {
+      "title": "[Responsabile] Riempimento 2",
+      "url": null,
+      "issue_number": null,
+      "member_login": "simonegiuliano",
+      "member_name": "Simone Giuliano",
+      "role": "representative",
+      "sprint": "Sprint 3",
+      "sprint_number": 3,
+      "sprint_start": "2026-12-14",
+      "sprint_duration_days": 7,
+      "hours": 3.0
+    },
+    {
+      "title": "[Programmatore] Riempimento 2",
+      "url": null,
+      "issue_number": null,
+      "member_login": "alvisegreggio",
+      "member_name": "Alvise Greggio",
+      "role": "development",
+      "sprint": "Sprint 3",
+      "sprint_number": 3,
+      "sprint_start": "2026-12-14",
+      "sprint_duration_days": 7,
+      "hours": 4.0
+    },
+    {
+      "title": "[Verificatore] Riempimento 2",
+      "url": null,
+      "issue_number": null,
+      "member_login": "Pescatore68",
+      "member_name": "Shuhui Chen",
+      "role": "verification",
+      "sprint": "Sprint 3",
+      "sprint_number": 3,
+      "sprint_start": "2026-12-14",
+      "sprint_duration_days": 7,
+      "hours": 1.0
+    },
+    {
       "title": "[Programmatore] Riempimento",
       "url": null,
       "issue_number": null,
@@ -351,7 +390,7 @@
       "sprint_number": 4,
       "sprint_start": "2026-12-21",
       "sprint_duration_days": 7,
-      "hours": 7.0
+      "hours": 3.5
     },
     {
       "title": "Aggiornamento documento Norme di Progetto",
@@ -1534,7 +1573,7 @@
       "sprint_number": 3,
       "sprint_start": "2026-12-14",
       "sprint_duration_days": 7,
-      "hours": 1.0
+      "hours": 0.5
     },
     {
       "title": "Allineamento glossario con i casi d'uso",
