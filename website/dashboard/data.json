@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T17:25:12.275113+00:00",
+  "generated_at": "2026-12-28T17:27:27.297375+00:00",
   "is_mock": false,
   "project_title": "On-By-One's dashboard",
   "budget": {
@@ -1639,6 +1639,19 @@
       "sprint_start": "2026-12-21",
       "sprint_duration_days": 7,
       "hours": 0.5
+    },
+    {
+      "title": "[Analista] Prova",
+      "url": null,
+      "issue_number": null,
+      "member_login": "dan3Nuz",
+      "member_name": "Daniele Nuzzaci",
+      "role": "analysis",
+      "sprint": "Sprint 4",
+      "sprint_number": 4,
+      "sprint_start": "2026-12-21",
+      "sprint_duration_days": 7,
+      "hours": 100.0
     }
   ]
 }
