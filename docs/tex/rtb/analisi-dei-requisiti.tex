@@ -224,9 +224,7 @@
         \multicolumn{1}{c|}{\textbf{Descrizione}} & 
         \multicolumn{1}{c|}{\textbf{Verificatore}} \\
         \hline
-        - & - & - & Descrizione mancante & - \\
-        \hline
-        - & 2026-12-27 & Daniele Nuzzaci & Aggiornamento sezioni introduttive, impostazione \textit{stateless} e revisione degli attori, stesura dei casi d'uso di scoperta impianti e lettura (\ucref{recupero-impianti}--\ucref{recupero-dispositivi-fisici}), del comando multiplo multi-impianto (\ucref{comando-multiplo-multi-impianto}) e di consultazione e cancellazione delle sottoscrizioni (\ucref{consultazione-sottoscrizioni-eventi}--\ucref{cancellazione-sottoscrizione-eventi}) con relativi diagrammi UML e catalogo degli scenari di errore & - \\ % change-log-pr: 189
+        - & - & - & Stesura casi d'uso \ucref{modifica-attributo}, \ucref{abilitazione-storicizzazione}, \ucref{disabilitazione-storicizzazione}, \ucref{storicizzazione-aggiornamento}, \ucref{recupero-storico}, \ucref{operazione-storico}, \ucref{registrazione-notifica}, \ucref{cancellazione-notifica}, \ucref{notifica-aggiornamento}. Bozze per i comandi multipli e per il recupero delle storicizzazioni e notifiche attive & - \\
         \hline
         3.0.1 & 2026-12-02 & Daniele Nuzzaci & Aggiornamento path immagini & Sara Ballardin \\ % change-log-pr: 150
         \hline
@@ -507,7 +505,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \ucfield{Attori secondari}{Cloud Vimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
-        \item Il servizio AI esterno dispone di una sessione MCP valida;
+        \item Il servizio AI esterno dispone di una sessione MCP valida.
     \end{uclist}
     \ucsection{Postcondizioni}
     \begin{uclist}
@@ -632,7 +630,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
         \item \label{disabilitazione-storicizzazione:alt-1} Storicizzazione disabilitata: il sistema comunica al servizio AI esterno che la storicizzazione dell'attributo è già disabilitata. Termina con successo.
     \end{ucalt}
     \begin{ucalt}{disabilitazione-storicizzazione:main-4}
-        \item Notifiche attive: riprende dal passo \ref{disabilitazione-storicizzazione:main-6}
+        \item Notifiche attive: riprende dal passo \ref{disabilitazione-storicizzazione:main-6}.
     \end{ucalt}
     \ucsection{Scenari di errore}
     \begin{ucerr}{disabilitazione-storicizzazione:main-1}
@@ -714,13 +712,13 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \end{ucerr}
 \end{uc}
 
-\UC{storicizzazione-attributo}{Storicizzazione di un aggiornamento di un attributo}
+\UC{storicizzazione-aggiornamento}{Storicizzazione di un aggiornamento di un attributo}
 
 \begin{figure}[H]
     \centering
-    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/storicizzazione-attributo.png}
-    \caption{Diagramma dei casi d'uso: \ucref{storicizzazione-attributo}}
-    \label{fig:storicizzazione-attributo}
+    % \includegraphics\[width=0\.85\textwidth\]\{assets/diagrams/uc/storicizzazione-aggiornamento.png}
+    \caption{Diagramma dei casi d'uso: \ucref{storicizzazione-aggiornamento}}
+    \label{fig:storicizzazione-aggiornamento}
 \end{figure}
 
 \begin{uc}
@@ -736,14 +734,14 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
     \end{uclist}
     \ucfield{Evento scatenante}{Il cloud Vimar rileva un aggiornamento dell'attributo.}
     \begin{ucmain}
-        \item \label{storicizzazione-attributo:main-1} Il cloud Vimar invia al sistema l'aggiornamento dell'attributo;
-        \item \label{storicizzazione-attributo:main-2} Il sistema registra internamente l'aggiornamento dell'attributo.
+        \item \label{storicizzazione-aggiornamento:main-1} Il cloud Vimar invia al sistema l'aggiornamento dell'attributo;
+        \item \label{storicizzazione-aggiornamento:main-2} Il sistema registra internamente l'aggiornamento dell'attributo.
     \end{ucmain}
     \ucsection{Scenari di errore}
-    \begin{ucerr}{storicizzazione-attributo:main-1}
+    \begin{ucerr}{storicizzazione-aggiornamento:main-1}
         \item Errore nella ricezione dell'aggiornamento (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
-    \begin{ucerr}{storicizzazione-attributo:main-2}
+    \begin{ucerr}{storicizzazione-aggiornamento:main-2}
         \item Errore nella registrazione dell'aggiornamento (\uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
@@ -1087,7 +1085,7 @@ Gli attori secondari sono servizi e piattaforme esterne coinvolti passivamente d
 
 \UCE{errore-comunicazione-esecuzione}{Segnalazione errore di comunicazione o mancata esecuzione}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{modifica-attributo}, \ucref{comando-multiplo}, \ucref{abilitazione-storicizzazione}, \ucref{disabilitazione-storicizzazione}, \ucref{storicizzazione-attributo}, \ucref{recupero-storico}, \ucref{storicizzazioni-attive}, \ucref{operazione-storico}, \ucref{registrazione-notifica}, \ucref{cancellazione-notifica}, \ucref{notifica-aggiornamento}, \ucref{notifiche-attive}.}
+    \ucfield{Richiamato da}{\ucref{modifica-attributo}, \ucref{comando-multiplo}, \ucref{abilitazione-storicizzazione}, \ucref{disabilitazione-storicizzazione}, \ucref{storicizzazione-aggiornamento}, \ucref{recupero-storico}, \ucref{storicizzazioni-attive}, \ucref{operazione-storico}, \ucref{registrazione-notifica}, \ucref{cancellazione-notifica}, \ucref{notifica-aggiornamento}, \ucref{notifiche-attive}.}
     \ucfield{Gestione}{In caso di timeout, irraggiungibilità o errore restituito da un servizio esterno (cloud Vimar, autenticazione MyVimar, Server MCP), da un dispositivo o durante la lettura o il salvataggio di dati nel proprio archivio, il sistema interrompe l'operazione (o registra il fallimento dell'elaborazione o del recapito nel caso di notifiche asincrone) e restituisce al chiamante un errore strutturato con il dettaglio del fallimento e, per i comandi multipli, l'eventuale esito parziale (dispositivi aggiornati e dispositivi falliti).}
 \end{uc}
 
