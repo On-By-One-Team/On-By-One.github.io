@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T18:07:02.826582+00:00",
+  "generated_at": "2026-12-28T18:28:55.770854+00:00",
   "is_mock": false,
   "project_title": "On-By-One's dashboard",
   "budget": {
@@ -275,123 +275,6 @@
     "fantasiapic": "Tommaso Zorzetto"
   },
   "entries": [
-    {
-      "title": "[Analista] Prova",
-      "url": null,
-      "issue_number": null,
-      "member_login": "dan3Nuz",
-      "member_name": "Daniele Nuzzaci",
-      "role": "analysis",
-      "sprint": "Sprint 4",
-      "sprint_number": 4,
-      "sprint_start": "2026-12-21",
-      "sprint_duration_days": 7,
-      "hours": 5.5
-    },
-    {
-      "title": "[Responsabile] Riempimento 2",
-      "url": null,
-      "issue_number": null,
-      "member_login": "simonegiuliano",
-      "member_name": "Simone Giuliano",
-      "role": "representative",
-      "sprint": "Sprint 3",
-      "sprint_number": 3,
-      "sprint_start": "2026-12-14",
-      "sprint_duration_days": 7,
-      "hours": 3.0
-    },
-    {
-      "title": "[Programmatore] Riempimento 2",
-      "url": null,
-      "issue_number": null,
-      "member_login": "alvisegreggio",
-      "member_name": "Alvise Greggio",
-      "role": "development",
-      "sprint": "Sprint 3",
-      "sprint_number": 3,
-      "sprint_start": "2026-12-14",
-      "sprint_duration_days": 7,
-      "hours": 4.0
-    },
-    {
-      "title": "[Verificatore] Riempimento 2",
-      "url": null,
-      "issue_number": null,
-      "member_login": "Pescatore68",
-      "member_name": "Shuhui Chen",
-      "role": "verification",
-      "sprint": "Sprint 3",
-      "sprint_number": 3,
-      "sprint_start": "2026-12-14",
-      "sprint_duration_days": 7,
-      "hours": 1.0
-    },
-    {
-      "title": "[Programmatore] Riempimento",
-      "url": null,
-      "issue_number": null,
-      "member_login": "alvisegreggio",
-      "member_name": "Alvise Greggio",
-      "role": "development",
-      "sprint": "Sprint 4",
-      "sprint_number": 4,
-      "sprint_start": "2026-12-21",
-      "sprint_duration_days": 7,
-      "hours": 6.0
-    },
-    {
-      "title": "[Responsabile] Riempimento",
-      "url": null,
-      "issue_number": null,
-      "member_login": "simonegiuliano",
-      "member_name": "Simone Giuliano",
-      "role": "representative",
-      "sprint": "Sprint 4",
-      "sprint_number": 4,
-      "sprint_start": "2026-12-21",
-      "sprint_duration_days": 7,
-      "hours": 2.0
-    },
-    {
-      "title": "[Amministratore] Riempimento",
-      "url": null,
-      "issue_number": null,
-      "member_login": "ballasa",
-      "member_name": "Sara Ballardin",
-      "role": "administration",
-      "sprint": "Sprint 4",
-      "sprint_number": 4,
-      "sprint_start": "2026-12-21",
-      "sprint_duration_days": 7,
-      "hours": 5.5
-    },
-    {
-      "title": "[Analista] Riempimento",
-      "url": null,
-      "issue_number": null,
-      "member_login": "FedeEdu",
-      "member_name": "Federico Temporin",
-      "role": "analysis",
-      "sprint": "Sprint 4",
-      "sprint_number": 4,
-      "sprint_start": "2026-12-21",
-      "sprint_duration_days": 7,
-      "hours": 6.0
-    },
-    {
-      "title": "[Verificatore] Riempimento",
-      "url": null,
-      "issue_number": null,
-      "member_login": "Pescatore68",
-      "member_name": "Shuhui Chen",
-      "role": "verification",
-      "sprint": "Sprint 4",
-      "sprint_number": 4,
-      "sprint_start": "2026-12-21",
-      "sprint_duration_days": 7,
-      "hours": 1.5
-    },
     {
       "title": "Aggiornamento documento Norme di Progetto",
       "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/160",
@@ -1756,6 +1639,58 @@
       "sprint_start": "2026-12-21",
       "sprint_duration_days": 7,
       "hours": 0.5
+    },
+    {
+      "title": "[Verificatore]",
+      "url": null,
+      "issue_number": null,
+      "member_login": "Pescatore68",
+      "member_name": "Shuhui Chen",
+      "role": "verification",
+      "sprint": "Sprint 4",
+      "sprint_number": 4,
+      "sprint_start": "2026-12-21",
+      "sprint_duration_days": 7,
+      "hours": 3.0
+    },
+    {
+      "title": "[Amministratore]",
+      "url": null,
+      "issue_number": null,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "administration",
+      "sprint": "Sprint 4",
+      "sprint_number": 4,
+      "sprint_start": "2026-12-21",
+      "sprint_duration_days": 7,
+      "hours": 5.5
+    },
+    {
+      "title": "[Analista]",
+      "url": null,
+      "issue_number": null,
+      "member_login": "dan3Nuz",
+      "member_name": "Daniele Nuzzaci",
+      "role": "analysis",
+      "sprint": "Sprint 4",
+      "sprint_number": 4,
+      "sprint_start": "2026-12-21",
+      "sprint_duration_days": 7,
+      "hours": 11.5
+    },
+    {
+      "title": "[Programmatore]",
+      "url": null,
+      "issue_number": null,
+      "member_login": "alvisegreggio",
+      "member_name": "Alvise Greggio",
+      "role": "development",
+      "sprint": "Sprint 4",
+      "sprint_number": 4,
+      "sprint_start": "2026-12-21",
+      "sprint_duration_days": 7,
+      "hours": 6.0
     }
   ]
 }
