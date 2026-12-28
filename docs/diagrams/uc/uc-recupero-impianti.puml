@@ -2,12 +2,12 @@
 ' ====================================================================
 ' 1. CONFIGURAZIONE GLOBALE E STILE
 ' ====================================================================
-left to right direction
-
 skinparam actorStyle stick
 skinparam linetype polyline
-skinparam nodesep 35
-skinparam ranksep 75
+skinparam shadowing false
+skinparam dpi 200
+skinparam nodesep 30
+skinparam ranksep 65
 
 skinparam ArrowColor black
 skinparam actor {
@@ -24,6 +24,10 @@ skinparam usecase {
     BorderColor black
     ArrowColor black
 }
+skinparam note {
+    BackgroundColor white
+    BorderColor black
+}
 
 ' ====================================================================
 ' 2. DEFINIZIONE ATTORI
@@ -35,20 +39,18 @@ actor "**Cloud Vimar**" as CloudVimar
 ' 3. CONFINE DEL SISTEMA
 ' ====================================================================
 rectangle "Sistema AURA" {
-    usecase "<b>UC2 - Recupero degli impianti</b>\n<b>associati all'account</b>\n--\n<b>extension points</b>\nSessione non valida o non autorizzata\nErrore di comunicazione o esecuzione" as UC2
+    usecase "<b>UC2 - Recupero degli impianti</b>\n<b>associati all'account</b>\n--\n<b>extension points</b>\nSessione non autorizzata\nErrore di esecuzione" as UC2
 
-    usecase "<b>UC22 - Segnalazione sessione assente,</b>\n<b>scaduta o non autorizzata</b>" as UC22
-    usecase "<b>UC32 - Segnalazione errore di</b>\n<b>comunicazione o di esecuzione</b>" as UC32
+    usecase "<b>UCE1 - Segnalazione</b>\n<b>sessione assente, scaduta</b>\n<b>o non autorizzata</b>" as UCE1
+    usecase "<b>UCE11 - Segnalazione</b>\n<b>errore di comunicazione</b>\n<b>o di esecuzione</b>" as UCE11
 }
 
 ' ====================================================================
 ' 4. RELAZIONI E REGOLE GEOMETRICHE
 ' ====================================================================
-ServizioAI -- UC2
+ServizioAI -right- UC2
+UC2 -right- CloudVimar
 
-UC2 <.. UC22 : <<extend>>
-UC2 -- CloudVimar
-UC2 <.. UC32 : <<extend>>
-
-UC22 -[hidden]-> CloudVimar
+UCE1 .down.> UC2 : <<extend>>
+UCE11 .up.> UC2 : <<extend>>
 @enduml

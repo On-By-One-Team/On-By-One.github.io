@@ -2,12 +2,12 @@
 ' ====================================================================
 ' 1. CONFIGURAZIONE GLOBALE E STILE
 ' ====================================================================
-left to right direction
-
 skinparam actorStyle stick
 skinparam linetype polyline
-skinparam nodesep 35
-skinparam ranksep 75
+skinparam shadowing false
+skinparam dpi 200
+skinparam nodesep 30
+skinparam ranksep 65
 
 skinparam ArrowColor black
 skinparam actor {
@@ -24,6 +24,10 @@ skinparam usecase {
     BorderColor black
     ArrowColor black
 }
+skinparam note {
+    BackgroundColor white
+    BorderColor black
+}
 
 ' ====================================================================
 ' 2. DEFINIZIONE ATTORI
@@ -35,30 +39,28 @@ actor "**Cloud Vimar**" as CloudVimar
 ' 3. CONFINE DEL SISTEMA
 ' ====================================================================
 rectangle "Sistema AURA" {
-    usecase "<b>UC18 - Registrazione di una notifica</b>\n<b>di aggiornamento di un attributo</b>\n--\n<b>extension points</b>\nSessione non valida o non autorizzata\nDati di richiesta non validi\nImpianto non disponibile\nAmbiente non trovato\nDispositivo o attributo non disponibile\nLimite sottoscrizioni raggiunto\nErrore di comunicazione o esecuzione" as UC18
+    usecase "<b>UC18 - Registrazione di una notifica</b>\n<b>di aggiornamento di un attributo</b>\n--\n<b>extension points</b>\nSessione non autorizzata\nParametri non validi\nImpianto non disponibile\nAmbiente non trovato\nDispositivo non disponibile\nLimite sottoscrizioni\nErrore di esecuzione" as UC18
 
-    usecase "<b>UC22 - Segnalazione sessione assente,</b>\n<b>scaduta o non autorizzata</b>" as UC22
-    usecase "<b>UC27 - Segnalazione dati di richiesta</b>\n<b>mancanti o non validi</b>" as UC27
-    usecase "<b>UC24 - Segnalazione impianto non</b>\n<b>trovato o non autorizzato</b>" as UC24
-    usecase "<b>UC25 - Segnalazione ambiente</b>\n<b>non trovato</b>" as UC25
-    usecase "<b>UC26 - Segnalazione dispositivo</b>\n<b>o attributo non disponibile</b>" as UC26
-    usecase "<b>UC30 - Segnalazione limite massimo</b>\n<b>di sottoscrizioni raggiunto</b>" as UC30
-    usecase "<b>UC32 - Segnalazione errore di</b>\n<b>comunicazione o di esecuzione</b>" as UC32
+    usecase "<b>UCE1 - Segnalazione</b>\n<b>sessione assente, scaduta</b>\n<b>o non autorizzata</b>" as UCE1
+    usecase "<b>UCE6 - Segnalazione</b>\n<b>dati di richiesta mancanti</b>\n<b>o non validi</b>" as UCE6
+    usecase "<b>UCE3 - Segnalazione</b>\n<b>impianto non trovato</b>\n<b>o non autorizzato</b>" as UCE3
+    usecase "<b>UCE4 - Segnalazione</b>\n<b>ambiente non trovato</b>" as UCE4
+    usecase "<b>UCE5 - Segnalazione</b>\n<b>dispositivo o attributo</b>\n<b>non disponibile</b>" as UCE5
+    usecase "<b>UCE9 - Segnalazione</b>\n<b>limite massimo di</b>\n<b>sottoscrizioni raggiunto</b>" as UCE9
+    usecase "<b>UCE11 - Segnalazione</b>\n<b>errore di comunicazione</b>\n<b>o di esecuzione</b>" as UCE11
 }
 
 ' ====================================================================
 ' 4. RELAZIONI E REGOLE GEOMETRICHE
 ' ====================================================================
-ServizioAI -- UC18
+ServizioAI -right- UC18
+UC18 -right- CloudVimar
 
-UC18 <.. UC22 : <<extend>>
-UC18 <.. UC27 : <<extend>>
-UC18 <.. UC24 : <<extend>>
-UC18 <.. UC25 : <<extend>>
-UC18 -- CloudVimar
-UC18 <.. UC26 : <<extend>>
-UC18 <.. UC30 : <<extend>>
-UC18 <.. UC32 : <<extend>>
-
-UC25 -[hidden]-> CloudVimar
+UCE1 .down.> UC18 : <<extend>>
+UCE6 .down.> UC18 : <<extend>>
+UCE3 .down.> UC18 : <<extend>>
+UCE4 .up.> UC18 : <<extend>>
+UCE5 .up.> UC18 : <<extend>>
+UCE9 .up.> UC18 : <<extend>>
+UCE11 .up.> UC18 : <<extend>>
 @enduml

@@ -70,11 +70,25 @@
 \newcommand{\ucp}[1]{(UC\ref{uc:#1})}
 \newcommand{\ucrefplain}[1]{UC\ref*{uc:#1}}
 
+% --- NUMERAZIONE AUTOMATICA E RIFERIMENTI DEI CASI D'USO DI ERRORE (UCE1 -- UCE13) ---
+\newcounter{uce}                           % Contatore per i casi d'uso di estensione d'errore
+
+% \UCE{chiave}{titolo}: caso d'uso di estensione (<<extend>>) per gestione errori
+\newcommand{\UCE}[2]{%
+  \needspace{5\baselineskip}%
+  \refstepcounter{uce}%
+  \paragraph*{UCE\theuce{} --- #2}%
+  \addcontentsline{toc}{paragraph}{UCE\theuce{} --- #2}%
+  \label{uce:#1}}
+
+\newcommand{\uceref}[1]{UCE\ref{uce:#1}}
+\newcommand{\ucerefplain}[1]{UCE\ref*{uce:#1}}
+
 % \ucdiagram{chiave}{titolo}: figura UML associata al singolo caso d'uso principale
 \newcommand{\ucdiagram}[2]{%
   \begin{figure}[H]
       \centering
-      \includegraphics[width=0.92\textwidth, height=0.45\textheight, keepaspectratio]{assets/diagrams/uc/uc-#1.png}
+      \includegraphics[width=0.95\textwidth, height=0.48\textheight, keepaspectratio]{assets/diagrams/uc/uc-#1.png}
       \caption[Diagramma del caso d'uso \ucrefplain{#1} --- #2]{Diagramma del caso d'uso \ucref{#1} --- #2}
       \label{fig:uc-#1}
   \end{figure}}
@@ -226,7 +240,7 @@
         \hline
         - & - & - & Descrizione mancante & - \\
         \hline
-        - & 2026-12-28 & Daniele Nuzzaci & Revisione sezioni introduttive e descrizione prodotto, modello \textit{stateless} e attori, stesura \ucref{autenticazione}--\ucref{recupero-dispositivi-fisici}, \ucref{comando-multiplo}--\ucref{comando-multiplo-multi-impianto}, \ucref{recupero-storicizzazioni-attive} e \ucref{cancellazione-sottoscrizione-eventi}--\ucref{consultazione-sottoscrizioni-eventi}, scheletri rimanenti (\ucref{modifica-stato}, \ucref{attivazione-raccolta-storico}--\ucref{disattivazione-raccolta-storico}, \ucref{acquisizione-campione-storico}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}, \ucref{ricezione-inoltro-notifica-push}), diagrammi UML per caso d'uso, template UML e modellazione dei casi d'uso di errore (\ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-notifica-push}) & - \\ % change-log-pr: 189
+        - & 2026-12-28 & Daniele Nuzzaci & Revisione sezioni introduttive e descrizione prodotto, modello \textit{stateless} e attori, stesura \ucref{autenticazione}--\ucref{recupero-dispositivi-fisici}, \ucref{comando-multiplo}--\ucref{comando-multiplo-multi-impianto}, \ucref{recupero-storicizzazioni-attive} e \ucref{cancellazione-sottoscrizione-eventi}--\ucref{consultazione-sottoscrizioni-eventi}, scheletri rimanenti (\ucref{modifica-stato}, \ucref{attivazione-raccolta-storico}--\ucref{disattivazione-raccolta-storico}, \ucref{acquisizione-campione-storico}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}, \ucref{ricezione-inoltro-notifica-push}), diagrammi UML per caso d'uso, template UML e modellazione dei casi d'uso di errore (\uceref{errore-autenticazione-mancante}--\uceref{errore-elaborazione-notifica-push}) & - \\ % change-log-pr: 189
         \hline
         3.0.1 & 2026-12-02 & Daniele Nuzzaci & Aggiornamento path immagini & Sara Ballardin \\ % change-log-pr: 150
         \hline
@@ -415,16 +429,16 @@ Un caso d'uso descrive in modo chiaro e strutturato un insieme di scenari che pe
 \noindent Nei casi d'uso di consultazione (\ucref{lettura-stato-dispositivo}--\ucref{lettura-filtrata}), l'espressione \emph{informazioni di un dispositivo} indica sinteticamente l'insieme di specifiche (identificativo, nome leggibile, tipologia e unità di misura), stato attuale, operazioni supportate (lettura/scrittura) e vincoli sui valori ammessi restituiti direttamente dal sistema.
 
 \medskip
-\noindent \textbf{Gestione della sessione:} Tutte le operazioni autenticate invocate dal servizio AI esterno (\ucref{recupero-impianti}--\ucref{recupero-storicizzazioni-attive}, \ucref{consultazione-storico}--\ucref{consultazione-sottoscrizioni-eventi}) dichiarano come precondizione la disponibilità di una sessione MCP valida (\ucref{autenticazione}); restano esclusi \ucref{autenticazione} (che stabilisce la sessione stessa) e i flussi asincroni \ucref{acquisizione-campione-storico} e \ucref{ricezione-inoltro-notifica-push} (avviati dal Cloud Vimar e validati tramite firma della notifica anziché tramite sessione MCP). Poiché la disponibilità della sessione è assunta vera all'avvio del caso d'uso, la sua verifica non viene ripetuta negli scenari principali, e l'eventuale rinnovo automatico di un'autorizzazione in scadenza ma ancora rinnovabile avviene internamente in modo trasparente, senza effetti visibili per il servizio AI esterno e senza costituire uno scenario alternativo. Qualora invece al momento dell'esecuzione la sessione MCP risulti assente, scaduta o revocata in modo non rinnovabile oppure priva dei permessi necessari per l'operazione richiesta, il flusso principale viene interrotto dal caso d'uso di estensione \ucref{errore-autenticazione-mancante}, richiamato esplicitamente negli \textit{Scenari di errore} dei singoli casi d'uso protetti.
+\noindent \textbf{Gestione della sessione:} Tutte le operazioni autenticate invocate dal servizio AI esterno (\ucref{recupero-impianti}--\ucref{recupero-storicizzazioni-attive}, \ucref{consultazione-storico}--\ucref{consultazione-sottoscrizioni-eventi}) dichiarano come precondizione la disponibilità di una sessione MCP valida (\ucref{autenticazione}); restano esclusi \ucref{autenticazione} (che stabilisce la sessione stessa) e i flussi asincroni \ucref{acquisizione-campione-storico} e \ucref{ricezione-inoltro-notifica-push} (avviati dal Cloud Vimar e validati tramite firma della notifica anziché tramite sessione MCP). Poiché la disponibilità della sessione è assunta vera all'avvio del caso d'uso, la sua verifica non viene ripetuta negli scenari principali, e l'eventuale rinnovo automatico di un'autorizzazione in scadenza ma ancora rinnovabile avviene internamente in modo trasparente, senza effetti visibili per il servizio AI esterno e senza costituire uno scenario alternativo. Qualora invece al momento dell'esecuzione la sessione MCP risulti assente, scaduta o revocata in modo non rinnovabile oppure priva dei permessi necessari per l'operazione richiesta, il flusso principale viene interrotto dal caso d'uso di estensione \uceref{errore-autenticazione-mancante}, richiamato esplicitamente negli \textit{Scenari di errore} dei singoli casi d'uso protetti.
 
 \medskip
-\noindent \textbf{Risultati vuoti nei casi d'uso di lettura:} Nei casi d'uso che restituiscono elenchi (impianti, ambienti, dispositivi, risultati filtrati, dispositivi fisici, storicizzazioni attive, notifiche di aggiornamento attive oppure campioni storici di una raccolta attiva privi di occorrenze nell'intervallo richiesto), un elenco privo di elementi --- ad esempio un account senza impianti registrati, un ambiente privo di dispositivi, una ricerca a cui non corrisponde alcun dispositivo nello stato richiesto oppure un impianto privo di storicizzazioni o notifiche attive --- rappresenta un esito normale che soddisfa regolarmente le postcondizioni, e non costituisce quindi uno scenario alternativo né un caso di errore. Al contrario, l'assenza di una raccolta storica attiva oppure la mancanza dei campioni necessari al calcolo di aggregazioni costituiscono condizioni di errore gestite tramite il caso d'uso di estensione \ucref{errore-dati-storici-non-disponibili}.
+\noindent \textbf{Risultati vuoti nei casi d'uso di lettura:} Nei casi d'uso che restituiscono elenchi (impianti, ambienti, dispositivi, risultati filtrati, dispositivi fisici, storicizzazioni attive, notifiche di aggiornamento attive oppure campioni storici di una raccolta attiva privi di occorrenze nell'intervallo richiesto), un elenco privo di elementi --- ad esempio un account senza impianti registrati, un ambiente privo di dispositivi, una ricerca a cui non corrisponde alcun dispositivo nello stato richiesto oppure un impianto privo di storicizzazioni o notifiche attive --- rappresenta un esito normale che soddisfa regolarmente le postcondizioni, e non costituisce quindi uno scenario alternativo né un caso di errore. Al contrario, l'assenza di una raccolta storica attiva oppure la mancanza dei campioni necessari al calcolo di aggregazioni costituiscono condizioni di errore gestite tramite il caso d'uso di estensione \uceref{errore-dati-storici-non-disponibili}.
 
 \medskip
-\noindent \textbf{Organizzazione e numerazione:} I casi d'uso sono raggruppati per area funzionale e numerati in modo lineare progressivo nella forma \texttt{UC[N]} (ad esempio \texttt{UC1}, \texttt{UC2}), così da mantenere riferimenti stabili e privi di ambiguità anche in presenza di inclusioni o estensioni tra casi d'uso. Le gestioni delle condizioni anomale e di errore sono modellate come casi d'uso di estensione (\guillemotleft extend\guillemotright) con la medesima numerazione lineare progressiva (\ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-notifica-push}), raccolte in una sottosezione dedicata in coda all'elenco dei casi d'uso per evitare ripetizioni e favorirne il riuso trasversale tra più casi d'uso base.
+\noindent \textbf{Organizzazione e numerazione:} I casi d'uso funzionali sono raggruppati per area funzionale e numerati in modo lineare progressivo nella forma \texttt{UC[N]} (\ucref{autenticazione}--\ucref{ricezione-inoltro-notifica-push}), così da mantenere riferimenti stabili e privi di ambiguità anche in presenza di inclusioni o estensioni tra casi d'uso. Le gestioni delle condizioni anomale e di errore sono modellate come veri casi d'uso di estensione (\guillemotleft extend\guillemotright) conformi a UML 2.5.1, ma adottano la codifica lineare dedicata \texttt{UCE[N]} (\uceref{errore-autenticazione-mancante}--\uceref{errore-elaborazione-notifica-push}), raccolti in una sottosezione dedicata in coda all'elenco dei casi d'uso per distinguerli immediatamente dai casi d'uso funzionali, preservarne la stabilità numerica e favorirne il riuso trasversale.
 
 \medskip
-\noindent \textbf{Rappresentazione grafica:} Ogni caso d'uso funzionale (\ucref{autenticazione}--\ucref{ricezione-inoltro-notifica-push}) è accompagnato da un diagramma dedicato conforme allo standard \textbf{UML 2.5.1}, completo di confine del sistema, attore primario (collocato per convenzione a sinistra del confine), eventuali attori secondari (collocati a destra), eventuali relazioni di inclusione (\guillemotleft include\guillemotright), scomparto dei punti di estensione (\texttt{extension points}) e casi d'uso di errore estendenti (\guillemotleft extend\guillemotright). I casi d'uso di errore (\ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-notifica-push}), non essendo invocabili autonomamente al di fuori dei flussi che estendono, sono rappresentati direttamente nei diagrammi dei rispettivi casi d'uso base, senza duplicare l'associazione diretta con l'attore primario del flusso esteso.
+\noindent \textbf{Rappresentazione grafica:} Ogni caso d'uso funzionale (\ucref{autenticazione}--\ucref{ricezione-inoltro-notifica-push}) è accompagnato da un diagramma dedicato conforme allo standard \textbf{UML 2.5.1}, completo di confine del sistema, attore primario (collocato per convenzione a sinistra del confine), eventuali attori secondari (collocati a destra), eventuali relazioni di inclusione (\guillemotleft include\guillemotright), scomparto dei punti di estensione (\texttt{extension points}) e casi d'uso di errore estendenti (\guillemotleft extend\guillemotright). I casi d'uso di errore (\uceref{errore-autenticazione-mancante}--\uceref{errore-elaborazione-notifica-push}), non essendo invocabili autonomamente al di fuori dei flussi che estendono, sono rappresentati direttamente nei diagrammi dei rispettivi casi d'uso base, senza duplicare l'associazione diretta con l'attore primario del flusso esteso.
 
 
 \subsection{Formato di specifica}
@@ -525,15 +539,15 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \item \label{autenticazione:main-3} Il servizio di autenticazione MyVimar conferma l'esito positivo e rilascia al sistema l'autorizzazione di accesso agli impianti dell'account;
         \item \label{autenticazione:main-4} Il sistema registra in modo isolato l'autorizzazione ricevuta associandola a una nuova sessione MCP e restituisce conferma al servizio AI esterno.
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Dati di richiesta non validi} (passo~\ref{autenticazione:main-2}), \emph{Autenticazione o autorizzazione rifiutata} (passo~\ref{autenticazione:main-2}), \emph{Errore di comunicazione o esecuzione} (passi~\ref{autenticazione:main-2}, \ref{autenticazione:main-4}).}
+    \ucfield{Punti di estensione}{\emph{Parametri non validi} (passo~\ref{autenticazione:main-2}), \emph{Autenticazione fallita} (passo~\ref{autenticazione:main-2}), \emph{Errore di esecuzione} (passi~\ref{autenticazione:main-2}, \ref{autenticazione:main-4}).}
     \ucsection{Scenari di errore}
     \begin{ucerr}{autenticazione:main-2}
-        \item Parametri della richiesta di autorizzazione mancanti o non validi (\guillemotleft extend\guillemotright{} \ucref{errore-parametro-non-valido});
-        \item Esito negativo della verifica esterna presso il servizio di autenticazione MyVimar (credenziali errate, consenso negato o procedura interrotta) oppure rifiuto dell'autorizzazione (\guillemotleft extend\guillemotright{} \ucref{errore-autenticazione-fallita});
-        \item Errore di comunicazione o mancata risposta del servizio di autenticazione MyVimar (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione});
+        \item Parametri della richiesta di autorizzazione mancanti o non validi (\guillemotleft extend\guillemotright{} \uceref{errore-parametro-non-valido});
+        \item Esito negativo della verifica esterna presso il servizio di autenticazione MyVimar (credenziali errate, consenso negato o procedura interrotta) oppure rifiuto dell'autorizzazione (\guillemotleft extend\guillemotright{} \uceref{errore-autenticazione-fallita});
+        \item Errore di comunicazione o mancata risposta del servizio di autenticazione MyVimar (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione});
     \end{ucerr}
     \begin{ucerr}{autenticazione:main-4}
-        \item Errore nella registrazione della sessione MCP o nella finalizzazione dell'autorizzazione (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione}).
+        \item Errore nella registrazione della sessione MCP o nella finalizzazione dell'autorizzazione (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -558,11 +572,11 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \item \label{recupero-impianti:main-3} Il Cloud Vimar restituisce tutti gli impianti associati all'account;
         \item \label{recupero-impianti:main-4} Il sistema organizza l'elenco degli impianti e lo restituisce al servizio AI esterno.
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata} (passo~\ref{recupero-impianti:main-2}), \emph{Errore di comunicazione o esecuzione} (passo~\ref{recupero-impianti:main-2}).}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata} (passo~\ref{recupero-impianti:main-2}), \emph{Errore di esecuzione} (passo~\ref{recupero-impianti:main-2}).}
     \ucsection{Scenari di errore}
     \begin{ucerr}{recupero-impianti:main-2}
-        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\guillemotleft extend\guillemotright{} \ucref{errore-autenticazione-mancante});
-        \item Errore di comunicazione con il Cloud Vimar (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione}).
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\guillemotleft extend\guillemotright{} \uceref{errore-autenticazione-mancante});
+        \item Errore di comunicazione con il Cloud Vimar (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -593,13 +607,13 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \item \label{recupero-ambienti:main-3} Il Cloud Vimar restituisce i dati degli ambienti dell'impianto;
         \item \label{recupero-ambienti:main-4} Il sistema compone l'elenco degli ambienti e lo restituisce al servizio AI esterno.
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata} (passo~\ref{recupero-ambienti:main-2}), \emph{Dati di richiesta non validi} (passo~\ref{recupero-ambienti:main-2}), \emph{Impianto non disponibile} (passo~\ref{recupero-ambienti:main-2}), \emph{Errore di comunicazione o esecuzione} (passo~\ref{recupero-ambienti:main-2}).}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata} (passo~\ref{recupero-ambienti:main-2}), \emph{Parametri non validi} (passo~\ref{recupero-ambienti:main-2}), \emph{Impianto non disponibile} (passo~\ref{recupero-ambienti:main-2}), \emph{Errore di esecuzione} (passo~\ref{recupero-ambienti:main-2}).}
     \ucsection{Scenari di errore}
     \begin{ucerr}{recupero-ambienti:main-2}
-        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\guillemotleft extend\guillemotright{} \ucref{errore-autenticazione-mancante});
-        \item Identificativo dell'impianto mancante o non valido (\guillemotleft extend\guillemotright{} \ucref{errore-parametro-non-valido});
-        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \ucref{errore-impianto-non-disponibile});
-        \item Errore di comunicazione con il Cloud Vimar (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione}).
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\guillemotleft extend\guillemotright{} \uceref{errore-autenticazione-mancante});
+        \item Identificativo dell'impianto mancante o non valido (\guillemotleft extend\guillemotright{} \uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \uceref{errore-impianto-non-disponibile});
+        \item Errore di comunicazione con il Cloud Vimar (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -625,13 +639,13 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \item \label{recupero-struttura:main-3} Il Cloud Vimar restituisce i dati degli ambienti e dei dispositivi dell'impianto;
         \item \label{recupero-struttura:main-4} Il sistema ricostruisce la gerarchia degli ambienti collegando ciascun dispositivo al rispettivo ambiente (includendo identificativo, nome leggibile e tipologia) e restituisce la struttura completa al servizio AI esterno.
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata} (passo~\ref{recupero-struttura:main-2}), \emph{Dati di richiesta non validi} (passo~\ref{recupero-struttura:main-2}), \emph{Impianto non disponibile} (passo~\ref{recupero-struttura:main-2}), \emph{Errore di comunicazione o esecuzione} (passo~\ref{recupero-struttura:main-2}).}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata} (passo~\ref{recupero-struttura:main-2}), \emph{Parametri non validi} (passo~\ref{recupero-struttura:main-2}), \emph{Impianto non disponibile} (passo~\ref{recupero-struttura:main-2}), \emph{Errore di esecuzione} (passo~\ref{recupero-struttura:main-2}).}
     \ucsection{Scenari di errore}
     \begin{ucerr}{recupero-struttura:main-2}
-        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\guillemotleft extend\guillemotright{} \ucref{errore-autenticazione-mancante});
-        \item Identificativo dell'impianto mancante o non valido (\guillemotleft extend\guillemotright{} \ucref{errore-parametro-non-valido});
-        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \ucref{errore-impianto-non-disponibile});
-        \item Errore di comunicazione con il Cloud Vimar (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione}).
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\guillemotleft extend\guillemotright{} \uceref{errore-autenticazione-mancante});
+        \item Identificativo dell'impianto mancante o non valido (\guillemotleft extend\guillemotright{} \uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \uceref{errore-impianto-non-disponibile});
+        \item Errore di comunicazione con il Cloud Vimar (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -657,14 +671,14 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \item \label{lettura-stato-dispositivo:main-3} Il Cloud Vimar restituisce i dati e i valori aggiornati rilevati sul dispositivo;
         \item \label{lettura-stato-dispositivo:main-4} Il sistema organizza le informazioni del dispositivo (specifiche, stato attuale, funzioni disponibili e vincoli) e le restituisce al servizio AI esterno.
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata} (passo~\ref{lettura-stato-dispositivo:main-2}), \emph{Dati di richiesta non validi} (passo~\ref{lettura-stato-dispositivo:main-2}), \emph{Impianto non disponibile} (passo~\ref{lettura-stato-dispositivo:main-2}), \emph{Dispositivo o attributo non disponibile} (passo~\ref{lettura-stato-dispositivo:main-2}), \emph{Errore di comunicazione o esecuzione} (passo~\ref{lettura-stato-dispositivo:main-2}).}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata} (passo~\ref{lettura-stato-dispositivo:main-2}), \emph{Parametri non validi} (passo~\ref{lettura-stato-dispositivo:main-2}), \emph{Impianto non disponibile} (passo~\ref{lettura-stato-dispositivo:main-2}), \emph{Dispositivo non disponibile} (passo~\ref{lettura-stato-dispositivo:main-2}), \emph{Errore di esecuzione} (passo~\ref{lettura-stato-dispositivo:main-2}).}
     \ucsection{Scenari di errore}
     \begin{ucerr}{lettura-stato-dispositivo:main-2}
-        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\guillemotleft extend\guillemotright{} \ucref{errore-autenticazione-mancante});
-        \item Identificativo dell'impianto o riferimento al dispositivo mancante o non valido (\guillemotleft extend\guillemotright{} \ucref{errore-parametro-non-valido});
-        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \ucref{errore-impianto-non-disponibile});
-        \item Dispositivo non presente nell'impianto oppure privo di attributi leggibili (\guillemotleft extend\guillemotright{} \ucref{errore-dispositivo-non-disponibile});
-        \item Errore di comunicazione con il Cloud Vimar o stato del dispositivo non rilevabile (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione}).
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\guillemotleft extend\guillemotright{} \uceref{errore-autenticazione-mancante});
+        \item Identificativo dell'impianto o riferimento al dispositivo mancante o non valido (\guillemotleft extend\guillemotright{} \uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \uceref{errore-impianto-non-disponibile});
+        \item Dispositivo non presente nell'impianto oppure privo di attributi leggibili (\guillemotleft extend\guillemotright{} \uceref{errore-dispositivo-non-disponibile});
+        \item Errore di comunicazione con il Cloud Vimar o stato del dispositivo non rilevabile (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -690,14 +704,14 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \item \label{lettura-stato-ambiente:main-3} Il Cloud Vimar restituisce i dati e i valori aggiornati dei dispositivi dell'ambiente;
         \item \label{lettura-stato-ambiente:main-4} Il sistema compone il riepilogo dell'ambiente associando a ogni dispositivo le relative informazioni (specifiche, stato attuale, funzioni disponibili e vincoli) e lo restituisce al servizio AI esterno.
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata} (passo~\ref{lettura-stato-ambiente:main-2}), \emph{Dati di richiesta non validi} (passo~\ref{lettura-stato-ambiente:main-2}), \emph{Impianto non disponibile} (passo~\ref{lettura-stato-ambiente:main-2}), \emph{Ambiente non trovato} (passo~\ref{lettura-stato-ambiente:main-2}), \emph{Errore di comunicazione o esecuzione} (passo~\ref{lettura-stato-ambiente:main-2}).}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata} (passo~\ref{lettura-stato-ambiente:main-2}), \emph{Parametri non validi} (passo~\ref{lettura-stato-ambiente:main-2}), \emph{Impianto non disponibile} (passo~\ref{lettura-stato-ambiente:main-2}), \emph{Ambiente non trovato} (passo~\ref{lettura-stato-ambiente:main-2}), \emph{Errore di esecuzione} (passo~\ref{lettura-stato-ambiente:main-2}).}
     \ucsection{Scenari di errore}
     \begin{ucerr}{lettura-stato-ambiente:main-2}
-        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\guillemotleft extend\guillemotright{} \ucref{errore-autenticazione-mancante});
-        \item Identificativo dell'impianto o dell'ambiente mancante o non valido (\guillemotleft extend\guillemotright{} \ucref{errore-parametro-non-valido});
-        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \ucref{errore-impianto-non-disponibile});
-        \item Ambiente indicato non presente nell'impianto (\guillemotleft extend\guillemotright{} \ucref{errore-ambiente-non-trovato});
-        \item Errore di comunicazione con il Cloud Vimar o stato di uno o più dispositivi non rilevabile (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione}).
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\guillemotleft extend\guillemotright{} \uceref{errore-autenticazione-mancante});
+        \item Identificativo dell'impianto o dell'ambiente mancante o non valido (\guillemotleft extend\guillemotright{} \uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \uceref{errore-impianto-non-disponibile});
+        \item Ambiente indicato non presente nell'impianto (\guillemotleft extend\guillemotright{} \uceref{errore-ambiente-non-trovato});
+        \item Errore di comunicazione con il Cloud Vimar o stato di uno o più dispositivi non rilevabile (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -723,16 +737,16 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \item \label{lettura-filtrata:main-3} Il Cloud Vimar restituisce i dati e i valori aggiornati rilevati;
         \item \label{lettura-filtrata:main-4} Il sistema applica o completa i criteri di filtro richiesti, ricompone per ciascun dispositivo l'ambiente di appartenenza e le relative informazioni (specifiche, stato attuale, funzioni disponibili e vincoli) e restituisce l'elenco risultante al servizio AI esterno.
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata} (passo~\ref{lettura-filtrata:main-2}), \emph{Dati di richiesta non validi} (passo~\ref{lettura-filtrata:main-2}), \emph{Impianto non disponibile} (passo~\ref{lettura-filtrata:main-2}), \emph{Errore di comunicazione o esecuzione} (passo~\ref{lettura-filtrata:main-2}), \emph{Dispositivo o attributo non disponibile} (passo~\ref{lettura-filtrata:main-4}).}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata} (passo~\ref{lettura-filtrata:main-2}), \emph{Parametri non validi} (passo~\ref{lettura-filtrata:main-2}), \emph{Impianto non disponibile} (passo~\ref{lettura-filtrata:main-2}), \emph{Errore di esecuzione} (passo~\ref{lettura-filtrata:main-2}), \emph{Dispositivo non disponibile} (passo~\ref{lettura-filtrata:main-4}).}
     \ucsection{Scenari di errore}
     \begin{ucerr}{lettura-filtrata:main-2}
-        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\guillemotleft extend\guillemotright{} \ucref{errore-autenticazione-mancante});
-        \item Identificativo dell'impianto o criterio di filtro mancante o non valido (\guillemotleft extend\guillemotright{} \ucref{errore-parametro-non-valido});
-        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \ucref{errore-impianto-non-disponibile});
-        \item Errore di comunicazione con il Cloud Vimar o stato di uno o più dispositivi non rilevabile (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione});
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\guillemotleft extend\guillemotright{} \uceref{errore-autenticazione-mancante});
+        \item Identificativo dell'impianto o criterio di filtro mancante o non valido (\guillemotleft extend\guillemotright{} \uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \uceref{errore-impianto-non-disponibile});
+        \item Errore di comunicazione con il Cloud Vimar o stato di uno o più dispositivi non rilevabile (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione});
     \end{ucerr}
     \begin{ucerr}{lettura-filtrata:main-4}
-        \item Tipologia di dispositivo o capacità richiesta assente nell'impianto indicato, distinta dal caso valido in cui la tipologia o la capacità è presente ma nessun dispositivo soddisfa gli altri criteri di filtro (\guillemotleft extend\guillemotright{} \ucref{errore-dispositivo-non-disponibile}).
+        \item Tipologia di dispositivo o capacità richiesta assente nell'impianto indicato, distinta dal caso valido in cui la tipologia o la capacità è presente ma nessun dispositivo soddisfa gli altri criteri di filtro (\guillemotleft extend\guillemotright{} \uceref{errore-dispositivo-non-disponibile}).
     \end{ucerr}
 \end{uc}
 
@@ -758,13 +772,13 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \item \label{recupero-dispositivi-fisici:main-3} Il Cloud Vimar restituisce le informazioni sui dispositivi fisici dell'impianto;
         \item \label{recupero-dispositivi-fisici:main-4} Il sistema organizza i dati di ciascun dispositivo fisico e restituisce l'elenco al servizio AI esterno.
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata} (passo~\ref{recupero-dispositivi-fisici:main-2}), \emph{Dati di richiesta non validi} (passo~\ref{recupero-dispositivi-fisici:main-2}), \emph{Impianto non disponibile} (passo~\ref{recupero-dispositivi-fisici:main-2}), \emph{Errore di comunicazione o esecuzione} (passo~\ref{recupero-dispositivi-fisici:main-2}).}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata} (passo~\ref{recupero-dispositivi-fisici:main-2}), \emph{Parametri non validi} (passo~\ref{recupero-dispositivi-fisici:main-2}), \emph{Impianto non disponibile} (passo~\ref{recupero-dispositivi-fisici:main-2}), \emph{Errore di esecuzione} (passo~\ref{recupero-dispositivi-fisici:main-2}).}
     \ucsection{Scenari di errore}
     \begin{ucerr}{recupero-dispositivi-fisici:main-2}
-        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\guillemotleft extend\guillemotright{} \ucref{errore-autenticazione-mancante});
-        \item Identificativo dell'impianto mancante o non valido (\guillemotleft extend\guillemotright{} \ucref{errore-parametro-non-valido});
-        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \ucref{errore-impianto-non-disponibile});
-        \item Errore di comunicazione con il Cloud Vimar o funzionalità di consultazione dei dispositivi fisici non supportata (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione}).
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi insufficienti per la lettura (\guillemotleft extend\guillemotright{} \uceref{errore-autenticazione-mancante});
+        \item Identificativo dell'impianto mancante o non valido (\guillemotleft extend\guillemotright{} \uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \uceref{errore-impianto-non-disponibile});
+        \item Errore di comunicazione con il Cloud Vimar o funzionalità di consultazione dei dispositivi fisici non supportata (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -791,9 +805,9 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \begin{ucmain}
         \item \label{modifica-stato:main-1} \textit{Da completare.}
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata}, \emph{Dati di richiesta non validi}, \emph{Impianto non disponibile}, \emph{Dispositivo o attributo non disponibile}, \emph{Errore di comunicazione o esecuzione}.}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata}, \emph{Parametri non validi}, \emph{Impianto non disponibile}, \emph{Dispositivo non disponibile}, \emph{Errore di esecuzione}.}
     \ucsection{Scenari di errore}
-    % Casi d'uso di errore estendenti: UC22, UC24, UC26, UC27, UC32
+    % Casi d'uso di errore estendenti: UCE1, UCE3, UCE5, UCE6, UCE11
     \begin{ucerr}{modifica-stato:main-1}
         \item \textit{Da completare.}
     \end{ucerr}
@@ -821,16 +835,16 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \item \label{comando-multiplo:main-3} Il Cloud Vimar esegue le modifiche sui dispositivi dell'impianto e restituisce l'esito dell'operazione;
         \item \label{comando-multiplo:main-4} Il sistema raccoglie gli esiti delle modifiche applicate e restituisce il riepilogo complessivo al servizio AI esterno.
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata} (passo~\ref{comando-multiplo:main-2}), \emph{Dati di richiesta non validi} (passo~\ref{comando-multiplo:main-2}), \emph{Impianto non disponibile} (passo~\ref{comando-multiplo:main-2}), \emph{Ambiente non trovato} (passo~\ref{comando-multiplo:main-2}), \emph{Dispositivo o attributo non disponibile} (passo~\ref{comando-multiplo:main-2}), \emph{Errore di comunicazione o esecuzione} (passo~\ref{comando-multiplo:main-2}), \emph{Esecuzione parziale del comando multiplo} (passo~\ref{comando-multiplo:main-2}).}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata} (passo~\ref{comando-multiplo:main-2}), \emph{Parametri non validi} (passo~\ref{comando-multiplo:main-2}), \emph{Impianto non disponibile} (passo~\ref{comando-multiplo:main-2}), \emph{Ambiente non trovato} (passo~\ref{comando-multiplo:main-2}), \emph{Dispositivo non disponibile} (passo~\ref{comando-multiplo:main-2}), \emph{Errore di esecuzione} (passo~\ref{comando-multiplo:main-2}), \emph{Esecuzione parziale} (passo~\ref{comando-multiplo:main-2}).}
     \ucsection{Scenari di errore}
     \begin{ucerr}{comando-multiplo:main-2}
-        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di scrittura insufficienti (\guillemotleft extend\guillemotright{} \ucref{errore-autenticazione-mancante});
-        \item Identificativo dell'impianto mancante o non valido, elenco dei comandi vuoto o valore di uno o più comandi non ammesso (\guillemotleft extend\guillemotright{} \ucref{errore-parametro-non-valido});
-        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \ucref{errore-impianto-non-disponibile});
-        \item Ambiente indicato non presente nell'impianto (\guillemotleft extend\guillemotright{} \ucref{errore-ambiente-non-trovato});
-        \item Uno o più dispositivi o attributi indicati non presenti nell'impianto, privi di permessi di scrittura oppure nessun dispositivo compatibile con il comando richiesto nell'ambiente o nella categoria indicati (\guillemotleft extend\guillemotright{} \ucref{errore-dispositivo-non-disponibile});
-        \item Errore di comunicazione con il Cloud Vimar oppure mancata esecuzione su tutti i dispositivi destinatari (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione});
-        \item Mancata esecuzione dei comandi su una parte dei dispositivi destinatari a fronte del successo sui restanti (\guillemotleft extend\guillemotright{} \ucref{errore-esecuzione-parziale}).
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di scrittura insufficienti (\guillemotleft extend\guillemotright{} \uceref{errore-autenticazione-mancante});
+        \item Identificativo dell'impianto mancante o non valido, elenco dei comandi vuoto o valore di uno o più comandi non ammesso (\guillemotleft extend\guillemotright{} \uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \uceref{errore-impianto-non-disponibile});
+        \item Ambiente indicato non presente nell'impianto (\guillemotleft extend\guillemotright{} \uceref{errore-ambiente-non-trovato});
+        \item Uno o più dispositivi o attributi indicati non presenti nell'impianto, privi di permessi di scrittura oppure nessun dispositivo compatibile con il comando richiesto nell'ambiente o nella categoria indicati (\guillemotleft extend\guillemotright{} \uceref{errore-dispositivo-non-disponibile});
+        \item Errore di comunicazione con il Cloud Vimar oppure mancata esecuzione su tutti i dispositivi destinatari (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione});
+        \item Mancata esecuzione dei comandi su una parte dei dispositivi destinatari a fronte del successo sui restanti (\guillemotleft extend\guillemotright{} \uceref{errore-esecuzione-parziale}).
     \end{ucerr}
 \end{uc}
 
@@ -856,16 +870,16 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \item \label{comando-multiplo-multi-impianto:main-3} Il Cloud Vimar esegue le modifiche sui dispositivi dei vari impianti e restituisce gli esiti per ciascuno di essi;
         \item \label{comando-multiplo-multi-impianto:main-4} Il sistema raccoglie gli esiti raggruppandoli per impianto e restituisce il riepilogo complessivo al servizio AI esterno.
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata} (passo~\ref{comando-multiplo-multi-impianto:main-2}), \emph{Dati di richiesta non validi} (passo~\ref{comando-multiplo-multi-impianto:main-2}), \emph{Impianto non disponibile} (passo~\ref{comando-multiplo-multi-impianto:main-2}), \emph{Ambiente non trovato} (passo~\ref{comando-multiplo-multi-impianto:main-2}), \emph{Dispositivo o attributo non disponibile} (passo~\ref{comando-multiplo-multi-impianto:main-2}), \emph{Errore di comunicazione o esecuzione} (passo~\ref{comando-multiplo-multi-impianto:main-2}), \emph{Esecuzione parziale del comando multiplo} (passo~\ref{comando-multiplo-multi-impianto:main-2}).}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata} (passo~\ref{comando-multiplo-multi-impianto:main-2}), \emph{Parametri non validi} (passo~\ref{comando-multiplo-multi-impianto:main-2}), \emph{Impianto non disponibile} (passo~\ref{comando-multiplo-multi-impianto:main-2}), \emph{Ambiente non trovato} (passo~\ref{comando-multiplo-multi-impianto:main-2}), \emph{Dispositivo non disponibile} (passo~\ref{comando-multiplo-multi-impianto:main-2}), \emph{Errore di esecuzione} (passo~\ref{comando-multiplo-multi-impianto:main-2}), \emph{Esecuzione parziale} (passo~\ref{comando-multiplo-multi-impianto:main-2}).}
     \ucsection{Scenari di errore}
     \begin{ucerr}{comando-multiplo-multi-impianto:main-2}
-        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di scrittura insufficienti (\guillemotleft extend\guillemotright{} \ucref{errore-autenticazione-mancante});
-        \item Elenco degli impianti incompleto (meno di due impianti distinti), identificativo mancante o valore di uno o più comandi non ammesso (\guillemotleft extend\guillemotright{} \ucref{errore-parametro-non-valido});
-        \item Nessuno degli impianti indicati esiste o risulta associato all'account (\guillemotleft extend\guillemotright{} \ucref{errore-impianto-non-disponibile});
-        \item Ambiente indicato non presente in alcuno degli impianti validi (\guillemotleft extend\guillemotright{} \ucref{errore-ambiente-non-trovato});
-        \item Nessun dispositivo compatibile con i comandi richiesti è presente in alcuno degli impianti validi (\guillemotleft extend\guillemotright{} \ucref{errore-dispositivo-non-disponibile});
-        \item Errore di comunicazione con il Cloud Vimar oppure mancata esecuzione totale su tutti gli impianti richiesti (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione});
-        \item Indisponibilità di uno o più impianti, ambienti o dispositivi su una sola parte degli impianti richiesti oppure mancata esecuzione parziale su alcuni dispositivi destinatari (\guillemotleft extend\guillemotright{} \ucref{errore-esecuzione-parziale}).
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di scrittura insufficienti (\guillemotleft extend\guillemotright{} \uceref{errore-autenticazione-mancante});
+        \item Elenco degli impianti incompleto (meno di due impianti distinti), identificativo mancante o valore di uno o più comandi non ammesso (\guillemotleft extend\guillemotright{} \uceref{errore-parametro-non-valido});
+        \item Nessuno degli impianti indicati esiste o risulta associato all'account (\guillemotleft extend\guillemotright{} \uceref{errore-impianto-non-disponibile});
+        \item Ambiente indicato non presente in alcuno degli impianti validi (\guillemotleft extend\guillemotright{} \uceref{errore-ambiente-non-trovato});
+        \item Nessun dispositivo compatibile con i comandi richiesti è presente in alcuno degli impianti validi (\guillemotleft extend\guillemotright{} \uceref{errore-dispositivo-non-disponibile});
+        \item Errore di comunicazione con il Cloud Vimar oppure mancata esecuzione totale su tutti gli impianti richiesti (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione});
+        \item Indisponibilità di uno o più impianti, ambienti o dispositivi su una sola parte degli impianti richiesti oppure mancata esecuzione parziale su alcuni dispositivi destinatari (\guillemotleft extend\guillemotright{} \uceref{errore-esecuzione-parziale}).
     \end{ucerr}
 \end{uc}
 
@@ -892,9 +906,9 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \begin{ucmain}
         \item \label{attivazione-raccolta-storico:main-1} \textit{Da completare.}
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata}, \emph{Dati di richiesta non validi}, \emph{Impianto non disponibile}, \emph{Dispositivo o attributo non disponibile}, \emph{Limite sottoscrizioni raggiunto}, \emph{Errore di comunicazione o esecuzione}.}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata}, \emph{Parametri non validi}, \emph{Impianto non disponibile}, \emph{Dispositivo non disponibile}, \emph{Limite sottoscrizioni}, \emph{Errore di esecuzione}.}
     \ucsection{Scenari di errore}
-    % Casi d'uso di errore estendenti: UC22, UC24, UC26, UC27, UC30, UC32
+    % Casi d'uso di errore estendenti: UCE1, UCE3, UCE5, UCE6, UCE9, UCE11
     \begin{ucerr}{attivazione-raccolta-storico:main-1}
         \item \textit{Da completare.}
     \end{ucerr}
@@ -918,9 +932,9 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \begin{ucmain}
         \item \label{disattivazione-raccolta-storico:main-1} \textit{Da completare.}
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata}, \emph{Dati di richiesta non validi}, \emph{Impianto non disponibile}, \emph{Dispositivo o attributo non disponibile}, \emph{Dati storici non disponibili o insufficienti}, \emph{Errore di comunicazione o esecuzione}.}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata}, \emph{Parametri non validi}, \emph{Impianto non disponibile}, \emph{Dispositivo non disponibile}, \emph{Dati storici non disponibili}, \emph{Errore di esecuzione}.}
     \ucsection{Scenari di errore}
-    % Casi d'uso di errore estendenti: UC22, UC24, UC26, UC27, UC28, UC32
+    % Casi d'uso di errore estendenti: UCE1, UCE3, UCE5, UCE6, UCE7, UCE11
     \begin{ucerr}{disattivazione-raccolta-storico:main-1}
         \item \textit{Da completare.}
     \end{ucerr}
@@ -948,16 +962,16 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \item \label{recupero-storicizzazioni-attive:main-3} Il Cloud Vimar restituisce i dati delle sottoscrizioni attive sull'impianto;
         \item \label{recupero-storicizzazioni-attive:main-4} Il sistema incrocia i dati ricevuti con le configurazioni di storicizzazione memorizzate localmente, compone il riepilogo delle storicizzazioni attive (identificativo, attributo e dispositivo di riferimento, tipo di dato ed eventuali informazioni di attivazione e validità) e lo restituisce al servizio AI esterno.
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata} (passo~\ref{recupero-storicizzazioni-attive:main-2}), \emph{Dati di richiesta non validi} (passo~\ref{recupero-storicizzazioni-attive:main-2}), \emph{Impianto non disponibile} (passo~\ref{recupero-storicizzazioni-attive:main-2}), \emph{Errore di comunicazione o esecuzione} (passi~\ref{recupero-storicizzazioni-attive:main-2}, \ref{recupero-storicizzazioni-attive:main-4}).}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata} (passo~\ref{recupero-storicizzazioni-attive:main-2}), \emph{Parametri non validi} (passo~\ref{recupero-storicizzazioni-attive:main-2}), \emph{Impianto non disponibile} (passo~\ref{recupero-storicizzazioni-attive:main-2}), \emph{Errore di esecuzione} (passi~\ref{recupero-storicizzazioni-attive:main-2}, \ref{recupero-storicizzazioni-attive:main-4}).}
     \ucsection{Scenari di errore}
     \begin{ucerr}{recupero-storicizzazioni-attive:main-2}
-        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di gestione delle sottoscrizioni insufficienti (\guillemotleft extend\guillemotright{} \ucref{errore-autenticazione-mancante});
-        \item Identificativo dell'impianto mancante o non valido (\guillemotleft extend\guillemotright{} \ucref{errore-parametro-non-valido});
-        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \ucref{errore-impianto-non-disponibile});
-        \item Errore di comunicazione con il Cloud Vimar (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione});
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di gestione delle sottoscrizioni insufficienti (\guillemotleft extend\guillemotright{} \uceref{errore-autenticazione-mancante});
+        \item Identificativo dell'impianto mancante o non valido (\guillemotleft extend\guillemotright{} \uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \uceref{errore-impianto-non-disponibile});
+        \item Errore di comunicazione con il Cloud Vimar (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione});
     \end{ucerr}
     \begin{ucerr}{recupero-storicizzazioni-attive:main-4}
-        \item Errore di accesso alle configurazioni locali di storicizzazione (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione}).
+        \item Errore di accesso alle configurazioni locali di storicizzazione (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -978,9 +992,9 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \begin{ucmain}
         \item \label{acquisizione-campione-storico:main-1} \textit{Da completare.}
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Notifica push non valida}, \emph{Errore di elaborazione o inoltro notifica}.}
+    \ucfield{Punti di estensione}{\emph{Notifica push non valida}, \emph{Errore gestione notifica}.}
     \ucsection{Scenari di errore}
-    % Casi d'uso di errore estendenti: UC31, UC34
+    % Casi d'uso di errore estendenti: UCE10, UCE13
     \begin{ucerr}{acquisizione-campione-storico:main-1}
         \item \textit{Da completare.}
     \end{ucerr}
@@ -1003,9 +1017,9 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \begin{ucmain}
         \item \label{consultazione-storico:main-1} \textit{Da completare.}
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata}, \emph{Dati di richiesta non validi}, \emph{Impianto non disponibile}, \emph{Dispositivo o attributo non disponibile}, \emph{Dati storici non disponibili o insufficienti}, \emph{Errore di comunicazione o esecuzione}.}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata}, \emph{Parametri non validi}, \emph{Impianto non disponibile}, \emph{Dispositivo non disponibile}, \emph{Dati storici non disponibili}, \emph{Errore di esecuzione}.}
     \ucsection{Scenari di errore}
-    % Casi d'uso di errore estendenti (archivio locale AURA): UC22, UC24, UC26, UC27, UC28, UC32
+    % Casi d'uso di errore estendenti (archivio locale AURA): UCE1, UCE3, UCE5, UCE6, UCE7, UCE11
     \begin{ucerr}{consultazione-storico:main-1}
         \item \textit{Da completare.}
     \end{ucerr}
@@ -1030,9 +1044,9 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         % Include \ucref{consultazione-storico} (<<include>>) nel passo di recupero dei campioni storici
         \item \label{aggregazioni-storico:main-1} \textit{Da completare.}
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata}, \emph{Dati di richiesta non validi}, \emph{Impianto non disponibile}, \emph{Dispositivo o attributo non disponibile}, \emph{Dati storici non disponibili o insufficienti}, \emph{Errore di comunicazione o esecuzione}.}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata}, \emph{Parametri non validi}, \emph{Impianto non disponibile}, \emph{Dispositivo non disponibile}, \emph{Dati storici non disponibili}, \emph{Errore di esecuzione}.}
     \ucsection{Scenari di errore}
-    % Casi d'uso di errore estendenti (archivio locale AURA): UC22, UC24, UC26, UC27, UC28, UC32
+    % Casi d'uso di errore estendenti (archivio locale AURA): UCE1, UCE3, UCE5, UCE6, UCE7, UCE11
     \begin{ucerr}{aggregazioni-storico:main-1}
         \item \textit{Da completare.}
     \end{ucerr}
@@ -1061,9 +1075,9 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \begin{ucmain}
         \item \label{registrazione-sottoscrizione-eventi:main-1} \textit{Da completare.}
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata}, \emph{Dati di richiesta non validi}, \emph{Impianto non disponibile}, \emph{Ambiente non trovato}, \emph{Dispositivo o attributo non disponibile}, \emph{Limite sottoscrizioni raggiunto}, \emph{Errore di comunicazione o esecuzione}.}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata}, \emph{Parametri non validi}, \emph{Impianto non disponibile}, \emph{Ambiente non trovato}, \emph{Dispositivo non disponibile}, \emph{Limite sottoscrizioni}, \emph{Errore di esecuzione}.}
     \ucsection{Scenari di errore}
-    % Casi d'uso di errore estendenti: UC22, UC24, UC25, UC26, UC27, UC30, UC32
+    % Casi d'uso di errore estendenti: UCE1, UCE3, UCE4, UCE5, UCE6, UCE9, UCE11
     \begin{ucerr}{registrazione-sottoscrizione-eventi:main-1}
         \item \textit{Da completare.}
     \end{ucerr}
@@ -1091,17 +1105,17 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \item \label{cancellazione-sottoscrizione-eventi:main-3} Il Cloud Vimar rimuove la sottoscrizione, rilascia gli elementi monitorati e conferma l'avvenuta eliminazione;
         \item \label{cancellazione-sottoscrizione-eventi:main-4} Il sistema aggiorna lo stato del monitoraggio disattivando la sottoscrizione e restituisce conferma della cancellazione al servizio AI esterno.
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata} (passo~\ref{cancellazione-sottoscrizione-eventi:main-2}), \emph{Dati di richiesta non validi} (passo~\ref{cancellazione-sottoscrizione-eventi:main-2}), \emph{Impianto non disponibile} (passo~\ref{cancellazione-sottoscrizione-eventi:main-2}), \emph{Sottoscrizione non trovata} (passo~\ref{cancellazione-sottoscrizione-eventi:main-2}), \emph{Errore di comunicazione o esecuzione} (passi~\ref{cancellazione-sottoscrizione-eventi:main-2}, \ref{cancellazione-sottoscrizione-eventi:main-4}).}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata} (passo~\ref{cancellazione-sottoscrizione-eventi:main-2}), \emph{Parametri non validi} (passo~\ref{cancellazione-sottoscrizione-eventi:main-2}), \emph{Impianto non disponibile} (passo~\ref{cancellazione-sottoscrizione-eventi:main-2}), \emph{Sottoscrizione non trovata} (passo~\ref{cancellazione-sottoscrizione-eventi:main-2}), \emph{Errore di esecuzione} (passi~\ref{cancellazione-sottoscrizione-eventi:main-2}, \ref{cancellazione-sottoscrizione-eventi:main-4}).}
     \ucsection{Scenari di errore}
     \begin{ucerr}{cancellazione-sottoscrizione-eventi:main-2}
-        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di gestione delle sottoscrizioni insufficienti (\guillemotleft extend\guillemotright{} \ucref{errore-autenticazione-mancante});
-        \item Identificativo dell'impianto o della sottoscrizione mancante o non valido (\guillemotleft extend\guillemotright{} \ucref{errore-parametro-non-valido});
-        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \ucref{errore-impianto-non-disponibile});
-        \item Sottoscrizione indicata non presente nell'impianto o già scaduta o cancellata (\guillemotleft extend\guillemotright{} \ucref{errore-sottoscrizione-non-trovata});
-        \item Errore di comunicazione con il Cloud Vimar o mancata eliminazione della sottoscrizione (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione});
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di gestione delle sottoscrizioni insufficienti (\guillemotleft extend\guillemotright{} \uceref{errore-autenticazione-mancante});
+        \item Identificativo dell'impianto o della sottoscrizione mancante o non valido (\guillemotleft extend\guillemotright{} \uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \uceref{errore-impianto-non-disponibile});
+        \item Sottoscrizione indicata non presente nell'impianto o già scaduta o cancellata (\guillemotleft extend\guillemotright{} \uceref{errore-sottoscrizione-non-trovata});
+        \item Errore di comunicazione con il Cloud Vimar o mancata eliminazione della sottoscrizione (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione});
     \end{ucerr}
     \begin{ucerr}{cancellazione-sottoscrizione-eventi:main-4}
-        \item Errore nell'aggiornamento dello stato locale del monitoraggio dopo la rimozione sul Cloud Vimar (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione}).
+        \item Errore nell'aggiornamento dello stato locale del monitoraggio dopo la rimozione sul Cloud Vimar (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -1127,16 +1141,16 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
         \item \label{consultazione-sottoscrizioni-eventi:main-3} Il Cloud Vimar restituisce i dati delle sottoscrizioni attive sull'impianto;
         \item \label{consultazione-sottoscrizioni-eventi:main-4} Il sistema incrocia i dati ricevuti con le condizioni di notifica memorizzate localmente, compone il riepilogo delle notifiche di aggiornamento attive (identificativo, attributo e dispositivo di riferimento, condizione di notifica ed eventuali informazioni di validità) e lo restituisce al servizio AI esterno.
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Sessione non valida o non autorizzata} (passo~\ref{consultazione-sottoscrizioni-eventi:main-2}), \emph{Dati di richiesta non validi} (passo~\ref{consultazione-sottoscrizioni-eventi:main-2}), \emph{Impianto non disponibile} (passo~\ref{consultazione-sottoscrizioni-eventi:main-2}), \emph{Errore di comunicazione o esecuzione} (passi~\ref{consultazione-sottoscrizioni-eventi:main-2}, \ref{consultazione-sottoscrizioni-eventi:main-4}).}
+    \ucfield{Punti di estensione}{\emph{Sessione non autorizzata} (passo~\ref{consultazione-sottoscrizioni-eventi:main-2}), \emph{Parametri non validi} (passo~\ref{consultazione-sottoscrizioni-eventi:main-2}), \emph{Impianto non disponibile} (passo~\ref{consultazione-sottoscrizioni-eventi:main-2}), \emph{Errore di esecuzione} (passi~\ref{consultazione-sottoscrizioni-eventi:main-2}, \ref{consultazione-sottoscrizioni-eventi:main-4}).}
     \ucsection{Scenari di errore}
     \begin{ucerr}{consultazione-sottoscrizioni-eventi:main-2}
-        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di gestione delle sottoscrizioni insufficienti (\guillemotleft extend\guillemotright{} \ucref{errore-autenticazione-mancante});
-        \item Identificativo dell'impianto mancante o non valido (\guillemotleft extend\guillemotright{} \ucref{errore-parametro-non-valido});
-        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \ucref{errore-impianto-non-disponibile});
-        \item Errore di comunicazione con il Cloud Vimar (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione});
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di gestione delle sottoscrizioni insufficienti (\guillemotleft extend\guillemotright{} \uceref{errore-autenticazione-mancante});
+        \item Identificativo dell'impianto mancante o non valido (\guillemotleft extend\guillemotright{} \uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\guillemotleft extend\guillemotright{} \uceref{errore-impianto-non-disponibile});
+        \item Errore di comunicazione con il Cloud Vimar (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione});
     \end{ucerr}
     \begin{ucerr}{consultazione-sottoscrizioni-eventi:main-4}
-        \item Errore di accesso alle configurazioni locali di notifica (\guillemotleft extend\guillemotright{} \ucref{errore-comunicazione-esecuzione}).
+        \item Errore di accesso alle configurazioni locali di notifica (\guillemotleft extend\guillemotright{} \uceref{errore-comunicazione-esecuzione}).
     \end{ucerr}
 \end{uc}
 
@@ -1158,25 +1172,25 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \begin{ucmain}
         \item \label{ricezione-inoltro-notifica-push:main-1} \textit{Da completare.}
     \end{ucmain}
-    \ucfield{Punti di estensione}{\emph{Notifica push non valida}, \emph{Errore di elaborazione o inoltro notifica}.}
+    \ucfield{Punti di estensione}{\emph{Notifica push non valida}, \emph{Errore gestione notifica}.}
     \ucsection{Scenari di errore}
-    % Casi d'uso di errore estendenti: UC31, UC34
+    % Casi d'uso di errore estendenti: UCE10, UCE13
     \begin{ucerr}{ricezione-inoltro-notifica-push:main-1}
         \item \textit{Da completare.}
     \end{ucerr}
 \end{uc}
 
 % ==============================================================================
-% AREA 6 -- GESTIONE E SEGNALAZIONE DEGLI ERRORI (UC22 -- UC34)
+% AREA 6 -- GESTIONE E SEGNALAZIONE DEGLI ERRORI (UCE1 -- UCE13)
 % ==============================================================================
 \subsubsection{Gestione e segnalazione degli errori}
-I casi d'uso \ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-notifica-push} modellano tramite relazione di estensione (\guillemotleft extend\guillemotright) la gestione e la segnalazione delle condizioni anomale che interrompono i casi d'uso funzionali (\ucref{autenticazione}--\ucref{ricezione-inoltro-notifica-push}). Poiché tali casi d'uso non sono invocabili autonomamente al di fuori dei flussi che estendono, la loro rappresentazione grafica è integrata direttamente nei diagrammi UML dei rispettivi casi d'uso base.
+I casi d'uso \uceref{errore-autenticazione-mancante}--\uceref{errore-elaborazione-notifica-push} modellano tramite relazione di estensione (\guillemotleft extend\guillemotright) la gestione e la segnalazione delle condizioni anomale che interrompono i casi d'uso funzionali (\ucref{autenticazione}--\ucref{ricezione-inoltro-notifica-push}). Poiché tali casi d'uso non sono invocabili autonomamente al di fuori dei flussi che estendono, la loro rappresentazione grafica è integrata direttamente nei diagrammi UML dei rispettivi casi d'uso base.
 
-\UC{errore-autenticazione-mancante}{Segnalazione sessione assente, scaduta o non autorizzata}
+\UCE{errore-autenticazione-mancante}{Segnalazione sessione assente, scaduta o non autorizzata}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucfield{Estende}{\ucref{recupero-impianti}--\ucref{recupero-storicizzazioni-attive}, \ucref{consultazione-storico}--\ucref{consultazione-sottoscrizioni-eventi}, al punto di estensione \emph{Sessione non valida o non autorizzata}, quando la sessione MCP risulta assente, scaduta o revocata in modo non rinnovabile oppure priva dei permessi richiesti.}
+    \ucfield{Estende}{\ucref{recupero-impianti}--\ucref{recupero-storicizzazioni-attive}, \ucref{consultazione-storico}--\ucref{consultazione-sottoscrizioni-eventi}, al punto di estensione \emph{Sessione non autorizzata}, quando la sessione MCP risulta assente, scaduta o revocata in modo non rinnovabile oppure priva dei permessi richiesti.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item È in corso l'esecuzione di un'operazione protetta (\ucref{recupero-impianti}--\ucref{recupero-storicizzazioni-attive}, \ucref{consultazione-storico}--\ucref{consultazione-sottoscrizioni-eventi}) richiesta dal servizio AI esterno.
@@ -1194,11 +1208,11 @@ I casi d'uso \ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-
     \end{ucmain}
 \end{uc}
 
-\UC{errore-autenticazione-fallita}{Segnalazione autenticazione o autorizzazione fallita}
+\UCE{errore-autenticazione-fallita}{Segnalazione autenticazione o autorizzazione fallita}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucfield{Estende}{\ucref{autenticazione}, al punto di estensione \emph{Autenticazione o autorizzazione rifiutata}, quando la verifica dell'identità o la raccolta del consenso presso il servizio di autenticazione MyVimar ha esito negativo.}
+    \ucfield{Estende}{\ucref{autenticazione}, al punto di estensione \emph{Autenticazione fallita}, quando la verifica dell'identità o la raccolta del consenso presso il servizio di autenticazione MyVimar ha esito negativo.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item È in corso la procedura di autenticazione e autorizzazione dell'account MyVimar (\ucref{autenticazione}).
@@ -1216,7 +1230,7 @@ I casi d'uso \ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-
     \end{ucmain}
 \end{uc}
 
-\UC{errore-impianto-non-disponibile}{Segnalazione impianto non trovato o non autorizzato}
+\UCE{errore-impianto-non-disponibile}{Segnalazione impianto non trovato o non autorizzato}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -1238,7 +1252,7 @@ I casi d'uso \ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-
     \end{ucmain}
 \end{uc}
 
-\UC{errore-ambiente-non-trovato}{Segnalazione ambiente non trovato}
+\UCE{errore-ambiente-non-trovato}{Segnalazione ambiente non trovato}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -1260,11 +1274,11 @@ I casi d'uso \ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-
     \end{ucmain}
 \end{uc}
 
-\UC{errore-dispositivo-non-disponibile}{Segnalazione dispositivo o attributo non disponibile}
+\UCE{errore-dispositivo-non-disponibile}{Segnalazione dispositivo o attributo non disponibile}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucfield{Estende}{\ucref{lettura-stato-dispositivo}, \ucref{lettura-filtrata}, \ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{comando-multiplo-multi-impianto}, \ucref{attivazione-raccolta-storico}, \ucref{disattivazione-raccolta-storico}, \ucref{consultazione-storico}, \ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}, al punto di estensione \emph{Dispositivo o attributo non disponibile}, quando il dispositivo, l'attributo, la tipologia o la capacità richiesta è assente o non supporta l'operazione.}
+    \ucfield{Estende}{\ucref{lettura-stato-dispositivo}, \ucref{lettura-filtrata}, \ucref{modifica-stato}, \ucref{comando-multiplo}, \ucref{comando-multiplo-multi-impianto}, \ucref{attivazione-raccolta-storico}, \ucref{disattivazione-raccolta-storico}, \ucref{consultazione-storico}, \ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}, al punto di estensione \emph{Dispositivo non disponibile}, quando il dispositivo, l'attributo, la tipologia o la capacità richiesta è assente o non supporta l'operazione.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item È in corso l'esecuzione di un'operazione su uno o più dispositivi, attributi o tipologie (\ucref{lettura-stato-dispositivo}, \ucref{lettura-filtrata}, \ucref{modifica-stato}--\ucref{disattivazione-raccolta-storico}, \ucref{consultazione-storico}--\ucref{registrazione-sottoscrizione-eventi}) richiesta dal servizio AI esterno.
@@ -1282,11 +1296,11 @@ I casi d'uso \ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-
     \end{ucmain}
 \end{uc}
 
-\UC{errore-parametro-non-valido}{Segnalazione dati di richiesta mancanti o non validi}
+\UCE{errore-parametro-non-valido}{Segnalazione dati di richiesta mancanti o non validi}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucfield{Estende}{\ucref{autenticazione}, \ucref{recupero-ambienti}--\ucref{recupero-storicizzazioni-attive}, \ucref{consultazione-storico}--\ucref{consultazione-sottoscrizioni-eventi}, al punto di estensione \emph{Dati di richiesta non validi}, quando uno o più parametri della richiesta risultano mancanti, malformati o fuori dai vincoli ammessi.}
+    \ucfield{Estende}{\ucref{autenticazione}, \ucref{recupero-ambienti}--\ucref{recupero-storicizzazioni-attive}, \ucref{consultazione-storico}--\ucref{consultazione-sottoscrizioni-eventi}, al punto di estensione \emph{Parametri non validi}, quando uno o più parametri della richiesta risultano mancanti, malformati o fuori dai vincoli ammessi.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item È in corso la validazione di una richiesta inviata dal servizio AI esterno (\ucref{autenticazione}, \ucref{recupero-ambienti}--\ucref{recupero-storicizzazioni-attive}, \ucref{consultazione-storico}--\ucref{consultazione-sottoscrizioni-eventi}).
@@ -1304,11 +1318,11 @@ I casi d'uso \ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-
     \end{ucmain}
 \end{uc}
 
-\UC{errore-dati-storici-non-disponibili}{Segnalazione dati storici non disponibili o insufficienti}
+\UCE{errore-dati-storici-non-disponibili}{Segnalazione dati storici non disponibili o insufficienti}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucfield{Estende}{\ucref{disattivazione-raccolta-storico}, \ucref{consultazione-storico}, \ucref{aggregazioni-storico}, al punto di estensione \emph{Dati storici non disponibili o insufficienti}, quando la storicizzazione dell'attributo non risulta attiva oppure i campioni presenti non sono sufficienti per l'operazione richiesta.}
+    \ucfield{Estende}{\ucref{disattivazione-raccolta-storico}, \ucref{consultazione-storico}, \ucref{aggregazioni-storico}, al punto di estensione \emph{Dati storici non disponibili}, quando la storicizzazione dell'attributo non risulta attiva oppure i campioni presenti non sono sufficienti per l'operazione richiesta.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item È in corso un'operazione di disabilitazione, consultazione o elaborazione dello storico di un attributo (\ucref{disattivazione-raccolta-storico}, \ucref{consultazione-storico} o \ucref{aggregazioni-storico}) richiesta dal servizio AI esterno.
@@ -1326,7 +1340,7 @@ I casi d'uso \ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-
     \end{ucmain}
 \end{uc}
 
-\UC{errore-sottoscrizione-non-trovata}{Segnalazione sottoscrizione non trovata}
+\UCE{errore-sottoscrizione-non-trovata}{Segnalazione sottoscrizione non trovata}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -1348,11 +1362,11 @@ I casi d'uso \ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-
     \end{ucmain}
 \end{uc}
 
-\UC{errore-limite-sottoscrizioni}{Segnalazione limite massimo di sottoscrizioni raggiunto}
+\UCE{errore-limite-sottoscrizioni}{Segnalazione limite massimo di sottoscrizioni raggiunto}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucfield{Estende}{\ucref{attivazione-raccolta-storico}, \ucref{registrazione-sottoscrizione-eventi}, al punto di estensione \emph{Limite sottoscrizioni raggiunto}, quando sull'impianto selezionato è stato raggiunto il numero massimo di sottoscrizioni attive consentite dal Cloud Vimar.}
+    \ucfield{Estende}{\ucref{attivazione-raccolta-storico}, \ucref{registrazione-sottoscrizione-eventi}, al punto di estensione \emph{Limite sottoscrizioni}, quando sull'impianto selezionato è stato raggiunto il numero massimo di sottoscrizioni attive consentite dal Cloud Vimar.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item È in corso una richiesta di abilitazione della storicizzazione (\ucref{attivazione-raccolta-storico}) o di registrazione di una notifica di aggiornamento (\ucref{registrazione-sottoscrizione-eventi}) che richiede l'attivazione di una nuova sottoscrizione sull'impianto.
@@ -1370,7 +1384,7 @@ I casi d'uso \ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-
     \end{ucmain}
 \end{uc}
 
-\UC{errore-notifica-push-non-valida}{Segnalazione notifica push non autentica, non valida o non associabile}
+\UCE{errore-notifica-push-non-valida}{Segnalazione notifica push non autentica, non valida o non associabile}
 
 \begin{uc}
     \ucfield{Attore primario}{Cloud Vimar.}
@@ -1392,11 +1406,11 @@ I casi d'uso \ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-
     \end{ucmain}
 \end{uc}
 
-\UC{errore-comunicazione-esecuzione}{Segnalazione errore di comunicazione o di esecuzione}
+\UCE{errore-comunicazione-esecuzione}{Segnalazione errore di comunicazione o di esecuzione}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucfield{Estende}{\ucref{autenticazione}--\ucref{recupero-storicizzazioni-attive}, \ucref{consultazione-storico}--\ucref{consultazione-sottoscrizioni-eventi}, al punto di estensione \emph{Errore di comunicazione o esecuzione}, quando si verifica un fallimento di comunicazione con i servizi esterni Vimar, un errore di accesso agli archivi interni di AURA o la mancata esecuzione dell'operazione richiesta.}
+    \ucfield{Estende}{\ucref{autenticazione}--\ucref{recupero-storicizzazioni-attive}, \ucref{consultazione-storico}--\ucref{consultazione-sottoscrizioni-eventi}, al punto di estensione \emph{Errore di esecuzione}, quando si verifica un fallimento di comunicazione con i servizi esterni Vimar, un errore di accesso agli archivi interni di AURA o la mancata esecuzione dell'operazione richiesta.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item È in corso l'esecuzione di un'operazione richiesta dal servizio AI esterno (\ucref{autenticazione}--\ucref{recupero-storicizzazioni-attive}, \ucref{consultazione-storico}--\ucref{consultazione-sottoscrizioni-eventi}).
@@ -1414,11 +1428,11 @@ I casi d'uso \ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-
     \end{ucmain}
 \end{uc}
 
-\UC{errore-esecuzione-parziale}{Segnalazione esecuzione parziale di un comando multiplo}
+\UCE{errore-esecuzione-parziale}{Segnalazione esecuzione parziale di un comando multiplo}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucfield{Estende}{\ucref{comando-multiplo}, \ucref{comando-multiplo-multi-impianto}, al punto di estensione \emph{Esecuzione parziale del comando multiplo}, quando i comandi richiesti vanno a buon fine solo su una parte dei dispositivi o degli impianti destinatari.}
+    \ucfield{Estende}{\ucref{comando-multiplo}, \ucref{comando-multiplo-multi-impianto}, al punto di estensione \emph{Esecuzione parziale}, quando i comandi richiesti vanno a buon fine solo su una parte dei dispositivi o degli impianti destinatari.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item È in corso l'esecuzione di un comando multiplo su singolo impianto (\ucref{comando-multiplo}) o su più impianti (\ucref{comando-multiplo-multi-impianto}) richiesto dal servizio AI esterno.
@@ -1436,11 +1450,11 @@ I casi d'uso \ucref{errore-autenticazione-mancante}--\ucref{errore-elaborazione-
     \end{ucmain}
 \end{uc}
 
-\UC{errore-elaborazione-notifica-push}{Gestione fallimento di elaborazione o inoltro di una notifica push}
+\UCE{errore-elaborazione-notifica-push}{Gestione fallimento di elaborazione o inoltro di una notifica push}
 
 \begin{uc}
     \ucfield{Attore primario}{Cloud Vimar.}
-    \ucfield{Estende}{\ucref{acquisizione-campione-storico}, \ucref{ricezione-inoltro-notifica-push}, al punto di estensione \emph{Errore di elaborazione o inoltro notifica}, quando fallisce il salvataggio nell'archivio storico interno, il recupero delle regole di notifica oppure l'inoltro verso il servizio AI esterno.}
+    \ucfield{Estende}{\ucref{acquisizione-campione-storico}, \ucref{ricezione-inoltro-notifica-push}, al punto di estensione \emph{Errore gestione notifica}, quando fallisce il salvataggio nell'archivio storico interno, il recupero delle regole di notifica oppure l'inoltro verso il servizio AI esterno.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item Il sistema ha ricevuto e validato una notifica asincrona inviata dal Cloud Vimar nell'ambito di \ucref{acquisizione-campione-storico} o \ucref{ricezione-inoltro-notifica-push}.

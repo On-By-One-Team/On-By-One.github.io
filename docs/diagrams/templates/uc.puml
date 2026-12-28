@@ -2,7 +2,10 @@
 ' ====================================================================
 ' 1. CONFIGURAZIONE GLOBALE E STILE
 ' ====================================================================
-left to right direction
+' Layout simmetrico top-to-bottom:
+' - Attori ai lati sulla fascia centrale con linee orizzontali diritte (-right-)
+' - Eventuali inclusioni <<include>> orizzontali a destra sulla fascia centrale (.right.>)
+' - Estensioni di errore UCE[N] distribuite simmetricamente sopra (.down.>) e sotto (.up.>)
 
 ' Imposta l'attore come omino stilizzato
 skinparam actorStyle stick
@@ -10,9 +13,13 @@ skinparam actorStyle stick
 ' Forza tutte le linee e frecce a essere segmenti diritti
 skinparam linetype polyline
 
-' Distanza minima tra nodi (nodesep) e livelli (ranksep; usare 75 con <<include>>/<<extend>> orizzontali)
-skinparam nodesep 35
-skinparam ranksep 75
+' Rimuove le ombreggiature e aumenta la nitidezza per l'inclusione nel PDF
+skinparam shadowing false
+skinparam dpi 200
+
+' Distanza minima tra nodi (nodesep; usare 45 in presenza di <<include>> orizzontale) e livelli (ranksep)
+skinparam nodesep 30
+skinparam ranksep 65
 
 ' Stile grafico di associazioni, frecce e attori
 skinparam ArrowColor black
@@ -29,7 +36,7 @@ skinparam rectangle {
 }
 
 ' Stile grafico degli ovali dei Casi d'Uso e delle relative frecce
-' (lasciare FontStyle predefinito e usare <b>...</b> su titolo ed "extension points",
+' (lasciare FontStyle predefinito e usare <b>...</b> su ogni riga di titolo ed "extension points",
 ' così i nomi dei singoli punti di estensione restano in testo normale)
 skinparam usecase {
     BackgroundColor white
@@ -57,27 +64,25 @@ rectangle "Sistema AURA" {
     ' Caso d'uso principale con scomparto dei punti di estensione
     usecase "<b>UCX - Nome Caso</b>\n<b>d'Uso Principale</b>\n--\n<b>extension points</b>\nPunto di estensione 1\nPunto di estensione 2" as UC_Main
 
-    ' Casi d'uso secondari (inclusi ed estensioni d'errore con numerazione lineare UC[N])
+    ' Eventuale caso d'uso incluso (<<include>> orizzontale a destra)
     usecase "<b>UCZ - Nome Caso</b>\n<b>d'Uso Incluso</b>" as UC_Inc
-    usecase "<b>UCY1 - Nome Caso d'Uso</b>\n<b>di Estensione 1</b>" as UC_Ext1
-    usecase "<b>UCY2 - Nome Caso d'Uso</b>\n<b>di Estensione 2</b>" as UC_Ext2
+
+    ' Casi d'uso di estensione per gestione errori (codifica dedicata UCE[N])
+    usecase "<b>UCEX - Segnalazione</b>\n<b>condizione di errore 1</b>" as UCE_Top
+    usecase "<b>UCEY - Segnalazione</b>\n<b>condizione di errore 2</b>" as UCE_Bot
 }
 
 ' ====================================================================
 ' 4. RELAZIONI E REGOLE GEOMETRICHE
 ' ====================================================================
-' Attore primario sempre a sinistra (rank 0 -> rank 1)
-AttoreSX -- UC_Main
+' Attori ai lati sulla fascia centrale (linee orizzontali diritte)
+AttoreSX -right- UC_Main
+UC_Main -right- AttoreDX
 
-' <<include>>: parte da UC_Main verso destra (rank 1 -> rank 2)
-UC_Main ..> UC_Inc : <<include>>
+' <<include>>: parte da UC_Main verso destra sulla fascia centrale
+UC_Main .right.> UC_Inc : <<include>>
 
-' <<extend>>: la freccia punta verso UC_Main partendo dal caso estendente a destra (rank 2 -> rank 1).
-' Dichiarare l'associazione con AttoreDX a metà delle relazioni di rank 2 per centrare il canale orizzontale.
-UC_Main <.. UC_Ext1 : <<extend>>
-UC_Main -- AttoreDX
-UC_Main <.. UC_Ext2 : <<extend>>
-
-' Mantiene l'attore secondario all'esterno del lato destro del confine di sistema (rank 3)
-UC_Ext1 -[hidden]-> AttoreDX
+' <<extend>>: la freccia punta sempre verso UC_Main partendo dal caso d'uso di errore estendente
+UCE_Top .down.> UC_Main : <<extend>>
+UCE_Bot .up.> UC_Main : <<extend>>
 @enduml
