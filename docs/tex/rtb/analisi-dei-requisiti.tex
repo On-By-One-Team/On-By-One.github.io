@@ -438,6 +438,7 @@ Ogni caso d'uso è descritto attraverso i seguenti campi:
     \item \textbf{Attore primario:} Il soggetto o sistema esterno che avvia l'interazione con AURA per raggiungere un obiettivo concreto.
     \item \textbf{Attori secondari:} I sistemi esterni coinvolti da AURA durante l'esecuzione del caso d'uso per portarne a termine l'obiettivo.
     \item \textbf{Estende:} Campo presente nei soli casi d'uso di estensione (\guillemotleft extend\guillemotright); indica il caso d'uso base esteso, il relativo punto di estensione e la condizione che attiva l'estensione.
+    \item \textbf{Inclusioni:} Campo presente nei soli casi d'uso che includono obbligatoriamente altri casi d'uso (\guillemotleft include\guillemotright); elenca i casi d'uso inclusi, richiamati nel passo corrispondente dello \textit{Scenario principale}.
     \item \textbf{Precondizioni:} Le condizioni che devono essere già vere prima dell'avvio del caso d'uso.
     \item \textbf{Postcondizioni:} Il risultato garantito dal sistema al termine con successo del caso d'uso (valido sia per lo scenario principale sia per eventuali scenari alternativi).
     \item \textbf{Evento scatenante:} La richiesta o l'evento esterno che avvia il caso d'uso.
@@ -448,7 +449,7 @@ Ogni caso d'uso è descritto attraverso i seguenti campi:
 \end{itemize}
 
 \medskip
-\noindent \textbf{Omissione dei campi non applicabili:} Per mantenere le schede sintetiche e leggibili, i campi privi di elementi per uno specifico caso d'uso (ad esempio \textit{Attori secondari}, \textit{Scenari alternativi}, \textit{Estende} o \textit{Punti di estensione}) vengono omessi invece di riportare diciture come \textit{Nessuno}.
+\noindent \textbf{Omissione dei campi non applicabili:} Per mantenere le schede sintetiche e leggibili, i campi privi di elementi per uno specifico caso d'uso (ad esempio \textit{Attori secondari}, \textit{Inclusioni}, \textit{Scenari alternativi}, \textit{Estende} o \textit{Punti di estensione}) vengono omessi invece di riportare diciture come \textit{Nessuno}.
 
 \newpage
 \subsection{Classificazione degli attori}
@@ -1012,6 +1013,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
+    \ucfield{Inclusioni}{\ucref{consultazione-storico}.}
     \ucsection{Precondizioni}
     \begin{uclist}
         \item \textit{Da completare.}
