@@ -1,0 +1,50 @@
+@startuml
+' ====================================================================
+' 1. CONFIGURAZIONE GLOBALE E STILE
+' ====================================================================
+left to right direction
+
+skinparam actorStyle stick
+skinparam linetype polyline
+skinparam nodesep 35
+skinparam ranksep 75
+
+skinparam ArrowColor black
+skinparam actor {
+    BackgroundColor white
+    BorderColor black
+}
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor black
+    FontStyle bold
+}
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+}
+
+' ====================================================================
+' 2. DEFINIZIONE ATTORI
+' ====================================================================
+actor "**Cloud Vimar**" as CloudVimar
+
+' ====================================================================
+' 3. CONFINE DEL SISTEMA
+' ====================================================================
+rectangle "Sistema AURA" {
+    usecase "<b>UC15 - Storicizzazione di un</b>\n<b>aggiornamento di un attributo</b>\n--\n<b>extension points</b>\nNotifica push non valida\nErrore di elaborazione o inoltro notifica" as UC15
+
+    usecase "<b>UC31 - Segnalazione notifica push non</b>\n<b>autentica, non valida o non associabile</b>" as UC31
+    usecase "<b>UC34 - Gestione fallimento di elaborazione</b>\n<b>o inoltro di una notifica push</b>" as UC34
+}
+
+' ====================================================================
+' 4. RELAZIONI E REGOLE GEOMETRICHE
+' ====================================================================
+CloudVimar -- UC15
+
+UC15 <.. UC31 : <<extend>>
+UC15 <.. UC34 : <<extend>>
+@enduml

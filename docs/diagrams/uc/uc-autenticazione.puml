@@ -1,0 +1,56 @@
+@startuml
+' ====================================================================
+' 1. CONFIGURAZIONE GLOBALE E STILE
+' ====================================================================
+left to right direction
+
+skinparam actorStyle stick
+skinparam linetype polyline
+skinparam nodesep 35
+skinparam ranksep 75
+
+skinparam ArrowColor black
+skinparam actor {
+    BackgroundColor white
+    BorderColor black
+}
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor black
+    FontStyle bold
+}
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+}
+
+' ====================================================================
+' 2. DEFINIZIONE ATTORI
+' ====================================================================
+actor "**Servizio AI esterno**" as ServizioAI
+actor "**Servizio di autenticazione**\n**MyVimar**" as AuthMyVimar
+
+' ====================================================================
+' 3. CONFINE DEL SISTEMA
+' ====================================================================
+rectangle "Sistema AURA" {
+    usecase "<b>UC1 - Autenticazione e autorizzazione</b>\n<b>dell'account MyVimar</b>\n--\n<b>extension points</b>\nDati di richiesta non validi\nAutenticazione o autorizzazione rifiutata\nErrore di comunicazione o esecuzione" as UC1
+
+    usecase "<b>UC27 - Segnalazione dati di richiesta</b>\n<b>mancanti o non validi</b>" as UC27
+    usecase "<b>UC23 - Segnalazione autenticazione</b>\n<b>o autorizzazione fallita</b>" as UC23
+    usecase "<b>UC32 - Segnalazione errore di</b>\n<b>comunicazione o di esecuzione</b>" as UC32
+}
+
+' ====================================================================
+' 4. RELAZIONI E REGOLE GEOMETRICHE
+' ====================================================================
+ServizioAI -- UC1
+
+UC1 <.. UC27 : <<extend>>
+UC1 <.. UC23 : <<extend>>
+UC1 -- AuthMyVimar
+UC1 <.. UC32 : <<extend>>
+
+UC23 -[hidden]-> AuthMyVimar
+@enduml

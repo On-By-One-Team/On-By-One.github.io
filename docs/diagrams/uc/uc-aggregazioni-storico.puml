@@ -1,0 +1,61 @@
+@startuml
+' ====================================================================
+' 1. CONFIGURAZIONE GLOBALE E STILE
+' ====================================================================
+left to right direction
+
+skinparam actorStyle stick
+skinparam linetype polyline
+skinparam nodesep 35
+skinparam ranksep 75
+
+skinparam ArrowColor black
+skinparam actor {
+    BackgroundColor white
+    BorderColor black
+}
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor black
+    FontStyle bold
+}
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+}
+
+' ====================================================================
+' 2. DEFINIZIONE ATTORI
+' ====================================================================
+actor "**Servizio AI esterno**" as ServizioAI
+
+' ====================================================================
+' 3. CONFINE DEL SISTEMA
+' ====================================================================
+rectangle "Sistema AURA" {
+    usecase "<b>UC17 - Operazione sullo storico</b>\n<b>di un attributo</b>\n--\n<b>extension points</b>\nSessione non valida o non autorizzata\nDati di richiesta non validi\nImpianto non disponibile\nDispositivo o attributo non disponibile\nDati storici non disponibili o insufficienti\nErrore di comunicazione o esecuzione" as UC17
+
+    usecase "<b>UC16 - Recupero dello storico</b>\n<b>di un attributo</b>" as UC16
+
+    usecase "<b>UC22 - Segnalazione sessione assente,</b>\n<b>scaduta o non autorizzata</b>" as UC22
+    usecase "<b>UC27 - Segnalazione dati di richiesta</b>\n<b>mancanti o non validi</b>" as UC27
+    usecase "<b>UC24 - Segnalazione impianto non</b>\n<b>trovato o non autorizzato</b>" as UC24
+    usecase "<b>UC26 - Segnalazione dispositivo</b>\n<b>o attributo non disponibile</b>" as UC26
+    usecase "<b>UC28 - Segnalazione dati storici</b>\n<b>non disponibili o insufficienti</b>" as UC28
+    usecase "<b>UC32 - Segnalazione errore di</b>\n<b>comunicazione o di esecuzione</b>" as UC32
+}
+
+' ====================================================================
+' 4. RELAZIONI E REGOLE GEOMETRICHE
+' ====================================================================
+ServizioAI -- UC17
+
+UC17 ..> UC16 : <<include>>
+UC17 <.. UC22 : <<extend>>
+UC17 <.. UC27 : <<extend>>
+UC17 <.. UC24 : <<extend>>
+UC17 <.. UC26 : <<extend>>
+UC17 <.. UC28 : <<extend>>
+UC17 <.. UC32 : <<extend>>
+@enduml

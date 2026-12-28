@@ -4,65 +4,55 @@
 ' ====================================================================
 left to right direction
 
-' Imposta l'attore come omino stilizzato
 skinparam actorStyle stick
-
-' Forza tutte le linee e frecce a essere segmenti diritti
 skinparam linetype polyline
+skinparam nodesep 35
+skinparam ranksep 75
 
-' Distanza minima tra nodi (nodesep) e livelli (ranksep)
-skinparam nodesep 45
-skinparam ranksep 65
-
-' Stile grafico di associazioni, frecce e attori
 skinparam ArrowColor black
 skinparam actor {
     BackgroundColor white
     BorderColor black
 }
-
-' Stile grafico del contenitore principale (Confine del sistema)
 skinparam rectangle {
     BackgroundColor white
     BorderColor black
     FontStyle bold
 }
-
-' Stile grafico degli ovali dei Casi d'Uso e delle relative frecce
 skinparam usecase {
     BackgroundColor white
     BorderColor black
     ArrowColor black
-    FontStyle bold
-}
-
-' Stile grafico del riquadro della Condizione
-skinparam note {
-    BackgroundColor white
-    BorderColor black
 }
 
 ' ====================================================================
 ' 2. DEFINIZIONE ATTORI
 ' ====================================================================
 actor "**Servizio AI esterno**" as ServizioAI
-actor "**Servizio di autenticazione**\n**MyVimar**" as AuthMyVimar
 actor "**Cloud Vimar**" as CloudVimar
 
 ' ====================================================================
 ' 3. CONFINE DEL SISTEMA
 ' ====================================================================
 rectangle "Sistema AURA" {
-    usecase "UC1 - Autenticazione e autorizzazione\ndell'account MyVimar" as UC1
-    usecase "UC2 - Recupero degli impianti\nassociati all'account" as UC2
+    usecase "<b>UC4 - Recupero della struttura</b>\n<b>completa di un impianto</b>\n--\n<b>extension points</b>\nSessione non valida o non autorizzata\nDati di richiesta non validi\nImpianto non disponibile\nErrore di comunicazione o esecuzione" as UC4
+
+    usecase "<b>UC22 - Segnalazione sessione assente,</b>\n<b>scaduta o non autorizzata</b>" as UC22
+    usecase "<b>UC27 - Segnalazione dati di richiesta</b>\n<b>mancanti o non validi</b>" as UC27
+    usecase "<b>UC24 - Segnalazione impianto non</b>\n<b>trovato o non autorizzato</b>" as UC24
+    usecase "<b>UC32 - Segnalazione errore di</b>\n<b>comunicazione o di esecuzione</b>" as UC32
 }
 
 ' ====================================================================
 ' 4. RELAZIONI E REGOLE GEOMETRICHE
 ' ====================================================================
-ServizioAI -- UC1
-ServizioAI -- UC2
+ServizioAI -- UC4
 
-UC1 -- AuthMyVimar
-UC2 -- CloudVimar
+UC4 <.. UC22 : <<extend>>
+UC4 <.. UC27 : <<extend>>
+UC4 -- CloudVimar
+UC4 <.. UC24 : <<extend>>
+UC4 <.. UC32 : <<extend>>
+
+UC27 -[hidden]-> CloudVimar
 @enduml

@@ -1,0 +1,54 @@
+@startuml
+' ====================================================================
+' 1. CONFIGURAZIONE GLOBALE E STILE
+' ====================================================================
+left to right direction
+
+skinparam actorStyle stick
+skinparam linetype polyline
+skinparam nodesep 35
+skinparam ranksep 75
+
+skinparam ArrowColor black
+skinparam actor {
+    BackgroundColor white
+    BorderColor black
+}
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor black
+    FontStyle bold
+}
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+}
+
+' ====================================================================
+' 2. DEFINIZIONE ATTORI
+' ====================================================================
+actor "**Servizio AI esterno**" as ServizioAI
+actor "**Cloud Vimar**" as CloudVimar
+
+' ====================================================================
+' 3. CONFINE DEL SISTEMA
+' ====================================================================
+rectangle "Sistema AURA" {
+    usecase "<b>UC2 - Recupero degli impianti</b>\n<b>associati all'account</b>\n--\n<b>extension points</b>\nSessione non valida o non autorizzata\nErrore di comunicazione o esecuzione" as UC2
+
+    usecase "<b>UC22 - Segnalazione sessione assente,</b>\n<b>scaduta o non autorizzata</b>" as UC22
+    usecase "<b>UC32 - Segnalazione errore di</b>\n<b>comunicazione o di esecuzione</b>" as UC32
+}
+
+' ====================================================================
+' 4. RELAZIONI E REGOLE GEOMETRICHE
+' ====================================================================
+ServizioAI -- UC2
+
+UC2 <.. UC22 : <<extend>>
+UC2 -- CloudVimar
+UC2 <.. UC32 : <<extend>>
+
+UC22 -[hidden]-> CloudVimar
+@enduml
