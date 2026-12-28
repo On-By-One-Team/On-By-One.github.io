@@ -52,8 +52,8 @@ actor "**Cloud Vimar**" as CloudVimar
 ' 3. CONFINE DEL SISTEMA
 ' ====================================================================
 rectangle "Sistema AURA" {
-    usecase "UC12 - Attivazione della raccolta\ndello storico di un dispositivo" as UC12
-    usecase "UC13 - Disattivazione della raccolta\ndello storico di un dispositivo" as UC13
+    usecase "UC12 - Abilitazione della\nstoricizzazione di un attributo" as UC12
+    usecase "UC13 - Disabilitazione della\nstoricizzazione di un attributo" as UC13
     usecase "UC16 - Acquisizione e archiviazione\ndi un campione storico" as UC16
     usecase "UC15 - Calcolo di aggregazioni\nsullo storico" as UC15
     usecase "UC14 - Consultazione dello storico\ndi stati, eventi e misure" as UC14

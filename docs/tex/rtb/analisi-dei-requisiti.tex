@@ -230,7 +230,7 @@
         \hline
         - & - & - & Descrizione mancante & - \\
         \hline
-        - & 2026-12-27 & Daniele Nuzzaci & Revisione sezioni introduttive e descrizione prodotto, modello \textit{stateless} e attori, stesura \ucref{autenticazione}--\ucref{recupero-dispositivi-fisici}, \ucref{comando-multiplo-multi-impianto} e \ucref{consultazione-sottoscrizioni-eventi}--\ucref{cancellazione-sottoscrizione-eventi}, scheletri rimanenti, diagrammi UML e catalogo errori (\uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-esecuzione}) & - \\ % change-log-pr: 189
+        - & 2026-12-27 & Daniele Nuzzaci & Revisione sezioni introduttive e descrizione prodotto, modello \textit{stateless} e attori, stesura \ucref{autenticazione}--\ucref{recupero-dispositivi-fisici}, \ucref{comando-multiplo-multi-impianto} e \ucref{cancellazione-sottoscrizione-eventi}--\ucref{consultazione-sottoscrizioni-eventi}, scheletri rimanenti, diagrammi UML e catalogo errori (\uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-esecuzione}) & - \\ % change-log-pr: 189
         \hline
         3.0.1 & 2026-12-02 & Daniele Nuzzaci & Aggiornamento path immagini & Sara Ballardin \\ % change-log-pr: 150
         \hline
@@ -419,7 +419,7 @@ Un caso d'uso descrive in modo chiaro e strutturato un insieme di scenari che pe
 \noindent Nei casi d'uso di consultazione (\ucref{lettura-stato-dispositivo}--\ucref{lettura-filtrata}), l'espressione \emph{informazioni di un dispositivo} indica sinteticamente l'insieme di specifiche (identificativo, nome leggibile, tipologia e unità di misura), stato attuale, operazioni supportate (lettura/scrittura) e vincoli sui valori ammessi restituiti direttamente dal sistema.
 
 \medskip
-\noindent \textbf{Gestione della sessione:} Tutte le operazioni autenticate invocate dal servizio AI esterno (\ucref{recupero-impianti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{cancellazione-sottoscrizione-eventi}) dichiarano come precondizione la disponibilità di una sessione MCP valida (\ucref{autenticazione}); restano esclusi \ucref{autenticazione} (che stabilisce la sessione stessa) e i flussi asincroni \ucref{acquisizione-campione-storico} e \ucref{ricezione-inoltro-notifica-push} (avviati dal Cloud Vimar e validati tramite firma della notifica anziché tramite sessione MCP). Poiché la disponibilità della sessione è assunta vera all'avvio del caso d'uso, la sua verifica non viene ripetuta negli scenari principali, e l'eventuale rinnovo automatico di un'autorizzazione in scadenza ma ancora rinnovabile avviene internamente in modo trasparente, senza effetti visibili per il servizio AI esterno e senza costituire uno scenario alternativo. Qualora invece al momento dell'esecuzione la sessione MCP risulti assente, scaduta o revocata in modo non rinnovabile oppure priva dei permessi necessari per l'operazione richiesta, il sistema applica la gestione di errore \uceref{errore-autenticazione-mancante}, richiamata esplicitamente negli \textit{Scenari di errore} dei singoli casi d'uso protetti.
+\noindent \textbf{Gestione della sessione:} Tutte le operazioni autenticate invocate dal servizio AI esterno (\ucref{recupero-impianti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{consultazione-sottoscrizioni-eventi}) dichiarano come precondizione la disponibilità di una sessione MCP valida (\ucref{autenticazione}); restano esclusi \ucref{autenticazione} (che stabilisce la sessione stessa) e i flussi asincroni \ucref{acquisizione-campione-storico} e \ucref{ricezione-inoltro-notifica-push} (avviati dal Cloud Vimar e validati tramite firma della notifica anziché tramite sessione MCP). Poiché la disponibilità della sessione è assunta vera all'avvio del caso d'uso, la sua verifica non viene ripetuta negli scenari principali, e l'eventuale rinnovo automatico di un'autorizzazione in scadenza ma ancora rinnovabile avviene internamente in modo trasparente, senza effetti visibili per il servizio AI esterno e senza costituire uno scenario alternativo. Qualora invece al momento dell'esecuzione la sessione MCP risulti assente, scaduta o revocata in modo non rinnovabile oppure priva dei permessi necessari per l'operazione richiesta, il sistema applica la gestione di errore \uceref{errore-autenticazione-mancante}, richiamata esplicitamente negli \textit{Scenari di errore} dei singoli casi d'uso protetti.
 
 \medskip
 \noindent \textbf{Risultati vuoti nei casi d'uso di lettura:} Nei casi d'uso che restituiscono elenchi (impianti, ambienti, dispositivi, risultati filtrati, dispositivi fisici, sottoscrizioni attive oppure campioni storici di una raccolta attiva privi di occorrenze nell'intervallo richiesto), un elenco privo di elementi --- ad esempio un account senza impianti registrati, un ambiente privo di dispositivi, una ricerca a cui non corrisponde alcun dispositivo nello stato richiesto oppure un impianto privo di sottoscrizioni attive --- rappresenta un esito normale che soddisfa regolarmente le postcondizioni, e non costituisce quindi uno scenario alternativo né un caso di errore. Al contrario, l'assenza di una raccolta storica attiva oppure la mancanza dei campioni necessari al calcolo di aggregazioni costituiscono uno scenario di errore gestito tramite \uceref{errore-dati-storici-non-disponibili}.
@@ -873,7 +873,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \label{fig:uc-area-analisi-storica}
 \end{figure}
 
-\UC{attivazione-raccolta-storico}{Attivazione della raccolta dello storico di un dispositivo \textit{(Nice-to-Have)}}
+\UC{attivazione-raccolta-storico}{Abilitazione della storicizzazione di un attributo \textit{(Nice-to-Have)}}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -897,7 +897,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucerr}
 \end{uc}
 
-\UC{disattivazione-raccolta-storico}{Disattivazione della raccolta dello storico di un dispositivo \textit{(Nice-to-Have)}}
+\UC{disattivazione-raccolta-storico}{Disabilitazione della storicizzazione di un attributo \textit{(Nice-to-Have)}}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -1003,7 +1003,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \label{fig:uc-area-eventi-notifiche}
 \end{figure}
 
-\UC{registrazione-sottoscrizione-eventi}{Registrazione di una sottoscrizione a eventi dell'impianto \textit{(Nice-to-Have)}}
+\UC{registrazione-sottoscrizione-eventi}{Registrazione di una notifica di aggiornamento di un attributo \textit{(Nice-to-Have)}}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -1027,40 +1027,7 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucerr}
 \end{uc}
 
-\UC{consultazione-sottoscrizioni-eventi}{Consultazione delle sottoscrizioni attive a eventi dell'impianto \textit{(Nice-to-Have)}}
-
-\begin{uc}
-    \ucfield{Attore primario}{Servizio AI esterno.}
-    \ucfield{Attori secondari}{Cloud Vimar.}
-    \ucsection{Precondizioni}
-    \begin{uclist}
-        \item Il servizio AI esterno dispone di una sessione MCP valida (\ucref{autenticazione});
-        \item Il servizio AI esterno conosce l'identificativo dell'impianto da consultare (\ucref{recupero-impianti}).
-    \end{uclist}
-    \ucsection{Postcondizioni}
-    \begin{uclist}
-        \item Il servizio AI esterno riceve l'elenco delle sottoscrizioni a eventi attualmente attive sull'impianto indicato, ciascuna corredata dal relativo identificativo, dagli elementi monitorati e dagli eventuali criteri di attivazione e informazioni di validità associati.
-    \end{uclist}
-    \ucfield{Evento scatenante}{Il servizio AI esterno richiede l'elenco delle sottoscrizioni a eventi attualmente attive su uno specifico impianto.}
-    \begin{ucmain}
-        \item \label{consultazione-sottoscrizioni-eventi:main-1} Il servizio AI esterno invia al sistema la richiesta di consultazione delle sottoscrizioni attive specificando l'identificativo dell'impianto;
-        \item \label{consultazione-sottoscrizioni-eventi:main-2} Il sistema richiede al Cloud Vimar le sottoscrizioni attive registrate sull'impianto indicato e gli elementi monitorati associati;
-        \item \label{consultazione-sottoscrizioni-eventi:main-3} Il Cloud Vimar restituisce i dati delle sottoscrizioni attive e dei relativi elementi monitorati;
-        \item \label{consultazione-sottoscrizioni-eventi:main-4} Il sistema integra le informazioni con gli eventuali criteri di attivazione registrati localmente, compone il riepilogo delle sottoscrizioni attive e lo restituisce al servizio AI esterno.
-    \end{ucmain}
-    \ucsection{Scenari di errore}
-    \begin{ucerr}{consultazione-sottoscrizioni-eventi:main-2}
-        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di gestione delle sottoscrizioni insufficienti (\uceref{errore-autenticazione-mancante});
-        \item Identificativo dell'impianto mancante o non valido (\uceref{errore-parametro-non-valido});
-        \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
-        \item Errore di comunicazione con il Cloud Vimar (\uceref{errore-comunicazione-esecuzione});
-    \end{ucerr}
-    \begin{ucerr}{consultazione-sottoscrizioni-eventi:main-4}
-        \item Errore di accesso ai dati locali di monitoraggio (\uceref{errore-comunicazione-esecuzione}).
-    \end{ucerr}
-\end{uc}
-
-\UC{cancellazione-sottoscrizione-eventi}{Cancellazione di una sottoscrizione a eventi dell'impianto \textit{(Nice-to-Have)}}
+\UC{cancellazione-sottoscrizione-eventi}{Cancellazione di una notifica di aggiornamento di un attributo \textit{(Nice-to-Have)}}
 
 \begin{uc}
     \ucfield{Attore primario}{Servizio AI esterno.}
@@ -1094,7 +1061,40 @@ Gli attori secondari sono i sistemi esterni interpellati o notificati da AURA pe
     \end{ucerr}
 \end{uc}
 
-\UC{ricezione-inoltro-notifica-push}{Ricezione e inoltro di una notifica push di evento \textit{(Nice-to-Have)}}
+\UC{consultazione-sottoscrizioni-eventi}{Recupero delle notifiche di aggiornamento di un attributo attive \textit{(Nice-to-Have)}}
+
+\begin{uc}
+    \ucfield{Attore primario}{Servizio AI esterno.}
+    \ucfield{Attori secondari}{Cloud Vimar.}
+    \ucsection{Precondizioni}
+    \begin{uclist}
+        \item Il servizio AI esterno dispone di una sessione MCP valida (\ucref{autenticazione});
+        \item Il servizio AI esterno conosce l'identificativo dell'impianto da consultare (\ucref{recupero-impianti}).
+    \end{uclist}
+    \ucsection{Postcondizioni}
+    \begin{uclist}
+        \item Il servizio AI esterno riceve l'elenco delle sottoscrizioni a eventi attualmente attive sull'impianto indicato, ciascuna corredata dal relativo identificativo, dagli elementi monitorati e dagli eventuali criteri di attivazione e informazioni di validità associati.
+    \end{uclist}
+    \ucfield{Evento scatenante}{Il servizio AI esterno richiede l'elenco delle sottoscrizioni a eventi attualmente attive su uno specifico impianto.}
+    \begin{ucmain}
+        \item \label{consultazione-sottoscrizioni-eventi:main-1} Il servizio AI esterno invia al sistema la richiesta di consultazione delle sottoscrizioni attive specificando l'identificativo dell'impianto;
+        \item \label{consultazione-sottoscrizioni-eventi:main-2} Il sistema richiede al Cloud Vimar le sottoscrizioni attive registrate sull'impianto indicato e gli elementi monitorati associati;
+        \item \label{consultazione-sottoscrizioni-eventi:main-3} Il Cloud Vimar restituisce i dati delle sottoscrizioni attive e dei relativi elementi monitorati;
+        \item \label{consultazione-sottoscrizioni-eventi:main-4} Il sistema integra le informazioni con gli eventuali criteri di attivazione registrati localmente, compone il riepilogo delle sottoscrizioni attive e lo restituisce al servizio AI esterno.
+    \end{ucmain}
+    \ucsection{Scenari di errore}
+    \begin{ucerr}{consultazione-sottoscrizioni-eventi:main-2}
+        \item Sessione MCP scaduta o revocata in modo non rinnovabile, oppure permessi di gestione delle sottoscrizioni insufficienti (\uceref{errore-autenticazione-mancante});
+        \item Identificativo dell'impianto mancante o non valido (\uceref{errore-parametro-non-valido});
+        \item Impianto indicato inesistente o non associato all'account (\uceref{errore-impianto-non-disponibile});
+        \item Errore di comunicazione con il Cloud Vimar (\uceref{errore-comunicazione-esecuzione});
+    \end{ucerr}
+    \begin{ucerr}{consultazione-sottoscrizioni-eventi:main-4}
+        \item Errore di accesso ai dati locali di monitoraggio (\uceref{errore-comunicazione-esecuzione}).
+    \end{ucerr}
+\end{uc}
+
+\UC{ricezione-inoltro-notifica-push}{Notifica di aggiornamento di un attributo \textit{(Nice-to-Have)}}
 
 \begin{uc}
     \ucfield{Attore primario}{Cloud Vimar.}
@@ -1126,7 +1126,7 @@ Le voci \uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-es
 
 \UCE{errore-autenticazione-mancante}{Segnalazione sessione assente, scaduta o non autorizzata}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{recupero-impianti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{cancellazione-sottoscrizione-eventi}.}
+    \ucfield{Richiamato da}{\ucref{recupero-impianti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{consultazione-sottoscrizioni-eventi}.}
     \ucfield{Gestione}{Il sistema rileva l'assenza di una sessione MCP valida, la scadenza o revoca non rinnovabile dell'autorizzazione oppure l'insufficienza dei permessi concessi (ad esempio lettura, scrittura o gestione delle sottoscrizioni) per l'operazione richiesta; interrompe l'operazione senza modificare lo stato dell'impianto e restituisce al servizio AI esterno un errore che richiede una nuova autenticazione o autorizzazione (\ucref{autenticazione}).}
 \end{uc}
 
@@ -1138,7 +1138,7 @@ Le voci \uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-es
 
 \UCE{errore-impianto-non-disponibile}{Segnalazione impianto non trovato o non autorizzato}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{recupero-ambienti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{cancellazione-sottoscrizione-eventi}.}
+    \ucfield{Richiamato da}{\ucref{recupero-ambienti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{consultazione-sottoscrizioni-eventi}.}
     \ucfield{Gestione}{Il sistema rileva che l'impianto indicato non esiste o non risulta associato all'account dell'utente --- oppure che nessuno degli impianti indicati esiste o risulta associato all'account nel caso di operazioni multi-impianto (\ucref{comando-multiplo-multi-impianto}) ---; rifiuta l'operazione senza eseguirla e restituisce al servizio AI esterno un errore allegando, se presenti, gli impianti validi associati all'account.}
 \end{uc}
 
@@ -1156,7 +1156,7 @@ Le voci \uceref{errore-autenticazione-mancante}--\uceref{errore-comunicazione-es
 
 \UCE{errore-parametro-non-valido}{Segnalazione dati di richiesta mancanti o non validi}
 \begin{uc}
-    \ucfield{Richiamato da}{\ucref{autenticazione}, \ucref{recupero-ambienti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{cancellazione-sottoscrizione-eventi}.}
+    \ucfield{Richiamato da}{\ucref{autenticazione}, \ucref{recupero-ambienti}--\ucref{aggregazioni-storico}, \ucref{registrazione-sottoscrizione-eventi}--\ucref{consultazione-sottoscrizioni-eventi}.}
     \ucfield{Gestione}{Il sistema rileva una richiesta incompleta o non valida (ad esempio parametri di autorizzazione non validi, un identificativo mancante, un elenco di impianti incompleto o con duplicati, un criterio di ricerca non riconosciuto, un valore fuori dall'intervallo o dall'insieme consentito per il dispositivo, un intervallo temporale o una fascia oraria malformati, un'operazione di aggregazione incompatibile con il tipo di dato, oppure una condizione di attivazione o una durata di sottoscrizione non valida); blocca l'operazione prima di intervenire sull'impianto e restituisce al servizio AI esterno un errore che specifica il dato non valido e i vincoli o valori ammessi.}
 \end{uc}
 
