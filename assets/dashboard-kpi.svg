@@ -7,27 +7,27 @@
     <rect x="10" y="10" width="360" height="215" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
     <text x="190" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b" letter-spacing="0.8">AVANZAMENTO ORE</text>
     <path d="M 118 142 A 72 72 0 0 1 262 142" fill="none" stroke="#e2e8f0" stroke-width="18" stroke-linecap="butt" />
-    <path d="M 118 142 A 72 72 0 0 1 262 142" fill="none" stroke="#5d3a9b" stroke-width="18" stroke-linecap="butt" stroke-dasharray="31.48 226.19" />
-    <polygon points="191.9,137.9 121.1,109.8 188.1,146.1" fill="#1e293b" />
+    <path d="M 118 142 A 72 72 0 0 1 262 142" fill="none" stroke="#5d3a9b" stroke-width="18" stroke-linecap="butt" stroke-dasharray="35.76 226.19" />
+    <polygon points="192.1,138.0 123.2,105.8 187.9,146.0" fill="#1e293b" />
     <circle cx="190" cy="142" r="6.5" fill="#1e293b" />
     <circle cx="190" cy="142" r="2.8" fill="#ffffff" />
     <text x="118" y="158" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">0%</text>
     <text x="262" y="158" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">100%</text>
-    <text x="190" y="186" text-anchor="middle" font-size="26" font-weight="700" fill="#5d3a9b">13.9%</text>
-    <text x="190" y="208" text-anchor="middle" font-size="12" fill="#475569">86.3 h fatte su 620 h preventivate</text>
+    <text x="190" y="186" text-anchor="middle" font-size="26" font-weight="700" fill="#5d3a9b">15.8%</text>
+    <text x="190" y="208" text-anchor="middle" font-size="12" fill="#475569">98.0 h fatte su 620 h preventivate</text>
   </g>
   
   <g>
     <rect x="390" y="10" width="360" height="215" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
     <text x="570" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b" letter-spacing="0.8">CONSUMO BUDGET</text>
     <path d="M 498 142 A 72 72 0 0 1 642 142" fill="none" stroke="#e2e8f0" stroke-width="18" stroke-linecap="butt" />
-    <path d="M 498 142 A 72 72 0 0 1 642 142" fill="none" stroke="#5d3a9b" stroke-width="18" stroke-linecap="butt" stroke-dasharray="31.50 226.19" />
-    <polygon points="571.9,137.9 501.2,109.8 568.1,146.1" fill="#1e293b" />
+    <path d="M 498 142 A 72 72 0 0 1 642 142" fill="none" stroke="#5d3a9b" stroke-width="18" stroke-linecap="butt" stroke-dasharray="34.69 226.19" />
+    <polygon points="572.1,138.0 502.7,106.8 567.9,146.0" fill="#1e293b" />
     <circle cx="570" cy="142" r="6.5" fill="#1e293b" />
     <circle cx="570" cy="142" r="2.8" fill="#ffffff" />
     <text x="498" y="158" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">0%</text>
     <text x="642" y="158" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">100%</text>
-    <text x="570" y="186" text-anchor="middle" font-size="26" font-weight="700" fill="#5d3a9b">13.9%</text>
-    <text x="570" y="208" text-anchor="middle" font-size="12" fill="#475569">€ 1788 spesi su € 12840 preventivati</text>
+    <text x="570" y="186" text-anchor="middle" font-size="26" font-weight="700" fill="#5d3a9b">15.3%</text>
+    <text x="570" y="208" text-anchor="middle" font-size="12" fill="#475569">€ 1969 spesi su € 12840 preventivati</text>
   </g>
 </svg>
