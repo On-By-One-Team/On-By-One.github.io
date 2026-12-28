@@ -54,12 +54,13 @@ actor "**Cloud Vimar**" as CloudVimar
 rectangle "Sistema AURA" {
     usecase "UC12 - Abilitazione della\nstoricizzazione di un attributo" as UC12
     usecase "UC13 - Disabilitazione della\nstoricizzazione di un attributo" as UC13
-    usecase "UC16 - Acquisizione e archiviazione\ndi un campione storico" as UC16
-    usecase "UC15 - Calcolo di aggregazioni\nsullo storico" as UC15
-    usecase "UC14 - Consultazione dello storico\ndi stati, eventi e misure" as UC14
+    usecase "UC14 - Recupero delle storicizzazioni\ndi un attributo attive" as UC14
+    usecase "UC15 - Storicizzazione di un\naggiornamento di un attributo" as UC15
+    usecase "UC17 - Operazione sullo storico\ndi un attributo" as UC17
+    usecase "UC16 - Recupero dello storico\ndi un attributo" as UC16
 
-    note bottom of UC16
-      Su UC16 il ruolo si inverte:
+    note bottom of UC15
+      Su UC15 il ruolo si inverte:
       Attore primario: Cloud Vimar
       (nessun attore secondario)
     end note
@@ -70,15 +71,16 @@ rectangle "Sistema AURA" {
 ' ====================================================================
 ServizioAI -- UC12
 ServizioAI -- UC13
-ServizioAI -- UC15
 ServizioAI -- UC14
+ServizioAI -- UC17
+ServizioAI -- UC16
 
-UC15 ..> UC14 : <<include>>
+UC17 ..> UC16 : <<include>>
 
 UC12 -- CloudVimar
 UC13 -- CloudVimar
-UC16 -- CloudVimar
+UC15 -- CloudVimar
 
 ' Mantiene Cloud Vimar a destra del confine di sistema (rank 3) con <<include>> orizzontale
-UC14 -[hidden]-> CloudVimar
+UC16 -[hidden]-> CloudVimar
 @enduml

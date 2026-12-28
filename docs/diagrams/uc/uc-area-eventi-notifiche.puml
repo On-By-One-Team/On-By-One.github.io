@@ -52,13 +52,13 @@ actor "**Cloud Vimar**" as CloudVimar
 ' 3. CONFINE DEL SISTEMA
 ' ====================================================================
 rectangle "Sistema AURA" {
-    usecase "UC17 - Registrazione di una notifica\ndi aggiornamento di un attributo" as UC17
-    usecase "UC18 - Cancellazione di una notifica\ndi aggiornamento di un attributo" as UC18
-    usecase "UC19 - Recupero delle notifiche di\naggiornamento di un attributo attive" as UC19
-    usecase "UC20 - Notifica di aggiornamento\ndi un attributo" as UC20
+    usecase "UC18 - Registrazione di una notifica\ndi aggiornamento di un attributo" as UC18
+    usecase "UC19 - Cancellazione di una notifica\ndi aggiornamento di un attributo" as UC19
+    usecase "UC20 - Recupero delle notifiche di\naggiornamento di un attributo attive" as UC20
+    usecase "UC21 - Notifica di aggiornamento\ndi un attributo" as UC21
 
-    note bottom of UC20
-      Su UC20 i ruoli si invertono:
+    note bottom of UC21
+      Su UC21 i ruoli si invertono:
       Attore primario: Cloud Vimar
       Attore secondario: Servizio AI esterno
     end note
@@ -67,13 +67,13 @@ rectangle "Sistema AURA" {
 ' ====================================================================
 ' 4. RELAZIONI E REGOLE GEOMETRICHE
 ' ====================================================================
-ServizioAI -- UC17
 ServizioAI -- UC18
 ServizioAI -- UC19
 ServizioAI -- UC20
+ServizioAI -- UC21
 
-UC17 -- CloudVimar
 UC18 -- CloudVimar
 UC19 -- CloudVimar
 UC20 -- CloudVimar
+UC21 -- CloudVimar
 @enduml
