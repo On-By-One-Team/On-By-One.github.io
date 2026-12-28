@@ -1,0 +1,278 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- PACCHETTI ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage[margin=2.5cm]{geometry} % Imposta i margini della pagina
+\usepackage{graphicx}               % Per inserire il logo
+\usepackage{tabularx}               % Per tabelle larghe quanto la pagina
+\usepackage[table]{xcolor}          % Per colorare le celle delle tabelle
+\usepackage[hidelinks]{hyperref}    % Per stile link cliccabili
+\usepackage{lmodern}                % Rende i font scalabili all'infinito
+\usepackage{anyfontsize}            % Permette di usare dimensioni personalizzate
+
+\begin{document}
+
+% ==============================================================================
+% FRONTESPIZIO (PAGINA 1)
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+
+    % LOGHI
+    \includegraphics[width=0.45\textwidth]{assets/logo_unipd.jpg}
+    \hfill
+    \includegraphics[width=0.45\textwidth]{assets/logo.png}\par
+    \vspace{0.5cm}
+
+    % NOME DEL GRUPPO
+    {\fontsize{45}{50}\sffamily\selectfont \textbf{On-By-One}\par}
+    \vspace{1cm}
+
+    % TITOLO DEL VERBALE
+    {\huge \bfseries Verbale esterno 2026-12-22 \par}
+
+    \vspace{1.5cm}
+
+    % MEMBRI DEL GRUPPO
+    {\large
+    \textbf{On-By-One}:\par
+    \vspace{0.3cm}
+    \begin{tabular}{l l}
+        Sara Ballardin & 2101048 \\
+        Shuhui Chen & 2138001 \\
+        Simone Giuliano & 2145591 \\
+        Alvise Greggio & 2141004 \\
+        Daniele Nuzzaci & 2139039 \\
+        Federico Temporin & 2146764 \\
+        Tommaso Zorzetto & 2148629 \\
+    \end{tabular}
+    \par}
+
+    \vfill
+
+    % TABELLA INFORMAZIONI DOCUMENTO E DESTINATARI
+    \begin{table}[h]
+        \centering
+        \arrayrulecolor{gray!50}
+        \renewcommand{\arraystretch}{1.5}
+        \begin{tabularx}{\textwidth}{|c|c|c|X|}
+            \hline
+            \rowcolor{gray!10} \multicolumn{4}{|c|}{\textbf{Informazioni documento}} \\
+            \hline
+            \rowcolor{gray!10} \textbf{Versione} & \textbf{Data} & \textbf{Stato} & \multicolumn{1}{c|}{\textbf{Destinatari}} \\
+            \hline
+            1.0.0 & 2026-12-23 & Approvato & On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin \newline Vimar S.p.A. \\
+            \hline
+        \end{tabularx}
+        \arrayrulecolor{black}
+    \end{table}
+
+    \vspace{0.5cm}
+
+    % CONTATTI
+    {\large Contatti: \href{mailto:onbyone.swe@gmail.com}{onbyone.swe@gmail.com} }
+
+\end{titlepage}
+
+\newpage
+
+% ==============================================================================
+% REGISTRO DELLE MODIFICHE (PAGINA 2)
+% ==============================================================================
+\section*{Registro delle modifiche}
+
+\vspace{1cm}
+\begin{center}
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|c|c|X|c|}
+        \hline
+        \rowcolor{gray!10}
+        \multicolumn{1}{|c|}{\textbf{Versione}} &
+        \multicolumn{1}{c|}{\textbf{Data}} &
+        \multicolumn{1}{c|}{\textbf{Autore}} &
+        \multicolumn{1}{c|}{\textbf{Descrizione}} &
+        \multicolumn{1}{c|}{\textbf{Verificatore}} \\
+        \hline
+        - & - & - & Descrizione mancante & - \\
+        \hline
+        1.0.0 & 2026-12-22 & Tommaso Zorzetto & Stesura del verbale esterno & Shuhui Chen \\ % change-log-pr: 201
+        \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{center}
+\vfill
+\newpage
+
+% ==============================================================================
+% INDICE (PAGINA 3)
+% ==============================================================================
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% INFORMAZIONI GENERALI
+% ==============================================================================
+\section{Informazioni generali}
+
+\begin{table}[h]
+    \centering
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|>{\centering\arraybackslash}X|}
+        \hline
+        \rowcolor{gray!10} \multicolumn{2}{|c|}{\textbf{Dettagli della riunione}} \\
+        \hline
+        \textbf{Data} & 2026-12-22 \\ \hline
+        \textbf{Ora inizio} & 16:00 \\ \hline
+        \textbf{Ora fine} & 17:15 \\ \hline
+        \textbf{Modalità} & Teams \\ \hline
+        \textbf{Segretario} & Tommaso Zorzetto \\ \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+        \hline
+        \rowcolor{gray!10} \multicolumn{3}{|c|}{\textbf{Partecipanti}} \\
+        \hline
+        \rowcolor{gray!10} \textbf{Nome e cognome} & \textbf{Ruolo} & \textbf{Presenza} \\
+        \hline
+        Sara Ballardin & Amministratore & Presente \\ \hline
+        Shuhui Chen & Verificatore & Assente \\ \hline
+        Simone Giuliano & Responsabile & Presente \\ \hline
+        Alvise Greggio & Programmatore & Presente \\ \hline
+        Daniele Nuzzaci & Analista & Presente \\ \hline
+        Federico Temporin & Analista & Presente \\ \hline
+        Tommaso Zorzetto & Verificatore & Presente \\ \hline
+        Mariano Sciacco & Referente Vimar S.p.A. & Presente \\ \hline
+        Domenico Bevilacqua & Referente Vimar S.p.A. & Presente \\ \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{table}
+\newpage
+
+% ==============================================================================
+% CORPO DEL VERBALE
+% ==============================================================================
+\section{Introduzione}
+Questo documento raccoglie i contenuti principali del terzo incontro di Stato Avanzamento Lavori (SAL) tra il gruppo On-By-One e Vimar S.p.A.. La riunione ha consentito di condividere i progressi sullo sprint corrente e sul \textit{repository} del \textit{Proof of Concept} (PoC), presentare una prima dimostrazione locale del server MCP, chiarire diversi quesiti tecnici e di \textit{Analisi dei Requisiti} (CLI, persistenza dei dati, autenticazione \texttt{OAuth2}, \textit{testing}) e concordare la data del prossimo incontro di gennaio.
+
+\section{Ordine del giorno}
+\begin{itemize}
+    \item Aggiornamento sui ruoli, sulle attività completate e sulla pianificazione delle festività natalizie e della sessione invernale.
+    \item Stato del \textit{Proof of Concept}: dimostrazione preliminare, versione dell'SDK FastMCP, \textit{MCP tool} rispetto a \textit{MCP resource}, identificativo dell'impianto e confronto tra \textit{instructions} e \textit{skills}.
+    \item Stato del \textit{repository} PoC e aspettative sul livello di \textit{testing}.
+    \item Dubbi di \textit{Analisi dei Requisiti}: requisito opzionale CLI, persistenza e storico dei dati, e aggiornamento sugli attori dei casi d'uso a seguito del ricevimento con il Prof. Riccardo Cardin.
+    \item Supporto sul flusso di autenticazione \texttt{OAuth2} per le API KNX IoT.
+    \item Calendarizzazione del prossimo SAL e aggiornamento del kit hardware.
+\end{itemize}
+
+\section{Discussioni}
+Seguendo i punti dell'ordine del giorno, il confronto si è articolato nei seguenti temi:
+
+\subsection{Avanzamento dello sprint, ruoli e pianificazione}
+\begin{itemize}
+    \item \textbf{Ruoli e attività completate:} Il Responsabile ha illustrato i ruoli correnti (segnalando che, a partire dalla riunione interna del 2026-12-21, Tommaso Zorzetto affianca la verifica come Verificatore per lo Sprint 4, mentre nelle slide preparate in precedenza figurava ancora tra gli Amministratori) e ha riepilogato i risultati conseguiti rispetto al SAL precedente: l'aggiornamento delle \textit{Norme di Progetto} su date e diagrammi PlantUML, l'aggiornamento del cruscotto delle ore con sincronizzazione ogni 30 minuti, l'aggiornamento del \textit{Piano di Progetto} fino allo Sprint 2 e la creazione del \textit{repository} dedicato al PoC con i file di base.
+    \item \textbf{Revisione dei casi d'uso e pianificazione festiva:} Il gruppo ha informato l'azienda che, in seguito al ricevimento con il Prof. Riccardo Cardin dell'11 dicembre 2026, i casi d'uso dell'\textit{Analisi dei Requisiti} sono in corso di riscrittura, con l'obiettivo di chiudere i casi d'uso e il \textit{repository} PoC per il 2026-12-27 e di rispettare la tabella di marcia verso la \textit{Requirements and Technology Baseline} (RTB) nel mese di gennaio 2027.
+\end{itemize}
+
+\subsection{Proof of Concept: SDK, architettura MCP e scelte implementative}
+\begin{itemize}
+    \item \textbf{Versione dell'SDK FastMCP:} Alla domanda sulla scelta tra versione 1 e versione 2 dell'SDK, i referenti Vimar S.p.A. hanno precisato che le tecnologie elencate nel capitolato sono raccomandazioni: a valle di una breve verifica comparativa, è consigliato adottare la versione più recente (v2) qualora risulti migliorativa e priva di impedimenti, così da favorire la longevità della soluzione.
+    \item \textbf{Dimostrazione preliminare del PoC:} Il Programmatore ha mostrato una prima implementazione esplorativa del server MCP in ambiente locale e via HTTP, dotata di un servizio simulato (\textit{mock}) delle API KNX IoT e di quattro \textit{tool} principali (elenco impianti, elenco funzioni, lettura stato luci e scrittura \textit{datapoint}), oltre a una prima sperimentazione del flusso \textit{SpecKit} fino alle fasi iniziali. I referenti aziendali hanno valutato positivamente l'approccio esplorativo, consigliando di collegare al più presto il server a un \textit{client} AI reale per individuare eventuali criticità e tracciarle nel \textit{Piano di Progetto}.
+    \item \textbf{Convenzioni sul codice e uso di \textit{tool} rispetto a \textit{resources}:} Vimar S.p.A. ha suggerito di esplicitare nelle \textit{Norme di Progetto} la lingua adottata per il codice (preferibilmente inglese). Per l'esposizione di impianti e struttura, è stato confermato l'orientamento a impiegare \textit{MCP tool} anziché \textit{MCP resource}, riservando queste ultime a eventuali necessità specifiche emergenti nell'interazione con diversi \textit{host} AI.
+    \item \textbf{Identificativo impianto e prestazioni:} Sebbene l'identificativo del \textit{datapoint} sia tecnicamente univoco nel server Vimar, è stato sconsigliato di basarsi esclusivamente su di esso. I referenti hanno raccomandato di mantenere il riferimento al \texttt{plant\_id} (distinto dall'\texttt{installation\_id}, che corrisponde al seriale del \textit{gateway}) e, per limitare il numero di chiamate alle API da parte del servizio AI, di valutare come opzione una struttura dati di supporto in cache per la topologia dell'impianto.
+    \item \textbf{\textit{Instructions} FastMCP e \textit{skills}:} In merito agli esempi avanzati del capitolato, i referenti hanno indicato di privilegiare in linea di massima le \textit{instructions} MCP, ricorrendo alle \textit{skills} solo qualora emergano esigenze specifiche (ad esempio elaborazioni tramite script dedicati). È stato inoltre consigliato di non appesantire l'\textit{Analisi dei Requisiti} con dettagli puramente implementativi.
+\end{itemize}
+
+\subsection{Infrastruttura del repository PoC e strategia di testing}
+\begin{itemize}
+    \item \textbf{Configurazione del repository:} Sono stati illustrati l'avvio della struttura del \textit{repository} del PoC, la predisposizione del template \texttt{config.env.example}, delle regole di protezione dei \textit{branch} e delle \textit{label}, oltre alla futura configurazione dei \textit{workflow} di integrazione continua. I referenti Vimar S.p.A. hanno approvato l'impostazione adottata e hanno ricordato che il file standard di istruzioni per gli agenti va denominato \texttt{AGENTS.md}.
+    \item \textbf{Livello di \textit{testing} atteso nel PoC:} Rispondendo alla domanda degli Amministratori, Vimar S.p.A. ha chiarito che per il PoC non sono richiesti test formali né soglie obbligatorie di copertura del codice (\textit{coverage}). Eventuali test automatici introdotti in questa fase hanno valore formativo e preparatorio; la copertura formale (unità, integrazione ed \textit{end-to-end}) dovrà invece essere perseguita nella fase di realizzazione dell'MVP.
+\end{itemize}
+
+\subsection{Analisi dei Requisiti: storico dati, CLI e attori dei casi d'uso}
+\begin{itemize}
+    \item \textbf{Persistenza e storico dati:} I referenti hanno confermato che il Cloud Vimar non espone direttamente un database storico interrogabile dal fornitore (le API rappresentano l'unica interfaccia verso i dati). Qualora utile per lo storico o per la cache della topologia dell'impianto, il gruppo può prevedere un proprio database applicativo alimentato tramite le \textit{subscription} KNX.
+    \item \textbf{Requisito opzionale CLI / TUI:} È stato chiarito che il criterio opzionale relativo alla CLI o TUI non richiede la realizzazione di un'interfaccia a riga di comando autonoma che invochi direttamente i \textit{tool} MCP bypassando il servizio AI. Il requisito intende garantire che il server MCP sia utilizzabile anche attraverso \textit{client} AI da terminale (ad esempio Claude Code CLI o Codex CLI) o estensioni per editor, oltre che da browser; le funzionalità restano invariate e cambia soltanto la modalità di presentazione delle risposte.
+    \item \textbf{Modellazione degli attori nei casi d'uso:} Gli Analisti hanno riportato l'esito del ricevimento con il Prof. Riccardo Cardin (confermato anche dal Prof. Tullio Vardanega), secondo cui il servizio AI è l'attore primario che interagisce direttamente con il server MCP e il Cloud Vimar è l'attore secondario. I referenti aziendali non sono entrati nel merito delle indicazioni didattiche, raccomandando di attenersi a quanto indicato dai docenti motivando con chiarezza le scelte adottate e confermando la disponibilità a revisionare i casi d'uso aggiornati sul piano funzionale.
+\end{itemize}
+
+\subsection{Flusso di autenticazione OAuth2}
+Su richiesta del Programmatore, i referenti Vimar S.p.A. hanno riepilogato i punti critici del flusso di autenticazione \texttt{OAuth2} per risolvere gli errori iniziali di autorizzazione (\textit{invalid request} e \textit{unauthorized}): verificare la corretta composizione dei parametri dell'URL di autorizzazione iniziale (\texttt{client\_id}, \texttt{client\_secret} e parametri richiesti); utilizzare esattamente la \texttt{redirect\_uri} autorizzata già comunicata via email (\texttt{localhost:5000}) per ricevere il codice di autorizzazione e scambiarlo con \textit{access token} e \textit{refresh token}; inviare l'\textit{access token} nell'header \texttt{Authorization: Bearer} verso le API KNX; gestire la scadenza dell'\textit{access token} (5 minuti) tramite rinnovo (\textit{refresh}) utilizzando preferibilmente il meccanismo documentato nelle specifiche KNX.org. Qualora permangano blocchi puntuali, il team potrà inviare i dettagli via email ai referenti per ricevere supporto mirato.
+
+\subsection{Prossimo incontro e manutenzione del kit hardware}
+In considerazione della pausa natalizia e degli impegni d'esame di gennaio, il prossimo SAL è stato fissato per \textbf{martedì 2027-01-12 alle ore 16:00}. In tale occasione, o in una giornata ravvicinata concordata presso il Dipartimento di Matematica o la sede aziendale, Vimar S.p.A. ha richiesto la disponibilità temporanea del kit hardware fisico (per 1--2 giorni) al fine di eseguire un breve aggiornamento tecnico prima della restituzione. L'informazione verrà comunicata tempestivamente a Shuhui Chen, assente alla riunione odierna.
+
+\section{Note finali}
+Al termine dell'incontro viene redatto il presente verbale esterno che, a seguito della verifica interna, verrà caricato sulla piattaforma Round Review per consentire eventuali osservazioni e l'approvazione finale da parte di Vimar S.p.A..
+
+\section{Decisioni}
+\begin{itemize}
+    \item \textbf{VE-2026-12-22.1} Verificare rapidamente eventuali differenze tra le versioni 1 e 2 dell'SDK FastMCP e adottare preferibilmente la versione 2, salvo impedimenti tecnici.
+
+    \item \textbf{VE-2026-12-22.2} Proseguire nello sviluppo del PoC esponendo le operazioni tramite \textit{MCP tool} e mantenendo il riferimento al \texttt{plant\_id} (anziché al solo \textit{datapoint} o all'\texttt{installation\_id}); valutare una struttura dati di cache per ridurre il numero di chiamate alle API.
+
+    \item \textbf{VE-2026-12-22.3} Privilegiare in linea di massima le \textit{instructions} MCP rispetto alle \textit{skills}, riservando queste ultime a casi specifici; evitare di introdurre dettagli implementativi prematuri nell'\textit{Analisi dei Requisiti}.
+
+    \item \textbf{VE-2026-12-22.4} Non imporre test formali né soglie di \textit{coverage} sul PoC (utilizzando eventuali test in questa fase solo come preparazione metodologica) e rimandare la copertura strutturata di unità, integrazione ed \textit{end-to-end} alla fase MVP.
+
+    \item \textbf{VE-2026-12-22.5} Aggiornare l'\textit{Analisi dei Requisiti} recependo che il requisito opzionale CLI/TUI riguarda il collegamento di \textit{client} AI da terminale al server MCP e che l'eventuale persistenza/storico dati è a carico del gruppo (non essendo esposto un database storico dal Cloud Vimar).
+
+    \item \textbf{VE-2026-12-22.6} Mantenere l'impostazione degli attori nei casi d'uso indicata dai docenti (servizio AI come attore primario e Cloud Vimar come attore secondario), motivando opportunamente le scelte e sottoponendo successivamente i casi d'uso aggiornati a Vimar S.p.A. per una revisione funzionale.
+
+    \item \textbf{VE-2026-12-22.7} Fissare il prossimo SAL per martedì 2027-01-12 alle ore 16:00 e organizzare la consegna temporanea del kit hardware fisico a Vimar S.p.A. (durata prevista 1--2 giorni) per l'aggiornamento tecnico richiesto.
+\end{itemize}
+
+\section{To-do}
+\begin{center}
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{3.5cm}|c|}
+        \hline
+        \rowcolor{gray!10}
+        \textbf{ID issue} &
+        \textbf{Task} &
+        \textbf{Assegnatario} &
+        \textbf{Scadenza} \\
+        \hline
+        \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/200}{\#200} & Stesura del verbale esterno del 2026-12-22 e caricamento su Round Review & Tommaso Zorzetto & 2026-12-27 \\
+        \hline
+        - & Verifica SDK FastMCP v2, sistemazione flusso \texttt{OAuth2} (\texttt{redirect\_uri} autorizzata e \textit{refresh token}), uso di \texttt{plant\_id} e collegamento del server MCP a un \textit{host} AI reale & Alvise Greggio & 2027-01-03 \\
+        \hline
+        \begin{tabular}[t]{@{}c@{}}
+            \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/184}{\#184} \\
+            \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/185}{\#185}
+        \end{tabular} & Completamento e uniformazione dei casi d'uso dell'\textit{Analisi dei Requisiti} alla luce dei chiarimenti su CLI, storico dati e attori & Federico Temporin \par Daniele Nuzzaci & 2026-12-27 \\
+        \hline
+        \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/183}{\#183} & Definizione della convenzione sulla lingua del codice nelle \textit{Norme di Progetto per il codice} e predisposizione dei \textit{workflow} CI per il PoC & Sara Ballardin & 2026-12-27 \\
+        \hline
+        - & Avvio del \textit{Piano di Qualifica} & Tommaso Zorzetto & 2027-01-03 \\
+        \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{center}
+
+\vfill
+
+% ==============================================================================
+% APPROVAZIONE
+% ==============================================================================
+\hfill
+\begin{minipage}{0.4\textwidth}
+    \centering
+    \textbf{Firma del revisore esterno}\par
+    \vspace{1.5cm}
+    \rule{\textwidth}{0.4pt}
+\end{minipage}
+
+\vspace{1cm}
+\end{document}

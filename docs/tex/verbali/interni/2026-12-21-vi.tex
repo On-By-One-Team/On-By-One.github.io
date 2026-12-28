@@ -1,0 +1,292 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- PACCHETTI ---
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage[margin=2.5cm]{geometry} % Imposta i margini della pagina
+\usepackage{graphicx}               % Per inserire il logo
+\usepackage{tabularx}               % Per tabelle larghe quanto la pagina
+\usepackage[table]{xcolor}          % Per colorare le celle delle tabelle
+\usepackage[hidelinks]{hyperref}    % Per stile link cliccabili
+\usepackage{lmodern}                % Rende i font scalabili all'infinito
+\usepackage{anyfontsize}            % Permette di usare dimensioni personalizzate
+\usepackage[T1]{fontenc}
+
+\begin{document}
+
+% ==============================================================================
+% FRONTESPIZIO (PAGINA 1)
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+
+    % LOGHI
+    \includegraphics[width=0.45\textwidth]{assets/logo_unipd.jpg}
+    \hfill
+    \includegraphics[width=0.45\textwidth]{assets/logo.png}\par
+    \vspace{0.5cm}
+
+    % NOME DEL GRUPPO
+    {\fontsize{45}{50}\sffamily\selectfont \textbf{On-By-One}\par}
+    \vspace{1cm}
+
+    % TITOLO DEL VERBALE
+    {\huge \bfseries Verbale interno 2026-12-21 \par}
+
+    \vspace{1.5cm}
+
+    % MEMBRI DEL GRUPPO
+    {\large
+    \textbf{On-By-One}:\par
+    \vspace{0.3cm}
+    \begin{tabular}{l l}
+        Sara Ballardin & 2101048 \\
+        Shuhui Chen & 2138001 \\
+        Simone Giuliano & 2145591 \\
+        Alvise Greggio & 2141004 \\
+        Daniele Nuzzaci & 2139039 \\
+        Federico Temporin & 2146764 \\
+        Tommaso Zorzetto & 2148629 \\
+    \end{tabular}
+    \par}
+
+    \vfill
+
+    % TABELLA INFORMAZIONI DOCUMENTO E DESTINATARI
+    \begin{table}[h]
+        \centering
+        \arrayrulecolor{gray!50}
+        \renewcommand{\arraystretch}{1.5}
+        \begin{tabularx}{\textwidth}{|c|c|c|X|}
+            \hline
+            \rowcolor{gray!10} \multicolumn{4}{|c|}{\textbf{Informazioni documento}} \\
+            \hline
+            \rowcolor{gray!10} \textbf{Versione} & \textbf{Data} & \textbf{Stato} & \multicolumn{1}{c|}{\textbf{Destinatari}} \\
+            \hline
+            1.0.0 & 2026-12-23 & Approvato & On-By-One \newline Prof. Tullio Vardanega \newline Prof. Riccardo Cardin \\
+            \hline
+        \end{tabularx}
+        \arrayrulecolor{black}
+    \end{table}
+
+    \vspace{0.5cm}
+
+    % CONTATTI
+    {\large Contatti: \href{mailto:onbyone.swe@gmail.com}{onbyone.swe@gmail.com}}
+
+\end{titlepage}
+
+\newpage
+
+% ==============================================================================
+% REGISTRO DELLE MODIFICHE (PAGINA 2)
+% ==============================================================================
+\section*{Registro delle modifiche}
+
+\vspace{1cm}
+\begin{center}
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|c|c|X|c|}
+        \hline
+        \rowcolor{gray!10}
+        \multicolumn{1}{|c|}{\textbf{Versione}} &
+        \multicolumn{1}{c|}{\textbf{Data}} &
+        \multicolumn{1}{c|}{\textbf{Autore}} &
+        \multicolumn{1}{c|}{\textbf{Descrizione}} &
+        \multicolumn{1}{c|}{\textbf{Verificatore}} \\
+        \hline
+        - & - & - & Descrizione mancante & - \\
+        \hline
+        1.0.0 & 2026-12-21 & Daniele Nuzzaci & Stesura del verbale interno & Shuhui Chen \\ % change-log-pr: 198
+        \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{center}
+\vfill
+\newpage
+
+% ==============================================================================
+% INDICE (PAGINA 3)
+% ==============================================================================
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% INFORMAZIONI GENERALI
+% ==============================================================================
+\section{Informazioni generali}
+
+\begin{table}[h]
+    \centering
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|>{\centering\arraybackslash}X|}
+        \hline
+        \rowcolor{gray!10} \multicolumn{2}{|c|}{\textbf{Dettagli della riunione}} \\
+        \hline
+        \textbf{Data} & 2026-12-21 \\ \hline
+        \textbf{Ora inizio} & 15:00 \\ \hline
+        \textbf{Ora fine} & 17:30 \\ \hline
+        \textbf{Modalità} & Discord \\ \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+        \hline
+        \rowcolor{gray!10} \multicolumn{3}{|c|}{\textbf{Partecipanti}} \\
+        \hline
+        \rowcolor{gray!10} \textbf{Nome e cognome} & \textbf{Ruolo} & \textbf{Presenza} \\
+        \hline
+        Sara Ballardin & Amministratore & Presente \\ \hline
+        Shuhui Chen & Verificatore & Presente \\ \hline
+        Simone Giuliano & Responsabile & Presente \\ \hline
+        Alvise Greggio & Programmatore & Presente \\ \hline
+        Daniele Nuzzaci & Analista & Presente \\ \hline
+        Federico Temporin & Analista & Presente \\ \hline
+        Tommaso Zorzetto & Verificatore & Presente \\ \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{table}
+
+% ==============================================================================
+% CORPO DEL VERBALE
+% ==============================================================================
+
+\section{Ordine del giorno}
+\begin{itemize}
+    \item Esito del \textit{Diario di Bordo} con il Prof. Tullio Vardanega e chiarimenti sulla rendicontazione delle ore del Responsabile.
+    \item Retrospettiva dello \textit{sprint} 3 per ciascun ruolo e stato di avanzamento di \textit{Analisi dei Requisiti}, \textit{Proof of Concept} (PoC) e infrastruttura.
+    \item Ridistribuzione dei ruoli per lo sprint 4, pianificazione delle attività e previsione delle ore produttive.
+    \item Formalizzazione delle scelte tecnologiche per il PoC e preparazione dei chiarimenti per il SAL con Vimar S.p.A.
+    \item Revisione delle \textit{Norme di Progetto} per il codice (strategia di \textit{branching}, convenzioni di \textit{commit}, versionamento) e gestione dei \textit{ruleset} GitHub.
+    \textit{Piano di Progetto}.
+\end{itemize}
+
+\newpage
+
+\section{Discussioni}
+
+\subsection{Esito del Diario di Bordo e criteri di rendicontazione}
+Simone Giuliano ha riepilogato al team l'esito del \textit{Diario di Bordo} odierno con il Prof. Tullio Vardanega. La pianificazione esposta dal gruppo è stata accolta senza rilievi critici e risulta coerente con le tempistiche degli altri gruppi.
+
+Il docente ha inoltre confermato il criterio di rendicontazione per il ruolo di Responsabile: nel consuntivo vanno registrate esclusivamente le ore produttive dedicate alla redazione e all'aggiornamento del \textit{Piano di Progetto}, escludendo le attività di coordinamento, la preparazione delle scalette e il \textit{Diario di Bordo}. In linea con quanto già adottato per la redazione dei verbali, il gruppo ha confermato che nemmeno la verifica dei verbali rientra nel conteggio delle ore produttive.
+
+\subsection{Ridistribuzione dei ruoli per lo sprint 4}
+Nonostante il modello adottato preveda il mantenimento dei ruoli per due sprint settimanali consecutivi (sprint 3 e sprint 4), la retrospettiva ha evidenziato un incremento significativo del carico previsto per il ruolo di Verificatore nello sprint 4 (revisione dei nuovi casi d'uso dell'\textit{Analisi dei Requisiti}, verifica dei \textit{workflow} e delle \textit{Norme di Progetto} per il codice, avvio del \textit{Piano di Qualifica} e definizione dei test per il PoC), a fronte di un carico amministrativo gestibile da un solo componente.
+
+Il gruppo ha quindi concordato un'eccezione alla rotazione per lo sprint 4 (\mbox{2026-12-21} -- \mbox{2026-12-27}):
+\begin{itemize}
+    \item \textbf{Amministratore:} Sara Ballardin resta come unica Amministratrice per dare continuità alla stesura delle \textit{Norme di Progetto} per il codice, alla risoluzione del problema sul cruscotto e alla predisposizione della \textit{pipeline} CI del PoC.
+    \item \textbf{Verificatori:} Tommaso Zorzetto passa dal ruolo di Amministratore a quello di Verificatore, affiancando Shuhui Chen.
+    \item \textbf{Altri ruoli invariati:} Simone Giuliano (Responsabile), Federico Temporin e Daniele Nuzzaci (Analisti), Alvise Greggio (Programmatore).
+\end{itemize}
+I due Verificatori hanno concordato la ripartizione operativa delle attività: Shuhui Chen seguirà la verifica delle Pull Request dell'\textit{Analisi dei Requisiti}, mentre Tommaso Zorzetto si coordinerà con il Programmatore sull'ambiente di test del PoC e avvierà lo studio e l'impostazione del \textit{Piano di Qualifica}; le verifiche sui workflow saranno ripartite tra entrambi in base al carico.
+
+\subsection{Scelte tecnologiche del PoC e chiarimenti per il SAL con Vimar S.p.A.}
+Su indicazione di Sara Ballardin, il gruppo ha deciso di formalizzare a verbale le scelte tecnologiche adottate per lo sviluppo del PoC:
+\begin{itemize}
+    \item \textbf{Linguaggio di programmazione:} Python, preferito rispetto a TypeScript tra le opzioni consigliate dal capitolato.
+    \item \textbf{Framework MCP:} FastMCP come \textit{framework} per la realizzazione del \textit{server} MCP, con riserva di chiarimento con Vimar S.p.A. sulla versione dell'SDK Python MCP (v1 vs. v2), viste alcune discrepanze rilevate nella documentazione.
+    \item \textbf{Analisi statica:} \texttt{ruff} come \textit{linter} e \texttt{mypy} oppure \texttt{ty} per il controllo statico dei tipi (\textit{type checking}). Alvise Greggio condividerà l'elenco puntuale degli strumenti nel canale Discord \texttt{\#note} per consentirne l'integrazione nei workflow CI.
+\end{itemize}
+
+In vista del SAL con Vimar S.p.A. di martedì 2026-12-22, sono stati raccolti ulteriori punti tecnici da chiarire con i referenti aziendali:
+\begin{itemize}
+    \item \textbf{Autenticazione e accesso alle API KNX:} Alvise Greggio ha segnalato il mancato sblocco della connessione autenticata alle API KNX / MyVimar (criticità analoga a quella incontrata inizialmente anche da un altro gruppo sullo stesso capitolato) e richiederà supporto diretto ai referenti durante il SAL.
+    \item \textbf{Perimetro dei test e licenza del PoC:} chiarire il livello di testing atteso per il PoC (utile per completare la configurazione CI e le \textit{Norme di Progetto} per il codice) e la scelta della licenza software (MIT rispetto ad Apache 2.0, anche in relazione alle librerie impiegate).
+    \item \textbf{Requisito opzionale del \textit{client} CLI:} gli Analisti hanno rilevato un'ambiguità interpretativa nel capitolato tra un'interfaccia da terminale che invoca direttamente i \textit{tool} MCP senza modello AI e un'interfaccia testuale in linguaggio naturale mediata dal servizio AI; il dubbio sarà chiarito con la proponente.
+\end{itemize}
+Sul piano tecnico, Federico Temporin ha inoltre segnalato al Programmatore la necessità di verificare se gli identificatori dei \texttt{datapoint} nelle API KNX IoT 3rd-party siano univoci a livello di account o se i tool operativi di lettura e scrittura debbano ricevere anche l'identificatore dell'impianto (\texttt{node}).
+
+\subsection{Norme di Progetto per il codice, branching e ruleset GitHub}
+Sara Ballardin ha presentato la bozza delle \textit{Norme di Progetto} per il \textit{repository} del codice, illustrando le scelte proposte e raccogliendo il consenso del gruppo:
+\begin{itemize}
+    \item \textbf{Branch permanenti e protezione:} sono previsti due \textit{branch} permanenti, \texttt{main} (codice stabile, testato e verificato) e \texttt{develop} (branch di integrazione del lavoro quotidiano). Entrambi sono protetti da regole che impediscono i \textit{push} diretti e impongono l'integrazione tramite Pull Request approvata (doppio passaggio: branch di lavoro verso \texttt{develop} e da \texttt{develop} verso \texttt{main}).
+    \item \textbf{Branch di lavoro e prefissi di commit:} ogni attività nasce da \texttt{develop} nel formato \texttt{<tipo>/<numero-issue>-<descrizione>}. I prefissi previsti sono \texttt{feat/}, \texttt{fix/}, \texttt{refactor/}, \texttt{test/}, \texttt{chore/}, \texttt{ci/}, \texttt{docs/} e \texttt{hotfix/}. A differenza del repository documentale, il prefisso \texttt{admin/} non viene utilizzato, distinguendo invece \texttt{ci/} (workflow CI/CD) e \texttt{chore/} (dipendenze, configurazioni e file di gestione come \texttt{.gitignore} o \texttt{LICENSE}) secondo le convenzioni diffuse nello sviluppo software; resta invariata la \textit{label} \texttt{administration} su GitHub Projects.
+    \item \textbf{Granularità dei branch \texttt{feat/}:} accogliendo il suggerimento di Federico Temporin, nel documento verrà esplicitato che ogni branch \texttt{feat/} deve corrispondere a una funzionalità atomica e autoconclusiva, così da mantenere le Pull Request chiare e agevoli da verificare senza frammentazioni eccessive.
+    \item \textbf{Rilasci, versionamento e \texttt{hotfix/}:} il \textit{merge} da \texttt{develop} a \texttt{main} avviene al completamento di funzionalità verificate o di una \textit{milestone}, associando un \textit{tag} in \textit{Semantic Versioning} (\texttt{X.Y.Z}, con \texttt{X = 0} durante lo sviluppo iniziale fino al \textit{Minimum Viable Product} (MVP) \texttt{1.0.0}, \texttt{Y} incrementato per milestone o rilasci intermedi e \texttt{Z} per piccole aggiunte o correzioni). Dopo un confronto sull'utilità dei branch \texttt{hotfix/} (aperti da \texttt{main} per interventi urgenti), si è deciso di mantenerli nella strategia per poter correggere rapidamente eventuali errori critici o workflow bloccanti su \texttt{main} senza un doppio passaggio di merge.
+    \item \textbf{Sezioni rimanenti:} completati i capitoli su strumenti, branching, commit e monitoraggio ore, restano da redigere le convenzioni di denominazione del codice, gli standard qualitativi, le regole di testing e verifica (in attesa del SAL con Vimar S.p.A.), la configurazione CI/CD, la \textit{policy} di revisione e la \textit{Definition of Done} del codice.
+\end{itemize}
+
+In merito ai ruleset GitHub, Sara Ballardin ha chiarito che l'attivazione della protezione su \texttt{main} nel repository documentale (che vieta i push diretti richiedendo una Pull Request approvata) ha bloccato i commit automatici del workflow \texttt{Aggiorna Cruscotto}, spiegando il mancato aggiornamento recente dei dati; Sara configurerà l'eccezione dedicata per ripristinare il funzionamento automatico.
+
+\subsection{Pianificazione dello sprint 4, ore previste e allineamento operativo}
+Poiché la ripartizione dei ruoli resta sostanzialmente invariata nello sprint 4, ciascun membro aprirà autonomamente le proprie issue sulla \textit{board} di progetto. Gli Analisti hanno concordato di denominare le nuove issue con riferimento generale all'\textit{Analisi dei Requisiti} anziché ai soli casi d'uso, in modo da coprire tutte le attività svolte sul documento.
+
+Per consentire al Responsabile di predisporre il preventivo di periodo nel \textit{Piano di Progetto} tenendo conto delle festività natalizie, il gruppo ha stimato le ore produttive attese per lo sprint 4 (complessivamente 27,5--28 ore):
+\begin{itemize}
+    \item \textbf{Responsabile:} Simone Giuliano 2,5--3 ore.
+    \item \textbf{Amministratore:} Sara Ballardin 4 ore.
+    \item \textbf{Analisti:} Daniele Nuzzaci 4 ore e Federico Temporin 4 ore (8 ore complessive).
+    \item \textbf{Programmatore:} Alvise Greggio 5 ore.
+    \item \textbf{Verificatori:} Shuhui Chen 4 ore (almeno) e Tommaso Zorzetto 4 ore (8 ore complessive).
+\end{itemize}
+
+\section{Retrospettiva}
+Dal confronto sullo sprint 3 appena concluso (\mbox{2026-12-14} -- \mbox{2026-12-20}) sono emersi lo stato di avanzamento, le principali criticità riscontrate e le azioni correttive per lo sprint 4:
+\begin{itemize}
+    \item \textbf{Responsabile (Simone Giuliano):} esposto il \textit{Diario di Bordo} e ottenuto dal Prof. Vardanega il chiarimento sui criteri di rendicontazione del ruolo. Nello sprint 3 non sono state registrate ore produttive in attesa della chiusura della PR sul \textit{Piano di Progetto} relativa allo sprint 2, che verrà integrata nello sprint 4.
+    \item \textbf{Verificatore (Shuhui Chen):} carico contenuto nello sprint 3 a causa del limitato numero di Pull Request aperte durante la settimana (attività concentrata soprattutto sulla verifica del verbale interno del 2026-12-14 e di alcune PR amministrative). In vista dell'elevato volume di verifiche atteso nello sprint 4, è emersa l'insufficienza di un solo Verificatore, mitigata affiancando un secondo Verificatore.
+    \item \textbf{Amministratori (Sara Ballardin e Tommaso Zorzetto):} avviate le \textit{Norme di Progetto} per il codice, aperta la PR di aggiornamento delle \textit{Norme di Progetto} documentali, redatto il verbale interno del 2026-12-18 e predisposti i primi file del repository del PoC (\texttt{.gitignore} e \texttt{config.env.example}, chiarito come file di configurazione per l'utente tecnico e non per le credenziali MyVimar dell'utente finale). Il volume completato è stato leggermente inferiore alle attese poiché alcune configurazioni (test in CI e licenza) dipendono dai chiarimenti del SAL con Vimar S.p.A. Restano in corso la correzione del workflow \texttt{Aggiorna Cruscotto}, l'aggiornamento del cruscotto per lo sprint 3 con automazione delle durate degli sprint e la gestione del campo delle ore stimate su GitHub Projects (valutando una vista dedicata, dato che \texttt{Rendicontazione ore} include le sole issue completate).
+    \item \textbf{Programmatore (Alvise Greggio):} individuati gli strumenti di analisi statica per Python (\texttt{ruff}, \texttt{mypy}/\texttt{ty}) e svolte le prime prove locali del server e del client MCP (anche con trasporto HTTP su processi separati). Lo sviluppo in \textit{vibe coding} ha velocizzato la prototipazione ma ha reso onerosa la verifica puntuale del codice generato; è stato inoltre sperimentato lo \textit{Spec-Driven Development} con GitHub Copilot e \textit{Spec Kit}, osservando che per la fase di PoC può risultare sovradimensionato rispetto ai requisiti dell'MVP. I principali blocchi sono stati il mancato accesso autenticato alle API KNX / MyVimar e l'assenza iniziale del branch \texttt{develop} per integrare il codice in lavorazione (motivo per cui l'issue di PoC non è ancora stata aperta); il blocco verrà affrontato al SAL.
+    \item \textbf{Analisti (Daniele Nuzzaci e Federico Temporin):} recepite le indicazioni del Prof. Cardin, identificati i casi d'uso e avviata la stesura in parallelo nel rispetto del budget orario previsto per lo sprint 3 (circa 7 ore complessive). Federico Temporin ha condiviso in \texttt{\#note} la configurazione locale di LaTeX in VS Code con \texttt{latexmk} come alternativa a Overleaf per prevenire conflitti di sincronizzazione. Resta da chiarire al SAL l'ambiguità sul requisito opzionale del client CLI; entrambi confermano l'obiettivo di completare i casi d'uso entro il 2026-12-27.
+\end{itemize}
+
+\section{Decisioni}
+\begin{itemize}
+    \item \textbf{VI-2026-12-21.1} Applicare un'eccezione alla rotazione dei ruoli per lo sprint 4 (\mbox{2026-12-21} -- \mbox{2026-12-27}): spostare Tommaso Zorzetto dal ruolo di Amministratore a quello di Verificatore (affiancando Shuhui Chen), mantenere Sara Ballardin come unica Amministratrice e lasciare invariati gli altri ruoli (Simone Giuliano Responsabile, Federico Temporin e Daniele Nuzzaci Analisti, Alvise Greggio Programmatore).
+    \item \textbf{VI-2026-12-21.2} Ripartire il carico di verifica dello sprint 4 assegnando a Shuhui Chen la revisione delle Pull Request dell'\textit{Analisi dei Requisiti} e a Tommaso Zorzetto il coordinamento sull'ambiente di test del PoC e l'avvio del \textit{Piano di Qualifica}, suddividendo tra entrambi le verifiche dei workflow.
+    \item \textbf{VI-2026-12-21.3} Recepire la conferma del Prof. Tullio Vardanega rendicontando per il ruolo di Responsabile esclusivamente le attività sul \textit{Piano di Progetto}, e confermare l'esclusione dal conteggio delle ore produttive sia della stesura sia della verifica dei verbali.
+    \item \textbf{VI-2026-12-21.4} Formalizzare le scelte tecnologiche per il PoC: Python come linguaggio di programmazione, FastMCP come framework per il server MCP (previa verifica con Vimar S.p.A. sulla versione dell'SDK Python MCP) e gli strumenti \texttt{ruff} e \texttt{mypy}/\texttt{ty} per l'analisi statica del codice.
+    \item \textbf{VI-2026-12-21.5} Sottoporre a Vimar S.p.A. nel SAL del 2026-12-22 i chiarimenti su: sblocco dell'autenticazione alle API KNX / MyVimar, versione attesa dell'SDK Python MCP (v1 vs. v2), perimetro dei test del PoC, scelta della licenza software e interpretazione del requisito opzionale sul client CLI.
+    \item \textbf{VI-2026-12-21.6} Approvare strategia di branching, convenzioni di commit e versionamento delle \textit{Norme di Progetto} per il codice: branch permanenti protetti \texttt{main} e \texttt{develop}, prefissi \texttt{feat/}, \texttt{fix/}, \texttt{refactor/}, \texttt{test/}, \texttt{chore/}, \texttt{ci/}, \texttt{docs/} e \texttt{hotfix/}, esplicitazione della granularità atomica dei branch \texttt{feat/}, mantenimento dei branch \texttt{hotfix/} e rilasci su \texttt{main} con tag Semantic Versioning (\texttt{X.Y.Z}).
+    \item \textbf{VI-2026-12-21.7} Configurare un'eccezione ai ruleset di protezione del branch \texttt{main} nel repository documentale per ripristinare l'aggiornamento automatico del workflow \texttt{Aggiorna Cruscotto}.
+    \item \textbf{VI-2026-12-21.8} Approvare la previsione di ore produttive per lo sprint 4 ai fini del preventivo di periodo nel \textit{Piano di Progetto}: Simone Giuliano 2,5--3 ore, Sara Ballardin 4 ore, Daniele Nuzzaci 4 ore, Federico Temporin 4 ore, Alvise Greggio 5 ore, Shuhui Chen 4 ore e Tommaso Zorzetto 4 ore (27,5--28 ore complessive).
+\end{itemize}
+
+\section{To-do}
+\begin{center}
+    \arrayrulecolor{gray!50}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}X|p{3.4cm}|c|}
+        \hline
+        \rowcolor{gray!10}
+        \multicolumn{1}{|c|}{\textbf{ID issue}} &
+        \multicolumn{1}{c|}{\textbf{Task}} &
+        \multicolumn{1}{c|}{\textbf{Assegnatario}} &
+        \multicolumn{1}{c|}{\textbf{Scadenza}} \\
+        \hline
+        \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/192}{\#192} & Stesura del verbale interno del 2026-12-21 & Daniele Nuzzaci & 2026-12-23 \\
+        \hline
+        - & Condivisione in \texttt{\#note} degli strumenti di analisi statica (\texttt{ruff}, \texttt{mypy}/\texttt{ty}) e verifica dell'univocità degli ID dei \texttt{datapoint} nelle API KNX & Alvise Greggio & 2026-12-22 \\
+        \hline
+        - & Stesura del verbale esterno del SAL del 2026-12-22 con Vimar S.p.A. & Tommaso Zorzetto & 2026-12-24 \\
+        \hline
+        \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/123}{\#123} & Completamento della PR sul \textit{Piano di Progetto} (descrizione nel registro delle modifiche e rendicontazione di 4 ore per lo sprint 2) & Shuhui Chen & 2026-12-22 \\
+        \hline
+        - & Aggiornamento del \textit{Piano di Progetto} con sprint 3, previsione oraria dello sprint 4 e riallineamento rispetto alla PR \texttt{\#169} & Simone Giuliano & 2026-12-27 \\
+        \hline
+        \href{https://github.com/On-By-One-Team/On-By-One.github.io/issues/183}{\#183} & Completamento delle \textit{Norme di Progetto} per il codice (includendo la granularità atomica dei branch \texttt{feat/}) e predisposizione dei workflow CI del PoC & Sara Ballardin & 2026-12-27 \\
+        \hline
+        - & Risoluzione del blocco del workflow \texttt{Aggiorna Cruscotto} sui ruleset di \texttt{main}, aggiornamento del cruscotto per lo sprint 3 e gestione del campo ore stimate & Sara Ballardin & 2026-12-27 \\
+        \hline
+        - & Apertura delle issue di sprint 4 per l'\textit{Analisi dei Requisiti} e completamento della stesura dei casi d'uso & Daniele Nuzzaci \newline Federico Temporin & 2026-12-27 \\
+        \hline
+        - & Apertura della issue di PoC nel repository del codice e prosecuzione dello sviluppo dopo il chiarimento sulle API KNX al SAL & Alvise Greggio & 2026-12-27 \\
+        \hline
+        - & Verifica delle Pull Request dell'\textit{Analisi dei Requisiti} e dei workflow & Shuhui Chen & 2026-12-27 \\
+        \hline
+        - & Coordinamento sull'ambiente di test del PoC, avvio dello studio e impostazione del \textit{Piano di Qualifica} e verifica dei workflow & Tommaso Zorzetto & 2026-12-27 \\
+        \hline
+    \end{tabularx}
+    \arrayrulecolor{black}
+\end{center}
+
+\end{document}
