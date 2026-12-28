@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T17:49:59.417236+00:00",
+  "generated_at": "2026-12-28T18:07:02.826582+00:00",
   "is_mock": false,
   "project_title": "On-By-One's dashboard",
   "budget": {
@@ -286,7 +286,7 @@
       "sprint_number": 4,
       "sprint_start": "2026-12-21",
       "sprint_duration_days": 7,
-      "hours": 6.0
+      "hours": 5.5
     },
     {
       "title": "[Responsabile] Riempimento 2",
@@ -364,7 +364,7 @@
       "sprint_number": 4,
       "sprint_start": "2026-12-21",
       "sprint_duration_days": 7,
-      "hours": 1.0
+      "hours": 5.5
     },
     {
       "title": "[Analista] Riempimento",
@@ -390,7 +390,7 @@
       "sprint_number": 4,
       "sprint_start": "2026-12-21",
       "sprint_duration_days": 7,
-      "hours": 3.5
+      "hours": 1.5
     },
     {
       "title": "Aggiornamento documento Norme di Progetto",
