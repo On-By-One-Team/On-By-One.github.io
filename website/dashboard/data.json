@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T21:13:28.084825+00:00",
+  "generated_at": "2026-12-29T11:46:11.978477+00:00",
   "is_mock": false,
   "project_title": "On-By-One's dashboard",
   "budget": {
@@ -1485,7 +1485,7 @@
       "hours": 0.5
     },
     {
-      "title": "Aggiornamento Piano di Progetto sprint 3 e 4",
+      "title": "Aggiornamento Piano di Progetto sprint 3",
       "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/205",
       "issue_number": 205,
       "member_login": "simonegiuliano",
