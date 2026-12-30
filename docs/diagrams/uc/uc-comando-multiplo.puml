@@ -1,0 +1,66 @@
+@startuml
+' ====================================================================
+' 1. CONFIGURAZIONE GLOBALE E STILE
+' ====================================================================
+skinparam actorStyle stick
+skinparam linetype polyline
+skinparam shadowing false
+skinparam dpi 200
+skinparam nodesep 30
+skinparam ranksep 65
+
+skinparam ArrowColor black
+skinparam actor {
+    BackgroundColor white
+    BorderColor black
+}
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor black
+    FontStyle bold
+}
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+}
+skinparam note {
+    BackgroundColor white
+    BorderColor black
+}
+
+' ====================================================================
+' 2. DEFINIZIONE ATTORI
+' ====================================================================
+actor "**Servizio AI esterno**" as ServizioAI
+actor "**Cloud Vimar**" as CloudVimar
+
+' ====================================================================
+' 3. CONFINE DEL SISTEMA
+' ====================================================================
+rectangle "Sistema AURA" {
+    usecase "<b>UC10 - Esecuzione di un</b>\n<b>comando multiplo</b>\n--\n<b>extension points</b>\nSessione non autorizzata\nParametri non validi\nImpianto non disponibile\nAmbiente non trovato\nDispositivo non disponibile\nErrore di esecuzione\nEsecuzione parziale" as UC10
+
+    usecase "<b>UCE1 - Segnalazione</b>\n<b>sessione assente, scaduta</b>\n<b>o non autorizzata</b>" as UCE1
+    usecase "<b>UCE6 - Segnalazione</b>\n<b>dati di richiesta mancanti</b>\n<b>o non validi</b>" as UCE6
+    usecase "<b>UCE3 - Segnalazione</b>\n<b>impianto non trovato</b>\n<b>o non autorizzato</b>" as UCE3
+    usecase "<b>UCE4 - Segnalazione</b>\n<b>ambiente non trovato</b>" as UCE4
+    usecase "<b>UCE5 - Segnalazione</b>\n<b>dispositivo o attributo</b>\n<b>non disponibile</b>" as UCE5
+    usecase "<b>UCE11 - Segnalazione</b>\n<b>errore di comunicazione</b>\n<b>o di esecuzione</b>" as UCE11
+    usecase "<b>UCE12 - Segnalazione</b>\n<b>esecuzione parziale di</b>\n<b>un comando multiplo</b>" as UCE12
+}
+
+' ====================================================================
+' 4. RELAZIONI E REGOLE GEOMETRICHE
+' ====================================================================
+ServizioAI -right- UC10
+UC10 -right- CloudVimar
+
+UCE1 .down.> UC10 : <<extend>>
+UCE6 .down.> UC10 : <<extend>>
+UCE3 .down.> UC10 : <<extend>>
+UCE4 .up.> UC10 : <<extend>>
+UCE5 .up.> UC10 : <<extend>>
+UCE11 .up.> UC10 : <<extend>>
+UCE12 .up.> UC10 : <<extend>>
+@enduml

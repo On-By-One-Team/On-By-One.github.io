@@ -1,0 +1,62 @@
+@startuml
+' ====================================================================
+' 1. CONFIGURAZIONE GLOBALE E STILE
+' ====================================================================
+skinparam actorStyle stick
+skinparam linetype polyline
+skinparam shadowing false
+skinparam dpi 200
+skinparam nodesep 30
+skinparam ranksep 65
+
+skinparam ArrowColor black
+skinparam actor {
+    BackgroundColor white
+    BorderColor black
+}
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor black
+    FontStyle bold
+}
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+}
+skinparam note {
+    BackgroundColor white
+    BorderColor black
+}
+
+' ====================================================================
+' 2. DEFINIZIONE ATTORI
+' ====================================================================
+actor "**Servizio AI esterno**" as ServizioAI
+actor "**Cloud Vimar**" as CloudVimar
+
+' ====================================================================
+' 3. CONFINE DEL SISTEMA
+' ====================================================================
+rectangle "Sistema AURA" {
+    usecase "<b>UC19 - Cancellazione di una notifica</b>\n<b>di aggiornamento di un attributo</b>\n--\n<b>extension points</b>\nSessione non autorizzata\nParametri non validi\nImpianto non disponibile\nSottoscrizione non trovata\nErrore di esecuzione" as UC19
+
+    usecase "<b>UCE1 - Segnalazione</b>\n<b>sessione assente, scaduta</b>\n<b>o non autorizzata</b>" as UCE1
+    usecase "<b>UCE6 - Segnalazione</b>\n<b>dati di richiesta mancanti</b>\n<b>o non validi</b>" as UCE6
+    usecase "<b>UCE3 - Segnalazione</b>\n<b>impianto non trovato</b>\n<b>o non autorizzato</b>" as UCE3
+    usecase "<b>UCE8 - Segnalazione</b>\n<b>sottoscrizione non trovata</b>" as UCE8
+    usecase "<b>UCE11 - Segnalazione</b>\n<b>errore di comunicazione</b>\n<b>o di esecuzione</b>" as UCE11
+}
+
+' ====================================================================
+' 4. RELAZIONI E REGOLE GEOMETRICHE
+' ====================================================================
+ServizioAI -right- UC19
+UC19 -right- CloudVimar
+
+UCE1 .down.> UC19 : <<extend>>
+UCE6 .down.> UC19 : <<extend>>
+UCE3 .down.> UC19 : <<extend>>
+UCE8 .up.> UC19 : <<extend>>
+UCE11 .up.> UC19 : <<extend>>
+@enduml

@@ -1,0 +1,58 @@
+@startuml
+' ====================================================================
+' 1. CONFIGURAZIONE GLOBALE E STILE
+' ====================================================================
+skinparam actorStyle stick
+skinparam linetype polyline
+skinparam shadowing false
+skinparam dpi 200
+skinparam nodesep 30
+skinparam ranksep 65
+
+skinparam ArrowColor black
+skinparam actor {
+    BackgroundColor white
+    BorderColor black
+}
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor black
+    FontStyle bold
+}
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+}
+skinparam note {
+    BackgroundColor white
+    BorderColor black
+}
+
+' ====================================================================
+' 2. DEFINIZIONE ATTORI
+' ====================================================================
+actor "**Servizio AI esterno**" as ServizioAI
+actor "**Servizio di autenticazione**\n**MyVimar**" as AuthMyVimar
+
+' ====================================================================
+' 3. CONFINE DEL SISTEMA
+' ====================================================================
+rectangle "Sistema AURA" {
+    usecase "<b>UC1 - Autenticazione e autorizzazione</b>\n<b>dell'account MyVimar</b>\n--\n<b>extension points</b>\nParametri non validi\nAutenticazione fallita\nErrore di esecuzione" as UC1
+
+    usecase "<b>UCE6 - Segnalazione</b>\n<b>dati di richiesta mancanti</b>\n<b>o non validi</b>" as UCE6
+    usecase "<b>UCE2 - Segnalazione</b>\n<b>autenticazione o</b>\n<b>autorizzazione fallita</b>" as UCE2
+    usecase "<b>UCE11 - Segnalazione</b>\n<b>errore di comunicazione</b>\n<b>o di esecuzione</b>" as UCE11
+}
+
+' ====================================================================
+' 4. RELAZIONI E REGOLE GEOMETRICHE
+' ====================================================================
+ServizioAI -right- UC1
+UC1 -right- AuthMyVimar
+
+UCE6 .down.> UC1 : <<extend>>
+UCE2 .down.> UC1 : <<extend>>
+UCE11 .up.> UC1 : <<extend>>
+@enduml

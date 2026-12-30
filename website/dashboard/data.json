@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T17:49:59.417236+00:00",
+  "generated_at": "2026-12-29T19:16:21.354781+00:00",
   "is_mock": false,
   "project_title": "On-By-One's dashboard",
   "budget": {
@@ -276,22 +276,9 @@
   },
   "entries": [
     {
-      "title": "[Analista] Prova",
-      "url": null,
-      "issue_number": null,
-      "member_login": "dan3Nuz",
-      "member_name": "Daniele Nuzzaci",
-      "role": "analysis",
-      "sprint": "Sprint 4",
-      "sprint_number": 4,
-      "sprint_start": "2026-12-21",
-      "sprint_duration_days": 7,
-      "hours": 6.0
-    },
-    {
-      "title": "[Responsabile] Riempimento 2",
-      "url": null,
-      "issue_number": null,
+      "title": "Aggiornamento Piano di Progetto sprint 3",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/205",
+      "issue_number": 205,
       "member_login": "simonegiuliano",
       "member_name": "Simone Giuliano",
       "role": "representative",
@@ -300,97 +287,6 @@
       "sprint_start": "2026-12-14",
       "sprint_duration_days": 7,
       "hours": 3.0
-    },
-    {
-      "title": "[Programmatore] Riempimento 2",
-      "url": null,
-      "issue_number": null,
-      "member_login": "alvisegreggio",
-      "member_name": "Alvise Greggio",
-      "role": "development",
-      "sprint": "Sprint 3",
-      "sprint_number": 3,
-      "sprint_start": "2026-12-14",
-      "sprint_duration_days": 7,
-      "hours": 4.0
-    },
-    {
-      "title": "[Verificatore] Riempimento 2",
-      "url": null,
-      "issue_number": null,
-      "member_login": "Pescatore68",
-      "member_name": "Shuhui Chen",
-      "role": "verification",
-      "sprint": "Sprint 3",
-      "sprint_number": 3,
-      "sprint_start": "2026-12-14",
-      "sprint_duration_days": 7,
-      "hours": 1.0
-    },
-    {
-      "title": "[Programmatore] Riempimento",
-      "url": null,
-      "issue_number": null,
-      "member_login": "alvisegreggio",
-      "member_name": "Alvise Greggio",
-      "role": "development",
-      "sprint": "Sprint 4",
-      "sprint_number": 4,
-      "sprint_start": "2026-12-21",
-      "sprint_duration_days": 7,
-      "hours": 6.0
-    },
-    {
-      "title": "[Responsabile] Riempimento",
-      "url": null,
-      "issue_number": null,
-      "member_login": "simonegiuliano",
-      "member_name": "Simone Giuliano",
-      "role": "representative",
-      "sprint": "Sprint 4",
-      "sprint_number": 4,
-      "sprint_start": "2026-12-21",
-      "sprint_duration_days": 7,
-      "hours": 2.0
-    },
-    {
-      "title": "[Amministratore] Riempimento",
-      "url": null,
-      "issue_number": null,
-      "member_login": "ballasa",
-      "member_name": "Sara Ballardin",
-      "role": "administration",
-      "sprint": "Sprint 4",
-      "sprint_number": 4,
-      "sprint_start": "2026-12-21",
-      "sprint_duration_days": 7,
-      "hours": 1.0
-    },
-    {
-      "title": "[Analista] Riempimento",
-      "url": null,
-      "issue_number": null,
-      "member_login": "FedeEdu",
-      "member_name": "Federico Temporin",
-      "role": "analysis",
-      "sprint": "Sprint 4",
-      "sprint_number": 4,
-      "sprint_start": "2026-12-21",
-      "sprint_duration_days": 7,
-      "hours": 6.0
-    },
-    {
-      "title": "[Verificatore] Riempimento",
-      "url": null,
-      "issue_number": null,
-      "member_login": "Pescatore68",
-      "member_name": "Shuhui Chen",
-      "role": "verification",
-      "sprint": "Sprint 4",
-      "sprint_number": 4,
-      "sprint_start": "2026-12-21",
-      "sprint_duration_days": 7,
-      "hours": 3.5
     },
     {
       "title": "Aggiornamento documento Norme di Progetto",
@@ -468,7 +364,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 0.125
+      "hours": 0.12
     },
     {
       "title": "Aggiornamento workflow introducendo draft issue",
@@ -533,7 +429,7 @@
       "sprint_number": 1,
       "sprint_start": "2026-11-09",
       "sprint_duration_days": 14,
-      "hours": 0.5
+      "hours": 1.0
     },
     {
       "title": "Creazione workflow per popolare il contenuto del sito automaticamente",
@@ -650,7 +546,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 0.125
+      "hours": 0.12
     },
     {
       "title": "Individuazione e implementazioni strumenti per cruscotto",
@@ -676,7 +572,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 0.125
+      "hours": 0.12
     },
     {
       "title": "Aggiunta di sottocartelle in assets",
@@ -689,7 +585,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 0.125
+      "hours": 0.12
     },
     {
       "title": "Diario di bordo 2026-11-09",
@@ -1095,6 +991,19 @@
       "hours": 1.0
     },
     {
+      "title": "Creazione documento Norme di Progetto per il codice",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/183",
+      "issue_number": 183,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "administration",
+      "sprint": "Sprint 4",
+      "sprint_number": 4,
+      "sprint_start": "2026-12-21",
+      "sprint_duration_days": 7,
+      "hours": 3.0
+    },
+    {
       "title": "Aggiornamento cruscotto per lo sprint 3",
       "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/180",
       "issue_number": 180,
@@ -1430,7 +1339,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 0.35
+      "hours": 0.5
     },
     {
       "title": "[Verificatore] Verifica PR #152 - automazione generazione diagrammi PlantUML",
@@ -1444,19 +1353,6 @@
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
       "hours": 1.35
-    },
-    {
-      "title": "[Verificatore] Verifica PR #161 - correzione verbale esterno 2026-11-12",
-      "url": null,
-      "issue_number": null,
-      "member_login": "ballasa",
-      "member_name": "Sara Ballardin",
-      "role": "verification",
-      "sprint": "Sprint 2",
-      "sprint_number": 2,
-      "sprint_start": "2026-11-23",
-      "sprint_duration_days": 21,
-      "hours": 0.25
     },
     {
       "title": "[Verificatore] Verifica PR #149 - aggiornamento norme di progetto per funzionamento cruscotto",
@@ -1495,20 +1391,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 0.35
-    },
-    {
-      "title": "[Verificatore] Verifica PR #158 - stesura verbale interno 2026-12-01",
-      "url": null,
-      "issue_number": null,
-      "member_login": "ballasa",
-      "member_name": "Sara Ballardin",
-      "role": "verification",
-      "sprint": "Sprint 2",
-      "sprint_number": 2,
-      "sprint_start": "2026-11-23",
-      "sprint_duration_days": 21,
-      "hours": 0.2
+      "hours": 0.5
     },
     {
       "title": "[Verificatore] Verifica PR #169 - rendicontazione oraria per sprint",
@@ -1576,6 +1459,32 @@
       "hours": 0.5
     },
     {
+      "title": "Bug: il workflow \"Aggiorna Cruscotto\" fallisce",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/190",
+      "issue_number": 190,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "administration",
+      "sprint": "Sprint 4",
+      "sprint_number": 4,
+      "sprint_start": "2026-12-21",
+      "sprint_duration_days": 7,
+      "hours": 1.0
+    },
+    {
+      "title": "Modifica delle norme di progetto: chiarimento riga unica nel Registro delle modifiche per PR",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/181",
+      "issue_number": 181,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "administration",
+      "sprint": "Sprint 4",
+      "sprint_number": 4,
+      "sprint_start": "2026-12-21",
+      "sprint_duration_days": 7,
+      "hours": 0.4
+    },
+    {
       "title": "Allineamento glossario con i casi d'uso",
       "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/203",
       "issue_number": 203,
@@ -1602,7 +1511,7 @@
       "hours": 0.125
     },
     {
-      "title": "[Analista] Contributo casi d'uso 1 - sprint 3",
+      "title": "Contributo casi d'uso 1 - sprint 3",
       "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/194",
       "issue_number": 194,
       "member_login": "FedeEdu",
@@ -1652,6 +1561,19 @@
       "sprint_start": "2026-12-14",
       "sprint_duration_days": 7,
       "hours": 2.0
+    },
+    {
+      "title": "Configurazione iniziale di CI, pyproject.toml e test segnaposto",
+      "url": "https://github.com/On-By-One-Team/AURA-PoC/issues/5",
+      "issue_number": 5,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "administration",
+      "sprint": "Sprint 4",
+      "sprint_number": 4,
+      "sprint_start": "2026-12-21",
+      "sprint_duration_days": 7,
+      "hours": 3.0
     },
     {
       "title": "verifica admin: struttura iniziale del repo e file di base",
