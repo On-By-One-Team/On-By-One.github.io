@@ -1,0 +1,64 @@
+@startuml
+' ====================================================================
+' 1. CONFIGURAZIONE GLOBALE E STILE
+' ====================================================================
+skinparam actorStyle stick
+skinparam linetype polyline
+skinparam shadowing false
+skinparam dpi 200
+skinparam nodesep 30
+skinparam ranksep 65
+
+skinparam ArrowColor black
+skinparam actor {
+    BackgroundColor white
+    BorderColor black
+}
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor black
+    FontStyle bold
+}
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+    ArrowColor black
+}
+skinparam note {
+    BackgroundColor white
+    BorderColor black
+}
+
+' ====================================================================
+' 2. DEFINIZIONE ATTORI
+' ====================================================================
+actor "**Servizio AI esterno**" as ServizioAI
+actor "**Cloud Vimar**" as CloudVimar
+
+' ====================================================================
+' 3. CONFINE DEL SISTEMA
+' ====================================================================
+rectangle "Sistema AURA" {
+    usecase "<b>UC13 - Disabilitazione della</b>\n<b>storicizzazione di un attributo</b>\n--\n<b>extension points</b>\nSessione non autorizzata\nParametri non validi\nImpianto non disponibile\nDispositivo non disponibile\nDati storici non disponibili\nErrore di esecuzione" as UC13
+
+    usecase "<b>UCE1 - Segnalazione</b>\n<b>sessione assente, scaduta</b>\n<b>o non autorizzata</b>" as UCE1
+    usecase "<b>UCE6 - Segnalazione</b>\n<b>dati di richiesta mancanti</b>\n<b>o non validi</b>" as UCE6
+    usecase "<b>UCE3 - Segnalazione</b>\n<b>impianto non trovato</b>\n<b>o non autorizzato</b>" as UCE3
+    usecase "<b>UCE5 - Segnalazione</b>\n<b>dispositivo o attributo</b>\n<b>non disponibile</b>" as UCE5
+    usecase "<b>UCE7 - Segnalazione</b>\n<b>dati storici non disponibili</b>\n<b>o insufficienti</b>" as UCE7
+    usecase "<b>UCE11 - Segnalazione</b>\n<b>errore di comunicazione</b>\n<b>o di esecuzione</b>" as UCE11
+}
+
+' ====================================================================
+' 4. RELAZIONI E REGOLE GEOMETRICHE
+' ====================================================================
+ServizioAI -right- UC13
+UC13 -right- CloudVimar
+
+UCE1 .down.> UC13 : <<extend>>
+UCE6 .down.> UC13 : <<extend>>
+UCE3 .down.> UC13 : <<extend>>
+UCE5 .up.> UC13 : <<extend>>
+UCE7 .up.> UC13 : <<extend>>
+UCE11 .up.> UC13 : <<extend>>
+@enduml
