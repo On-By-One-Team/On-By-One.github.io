@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T19:16:21.354781+00:00",
+  "generated_at": "2026-12-30T15:21:50.955500+00:00",
   "is_mock": false,
   "project_title": "On-By-One's dashboard",
   "budget": {
@@ -275,6 +275,45 @@
     "fantasiapic": "Tommaso Zorzetto"
   },
   "entries": [
+    {
+      "title": "Aggiornamento Piano di Progetto - sprint 4",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/215",
+      "issue_number": 215,
+      "member_login": "simonegiuliano",
+      "member_name": "Simone Giuliano",
+      "role": "representative",
+      "sprint": "Sprint 4",
+      "sprint_number": 4,
+      "sprint_start": "2026-12-21",
+      "sprint_duration_days": 7,
+      "hours": 2.0
+    },
+    {
+      "title": "[Verificatore] Verifica PR #213 - stesura casi d'uso sprint 3 e 4",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/224",
+      "issue_number": 224,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 5",
+      "sprint_number": 5,
+      "sprint_start": "2026-12-28",
+      "sprint_duration_days": 7,
+      "hours": 2.5
+    },
+    {
+      "title": "[Verificatore] Verifica PR #222 - sprint 5 e turno 4 nel cruscotto",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/223",
+      "issue_number": 223,
+      "member_login": "ballasa",
+      "member_name": "Sara Ballardin",
+      "role": "verification",
+      "sprint": "Sprint 5",
+      "sprint_number": 5,
+      "sprint_start": "2026-12-28",
+      "sprint_duration_days": 7,
+      "hours": 0.5
+    },
     {
       "title": "Aggiornamento Piano di Progetto sprint 3",
       "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/205",
@@ -1498,6 +1537,19 @@
       "hours": 0.5
     },
     {
+      "title": "Revisione Analisi dei Requisiti, casi d'uso UC1-UC21 e diagrammi UML",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/185",
+      "issue_number": 185,
+      "member_login": "dan3Nuz",
+      "member_name": "Daniele Nuzzaci",
+      "role": "analysis",
+      "sprint": "Sprint 4",
+      "sprint_number": 4,
+      "sprint_start": "2026-12-21",
+      "sprint_duration_days": 7,
+      "hours": 5.5
+    },
+    {
       "title": "Correzione formato date nei documenti già compilati",
       "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/145",
       "issue_number": 145,
@@ -1678,6 +1730,19 @@
       "sprint_start": "2026-12-21",
       "sprint_duration_days": 7,
       "hours": 0.5
+    },
+    {
+      "title": "Revisione PR #189",
+      "url": "https://github.com/On-By-One-Team/On-By-One.github.io/issues/220",
+      "issue_number": 220,
+      "member_login": "FedeEdu",
+      "member_name": "Federico Temporin",
+      "role": "verification",
+      "sprint": "Sprint 5",
+      "sprint_number": 5,
+      "sprint_start": "2026-12-28",
+      "sprint_duration_days": 7,
+      "hours": 2.0
     }
   ]
 }
