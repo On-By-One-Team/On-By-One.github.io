@@ -304,6 +304,13 @@ const getValidEntries = () => {
     });
 };
 
+const getStartedSprintNum = (schedule) => {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    return Math.max(0, ...schedule.filter((sp) => sp.start && sp.start <= today).map((sp) => sp.number));
+};
+
 const populatePeriodSelect = () => {
     const wrap = document.getElementById("period-select-wrap");
     const labelEl = document.getElementById("period-select-label");
@@ -320,12 +327,13 @@ const populatePeriodSelect = () => {
     const schedule = getSprintSchedule(validEntries);
     const projectWeeks = rawData.budget.project_weeks || 20;
     const lastLoggedSprintNum = Math.max(0, ...validEntries.map(getEntrySprintNum));
+    const lastVisibleSprintNum = Math.max(lastLoggedSprintNum, getStartedSprintNum(schedule));
 
     if (currentMode === "sprint") {
         labelEl.textContent = "Sprint";
         const activeNums = new Set(validEntries.map(getEntrySprintNum));
         const visibleSprints = schedule.filter(
-            (sp) => activeNums.has(sp.number) || sp.number <= lastLoggedSprintNum
+            (sp) => activeNums.has(sp.number) || sp.number <= lastVisibleSprintNum
         );
         const list = visibleSprints.length ? visibleSprints : schedule.slice(0, 1);
 
@@ -345,7 +353,7 @@ const populatePeriodSelect = () => {
         labelEl.textContent = "Turno ruoli";
         const cycles = buildRoleCycles(schedule);
         const activeCycles = cycles.filter((c) =>
-            c.sprints.some((sp) => sp.number <= Math.max(1, lastLoggedSprintNum))
+            c.sprints.some((sp) => sp.number <= Math.max(1, lastVisibleSprintNum))
         );
         const list = activeCycles.length ? activeCycles : cycles;
 
