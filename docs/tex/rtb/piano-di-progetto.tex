@@ -224,9 +224,7 @@
 			\hline
 			- & - & - & Descrizione mancante & - \\
 			\hline
-			- & - & - & Aggiunta sezione sprint 4  & - \\
-			\hline
-			3.0.0 & 2026-12-28 & Simone Giuliano & Aggiunta sezione sprint 3 & Tommaso Zorzetto \\ % change-log-pr: 207
+			3.0.0 & 2026-12-28 & Simone Giuliano & Aggiunta sezione sprint 3 e 4 & Tommaso Zorzetto \\ % change-log-pr: 207
 			\hline
 			2.0.0 & 2026-12-23 & Shuhui Chen & Aggiunta sezione retrospettiva sprint 2 & Simone Giuliano \\ % change-log-pr: 179
 			\hline
@@ -287,8 +285,12 @@
 		\url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf} \\
 		Ultimo accesso: 2026-11-23.
 
-		\item \textbf{Norme di progetto} (documento interno del gruppo On-By-One): \\
+		\item \textbf{Norme di progetto -- Documentazione} (documento interno del gruppo On-By-One): \\
 		\url{https://on-by-one-team.github.io/On-By-One.github.io/docs/pdf/gestionali/norme-di-progetto/norme-di-progetto-documentazione.pdf} \\
+		Ultimo accesso: 2026-11-23.
+
+		\item \textbf{Norme di progetto -- Codice} (documento interno del gruppo On-By-One): \\
+		\url{https://on-by-one-team.github.io/On-By-One.github.io/docs/pdf/gestionali/norme-di-progetto/norme-di-progetto-codice.pdf} \\
 		Ultimo accesso: 2026-11-23.
 	\end{itemize}
 
@@ -328,7 +330,7 @@
 		\item infine, definisce i compiti da svolgere nello \textit{sprint} successivo, individua i rischi attesi e compila il preventivo delle risorse necessarie.
 	\end{enumerate}
 
-	Per rendere più efficiente e meno soggetto a errori questo processo, è stato sviluppato uno \textit{script} in \textit{Go} che, a partire dai campi personalizzati delle \textit{issue} su \textit{GitHub} e dallo \textit{sprint} selezionato, genera automaticamente le tabelle con costi e ore aggiornate. Le parti descrittive e narrative richiedono comunque l'intervento manuale del responsabile. È prassi del gruppo compilare subito dopo la riunione sia il consuntivo e il preventivo a finire dello \textit{sprint} concluso, sia il preventivo dello \textit{sprint} entrante, così da mantenere la pianificazione sempre allineata allo stato reale dei lavori.
+	Per rendere più efficiente e meno soggetto a errori questo processo, è stato sviluppato uno \textit{script} in \textit{Python} (\texttt{fetch-dashboard-data.py}), eseguito tramite \textit{GitHub Actions}, che a partire dai campi personalizzati delle \textit{issue} su \textit{GitHub Projects} aggiorna automaticamente il cruscotto web e gli indicatori sintetici di ore e costi. Tali dati costituiscono il riferimento impiegato dal responsabile per compilare le tabelle di consuntivo e di preventivo a finire nel Piano di Progetto, mentre le parti descrittive e narrative restano redatte manualmente. È prassi del gruppo compilare subito dopo la riunione sia il consuntivo e il preventivo a finire dello \textit{sprint} concluso, sia il preventivo dello \textit{sprint} entrante, così da mantenere la pianificazione sempre allineata allo stato reale dei lavori.
 
 	\newpage
 
@@ -440,8 +442,8 @@
 	% ==============================================================================
 	\section{Calendario di massima del progetto}
 
-	\subsection{Modello di sviluppo}
-	Il gruppo adotta un approccio \textit{Agile} ispirato a \textit{Scrum}. Il lavoro è diviso in \textit{sprint} bisettimanali, allineati ai \textit{SAL} con Vimar S.p.A., per le prime quattro settimane; successivamente gli \textit{sprint} diventano settimanali, con rotazione dei ruoli non obbligatoria. Lo \textit{sprint} 2 è stato esteso a tre settimane per il ponte dell'Immacolata. Fino al \textit{PoC} i \textit{SAL} durano 60 minuti ogni due settimane, su \textit{Teams} o in presenza su richiesta; dopo il \textit{PoC} durano 30 minuti ogni settimana.
+	\subsection{Modello di sviluppo}\label{sec:modello-sviluppo}
+	Il gruppo adotta un approccio \textit{Agile} ispirato a \textit{Scrum}. Il lavoro è diviso in \textit{sprint} bisettimanali, allineati ai \textit{SAL} con Vimar S.p.A., per le prime quattro settimane; successivamente gli \textit{sprint} diventano settimanali, mantenendo la rotazione dei ruoli ogni due \textit{sprint} settimanali, con possibilità di spostamenti mirati in base alle necessità operative. Lo \textit{sprint} 2 è stato esteso a tre settimane per il ponte dell'Immacolata. Fino al \textit{PoC} i \textit{SAL} durano 60 minuti ogni due settimane, su \textit{Teams} o in presenza su richiesta; dopo il \textit{PoC} durano 30 minuti ogni settimana.
 
 	Ogni \textit{sprint} prevede:
 	\begin{itemize}
@@ -474,10 +476,10 @@ Tale decisione introduce tuttavia un nuovo rischio operativo: la possibilità ch
 
 Per mitigare questo rischio e fissare obiettivi chiari, il gruppo ha stabilito di effettuare la consegna della \textit{Requirements and Technology Baseline} (RTB) nella settimana tra il 18 e il 23 gennaio, definendo le seguenti \textit{milestone} intermedie:
 \begin{itemize}
-	\item \textbf{2026-12-28:} completamento dei casi d'uso;
-	\item \textbf{2027-01-04:} completamento dell'Analisi dei Requisiti;
-	\item \textbf{2027-01-11:} completamento del \textit{Proof of Concept} (PoC).
-    \item \textbf{2027-01-18:} completamenti di Piano di Qualifica e Piano di Progetto relativi al RTB.
+	\item \textbf{2026-12-27:} completamento dei casi d'uso;
+	\item \textbf{2027-01-03:} completamento dell'Analisi dei Requisiti (rifinitura finale e uniformazione estese al 2027-01-04);
+	\item \textbf{2027-01-10:} completamento del \textit{Proof of Concept} (PoC);
+	\item \textbf{2027-01-17:} completamento di Piano di Qualifica e Piano di Progetto relativi alla RTB.
 \end{itemize}
 
 Nel periodo successivo alla consegna, fino al 2027-02-01, è previsto l'intervento di correzione di eventuali errori segnalati nei documenti dell'RTB e l'avvio della preparazione dei \textit{repository} destinati al \textit{Minimum Viable Product} (MVP).
@@ -485,7 +487,7 @@ Nel periodo successivo alla consegna, fino al 2027-02-01, è previsto l'interven
 In base alle decisioni prese durante questa riunione riguardo alle \textit{milestone}, il diagramma di Gantt è stato opportunamente aggiornato.
 
 	\subsection{Diagramma di Gantt}
-	Il diagramma di \textit{Gantt} mostra \textit{sprint}, attività principali, pausa festiva e \textit{SAL}.
+	Il diagramma di \textit{Gantt} mostra \textit{sprint}, attività principali, periodo festivo e \textit{SAL}.
 
 	\begin{center}
 		\renewcommand{\pgfcalendarmonthname}[1]{%
@@ -510,10 +512,11 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 			\ganttbar{Analisi dei requisiti}{2026-11-09}{2027-01-03} \\
 			\ganttbar{Studio tecnologie e \textit{PoC}}{2026-11-16}{2027-01-10} \\
 			\ganttbar{Documenti per \textit{RTB}}{2026-12-07}{2027-01-17} \\
-			\ganttbar{Pausa festiva}{2026-12-24}{2027-01-06} \\
+			\ganttbar{Periodo festivo (attività ridotta)}{2026-12-24}{2027-01-06} \\
 			\ganttmilestone{SAL}{2026-11-24}
             \ganttmilestone{}{2026-12-09}
-            \ganttmilestone{}{2026-12-22} \\
+            \ganttmilestone{}{2026-12-22}
+            \ganttmilestone{}{2027-01-12} \\
             
 			\ganttmilestone{Consegna \textit{RTB}}{2027-01-23}
 		\end{ganttchart}
@@ -527,7 +530,7 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 	\section{Impegno orario previsto}
 	Il preventivo della candidatura (Dichiarazione degli impegni) prevede 620 ore produttive complessive per le 20 settimane di progetto. Dividendo 620 ore su sette persone si ottengono circa 89 ore a testa (88,57): quattro membri hanno 89 ore e tre ne hanno 88, dentro il limite individuale di 85--90 ore.
 
-	\subsection{Suddivisione oraria per componente e ruolo}\label{sec:suddivisione}
+	\subsection{Suddivisione oraria per macro-periodo e ruolo}\label{sec:suddivisione}
 	Per formulare un preventivo coerente con l'effettivo andamento del lavoro, la Dichiarazione degli impegni ha suddiviso calendario e \textit{budget} in cinque macro-periodi di quattro settimane. Le ore riflettono l'impegno atteso da ciascun ruolo in un dato periodo. Essendo il gruppo composto da sette membri, in ogni macro-periodo il ruolo più oneroso viene svolto contemporaneamente da più persone.
 % ======================= SETTIMANE [1-4] ===================
 \begin{figure}[H]
@@ -759,8 +762,6 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 
 
 
-	Tabella con le ore previste per ogni componente e ruolo, e relativo grafico a torta.
-
 	\subsection{Gestione e rotazione dei ruoli}
 	Il regolamento del progetto didattico prevede sei ruoli: responsabile, amministratore, analista, progettista, programmatore e verificatore. Ciascuno ha un costo orario fissato:
 	\begin{table}[H]
@@ -789,7 +790,7 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 		\item \textbf{Verificatore}: opera per tutta la durata del progetto per garantire la qualità complessiva; controlla documenti e codice, assicurandosi che il lavoro rispetti le norme di \textit{way of working}.
 	\end{itemize}
 
-	\paragraph*{Rotazione dei ruoli.} Secondo la Dichiarazione degli impegni, nelle fasi iniziali, per compensare la generale inesperienza e consentire a ciascuno di assimilare le responsabilità del proprio ruolo, la rotazione avviene con cadenza bisettimanale. Dalla terza o quarta settimana si prevede di passare a un'alternanza più frequente, in corrispondenza degli \textit{sprint} settimanali (sezione~\ref{sec:suddivisione}), nei quali la rotazione non è obbligatoria ma viene applicata ove serve, così che ognuno possa svolgere ogni ruolo più volte. Lo scopo è anche ripartire equamente il carico di lavoro, evitando che le mansioni più onerose ricadano sempre sugli stessi componenti.
+	\paragraph*{Rotazione dei ruoli.} Secondo la Dichiarazione degli impegni, nelle fasi iniziali, per compensare la generale inesperienza e consentire a ciascuno di assimilare le responsabilità del proprio ruolo, la rotazione avviene con cadenza bisettimanale. Dalla terza o quarta settimana si prevede di passare a \textit{sprint} settimanali (sezione~\ref{sec:modello-sviluppo}), mantenendo la rotazione dei ruoli ogni due \textit{sprint} con possibilità di eccezioni mirate in base al carico di lavoro, così che ognuno possa svolgere ogni ruolo più volte. Lo scopo è anche ripartire equamente il carico di lavoro, evitando che le mansioni più onerose ricadano sempre sugli stessi componenti.
 
 	\paragraph*{Organigramma.} I ruoli ricoperti in ogni \textit{sprint} sono riportati nelle tabelle seguenti.
 	% ==================== SPRINT 1 ====================
@@ -863,14 +864,14 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 
 	\paragraph*{Conflitti di interesse.} Nessuno verifica il proprio lavoro; il principio è stato deciso all'unanimità.
 
-	\subsection{Meccanismi di controllo e rendicontazione}
-	\paragraph*{Registrazione.} Ogni membro scrive le proprie ore su una vista dedicata, chiamata ``rendicontazione ore'', su \textit{GitHub}, indicando, a partire dall'\textit{issue} collegata, ore produttive e settimana in cui si è svolta l'attività, e aggiungendo le etichette del caso. Si registra al più tardi il lunedì, giorno dell'incontro fisso.
+	\subsection{Meccanismi di controllo e rendicontazione}\label{sec:rendicontazione}
+	\paragraph*{Registrazione.} Ogni membro scrive le proprie ore su una vista dedicata, chiamata ``rendicontazione ore'', su \textit{GitHub Projects}, indicando, a partire dall'\textit{issue} collegata, ore produttive e \textit{sprint} in cui si è svolta l'attività, e aggiungendo le etichette del caso; per le verifiche e le attività distribuite su più \textit{sprint} si utilizzano apposite \textit{draft issue} con l'indicazione del ruolo nel titolo. Si registra al più tardi il lunedì, giorno dell'incontro fisso.
 
 	\paragraph*{Controllo.} A ogni incontro settimanale il responsabile verifica che tutti i componenti abbiano compilato correttamente la tabella di rendicontazione ore.
 
 	\paragraph*{Consuntivo e preventivo a finire.} A fine \textit{sprint} il consuntivo si ottiene sommando le ore per membro e ruolo e applicando le tariffe. Il preventivo a finire è la differenza tra il preventivo e quanto già speso, per ruolo, in ore e in euro; si verifica che il totale resti entro 620 ore e 12.840 \texteuro.
 
-	\paragraph*{Soglia di allarme.} Se lo scostamento tra consuntivo e preventivo supera il 10\% per un ruolo o per una persona (soglia proposta, da confermare), si ripianifica in retrospettiva. Resta fermo il limite individuale di 85--90 ore.
+	\paragraph*{Soglia di allarme.} Se lo scostamento tra consuntivo e preventivo supera il 10\% per un ruolo o per una persona, si ripianifica in retrospettiva. Resta fermo il limite individuale di 85--90 ore.
 
 	\paragraph*{Collegamento con il Piano di Qualifica.} I dati di consuntivo alimentano le metriche \textit{SV} (scostamento dalla schedulazione), \textit{BV} (scostamento dal \textit{budget}) ed \textit{EAC} (stima a finire).
 
@@ -948,7 +949,7 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 	\subsection{Stesura Norme di Progetto}
 	Le Norme di Progetto descrivono il \textit{Way of Working} del gruppo: regole, strumenti e procedure da seguire per lavorare in modo uniforme, efficiente ed efficace per tutta la durata del progetto. Il documento è incrementale: viene aggiornato tramite \textit{Pull Request} ogni volta che il gruppo introduce o modifica una regola, con l'obiettivo di raggiungere una versione stabile alla fine della \textit{RTB}.
 
-	Il documento è organizzato per processi. Allo stato attuale (versione 3.2.0) norma esclusivamente il processo di documentazione e i processi che lo accompagnano, che rientrano tra i processi di supporto. Comprende:
+	Il documento è organizzato per processi. Allo stato attuale, le \textit{Norme di Progetto -- Documentazione} (versione 3.5.0) normano esclusivamente il processo di documentazione e i processi che lo accompagnano, che rientrano tra i processi di supporto; nello \textit{sprint} 4 è stato affiancato il documento gemello \textit{Norme di Progetto -- Codice}, dedicato al \textit{repository} del \textit{PoC} (strategia di \textit{branching}, convenzioni di \textit{commit}, analisi statica, \textit{workflow} CI e \textit{versioning}). Per la documentazione comprende:
 	\begin{itemize}
 		\item \textbf{Strumenti di lavoro}: comunicazione, pianificazione, sviluppo e collaborazione, documentazione;
 		\item \textbf{Gestione della configurazione}: strategia di \textit{branching}, linee guida per i \textit{commit}, convenzioni di denominazione dei file, delle date e dei verbali;
@@ -959,7 +960,7 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 	Nei prossimi \textit{sprint} il documento verrà esteso ai processi primari, come la fornitura e lo sviluppo del prodotto \textit{software}, e ai processi organizzativi, come la formazione.
 
 	\subsection{Stesura Piano di Qualifica}
-	Il Piano di Qualifica definisce gli obiettivi di qualità di processo e di prodotto, le metriche con le relative soglie e il cruscotto di valutazione. Sarà redatto dopo i primi \textit{sprint}, quando il gruppo avrà maturato sufficiente esperienza sul proprio modo di lavorare per fissare metriche realistiche; i dati di consuntivo del Piano di Progetto ne alimentano le metriche (sezione~\ref{sec:suddivisione}).
+	Il Piano di Qualifica definisce gli obiettivi di qualità di processo e di prodotto, le metriche con le relative soglie e il cruscotto di valutazione. Sarà redatto dopo i primi \textit{sprint}, quando il gruppo avrà maturato sufficiente esperienza sul proprio modo di lavorare per fissare metriche realistiche; i dati di consuntivo del Piano di Progetto ne alimentano le metriche (sezione~\ref{sec:rendicontazione}).
 
 	\subsection{Stesura Glossario}
 	Prima versione redatta in candidatura, poi continuamente aggiornata con i nuovi termini.
@@ -982,10 +983,10 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 
 	% ------------------------------------------------------------------------------
 	\subsection{Sprint 1}
-	Inizio: 2026-11-09 \\
-	Fine: 2026-11-22
+	\textbf{Inizio:} 2026-11-09 \\
+	\textbf{Fine:} 2026-11-22
 
-	Obiettivo: avviare i documenti principali per la \textit{RTB} e iniziare lo studio delle tecnologie.
+	\textbf{Obiettivo:} avviare i documenti principali per la \textit{RTB} e iniziare lo studio delle tecnologie.
 
 	\subsubsection{Compiti da svolgere}
 	Il gruppo ha individuato i seguenti compiti da svolgere:
@@ -1014,6 +1015,16 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 		\rigaore{Tommaso Zorzetto}{-}{-}{-}{-}{-}{5}{5}
 		\rigaore{Non assegnati}{-}{-}{-}{6}{4}{-}{10}
 		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{12}{10}{20}{6}{4}{10}{62}
+	}
+
+	\tabellamp{\textit{Sprint} 1 -- costo del preventivo per ruolo}{tab:s1-prev-costi}{
+		\rigamp{Responsabile}{12}{360,00 \texteuro}
+		\rigamp{Amministratore}{10}{200,00 \texteuro}
+		\rigamp{Analista}{20}{500,00 \texteuro}
+		\rigamp{Progettista}{6}{150,00 \texteuro}
+		\rigamp{Programmatore}{4}{60,00 \texteuro}
+		\rigamp{Verificatore}{10}{150,00 \texteuro}
+		\rowcolor{gray!10} \rigamp{\textbf{Totale}}{\textbf{62}}{\textbf{1.420,00 \texteuro}}
 	}
 
 	\subsubsection{Compiti svolti}
@@ -1048,49 +1059,71 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 		\item \riskref{RO-3}: nella prima settimana il sistema di rendicontazione delle ore non era ancora avviato, perciò le ore produttive sono state ricostruite a memoria rileggendo le \textit{issue} completate. Nessuna mitigazione specifica.
 	\end{itemize}
 
+	\subsubsection{Rettifica delle ore degli analisti}
+	A seguito del ricevimento con il Prof. Riccardo Cardin del 2026-12-11 (documentato nel verbale interno del 2026-12-14, decisione \texttt{VI-2026-12-14.1}), è emerso che il sistema da realizzare (server \textit{MCP}) non prevede un \textit{front-end} per l'utente umano: l'attore primario dei casi d'uso è il servizio AI esterno e l'attore secondario è il Cloud Vimar. Tutti i casi d'uso redatti nello \textit{sprint} 1 sono quindi risultati non conformi al perimetro del sistema e sono stati scartati.
+
+	Applicando l'indicazione del Prof. Tullio Vardanega di escludere dalla rendicontazione le ore relative al lavoro errato e scartato, mantenendo esclusivamente le parti risultate valide e riutilizzabili (struttura e sezione introduttiva dell'Analisi dei Requisiti, sezione \textit{Descrizione del prodotto} e introduzione ai casi d'uso), il gruppo ha rettificato retroattivamente il consuntivo degli analisti dello \textit{sprint} 1 da 16,0 ore (400,00 \texteuro) a 5,5 ore (137,50 \texteuro), rimuovendo 10,5 ore (262,50 \texteuro).
+
+	\begin{table}[H]
+		\centering
+		\renewcommand{\arraystretch}{1.3}\small
+		\setlength{\arrayrulewidth}{0.8pt}
+		{\arrayrulecolor{gray!50}
+			\begin{tabular}{|l|c|c|c|}
+				\hline
+				\rowcolor{gray!10}
+				\textbf{Analista} & \textbf{Ore svolte} & \textbf{Ore rimosse} & \textbf{Ore rendicontate} \\ \hline
+				Sara Ballardin  & 6,5 & 4,0 & 2,5 \\ \hline
+				Shuhui Chen     & 5,0 & 3,5 & 1,5 \\ \hline
+				Simone Giuliano & 4,5 & 3,0 & 1,5 \\ \hline
+				\rowcolor{gray!10} \textbf{Totale} & \textbf{16,0} & \textbf{10,5} & \textbf{5,5} \\ \hline
+		\end{tabular}}
+		\caption{\textit{Sprint} 1 -- rettifica delle ore degli analisti}\label{tab:s1-rettifica}
+	\end{table}
+
 	\subsubsection{Consuntivo di periodo}
 	\paragraph{Risorse utilizzate}
 	\tabellaore{\textit{Sprint} 1 -- risorse utilizzate}{tab:s1-eff}{
-		\rigaore{Sara Ballardin}{-}{-}{6,5}{-}{-}{-}{6,5}
-		\rigaore{Shuhui Chen}{-}{-}{5}{-}{-}{-}{5}
-		\rigaore{Simone Giuliano}{-}{-}{4,5}{-}{-}{-}{4,5}
+		\rigaore{Sara Ballardin}{-}{-}{2,5}{-}{-}{-}{2,5}
+		\rigaore{Shuhui Chen}{-}{-}{1,5}{-}{-}{-}{1,5}
+		\rigaore{Simone Giuliano}{-}{-}{1,5}{-}{-}{-}{1,5}
 		\rigaore{Alvise Greggio}{9}{-}{-}{-}{-}{-}{9}
 		\rigaore{Daniele Nuzzaci}{-}{-}{-}{-}{-}{5}{5}
 		\rigaore{Federico Temporin}{-}{10}{-}{-}{-}{-}{10}
 		\rigaore{Tommaso Zorzetto}{-}{-}{-}{-}{-}{4}{4}
-		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{9}{10}{16}{-}{-}{9}{44}
+		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{9}{10}{5,5}{-}{-}{9}{33,5}
 	}
-	Le ore degli analisti sono quelle rendicontate a fine \textit{sprint}, precedenti alla rettifica descritta nella retrospettiva dello \textit{sprint} 2.
+	Le ore degli analisti riportate in tabella riflettono già la rettifica retroattiva descritta nella sottosezione precedente, in conformità con il cruscotto di periodo.
 
-    \subsubsection{Cruscotto dello sprint:}
-    \begin{figure}[H]
-	\centering
-    \includegraphics[width=1\textwidth]{assets/piano-di-progetto/cruscotto-sprint-1.png}
-	\label{fig:cruscotto-sprint-1}
-    \caption{Cruscotto sprint 1}
-    \end{figure}
+	\subsubsection{Cruscotto dello sprint}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{assets/piano-di-progetto/cruscotto-sprint-1.png}
+		\caption{Cruscotto sprint 1}
+		\label{fig:cruscotto-sprint-1}
+	\end{figure}
 	\subsubsection{Preventivo a finire}
 	\paragraph{Aggiornamento ore rimanenti e costi}
 	\tabellapaf{\textit{Sprint} 1 -- preventivo a finire per ruolo}{tab:s1-paf}{
 		\rigapaf{Responsabile}{84}{9}{75}{2.520,00 \texteuro}{270,00 \texteuro}{2.250,00 \texteuro}
 		\rigapaf{Amministratore}{64}{10}{54}{1.280,00 \texteuro}{200,00 \texteuro}{1.080,00 \texteuro}
-		\rigapaf{Analista}{96}{16}{80}{2.400,00 \texteuro}{400,00 \texteuro}{2.000,00 \texteuro}
+		\rigapaf{Analista}{96}{5,5}{90,5}{2.400,00 \texteuro}{137,50 \texteuro}{2.262,50 \texteuro}
 		\rigapaf{Progettista}{100}{0}{100}{2.500,00 \texteuro}{0,00 \texteuro}{2.500,00 \texteuro}
 		\rigapaf{Programmatore}{128}{0}{128}{1.920,00 \texteuro}{0,00 \texteuro}{1.920,00 \texteuro}
 		\rigapaf{Verificatore}{148}{9}{139}{2.220,00 \texteuro}{135,00 \texteuro}{2.085,00 \texteuro}
 		\rowcolor{gray!10}
-		\rigapaf{\textbf{Totale}}{\textbf{620}}{\textbf{44}}{\textbf{576}}{\textbf{12.840,00 \texteuro}}{\textbf{1.005,00 \texteuro}}{\textbf{11.835,00 \texteuro}}
+		\rigapaf{\textbf{Totale}}{\textbf{620}}{\textbf{33,5}}{\textbf{586,5}}{\textbf{12.840,00 \texteuro}}{\textbf{742,50 \texteuro}}{\textbf{12.097,50 \texteuro}}
 	}
-	Il totale previsto a finire resta pari a 620 ore e 12.840 \texteuro, rispettando il vincolo economico prefissato.
+	Il totale previsto a finire resta pari a 620 ore e 12.840,00 \texteuro, rispettando il vincolo economico prefissato.
 
 	% ------------------------------------------------------------------------------
 	\subsection{Sprint 2}
-	Inizio: 2026-11-23 \\
-	Fine: 2026-12-13
+	\textbf{Inizio:} 2026-11-23 \\
+	\textbf{Fine:} 2026-12-13
 
 	Lo \textit{sprint} è stato esteso rispetto alla scadenza prevista del 2026-12-06 per il ponte dell'Immacolata.
 
-	Obiettivo: proseguire la stesura dell'Analisi dei Requisiti, consolidare gli strumenti di automazione e rendicontazione e approfondire lo studio pratico delle tecnologie (\textit{Docker}, \textit{MCP}, \textit{KNX IoT}) in vista del \textit{PoC}.
+	\textbf{Obiettivo:} proseguire la stesura dell'Analisi dei Requisiti, consolidare gli strumenti di automazione e rendicontazione e approfondire lo studio pratico delle tecnologie (\textit{Docker}, \textit{MCP}, \textit{KNX IoT}) in vista del \textit{PoC}.
 
 	\subsubsection{Compiti da svolgere}
 	Il gruppo ha individuato i seguenti compiti da svolgere:
@@ -1136,9 +1169,9 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 	\subsubsection{Compiti svolti}
 	Il gruppo ha svolto i seguenti compiti:
 	\begin{itemize}
-		\item prima stesura dei casi d'uso dell'Analisi dei Requisiti, rivelatasi non conforme al perimetro del sistema: il ricevimento con il Prof. Cardin ha chiarito che l'attore primario è il servizio AI esterno, per cui i casi d'uso vanno riscritti da zero nello \textit{sprint} 3 (vedi \href{https://github.com/On-By-One-Team/On-By-One.github.io/blob/main/docs/pdf/verbali/interni/2026-12-14-vi.pdf}{retrospettiva});
+		\item prima stesura dei casi d'uso dell'Analisi dei Requisiti, rivelatasi non conforme al perimetro del sistema: il ricevimento con il Prof. Cardin ha chiarito che l'attore primario è il servizio AI esterno, per cui i casi d'uso vanno riscritti da zero nello \textit{sprint} 3 (vedi \href{https://on-by-one-team.github.io/On-By-One.github.io/docs/pdf/verbali/interni/2026-12-14-vi.pdf}{retrospettiva});
 		\item studio pratico a coppie delle tecnologie e lezione interna del 2026-12-04;
-		\item realizzazione del cruscotto di rendicontazione, integrato nel portale web e collegato al \texttt{README.md}, con aggiornamento automatico alle 02:00 o manuale tramite \textit{GitHub Actions};
+		\item realizzazione del cruscotto di rendicontazione, integrato nel portale web e collegato al \texttt{README.md}, con aggiornamento automatico (inizialmente programmato alle 02:00 e poi portato a ogni 30 minuti) o manuale tramite \textit{GitHub Actions};
 		\item completamento dell'automazione del registro delle modifiche e del \textit{workflow} di compilazione \textit{PlantUML} con \textit{template} \textit{UML};
 		\item aggiornamento delle Norme di Progetto sulle convenzioni modificate e organizzazione della rendicontazione oraria per \textit{sprint};
 		\item prime prove di autenticazione;
@@ -1146,13 +1179,9 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 	\end{itemize}
 
 	\subsubsection{Retrospettiva}
-	Dal ricevimento con il Prof. Cardin è emerso un cambio di prospettiva: il sistema da realizzare (server \textit{MCP}) non ha un \textit{front-end} per l'utente umano, quindi l'attore primario è il servizio AI esterno e quello secondario è il Cloud Vimar. Tutti i casi d'uso scritti negli \textit{sprint} 1 e 2 sono risultati non conformi e vanno riscritti da zero. Su indicazione del Prof. Vardanega sono state rettificate le ore degli analisti, escludendo il lavoro errato (collegato a \riskref{RC-1}):
-	\begin{itemize}
-		\item \textit{sprint} 1: 1,5 ore per Simone Giuliano (da 4,5), 2,5 per Sara Ballardin (da 6,5) e 1,5 per Shuhui Chen (da 5);
-		\item \textit{sprint} 2: 2 ore ciascuno per Federico Temporin, Alvise Greggio e Tommaso Zorzetto, a fronte di circa 6--8 ore svolte, escludendo studio e riprogettazione concettuale.
-	\end{itemize}
+	Dal ricevimento con il Prof. Cardin è emerso un cambio di prospettiva: il sistema da realizzare (server \textit{MCP}) non ha un \textit{front-end} per l'utente umano, quindi l'attore primario è il servizio AI esterno e quello secondario è il Cloud Vimar. Tutti i casi d'uso scritti negli \textit{sprint} 1 e 2 sono risultati non conformi e vanno riscritti da zero. Su indicazione del Prof. Vardanega sono state rettificate le ore degli analisti escludendo il lavoro errato (collegato a \riskref{RC-1}); il dettaglio puntuale delle ore svolte, rimosse e rendicontate è riportato nelle sottosezioni dedicate allo \textit{sprint} 1 e allo \textit{sprint} 2.
 
-	Il consuntivo evidenzia inoltre che le ore del responsabile direttamente rendicontabili sul Piano di Progetto sono poche (2--5 ore). Il gruppo ha chiesto chiarimenti al Prof. Vardanega e valuterà una riallocazione tra i ruoli, nel rispetto del \textit{budget} complessivo (collegato a \riskref{RO-1}). Il gruppo ha inoltre esteso lo \textit{sprint} fino al 2026-12-13 per il ponte dell'Immacolata, previa verifica con il docente (collegato a \riskref{RP-1}).
+	Il consuntivo evidenzia inoltre che le ore del responsabile direttamente rendicontabili sul Piano di Progetto sono contenute rispetto alle 16 preventivate (inizialmente stimate in 2--5 ore e poi consuntivate in 6 ore). Il gruppo ha richiesto chiarimenti al Prof. Vardanega -- pervenuti poi nel \textit{Diario di Bordo} dello \textit{sprint} successivo (decisione \texttt{VI-2026-12-21.3}) -- e valuterà una riallocazione tra i ruoli, nel rispetto del \textit{budget} complessivo (collegato a \riskref{RO-1}). Il gruppo ha inoltre esteso lo \textit{sprint} fino al 2026-12-13 per il ponte dell'Immacolata, previa verifica con il docente (collegato a \riskref{RP-1}).
 
 	Indicazioni operative per i ruoli:
 	\begin{itemize}
@@ -1171,41 +1200,63 @@ In base alle decisioni prese durante questa riunione riguardo alle \textit{miles
 		\item \riskref{RP-1}: l'assenza di due membri durante il ponte dell'Immacolata ha richiesto l'estensione dello \textit{sprint}. Mitigazione applicata: estensione fino al 2026-12-13, previa verifica con il docente.
 	\end{itemize}
 
+	\subsubsection{Rettifica delle ore degli analisti}
+	Per la medesima revisione del perimetro emersa dal ricevimento con il Prof. Riccardo Cardin (attore primario servizio AI esterno, attore secondario Cloud Vimar), anche tutti i casi d'uso prodotti dagli analisti nello \textit{sprint} 2 (\textit{issue} \#105, \#117 e \#118) sono stati scartati integralmente in vista della riscrittura completa nello \textit{sprint} 3 (decisione \texttt{VI-2026-12-14.1}). Per preservarne la tracciabilità, le \textit{issue} sono state chiuse con le ore ricalcolate, mentre i \textit{branch} non conformi sono stati eliminati.
+
+	Su indicazione del Prof. Tullio Vardanega sono state escluse dalla rendicontazione le ore di stesura scartata, studio e riprogettazione concettuale: a fronte di circa 6--8 ore produttive svolte da ciascun analista (18--24 ore complessive), sono state rendicontate esclusivamente 2,0 ore a testa (6,0 ore complessive, 150,00 \texteuro), corrispondenti alla sola quota di lavoro riutilizzabile (comprensione del dominio e delle interazioni di sistema), rimuovendo circa 12--18 ore (300,00--450,00 \texteuro).
+
+	\begin{table}[H]
+		\centering
+		\renewcommand{\arraystretch}{1.3}\small
+		\setlength{\arrayrulewidth}{0.8pt}
+		{\arrayrulecolor{gray!50}
+			\begin{tabular}{|l|c|c|c|}
+				\hline
+				\rowcolor{gray!10}
+				\textbf{Analista} & \textbf{Ore svolte (stima)} & \textbf{Ore rimosse (stima)} & \textbf{Ore rendicontate} \\ \hline
+				Alvise Greggio    & 6--8 & 4--6 & 2,0 \\ \hline
+				Federico Temporin & 6--8 & 4--6 & 2,0 \\ \hline
+				Tommaso Zorzetto  & 6--8 & 4--6 & 2,0 \\ \hline
+				\rowcolor{gray!10} \textbf{Totale} & \textbf{18--24} & \textbf{12--18} & \textbf{6,0} \\ \hline
+		\end{tabular}}
+		\caption{\textit{Sprint} 2 -- rettifica delle ore degli analisti}\label{tab:s2-rettifica}
+	\end{table}
+
 	\subsubsection{Consuntivo di periodo}
 	\paragraph{Risorse utilizzate}
 	\tabellaore{\textit{Sprint} 2 -- risorse utilizzate}{tab:s2-eff}{
 		\rigaore{Sara Ballardin}{-}{-}{-}{-}{-}{16}{16}
 		\rigaore{Shuhui Chen}{6}{-}{-}{-}{-}{-}{6}
-		\rigaore{Simone Giuliano}{-}{6,75}{-}{-}{-}{-}{6,75}
+		\rigaore{Simone Giuliano}{-}{7}{-}{-}{-}{-}{7}
 		\rigaore{Alvise Greggio}{-}{-}{2}{-}{-}{-}{2}
 		\rigaore{Daniele Nuzzaci}{-}{11}{-}{-}{-}{-}{11}
 		\rigaore{Federico Temporin}{-}{-}{2}{-}{-}{-}{2}
 		\rigaore{Tommaso Zorzetto}{-}{-}{2}{-}{-}{-}{2}
-		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{6}{17,75}{6}{-}{-}{16}{45,75}
+		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{6}{18}{6}{-}{-}{16}{46}
 	}
-	Le ore del responsabile (Shuhui Chen) saranno inserite dopo la risposta del Prof. Vardanega sui criteri di rendicontazione. Le ore di progettista e programmatore sono nulle perché, come nello \textit{sprint} 1, le attività di progettazione e sviluppo non erano ancora necessarie; le ore preventivate restano nel preventivo a finire.
+	Le ore di progettista e programmatore sono nulle perché, come nello \textit{sprint} 1, le attività di progettazione e sviluppo non erano ancora necessarie; le ore preventivate restano nel preventivo a finire.
 
-    \subsubsection{Cruscotto dello sprint:}
-    \begin{figure}[H]
-	\centering
-	\includegraphics[width=1\textwidth]{assets/piano-di-progetto/cruscotto-sprint-2.png}
-	\label{fig:cruscotto-sprint-2}
-    \caption{Cruscotto sprint 2}
-    \end{figure}
+	\subsubsection{Cruscotto dello sprint}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{assets/piano-di-progetto/cruscotto-sprint-2.png}
+		\caption{Cruscotto sprint 2}
+		\label{fig:cruscotto-sprint-2}
+	\end{figure}
 
 	\subsubsection{Preventivo a finire}
 	\paragraph{Aggiornamento ore rimanenti e costi}
 	\tabellapaf{\textit{Sprint} 2 -- preventivo a finire per ruolo}{tab:s2-paf}{
-		\rigapaf{Responsabile}{75}{6}{69}{2.250,00 \texteuro}{180,00 \texteuro}{2070,00 \texteuro}
-		\rigapaf{Amministratore}{54}{17,75}{36,25}{1.080,00 \texteuro}{355,00 \texteuro}{725,00 \texteuro}
+		\rigapaf{Responsabile}{75}{6}{69}{2.250,00 \texteuro}{180,00 \texteuro}{2.070,00 \texteuro}
+		\rigapaf{Amministratore}{54}{18}{36}{1.080,00 \texteuro}{360,00 \texteuro}{720,00 \texteuro}
 		\rigapaf{Analista}{90,5}{6}{84,5}{2.262,50 \texteuro}{150,00 \texteuro}{2.112,50 \texteuro}
 		\rigapaf{Progettista}{100}{0}{100}{2.500,00 \texteuro}{0,00 \texteuro}{2.500,00 \texteuro}
 		\rigapaf{Programmatore}{128}{0}{128}{1.920,00 \texteuro}{0,00 \texteuro}{1.920,00 \texteuro}
 		\rigapaf{Verificatore}{139}{16}{123}{2.085,00 \texteuro}{240,00 \texteuro}{1.845,00 \texteuro}
 		\rowcolor{gray!10}
-		\rigapaf{\textbf{Totale}}{\textbf{586,5}}{\textbf{45,75}}{\textbf{540,75}}{\textbf{12.097,50 \texteuro}}{\textbf{925,00 \texteuro}}{\textbf{11.172,50\texteuro}}
+		\rigapaf{\textbf{Totale}}{\textbf{586,5}}{\textbf{46}}{\textbf{540,5}}{\textbf{12.097,50 \texteuro}}{\textbf{930,00 \texteuro}}{\textbf{11.167,50 \texteuro}}
 	}
-	Ore preventivate e \textit{budget} iniziale sono quelli residui a inizio \textit{sprint} 2, già corretti con la rettifica delle ore degli analisti dello \textit{sprint} 1. I valori mancanti si completano appena sono note le ore del responsabile, verificando che il totale resti entro 620 ore e 12.840 \texteuro.
+	Ore preventivate e \textit{budget} iniziale corrispondono ai residui di inizio \textit{sprint} 2, già aggiornati con la rettifica delle ore degli analisti dello \textit{sprint} 1. Il totale previsto a finire resta pari a 620 ore e 12.840,00 \texteuro, rispettando il vincolo economico prefissato.
 	%------------------------------------------------------------------------------
 \subsection{Sprint 3}
 \textbf{Inizio:} 2026-12-14 \\
@@ -1220,9 +1271,9 @@ Il gruppo ha individuato i seguenti compiti da svolgere:
 \begin{itemize}
 	\item ripresa da zero della stesura dei casi d'uso nell'Analisi dei Requisiti (analisti);
 	\item avvio dello sviluppo del \textit{Proof of Concept} (programmatore);
-	\item aggiornamento del Piano di Progetto (rappresentante);
+	\item aggiornamento del Piano di Progetto (responsabile);
 	\item creazione del \textit{repository} dedicato al PoC, predisposizione dei file di base e definizione della strategia di \textit{branching} (amministratori);
-	\item attività di verifica (verificatore).
+	\item attività di verifica (verificatore);
 	\item pianificazione delle disponibilità per le vacanze di Natale e la sessione invernale, con definizione delle relative \textit{milestone} (tutti).
 \end{itemize}
 
@@ -1234,7 +1285,7 @@ Per quanto riguarda invece il rischio legato al calo di produttività durante le
 
 	\subsubsection{Preventivo}
 	\paragraph{Preventivo risorse da utilizzare}
-	Lo \textit{sprint} 3 corrisponde alla sesta settimana di progetto (dal 2026-12-14 al 2026-12-20). Le ore preventivate corrispondono ad un quarto di quelle segnate nella  tabella della sezione~\ref{sec:suddivisione}: durante il macro-periodo [5, 8].
+	Lo \textit{sprint} 3 corrisponde alla sesta settimana di progetto (dal 2026-12-14 al 2026-12-20). Le ore preventivate corrispondono ad un quarto di quelle segnate nella tabella della sezione~\ref{sec:suddivisione}, durante il macro-periodo [5, 8].
 
 	\tabellaore{\textit{Sprint} 3 -- preventivo risorse da utilizzare}{tab:s3-prev}{
 		\rigaore{Sara Ballardin}{-}{2}{-}{-}{-}{-}{2}
@@ -1263,9 +1314,9 @@ Per quanto riguarda invece il rischio legato al calo di produttività durante le
 		\item ripresa da zero della stesura dell'Analisi dei Requisiti a seguito del ricevimento con il Prof. Cardin, ristrutturando il documento secondo le indicazioni ricevute;
 		\item avvio dello sviluppo del \textit{Proof of Concept} (PoC), con esplorazione e test iniziali delle tecnologie previste;
 		\item aggiornamento del Piano di Progetto per mantenerlo allineato allo stato di avanzamento dei lavori;
-		\item creazione del \textit{repository} dedicato al PoC, predisposizione dei file di base (tra cui \texttt{config.env.example}, \texttt{.gitignore} e \texttt{AGENT.md}) e definizione della strategia di \textit{branching} insieme alle relative regole di protezione;
+		\item creazione del \textit{repository} dedicato al PoC, predisposizione dei file di base (tra cui \texttt{config.env.example}, \texttt{.gitignore} e \texttt{AGENTS.md}) e definizione della strategia di \textit{branching} insieme alle relative regole di protezione;
 		\item attività di verifica sui documenti prodotti e sulle \textit{Pull Request} aperte (verificatore);
-		\item partecipazione alla riunione del 2026-12-18 per la pianificazione delle disponibilità individuali in vista delle vacanze di Natale e della sessione invernale, con definizione delle relative \textit{milestone}. Le decisioni prese durante la riunione son descritte nella sezione \ref{sec:vacanze_natale}
+		\item partecipazione alla riunione del 2026-12-18 per la pianificazione delle disponibilità individuali in vista delle vacanze di Natale e della sessione invernale, con definizione delle relative \textit{milestone}. Le decisioni prese durante la riunione sono descritte nella sezione~\ref{sec:vacanze_natale}.
 	\end{itemize}
 
 \subsubsection{Retrospettiva}
@@ -1280,40 +1331,44 @@ Sul piano dell'avanzamento, trattandosi dello \textit{sprint} di avvio per attiv
 	Durante lo \textit{sprint} 3 sono occorsi i rischi:
 	\begin{itemize}
 		\item \riskref{RT-6}: sono emersi dubbi e incertezze nell'integrazione dell'autenticazione all'interno del PoC. Mitigazione applicata: analisi preliminare della soluzione e preparazione di quesiti specifici da discutere al prossimo SAL;
-		\item \riskref{RO-3}: l'avanzamento concreto sul \textit{repository} è risultato molto limitato a causa dell'elevata quota di ore dedicate alla formazione, pur trattandosi di un aspetto meno critico in questa settimana grazie all'assenza del cambio ruoli (ma destinato a pesare maggiormente negli \textit{sprint} di rotazione). Mitigazione applicata: revisione della pianificazione delle \textit{issue} a inizio \textit{sprint}, calibrandone dimensione e granularità per garantire un rilascio concreto ogni settimana anche con la cadenza settimanale;
+		\item \riskref{RT-1}: l'avanzamento concreto sul \textit{repository} è risultato molto limitato a causa dell'elevata quota di ore dedicate alla formazione, pur trattandosi di un aspetto meno critico in questa settimana grazie all'assenza del cambio ruoli (ma destinato a pesare maggiormente negli \textit{sprint} di rotazione). Mitigazione applicata: revisione della pianificazione delle \textit{issue} a inizio \textit{sprint}, calibrandone dimensione e granularità per garantire un rilascio concreto ogni settimana anche con la cadenza settimanale.
 	\end{itemize}
 
 	\subsubsection{Consuntivo di periodo}
-	\tabellaore{\textit{Sprint} 3 -- risorse utilizzate}{tab:s2-eff}{
+	\paragraph{Risorse utilizzate}
+	\tabellaore{\textit{Sprint} 3 -- risorse utilizzate}{tab:s3-eff}{
 		\rigaore{Sara Ballardin}{-}{3}{-}{-}{-}{-}{3}
-		\rigaore{Shuhui Chen}{-}{-}{-}{-}{-}{3}{3}
+		\rigaore{Shuhui Chen}{-}{-}{-}{-}{-}{2}{2}
 		\rigaore{Simone Giuliano}{3}{-}{-}{-}{-}{-}{3}
 		\rigaore{Alvise Greggio}{-}{-}{-}{-}{4}{-}{4}
 		\rigaore{Daniele Nuzzaci}{-}{-}{4}{-}{-}{-}{4}
 		\rigaore{Federico Temporin}{-}{-}{4}{-}{-}{-}{4}
 		\rigaore{Tommaso Zorzetto}{-}{1}{-}{-}{-}{-}{1}
-		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{3}{4}{8}{-}{4}{3}{22}
+		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{3}{4}{8}{-}{4}{2}{21}
 	}
+	Le ore di progettista restano nulle poiché la progettazione architetturale formale è prevista per la fase dell'\textit{MVP}; le ore preventivate rimangono nel preventivo a finire.
 
-    \subsubsection{Cruscotto dello sprint:}
-    \begin{figure}[H]
-	\centering
-	\includegraphics[width=1\textwidth]{assets/piano-di-progetto/cruscotto-sprint-3.png}
-	\label{fig:cruscotto-sprint-3}
-    \caption{Cruscotto sprint 3}
-    \end{figure}
+	\subsubsection{Cruscotto dello sprint}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{assets/piano-di-progetto/cruscotto-sprint-3.png}
+		\caption{Cruscotto sprint 3}
+		\label{fig:cruscotto-sprint-3}
+	\end{figure}
 
 	\subsubsection{Preventivo a finire}
-	\tabellapaf{\textit{Sprint} 3 -- preventivo a finire per ruolo}{tab:s2-paf}{
-		\rigapaf{Responsabile}{69}{3}{66}{2.070,00 \texteuro}{90,00\texteuro}{1980,00\texteuro}
-		\rigapaf{Amministratore}{36,25}{4}{32,25}{725,00 \texteuro}{80,00 \texteuro}{645,00 \texteuro}
+	\paragraph{Aggiornamento ore rimanenti e costi}
+	\tabellapaf{\textit{Sprint} 3 -- preventivo a finire per ruolo}{tab:s3-paf}{
+		\rigapaf{Responsabile}{69}{3}{66}{2.070,00 \texteuro}{90,00 \texteuro}{1.980,00 \texteuro}
+		\rigapaf{Amministratore}{36}{4}{32}{720,00 \texteuro}{80,00 \texteuro}{640,00 \texteuro}
 		\rigapaf{Analista}{84,5}{8}{76,5}{2.112,50 \texteuro}{200,00 \texteuro}{1.912,50 \texteuro}
 		\rigapaf{Progettista}{100}{0}{100}{2.500,00 \texteuro}{0,00 \texteuro}{2.500,00 \texteuro}
 		\rigapaf{Programmatore}{128}{4}{124}{1.920,00 \texteuro}{60,00 \texteuro}{1.860,00 \texteuro}
-		\rigapaf{Verificatore}{123}{3}{120}{1.845,00  \texteuro}{45,00 \texteuro}{1.800,00 \texteuro}
+		\rigapaf{Verificatore}{123}{2}{121}{1.845,00 \texteuro}{30,00 \texteuro}{1.815,00 \texteuro}
 		\rowcolor{gray!10}
-		\rigapaf{\textbf{Totale}}{\textbf{540,75}}{\textbf{22}}{\textbf{518,75}}{\textbf{11.172,50 \texteuro}}{\textbf{475,00\texteuro}}{\textbf{10.697,50\texteuro}}
+		\rigapaf{\textbf{Totale}}{\textbf{540,5}}{\textbf{21}}{\textbf{519,5}}{\textbf{11.167,50 \texteuro}}{\textbf{460,00 \texteuro}}{\textbf{10.707,50 \texteuro}}
 	}
+	Ore preventivate e \textit{budget} iniziale corrispondono ai residui di fine \textit{sprint} 2. Complessivamente al termine dello \textit{sprint} 3 risultano consuntivate 100,5 ore (16,2\% del totale) per un costo di 2.132,50 \texteuro\ (16,6\% del \textit{budget}); il totale previsto a finire resta pari a 620 ore e 12.840,00 \texteuro, rispettando il vincolo economico prefissato.
 
 
 	%------------------------------------------------------------------------------
@@ -1323,7 +1378,7 @@ Sul piano dell'avanzamento, trattandosi dello \textit{sprint} di avvio per attiv
 
 Lo \textit{sprint} 4 comprende le festività natalizie, con una conseguente riduzione della disponibilità oraria del gruppo.
 
-\textbf{Obiettivo:}concludere la stesura dei casi d'uso nell'Analisi dei Requisiti, proseguire con lo sviluppo del PoC e completare la configurazione del \textit{repository} con tutti i \textit{workflow}.
+\textbf{Obiettivo:} concludere la stesura dei casi d'uso nell'Analisi dei Requisiti, proseguire con lo sviluppo del PoC e completare la configurazione del \textit{repository} con tutti i \textit{workflow}.
 	
 	\subsubsection{Compiti da svolgere}
 Il gruppo ha individuato i seguenti compiti da svolgere:
@@ -1336,20 +1391,20 @@ Il gruppo ha individuato i seguenti compiti da svolgere:
 \end{itemize}
 
 \subsubsection{Rischi attesi}
-Per questo \textit{sprint} si prevede il rischio legato al calo di produttività durante le festività natalizie (\riskref{RP-1}),per via delle vacanze. Per cercare di sopperire alla ridotta disponibilità di tempo, il gruppo ha deciso di assegnare compiti più contenuti e ragionevolmente completabili in breve tempo, affiancandoli alla mappatura preventiva delle disponibilità e alla ridefinizione delle scadenze già avviate nella riunione di pianificazione.
+Per questo \textit{sprint} si prevede il rischio legato al calo di produttività durante le festività natalizie (\riskref{RP-1}), per via delle vacanze. Per cercare di sopperire alla ridotta disponibilità di tempo, il gruppo ha deciso di assegnare compiti più contenuti e ragionevolmente completabili in breve tempo, affiancandoli alla mappatura preventiva delle disponibilità e alla ridefinizione delle scadenze già avviate nella riunione di pianificazione.
 
 	\subsubsection{Preventivo}
 	\paragraph{Preventivo risorse da utilizzare}
-	Lo \textit{sprint} 4 corrisponde alla sesta settimana di progetto (dal 2026-12-21 al 2026-12-27). Le ore preventivate corrispondono ad un quarto di quelle segnate nella  tabella della sezione~\ref{sec:suddivisione}: durante il macro-periodo [5, 8].
+	Lo \textit{sprint} 4 corrisponde alla settima settimana di progetto (dal 2026-12-21 al 2026-12-27). Le ore preventivate corrispondono ad un quarto di quelle segnate nella tabella della sezione~\ref{sec:suddivisione}, durante il macro-periodo [5, 8].
 
 	\tabellaore{\textit{Sprint} 4 -- preventivo risorse da utilizzare}{tab:s4-prev}{
-		\rigaore{Sara Ballardin}{-}{2}{-}{-}{-}{-}{2}
-		\rigaore{Shuhui Chen}{-}{-}{-}{-}{-}{6}{6}
+		\rigaore{Sara Ballardin}{-}{4}{-}{-}{-}{-}{4}
+		\rigaore{Shuhui Chen}{-}{-}{-}{-}{-}{3}{3}
 		\rigaore{Simone Giuliano}{4}{-}{-}{-}{-}{-}{4}
 		\rigaore{Alvise Greggio}{-}{-}{-}{-}{5}{-}{5}
 		\rigaore{Daniele Nuzzaci}{-}{-}{3,5}{-}{-}{-}{3,5}
 		\rigaore{Federico Temporin}{-}{-}{3,5}{-}{-}{-}{3,5}
-		\rigaore{Tommaso Zorzetto}{-}{2}{-}{-}{-}{-}{2}
+		\rigaore{Tommaso Zorzetto}{-}{-}{-}{-}{-}{3}{3}
 		\rigaore{Non assegnati}{-}{-}{-}{4}{-}{-}{4}
 		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{4}{4}{7}{4}{5}{6}{30}	}
 
@@ -1370,16 +1425,16 @@ Per questo \textit{sprint} si prevede il rischio legato al calo di produttività
 		\item stesura dei casi d'uso relativi alla modifica degli attributi, all'analisi e gestione dello storico e alle notifiche di aggiornamento nell'Analisi dei Requisiti;
 		\item sviluppo della prima versione del codice del \textit{Proof of Concept} (PoC), con accesso al flusso di autenticazione e creazione del connettore su desktop;
 		\item aggiornamento del Piano di Progetto e coordinamento delle disponibilità del gruppo in vista delle festività natalizie tramite \textit{form};
-		\item attività di verifica sulle \textit{Pull Request} aperte;
+		\item attività di verifica sulle \textit{Pull Request} aperte.
 	\end{itemize}
 
 \subsubsection{Retrospettiva}
-Rispetto alle ore preventivate a inizio \textit{sprint}, i ruoli di programmatore, analisti e verificatori hanno sforato di circa 2 ore. Per rendere la pianificazione più aderente alla realtà, il gruppo ha proposto di affiancare al preventivo originale un preventivo aggiornato su base mensile. 
+Rispetto al preventivo iniziale dello \textit{sprint} (30 ore), il consuntivo complessivo si attesta a 39 ore (+9 ore, pari a +30\%): hanno superato il preventivo amministratore (+4 ore), analisti (+6,5 ore), verificatori (+3,5 ore) e programmatore (+1 ora), parzialmente compensati dalle minori ore del responsabile (-2 ore) e dall'assenza del ruolo di progettista (-4 ore non assegnate). Per rendere la pianificazione più aderente alla realtà, il gruppo ha proposto di affiancare al preventivo originale un preventivo aggiornato su base di 4 settimane. 
 Dal confronto di fine \textit{sprint} sono emerse alcune indicazioni operative, ovvero consigli di chi ha svolto il ruolo a chi lo svolgerà:
 \begin{itemize}
 	\item \textbf{Responsabile}: preparare in anticipo i punti da discutere per iscritto e confrontarsi preventivamente con il team per ottimizzare i tempi delle riunioni; continuare a utilizzare il \textit{form} per la raccolta delle disponibilità, risultato efficace per il coordinamento delle festività;
 	\item \textbf{Amministratore}: adottare un approccio \textit{top-down} (dal generale al particolare), definendo prima una visione d'insieme prima di scendere nei dettagli operativi;
-	\item \textbf{Analista}: non sottovalutare la mole di lavoro iniziale legata alla poca dimestichezza con il dominio; definire una struttura uniforme per i casi d'uso basandosi su quelli già redatti e allineare gli stili tra i vari autori, con l'obiettivo di chiudere l'analisi entro il 2026-01-04;
+	\item \textbf{Analista}: non sottovalutare la mole di lavoro iniziale legata alla poca dimestichezza con il dominio; definire una struttura uniforme per i casi d'uso basandosi su quelli già redatti e allineare gli stili tra i vari autori, con l'obiettivo di chiudere l'analisi entro il 2027-01-04;
 	\item \textbf{Programmatore}: tenere conto delle frequenti modifiche al codice tipiche della fase iniziale di sviluppo, mantenendo una stima aggiornata del contributo per il \textit{PoC} (atteso entro i prossimi due \textit{sprint});
 	\item \textbf{Verificatore}: evitare l'accumulo delle verifiche nell'ultimo giorno di \textit{sprint} richiedendo \textit{push} preliminari o \textit{PR} in stato \textit{draft}, tenendo presente il rischio di verificare parti di codice soggette a successive modifiche.
 \end{itemize}
@@ -1387,40 +1442,45 @@ Dal confronto di fine \textit{sprint} sono emerse alcune indicazioni operative, 
 A seguito delle criticità emerse sulla tempistica delle verifiche, il gruppo ha proposto di aprire le \textit{PR} preferibilmente entro venerdì (lasciando il weekend ai verificatori) o di effettuare \textit{push} quotidiani per mantenere una comunicazione costante sull'avanzamento; in caso di transizione tra \textit{sprint}, eventuali \textit{PR} aperte nel weekend passano in carico ai verificatori dello \textit{sprint} successivo.
 
 \subsubsection{Rischi occorsi}
-Durante lo \textit{sprint} 4 è occorso principalmente un unico nuovo rischio:
+Durante lo \textit{sprint} 4 sono occorsi i seguenti rischi:
 \begin{itemize}
-	\item \riskref{RO-4}: a causa delle lezioni e delle riunioni concentrate nei primi due giorni dello \textit{sprint}, seguite dalle festività della Vigilia e di Natale, il gruppo ha lavorato effettivamente soltanto negli ultimi 1--2 giorni, impedendo ai verificatori di controllare in modo opportuno il lavoro svolto. La criticità è risultata ancora più evidente considerando che a inizio \textit{sprint} era stato deciso di aggiungere un secondo verificatore proprio per seguire più agevolmente l'avanzamento di tutto il team: quest'ultimo ha comunque svolto la propria attività, ma non è riuscito a concluderla nei tempi previsti, alternando numerosi tempi morti a 1--2 giorni eccessivamente intensi.
+	\item \riskref{RP-1}: le festività della Vigilia e di Natale hanno ridotto sensibilmente i giorni lavorativi effettivi disponibili, comprimendo l'esecuzione delle attività nella parte finale della settimana;
+	\item \riskref{RO-4}: anche a causa delle lezioni e delle riunioni concentrate nei primi due giorni dello \textit{sprint} oltre alle festività indicate (\riskref{RP-1}), il gruppo ha lavorato effettivamente soltanto negli ultimi 1--2 giorni, impedendo ai verificatori di controllare in modo opportuno il lavoro svolto. La criticità è risultata ancora più evidente considerando che a inizio \textit{sprint} era stato deciso di aggiungere un secondo verificatore proprio per seguire più agevolmente l'avanzamento di tutto il team: quest'ultimo ha comunque svolto la propria attività, ma non è riuscito a concluderla nei tempi previsti, alternando numerosi tempi morti a 1--2 giorni eccessivamente intensi.
 \end{itemize}
 
 	\subsubsection{Consuntivo di periodo}
+	\paragraph{Risorse utilizzate}
 	\tabellaore{\textit{Sprint} 4 -- risorse utilizzate}{tab:s4-eff}{
-		\rigaore{Sara Ballardin}{-}{6}{-}{-}{-}{-}{6}
-		\rigaore{Shuhui Chen}{-}{-}{-}{-}{-}{7}{7}
+		\rigaore{Sara Ballardin}{-}{8}{-}{-}{-}{-}{8}
+		\rigaore{Shuhui Chen}{-}{-}{-}{-}{-}{6}{6}
 		\rigaore{Simone Giuliano}{2}{-}{-}{-}{-}{-}{2}
 		\rigaore{Alvise Greggio}{-}{-}{-}{-}{6}{-}{6}
-		\rigaore{Daniele Nuzzaci}{-}{-}{6}{-}{-}{-}{6}
+		\rigaore{Daniele Nuzzaci}{-}{-}{7,5}{-}{-}{-}{7,5}
 		\rigaore{Federico Temporin}{-}{-}{6}{-}{-}{-}{6}
-		\rigaore{Tommaso Zorzetto}{-}{-}{-}{-}{-}{6}{6}
-		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{2}{6}{12}{-}{6}{13}{39}
+		\rigaore{Tommaso Zorzetto}{-}{-}{-}{-}{-}{3,5}{3,5}
+		\rowcolor{gray!10} \rigaore{\textbf{Totale}}{2}{8}{13,5}{-}{6}{9,5}{39}
 	}
+	Anche in questo \textit{sprint} le ore di progettista restano nulle, essendo la progettazione formale rimandata alla fase dell'\textit{MVP}; le relative ore preventivate restano disponibili nel preventivo a finire.
 
-    \subsubsection{Cruscotto dello sprint:}
-    \begin{figure}[H]
-	\centering
-	\includegraphics[width=1\textwidth]{assets/piano-di-progetto/cruscotto-sprint-4.png}
-	\label{fig:cruscotto-sprint-4}
-    \caption{Cruscotto sprint 4}
-    \end{figure}
-    
+	\subsubsection{Cruscotto dello sprint}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{assets/piano-di-progetto/cruscotto-sprint-4.png}
+		\caption{Cruscotto sprint 4}
+		\label{fig:cruscotto-sprint-4}
+	\end{figure}
+
 	\subsubsection{Preventivo a finire}
+	\paragraph{Aggiornamento ore rimanenti e costi}
 	\tabellapaf{\textit{Sprint} 4 -- preventivo a finire per ruolo}{tab:s4-paf}{
-		\rigapaf{Responsabile}{66}{2}{64}{1980,00\texteuro}{60,00\texteuro}{1920,00\texteuro}
-		\rigapaf{Amministratore}{32,25}{6}{26,25}{645,00\texteuro}{120,00\texteuro}{ 525,00\texteuro}
-		\rigapaf{Analista}{76,5}{12}{64,5}{1.912,50\texteuro}{300,00\texteuro}{ 1612,50\texteuro}
-		\rigapaf{Progettista}{100}{0}{100}{2.500,00\texteuro}{0,00\texteuro}{2.500,00 \texteuro}
-		\rigapaf{Programmatore}{124}{6}{118}{1.860,00\texteuro}{90,00\texteuro}{ 1770,00\texteuro}
-		\rigapaf{Verificatore}{120}{13}{107}{1.800,00\texteuro}{195,00 \texteuro}{ 1605,00\texteuro}
+		\rigapaf{Responsabile}{66}{2}{64}{1.980,00 \texteuro}{60,00 \texteuro}{1.920,00 \texteuro}
+		\rigapaf{Amministratore}{32}{8}{24}{640,00 \texteuro}{160,00 \texteuro}{480,00 \texteuro}
+		\rigapaf{Analista}{76,5}{13,5}{63}{1.912,50 \texteuro}{337,50 \texteuro}{1.575,00 \texteuro}
+		\rigapaf{Progettista}{100}{0}{100}{2.500,00 \texteuro}{0,00 \texteuro}{2.500,00 \texteuro}
+		\rigapaf{Programmatore}{124}{6}{118}{1.860,00 \texteuro}{90,00 \texteuro}{1.770,00 \texteuro}
+		\rigapaf{Verificatore}{121}{9,5}{111,5}{1.815,00 \texteuro}{142,50 \texteuro}{1.672,50 \texteuro}
 		\rowcolor{gray!10}
-		\rigapaf{\textbf{Totale}}{\textbf{518,75}}{\textbf{39}}{\textbf{479,75}}{\textbf{10.697,50 \texteuro}}{\textbf{765,00\texteuro}}{\textbf{9.932,50\texteuro}}
+		\rigapaf{\textbf{Totale}}{\textbf{519,5}}{\textbf{39}}{\textbf{480,5}}{\textbf{10.707,50 \texteuro}}{\textbf{790,00 \texteuro}}{\textbf{9.917,50 \texteuro}}
 	}
+	Ore preventivate e \textit{budget} iniziale corrispondono ai residui di fine \textit{sprint} 3. Al termine dello \textit{sprint} 4 (settima settimana) risultano consuntivate complessivamente 139,5 ore (22,5\% del monte ore) per un costo di 2.922,50 \texteuro\ (22,8\% del \textit{budget}), con 480,5 ore e 9.917,50 \texteuro\ residui entro il tetto di 620 ore e 12.840,00 \texteuro. Si osserva tuttavia un elevato consumo delle ore di amministratore (40 ore utilizzate su 64, pari al 62,5\%) a fronte di 0 ore di progettista e di un impiego contenuto del responsabile (20 ore su 84, pari al 23,8\%): tale scostamento verrà gestito mediante il preventivo aggiornato previsto nei prossimi \textit{sprint}.
 \end{document}
