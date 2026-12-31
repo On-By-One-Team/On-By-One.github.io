@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T21:29:37.631849+00:00",
+  "generated_at": "2026-12-31T13:22:32.523946+00:00",
   "is_mock": false,
   "project_title": "On-By-One's dashboard",
   "budget": {
@@ -1235,7 +1235,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 1.5
+      "hours": 1.4
     },
     {
       "title": "[Verificatore] Verifica PR #134 - aggiunto DS_Store al gitignore",
@@ -1521,7 +1521,7 @@
       "sprint_number": 4,
       "sprint_start": "2026-12-21",
       "sprint_duration_days": 7,
-      "hours": 0.4
+      "hours": 0.5
     },
     {
       "title": "Allineamento glossario con i casi d'uso",
@@ -1573,7 +1573,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 0.125
+      "hours": 0.124
     },
     {
       "title": "Contributo casi d'uso 1 - sprint 3",
@@ -1639,6 +1639,32 @@
       "sprint_start": "2026-12-21",
       "sprint_duration_days": 7,
       "hours": 3.0
+    },
+    {
+      "title": "Contributo PoC sprint 3",
+      "url": "https://github.com/On-By-One-Team/AURA-PoC/issues/7",
+      "issue_number": 7,
+      "member_login": "alvisegreggio",
+      "member_name": "Alvise Greggio",
+      "role": "development",
+      "sprint": "Sprint 3",
+      "sprint_number": 3,
+      "sprint_start": "2026-12-14",
+      "sprint_duration_days": 7,
+      "hours": 4.0
+    },
+    {
+      "title": "Contributo PoC sprint 4",
+      "url": "https://github.com/On-By-One-Team/AURA-PoC/issues/8",
+      "issue_number": 8,
+      "member_login": "alvisegreggio",
+      "member_name": "Alvise Greggio",
+      "role": "development",
+      "sprint": "Sprint 4",
+      "sprint_number": 4,
+      "sprint_start": "2026-12-21",
+      "sprint_duration_days": 7,
+      "hours": 6.0
     },
     {
       "title": "verifica admin: struttura iniziale del repo e file di base",
