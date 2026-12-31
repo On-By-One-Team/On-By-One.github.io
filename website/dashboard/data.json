@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:35:17.170077+00:00",
+  "generated_at": "2026-12-31T13:53:34.772712+00:00",
   "is_mock": false,
   "project_title": "On-By-One's dashboard",
   "budget": {
@@ -468,7 +468,7 @@
       "sprint_number": 2,
       "sprint_start": "2026-11-23",
       "sprint_duration_days": 21,
-      "hours": 0.25
+      "hours": 0.5
     },
     {
       "title": "Correzioni sito web",
