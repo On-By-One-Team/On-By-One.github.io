@@ -39,14 +39,7 @@ actor "**Cloud Vimar**" as CloudVimar
 ' 3. CONFINE DEL SISTEMA
 ' ====================================================================
 rectangle "Sistema AURA" {
-    usecase "<b>UC12 - Abilitazione della</b>\n<b>storicizzazione di un attributo</b>\n--\n<b>extension points</b>\nSessione non autorizzata\nParametri non validi\nImpianto non disponibile\nDispositivo non disponibile\nLimite sottoscrizioni\nErrore di esecuzione" as UC12
-
-    usecase "<b>UCE1 - Segnalazione</b>\n<b>sessione assente, scaduta</b>\n<b>o non autorizzata</b>" as UCE1
-    usecase "<b>UCE6 - Segnalazione</b>\n<b>dati di richiesta mancanti</b>\n<b>o non validi</b>" as UCE6
-    usecase "<b>UCE3 - Segnalazione</b>\n<b>impianto non trovato</b>\n<b>o non autorizzato</b>" as UCE3
-    usecase "<b>UCE5 - Segnalazione</b>\n<b>dispositivo o attributo</b>\n<b>non disponibile</b>" as UCE5
-    usecase "<b>UCE9 - Segnalazione</b>\n<b>limite massimo di</b>\n<b>sottoscrizioni raggiunto</b>" as UCE9
-    usecase "<b>UCE11 - Segnalazione</b>\n<b>errore di comunicazione</b>\n<b>o di esecuzione</b>" as UCE11
+    usecase "<b>UC12 - Abilitazione della</b>\n<b>storicizzazione di un attributo</b>" as UC12
 }
 
 ' ====================================================================
@@ -55,10 +48,4 @@ rectangle "Sistema AURA" {
 ServizioAI -right- UC12
 UC12 -right- CloudVimar
 
-UCE1 .down.> UC12 : <<extend>>
-UCE6 .down.> UC12 : <<extend>>
-UCE3 .down.> UC12 : <<extend>>
-UCE5 .up.> UC12 : <<extend>>
-UCE9 .up.> UC12 : <<extend>>
-UCE11 .up.> UC12 : <<extend>>
 @enduml

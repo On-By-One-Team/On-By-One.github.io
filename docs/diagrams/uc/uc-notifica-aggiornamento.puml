@@ -39,10 +39,7 @@ actor "**Servizio AI esterno**" as ServizioAI
 ' 3. CONFINE DEL SISTEMA
 ' ====================================================================
 rectangle "Sistema AURA" {
-    usecase "<b>UC21 - Notifica di aggiornamento</b>\n<b>di un attributo</b>\n--\n<b>extension points</b>\nNotifica push non valida\nErrore gestione notifica" as UC21
-
-    usecase "<b>UCE10 - Segnalazione</b>\n<b>notifica push non autentica,</b>\n<b>non valida o non associabile</b>" as UCE10
-    usecase "<b>UCE13 - Gestione</b>\n<b>fallimento di elaborazione</b>\n<b>o inoltro di una notifica push</b>" as UCE13
+    usecase "<b>UC21 - Notifica di aggiornamento</b>\n<b>di un attributo</b>" as UC21
 }
 
 ' ====================================================================
@@ -51,6 +48,4 @@ rectangle "Sistema AURA" {
 CloudVimar -right- UC21
 UC21 -right- ServizioAI
 
-UCE10 .down.> UC21 : <<extend>>
-UCE13 .up.> UC21 : <<extend>>
 @enduml
