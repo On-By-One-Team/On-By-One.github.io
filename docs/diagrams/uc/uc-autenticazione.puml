@@ -39,11 +39,7 @@ actor "**Servizio di autenticazione**\n**MyVimar**" as AuthMyVimar
 ' 3. CONFINE DEL SISTEMA
 ' ====================================================================
 rectangle "Sistema AURA" {
-    usecase "<b>UC1 - Autenticazione e autorizzazione</b>\n<b>dell'account MyVimar</b>\n--\n<b>extension points</b>\nParametri non validi\nAutenticazione fallita\nErrore di esecuzione" as UC1
-
-    usecase "<b>UCE6 - Segnalazione</b>\n<b>dati di richiesta mancanti</b>\n<b>o non validi</b>" as UCE6
-    usecase "<b>UCE2 - Segnalazione</b>\n<b>autenticazione o</b>\n<b>autorizzazione fallita</b>" as UCE2
-    usecase "<b>UCE11 - Segnalazione</b>\n<b>errore di comunicazione</b>\n<b>o di esecuzione</b>" as UCE11
+    usecase "<b>UC1 - Autenticazione e autorizzazione</b>\n<b>dell'account MyVimar</b>" as UC1
 }
 
 ' ====================================================================
@@ -52,7 +48,4 @@ rectangle "Sistema AURA" {
 ServizioAI -right- UC1
 UC1 -right- AuthMyVimar
 
-UCE6 .down.> UC1 : <<extend>>
-UCE2 .down.> UC1 : <<extend>>
-UCE11 .up.> UC1 : <<extend>>
 @enduml

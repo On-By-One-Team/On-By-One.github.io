@@ -2,10 +2,15 @@
 ' ====================================================================
 ' 1. CONFIGURAZIONE GLOBALE E STILE
 ' ====================================================================
-' Layout simmetrico top-to-bottom:
-' - Attori ai lati sulla fascia centrale con linee orizzontali diritte (-right-)
-' - Eventuali inclusioni <<include>> orizzontali a destra sulla fascia centrale (.right.>)
-' - Estensioni di errore UCE[N] distribuite simmetricamente sopra (.down.>) e sotto (.up.>)
+' Template UML 2.5.1 per i casi d'uso funzionali UC[N] del Sistema AURA:
+' - Attore primario a sinistra del confine con linea orizzontale diritta (-right-)
+' - Eventuale attore secondario a destra con linea orizzontale diritta (-right-)
+' - I casi d'uso di gestione e segnalazione errori UCE[N] NON vanno modellati con
+'   <<extend>> nei diagrammi dei singoli UC, poiche' l'errore interrompe le
+'   postcondizioni dello scenario principale; sono raccolti come casi d'uso autonomi
+'   nel diagramma dedicato uce-gestione-errori.puml collegati al rispettivo attore.
+' - Usare <<extend>> (con scomparto extension points) e <<include>> solo per reali
+'   relazioni funzionali conformi a UML 2.5.1.
 
 ' Imposta l'attore come omino stilizzato
 skinparam actorStyle stick
@@ -17,7 +22,7 @@ skinparam linetype polyline
 skinparam shadowing false
 skinparam dpi 200
 
-' Distanza minima tra nodi (nodesep; usare 45 in presenza di <<include>> orizzontale) e livelli (ranksep)
+' Distanza minima tra nodi (nodesep) e livelli (ranksep)
 skinparam nodesep 30
 skinparam ranksep 65
 
@@ -36,8 +41,6 @@ skinparam rectangle {
 }
 
 ' Stile grafico degli ovali dei Casi d'Uso e delle relative frecce
-' (lasciare FontStyle predefinito e usare <b>...</b> su ogni riga di titolo ed "extension points",
-' così i nomi dei singoli punti di estensione restano in testo normale)
 skinparam usecase {
     BackgroundColor white
     BorderColor black
@@ -61,15 +64,8 @@ actor "**Attore Secondario**" as AttoreDX
 ' ====================================================================
 rectangle "Sistema AURA" {
 
-    ' Caso d'uso principale con scomparto dei punti di estensione
-    usecase "<b>UCX - Nome Caso</b>\n<b>d'Uso Principale</b>\n--\n<b>extension points</b>\nPunto di estensione 1\nPunto di estensione 2" as UC_Main
-
-    ' Eventuale caso d'uso incluso (<<include>> orizzontale a destra)
-    usecase "<b>UCZ - Nome Caso</b>\n<b>d'Uso Incluso</b>" as UC_Inc
-
-    ' Casi d'uso di estensione per gestione errori (codifica dedicata UCE[N])
-    usecase "<b>UCEX - Segnalazione</b>\n<b>condizione di errore 1</b>" as UCE_Top
-    usecase "<b>UCEY - Segnalazione</b>\n<b>condizione di errore 2</b>" as UCE_Bot
+    ' Caso d'uso principale (usare <b>...</b> sulle righe di titolo)
+    usecase "<b>UCX - Nome Caso</b>\n<b>d'Uso Principale</b>" as UC_Main
 }
 
 ' ====================================================================
@@ -78,11 +74,4 @@ rectangle "Sistema AURA" {
 ' Attori ai lati sulla fascia centrale (linee orizzontali diritte)
 AttoreSX -right- UC_Main
 UC_Main -right- AttoreDX
-
-' <<include>>: parte da UC_Main verso destra sulla fascia centrale
-UC_Main .right.> UC_Inc : <<include>>
-
-' <<extend>>: la freccia punta sempre verso UC_Main partendo dal caso d'uso di errore estendente
-UCE_Top .down.> UC_Main : <<extend>>
-UCE_Bot .up.> UC_Main : <<extend>>
 @enduml

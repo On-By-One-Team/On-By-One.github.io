@@ -38,10 +38,7 @@ actor "**Cloud Vimar**" as CloudVimar
 ' 3. CONFINE DEL SISTEMA
 ' ====================================================================
 rectangle "Sistema AURA" {
-    usecase "<b>UC15 - Storicizzazione di un</b>\n<b>aggiornamento di un attributo</b>\n--\n<b>extension points</b>\nNotifica push non valida\nErrore gestione notifica" as UC15
-
-    usecase "<b>UCE10 - Segnalazione</b>\n<b>notifica push non autentica,</b>\n<b>non valida o non associabile</b>" as UCE10
-    usecase "<b>UCE13 - Gestione</b>\n<b>fallimento di elaborazione</b>\n<b>o inoltro di una notifica push</b>" as UCE13
+    usecase "<b>UC15 - Storicizzazione di un</b>\n<b>aggiornamento di un attributo</b>" as UC15
 }
 
 ' ====================================================================
@@ -49,6 +46,4 @@ rectangle "Sistema AURA" {
 ' ====================================================================
 CloudVimar -right- UC15
 
-UCE10 .down.> UC15 : <<extend>>
-UCE13 .up.> UC15 : <<extend>>
 @enduml

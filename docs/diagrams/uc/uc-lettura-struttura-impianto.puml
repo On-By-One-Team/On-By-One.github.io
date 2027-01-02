@@ -39,12 +39,7 @@ actor "**Cloud Vimar**" as CloudVimar
 ' 3. CONFINE DEL SISTEMA
 ' ====================================================================
 rectangle "Sistema AURA" {
-    usecase "<b>UC4 - Recupero della struttura</b>\n<b>completa di un impianto</b>\n--\n<b>extension points</b>\nSessione non autorizzata\nParametri non validi\nImpianto non disponibile\nErrore di esecuzione" as UC4
-
-    usecase "<b>UCE1 - Segnalazione</b>\n<b>sessione assente, scaduta</b>\n<b>o non autorizzata</b>" as UCE1
-    usecase "<b>UCE6 - Segnalazione</b>\n<b>dati di richiesta mancanti</b>\n<b>o non validi</b>" as UCE6
-    usecase "<b>UCE3 - Segnalazione</b>\n<b>impianto non trovato</b>\n<b>o non autorizzato</b>" as UCE3
-    usecase "<b>UCE11 - Segnalazione</b>\n<b>errore di comunicazione</b>\n<b>o di esecuzione</b>" as UCE11
+    usecase "<b>UC4 - Recupero della struttura</b>\n<b>completa di un impianto</b>" as UC4
 }
 
 ' ====================================================================
@@ -53,8 +48,4 @@ rectangle "Sistema AURA" {
 ServizioAI -right- UC4
 UC4 -right- CloudVimar
 
-UCE1 .down.> UC4 : <<extend>>
-UCE6 .down.> UC4 : <<extend>>
-UCE3 .up.> UC4 : <<extend>>
-UCE11 .up.> UC4 : <<extend>>
 @enduml
